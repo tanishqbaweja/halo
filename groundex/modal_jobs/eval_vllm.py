@@ -93,7 +93,7 @@ def _general_answers(prompts_path: str, out_path: str, model_label: str) -> dict
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=50 * 60)
 def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 1, data: str = "",
              max_tokens: int = 2048, temperature: float = 0.0, max_model_len: int = 16384,
-             general_check: bool = False, general_in: str = "", general_out: str = "") -> dict:
+             general_check: bool = False, general_in: str = "", general_out: str = "", also_data: str = "") -> dict:
     import argparse
 
     from groundex import general_check as gc
@@ -118,6 +118,19 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
             t1 = time.time()
             metrics.update(run(args))
             metrics["eval_s"] = round(time.time() - t1)
+        # more item files on the same server (one vLLM start): each scored into <tag>/<file stem>/
+        for extra in [x for x in also_data.split(",") if x]:
+            sub = out_dir / Path(extra).stem
+            sub.mkdir(parents=True, exist_ok=True)
+            args = argparse.Namespace(
+                model="model", seed=seed, data=extra, gen_seed=gen_seed, n=0, limit=0,
+                base_url="http://127.0.0.1:8000/v1", api_key_env="", env_file="", seed_param="seed",
+                temperature=temperature, top_p=1.0, max_tokens=max_tokens, workers=32, timeout=600.0, out=str(sub))
+            t1 = time.time()
+            res = run(args)
+            res["eval_s"] = round(time.time() - t1)
+            metrics.setdefault("also", {})[Path(extra).stem] = res
+            volume.commit()
         if general_check:
             t2 = time.time()
             metrics["general_check"] = gc.run("http://127.0.0.1:8000/v1", "model", "/root/data/general_check",
@@ -218,10 +231,11 @@ def score_ifeval(tag: str) -> dict:
 
 @app.local_entrypoint()
 def main(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 1, data: str = "",
-         max_tokens: int = 2048, general_check: bool = False, general_in: str = "", general_out: str = "") -> None:
+         max_tokens: int = 2048, general_check: bool = False, general_in: str = "", general_out: str = "",
+         also_data: str = "") -> None:
     metrics = evaluate.remote(model=model, tag=tag, seed=seed, n=n, gen_seed=gen_seed, data=data,
                               max_tokens=max_tokens, general_check=general_check, general_in=general_in,
-                              general_out=general_out)
+                              general_out=general_out, also_data=also_data)
     if general_check:
         metrics["general_check"] = score_ifeval.remote(tag)
     print(json.dumps(metrics, indent=2))
