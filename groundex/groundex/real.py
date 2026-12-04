@@ -1,0 +1,118 @@
+"""Real public documents: fetch them with Firecrawl, then turn hand-written labels into eval items.
+
+Fetch (needs FIRECRAWL_API_KEY; the redeemed credits allow 10 scrapes a minute):
+    python -m groundex.real fetch --urls urls.txt --out data/real/raw.jsonl --env-file ../../.env
+
+Labels are written by hand in a JSONL file, one document per line:
+    {"source_url": ..., "fields": [{"name", "type", "description", "options"?, "value", "evidence", "surface"} ...]}
+A present field gives `evidence` (copied from the document) and `surface` (the part of the evidence that states the
+value); an absent field gives "value": null. Build checks every evidence is verbatim and every surface sits inside its
+evidence, and writes eval items in the generator's format:
+    python -m groundex.real build --raw data/real/raw.jsonl --labels data/real/labels.jsonl --out data/real/items.jsonl
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.request
+from typing import Any
+
+from .client import load_env
+from .core import evidence_for
+
+
+def scrape(url: str, key: str) -> dict[str, Any]:
+    body = json.dumps({"url": url, "formats": ["markdown"], "onlyMainContent": True}).encode()
+    req = urllib.request.Request("https://api.firecrawl.dev/v1/scrape", data=body, method="POST",
+                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    d = data.get("data") or {}
+    return {"source_url": url, "markdown": d.get("markdown", ""), "title": (d.get("metadata") or {}).get("title", ""),
+            "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+
+
+def fetch(urls_path: str, out_path: str, env_file: str, per_minute: int = 9) -> None:
+    load_env(env_file)
+    key = os.environ.get("FIRECRAWL_API_KEY")
+    if not key:
+        raise SystemExit("FIRECRAWL_API_KEY is not set")
+    done = set()
+    if os.path.exists(out_path):
+        done = {json.loads(x)["source_url"] for x in open(out_path, encoding="utf-8") if x.strip()}
+    urls = [u.strip() for u in open(urls_path, encoding="utf-8") if u.strip() and not u.startswith("#")]
+    with open(out_path, "a", encoding="utf-8") as fh:
+        for url in urls:
+            if url in done:
+                continue
+            try:
+                rec = scrape(url, key)
+            except OSError as e:
+                print(f"[skip] {url}: {e}", file=sys.stderr)
+                continue
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            fh.flush()
+            print(f"[ok] {url} ({len(rec['markdown'])} chars)", file=sys.stderr)
+            time.sleep(60 / per_minute)
+
+
+def build(raw_path: str, labels_path: str, out_path: str) -> None:
+    raw = {json.loads(x)["source_url"]: json.loads(x) for x in open(raw_path, encoding="utf-8") if x.strip()}
+    items, problems = [], []
+    for n, line in enumerate(x for x in open(labels_path, encoding="utf-8") if x.strip()):
+        lab = json.loads(line)
+        doc = lab.get("document") or raw[lab["source_url"]]["markdown"]
+        fields, gold = [], {}
+        for f in lab["fields"]:
+            spec = {k: f[k] for k in ("name", "type", "description") if k in f}
+            if f.get("options"):
+                spec["options"] = f["options"]
+            spec["key"] = f["name"]
+            fields.append(spec)
+            if f.get("value") is None:
+                gold[f["name"]] = None
+                continue
+            ev_at = doc.find(f["evidence"])
+            sf_at = f["evidence"].find(f["surface"])
+            if ev_at == -1 or sf_at == -1:
+                problems.append(f"{lab['source_url']} / {f['name']}: evidence not verbatim or surface not in evidence")
+                continue
+            span = [ev_at + sf_at, ev_at + sf_at + len(f["surface"])]
+            gold[f["name"]] = {"value": f["value"], "surface": f["surface"], "anchors": [span],
+                               "evidence": evidence_for(doc, span)}
+        items.append({"id": f"real-{n:04d}", "split": "eval", "seed": None, "index": n, "generator": "real",
+                      "family": lab.get("family", "real"), "skin": "real", "noise": {}, "source_url": lab["source_url"],
+                      "fields": fields, "document": doc, "gold": gold})
+    if problems:
+        raise SystemExit("label problems:\n" + "\n".join(problems))
+    with open(out_path, "w", encoding="utf-8") as fh:
+        for it in items:
+            fh.write(json.dumps(it, ensure_ascii=False) + "\n")
+    print(f"{len(items)} real items -> {out_path}")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fetch")
+    f.add_argument("--urls", required=True)
+    f.add_argument("--out", required=True)
+    f.add_argument("--env-file", default="")
+    b = sub.add_parser("build")
+    b.add_argument("--raw", required=True)
+    b.add_argument("--labels", required=True)
+    b.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+    if args.cmd == "fetch":
+        fetch(args.urls, args.out, args.env_file)
+    else:
+        build(args.raw, args.labels, args.out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

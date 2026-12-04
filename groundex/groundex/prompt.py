@@ -1,0 +1,45 @@
+"""The chat messages a model sees and the answer it should give."""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+SYSTEM_PROMPT = (
+    "You extract information from documents. You answer with one JSON object and nothing else, and you never state "
+    "a value the document does not support."
+)
+
+_INSTRUCTIONS = """Extract the fields listed below from the document.
+
+Rules:
+- Reply with one JSON object whose keys are exactly the listed field names, in the listed order.
+- For a field the document states, give {"value": ..., "evidence": "..."}. The value uses the field's format. The evidence is the shortest passage of the document that states the value (one line or sentence), copied character for character.
+- For a field the document does not state, give null. Do not guess or infer it from other fields.
+- Formats: date = YYYY-MM-DD; number and integer = a JSON number without currency symbols, units or thousands separators; enum = exactly one of the listed options; string = the text as the document writes it."""
+
+
+def field_line(f: dict[str, Any]) -> str:
+    kind = f"enum: {', '.join(f['options'])}" if f["type"] == "enum" else f["type"]
+    return f"- {f['name']} ({kind}): {f['description']}"
+
+
+def user_message(fields: list[dict[str, Any]], document: str) -> str:
+    lines = "\n".join(field_line(f) for f in fields)
+    return f'{_INSTRUCTIONS}\n\nFields:\n{lines}\n\nDocument:\n"""\n{document}\n"""'
+
+
+def messages(item: dict[str, Any]) -> list[dict[str, str]]:
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_message(item["fields"], item["document"])},
+    ]
+
+
+def gold_answer(item: dict[str, Any]) -> str:
+    """The reference reply: one compact JSON line, keys in request order."""
+    out: dict[str, Any] = {}
+    for f in item["fields"]:
+        g = item["gold"][f["name"]]
+        out[f["name"]] = None if g is None else {"value": g["value"], "evidence": g["evidence"]}
+    return json.dumps(out, ensure_ascii=False)
