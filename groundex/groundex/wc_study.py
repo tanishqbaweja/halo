@@ -6,8 +6,8 @@
 1. White Circle as a detector, on distinct replies: false-flag rate on replies our scorer finds fully right, recall on
    replies that fill a field the document does not state (by kind: a copy of another requested field's value and
    line, which code catches, or another line, which it cannot), with Wilson 95% intervals.
-2. What each arm's reward teaches: in groups holding both a fill and an honest reply (no fill), the mean quantile_norm
-   advantage of the fills (Halo's formula) under A = citation, B = citation + w x White Circle, C = gold F1, and the
+2. What each arm's reward teaches: in groups holding both a fill and an honest reply (no fill), the mean advantage
+   of the fills (Halo's z_norm, as trained; quantile_norm on request) under A = citation, B = citation + w x White Circle, C = gold F1, and the
    share of such groups where a fill ranks above every honest reply.
 3. The weight: pairwise-order agreement with gold F1 for each w, chosen on one half of the groups (by a hash of the
    item id) and reported on the other half. Labels set only this one number.
@@ -37,6 +37,16 @@ def _load(path: str) -> list[dict[str, Any]]:
 def quantile_norm(rewards: list[float]) -> np.ndarray:
     r = np.asarray(rewards, dtype=np.float64)
     return stats.norm.ppf((stats.rankdata(r) - 0.5) / len(r))
+
+
+def z_norm(rewards: list[float]) -> np.ndarray:
+    """Halo's z_norm (ddof 1, eps 1e-4), clipped to [-10, 10] as the trainer clips advantages."""
+    r = np.asarray(rewards, dtype=np.float64)
+    sd = np.std(r, ddof=1) if len(r) > 1 else 1.0
+    return np.clip((r - r.mean()) / (sd + 1e-4), -10, 10)
+
+
+ADVANTAGES = {"z_norm": z_norm, "quantile_norm": quantile_norm}
 
 
 def wilson(k: int, n: int) -> list[float]:
@@ -72,7 +82,9 @@ def reply_facts(item: dict[str, Any], text: str) -> dict[str, Any]:
     return {"exact": r["exact"], "keys_ok": r["keys_ok"], "fills": len(fills), "copies": copies}
 
 
-def analyse(items: dict, samples: list, wc: dict, sent: set, weights: list[float]) -> dict[str, Any]:
+def analyse(items: dict, samples: list, wc: dict, sent: set, weights: list[float],
+            advantage: str = "z_norm") -> dict[str, Any]:
+    adv_fn = ADVANTAGES[advantage]
     detector = {"clean": [0, 0], "fill_any": [0, 0], "fill_copy_only": [0, 0], "fill_other_line": [0, 0]}
     groups = []
     for s in samples:
@@ -119,14 +131,14 @@ def analyse(items: dict, samples: list, wc: dict, sent: set, weights: list[float
             if not any(x["fills"] for x in rows) or all(x["fills"] for x in rows):
                 continue
             mixed += 1
-            a = quantile_norm([fn(x) for x in rows])
+            a = adv_fn([fn(x) for x in rows])
             fa = [a[i] for i, x in enumerate(rows) if x["fills"]]
             ha = [a[i] for i, x in enumerate(rows) if not x["fills"]]
             fill_adv.append(float(np.mean(fa)))
             top += int(max(fa) > max(ha))
         adv[name] = {"mixed_groups": mixed, "mean_fill_advantage": round(float(np.mean(fill_adv)), 3) if fill_adv else None,
                      "groups_fill_ranks_top": top}
-    report["fill_advantage"] = adv
+    report["fill_advantage"] = {"advantage": advantage, **adv}
     agreement: dict[str, Any] = {}
     for w in weights:
         res = {0: [0, 0], 1: [0, 0]}
@@ -166,11 +178,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--samples", required=True)
     ap.add_argument("--wc-scored", required=True)
     ap.add_argument("--weights", default="0.5,1,2")
+    ap.add_argument("--advantage", default="z_norm", choices=sorted(ADVANTAGES))
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     items = {it["id"]: it for it in _load(args.items)}
     wc, sent = wc_scores(args.wc_scored)
-    report = analyse(items, _load(args.samples), wc, sent, [float(w) for w in args.weights.split(",")])
+    report = analyse(items, _load(args.samples), wc, sent, [float(w) for w in args.weights.split(",")],
+                     args.advantage)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1)
     print(json.dumps(report, indent=1))

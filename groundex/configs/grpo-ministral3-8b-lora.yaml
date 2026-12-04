@@ -12,11 +12,16 @@ dataset: null                         # no held-out split: offline GRPO's eval l
 
 # --- Offline GRPO ---
 loss_type: dapo
-advantage_method: quantile_norm
+# z_norm (mean-centred): most replies in a group tie at the best reward, and quantile_norm then gives the tied
+# majority small positive and the few others large negative advantages: their sum is negative in 92% of groups,
+# which pushes down the tokens all replies share (run 20261204-grpo-c-r1: own-reply log-probs fell -0.01 -> -1.2)
+advantage_method: z_norm
 # reinforce trains -(log p x A): the default prob_weighted, -(p x A), scales a rare choice's gradient by its own small
 # probability (about 20x weaker at p = 0.03), and the choices RL is about here (filling a field or not) are rare
 policy_gradient_formulation: reinforce
-kl_beta: 0.0                          # PEFT: the reference would be the SFT model itself (adapters off)
+# KL to the SFT model (PEFT: the same weights with the adapters off, scored live): an anchor against drift; with
+# kl 0 and quantile_norm, run 20261204-grpo-c-r1 collapsed into short broken replies (strict F1 0.0)
+kl_beta: 0.05
 initial_min_log_prob: -0.5            # schedules to the default floor, -3.0
 drop_degenerate_groups: true          # the row builder already drops flat groups; this keeps Halo's own check on
 
