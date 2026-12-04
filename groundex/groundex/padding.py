@@ -42,17 +42,18 @@ _NOTES = {
 _SUBJECTS = ["FW: document", "Fwd: scan", "Copy for accounts", "Please file", "For your records"]
 
 
-def wrap(document: str, split: str, rng: random.Random) -> tuple[str, str]:
+def wrap(document: str, split: str, rng: random.Random, p_before: float = 0.3,
+         p_after: float = 0.3) -> tuple[str, str]:
     """Text to put before and after a document (each possibly empty)."""
     pool = "eval" if split == "eval" else "train"
     before = after = ""
-    if rng.random() < 0.3:
+    if rng.random() < p_before:
         person = V.person_name(rng)
         d = V.date_between(rng, dt.date(2023, 1, 1), dt.date(2026, 11, 30))
         style = rng.choice(["long_us", "long_eu", "iso", "dash_mon"])
         before = rng.choice(_COVER[pool]).format(
             person=person, mail=V.email_for(rng, person, "Clearview Shared"), date=V.fmt_date(d, style),
             subject=rng.choice(_SUBJECTS), ref=V.ident(rng, rng.choice(["99999", "AA-9999", "T-999999"]))) + "\n"
-    if rng.random() < 0.3:
+    if rng.random() < p_after:
         after = "\n\n" + " ".join(rng.sample(_NOTES[pool], rng.randint(1, 3)))
     return before, after

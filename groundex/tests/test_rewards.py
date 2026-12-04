@@ -57,3 +57,17 @@ def test_citation_rejects_evidence_not_in_document():
     forged = dict(ref)
     forged[k] = {"value": ref[k]["value"], "evidence": ref[k]["evidence"] + " (confirmed by phone)"}
     assert citation(item, json.dumps(forged)) < citation(item, json.dumps(ref))
+
+
+def test_hard_profile_is_train_only_and_leaves_standard_items_alone():
+    import pytest
+
+    from groundex.generate import make_item
+
+    with pytest.raises(ValueError):
+        make_item("eval", 1, 0, profile="hard")
+    std = make_item("train", 400, 3)
+    hard = make_item("train", 400, 3, profile="hard")
+    assert "profile" not in std and hard["profile"] == "hard"
+    assert hard["id"] == "train-hard-400-000003" and std["id"] == "train-400-000003"
+    assert hard["document"] != std["document"]

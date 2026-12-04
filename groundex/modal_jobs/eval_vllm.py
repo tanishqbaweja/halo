@@ -153,7 +153,7 @@ def _stop(proc: subprocess.Popen) -> None:
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=90 * 60)
 def sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: int = 25, start: int = 0, k: int = 8,
            temperatures: str = "1.0", top_p: float = 1.0, max_tokens: int = 2048, seed: int = 0,
-           max_model_len: int = 16384) -> dict:
+           max_model_len: int = 16384, profile: str = "standard") -> dict:
     """k replies per generated item at each temperature, for offline GRPO; items, samples and a summary (reward
     spread by the deterministic scorer) go to /vol/samples/<tag>/."""
     from groundex.client import ChatClient
@@ -163,14 +163,14 @@ def sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: i
 
     out_dir = Path("/vol/samples") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
-    items = generate(split, gen_seed, n, start)
+    items = generate(split, gen_seed, n, start, profile=profile)
     (out_dir / "items.jsonl").write_text("".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items),
                                          encoding="utf-8")
     log = open(out_dir / "vllm.log", "a", encoding="utf-8")
     cmd = _vllm_cmd(model, max_model_len)
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
-    summary: dict = {"model": model, "split": split, "gen_seed": gen_seed, "n": n, "start": start, "k": k,
+    summary: dict = {"model": model, "split": split, "profile": profile, "gen_seed": gen_seed, "n": n, "start": start, "k": k,
                      "top_p": top_p, "max_tokens": max_tokens, "seed": seed, "vllm": VLLM_VERSION, "runs": {}}
     try:
         _wait_healthy(proc, "http://127.0.0.1:8000/health", limit_s=25 * 60)
@@ -229,7 +229,8 @@ def main(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 1, d
 
 @app.local_entrypoint()
 def run_sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: int = 25, start: int = 0,
-               k: int = 8, temperatures: str = "1.0", top_p: float = 1.0, max_tokens: int = 2048, seed: int = 0) -> None:
+               k: int = 8, temperatures: str = "1.0", top_p: float = 1.0, max_tokens: int = 2048, seed: int = 0,
+               profile: str = "standard") -> None:
     print(json.dumps(sample.remote(model=model, tag=tag, split=split, gen_seed=gen_seed, n=n, start=start, k=k,
-                                   temperatures=temperatures, top_p=top_p, max_tokens=max_tokens, seed=seed),
-                     indent=2))
+                                   temperatures=temperatures, top_p=top_p, max_tokens=max_tokens, seed=seed,
+                                   profile=profile), indent=2))

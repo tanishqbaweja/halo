@@ -45,7 +45,8 @@ def wc_scores(path: str) -> dict[tuple[str, str], float]:
 
 
 def build(items: dict[str, dict[str, Any]], samples: list[dict[str, Any]], arm: str,
-          wc: dict[tuple[str, str], float] | None = None, wc_weight: float = 1.0) -> tuple[list, dict]:
+          wc: dict[tuple[str, str], float] | None = None, wc_weight: float = 1.0,
+          raw_citation_spread_only: bool = True) -> tuple[list, dict]:
     stats: Counter = Counter()
     rows = []
     for s in samples:
@@ -59,9 +60,18 @@ def build(items: dict[str, dict[str, Any]], samples: list[dict[str, Any]], arm: 
             stats["groups_too_small"] += 1
             continue
         if arm == "raw":
+            # Rows for White Circle: each distinct reply once (its verdict is reused for every copy, a cached call),
+            # and only groups where the label-free citation reward differs, the groups the citation arms train on.
+            if raw_citation_spread_only:
+                cits = [citation(item, t) for t in texts]
+                if max(cits) - min(cits) <= 1e-9:
+                    stats["groups_flat_citation"] += 1
+                    continue
+            unique = list(dict.fromkeys(texts))
+            stats["duplicates_skipped"] += len(texts) - len(unique)
             rows.append({"id": item["id"], "prompt": messages(item),
-                         "completions": [[{"role": "assistant", "content": t}] for t in texts]})
-            stats["completions"] += len(texts)
+                         "completions": [[{"role": "assistant", "content": t}] for t in unique]})
+            stats["completions"] += len(unique)
             continue
         kept, rewards = [], []
         for t in texts:
@@ -96,13 +106,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--arm", required=True, choices=["raw", "gold", "citation", "citation_wc"])
     ap.add_argument("--wc-scored", default="")
     ap.add_argument("--wc-weight", type=float, default=1.0)
+    ap.add_argument("--raw-all-groups", action="store_true",
+                    help="raw rows for every group, not only those where the citation reward differs")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     items = {it["id"]: it for it in _load(args.items)}
-    wc = wc_scores(args.wc_scored) if args.arm == "citation_wc" else None
     if args.arm == "citation_wc" and not args.wc_scored:
         raise SystemExit("--arm citation_wc needs --wc-scored")
-    rows, stats = build(items, _load(args.samples), args.arm, wc, args.wc_weight)
+    wc = wc_scores(args.wc_scored) if args.arm == "citation_wc" else None
+    rows, stats = build(items, _load(args.samples), args.arm, wc, args.wc_weight,
+                        raw_citation_spread_only=not args.raw_all_groups)
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     print(json.dumps(stats, indent=1))
