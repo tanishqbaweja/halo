@@ -1,0 +1,59 @@
+# Offline GRPO, Ministral 3 8B: a fresh LoRA on our SFT checkpoint, one H100.
+# Derived from examples/grpo/offline/ministral3/offline-grpo-ministral3-8b-gsm8k.yaml (full fine-tune on 8 GPUs):
+# LoRA on the language model's projections as in our SFT recipe, document-length prompts, one GPU.
+# modal_jobs/train_grpo.py fills `model_name_or_path` and `dataset` per run and saves the filled copy beside the run.
+
+# --- Model (filled per run: the merged SFT checkpoint the samples came from) ---
+model_name_or_path: null
+use_liger_kernel: false               # Liger has no applier for this class
+
+# --- Dataset (filled per run: rows of prompt / completions / rewards, one group per row) ---
+dataset: null
+test_size: 0.05
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0                          # PEFT: the reference would be the SFT model itself (adapters off)
+initial_min_log_prob: -0.5            # schedules to the default floor, -3.0
+drop_degenerate_groups: true          # the row builder already drops flat groups; this keeps Halo's own check on
+
+# --- LoRA: the language model's projections only (not the Pixtral tower), as in SFT ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 1        # Ministral 3 takes the chunked scorer: one forward per row either way
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 1.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 2.0e-05                # the top of Halo's LoRA GRPO starts (3e-6 to 2e-5): one pass over few groups
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 5
+
+# --- Sequence lengths: prompts carry whole documents; replies are one JSON object ---
+max_prompt_length: 8192
+max_completion_length: 2048
+
+# --- Output ---
+eval_strategy: steps
+eval_steps: 25
+save_strategy: steps
+save_steps: 100
+save_total_limit: 2
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+generate_eval_examples: false         # no sample generation at eval steps (slow on document-length prompts)
+dataloader_num_workers: 2
+remove_unused_columns: false
+dataloader_drop_last: true

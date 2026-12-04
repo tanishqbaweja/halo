@@ -32,6 +32,19 @@ class ChatClient:
 
     def complete(self, messages: list[dict[str, str]], model: str, **params: Any) -> dict[str, Any]:
         """One chat completion. Returns {"text", "usage", "finish_reason"}; retries rate limits and 5xx."""
+        data = self._post(messages, model, **params)
+        choice = data["choices"][0]
+        return {"text": choice["message"].get("content") or "", "usage": data.get("usage", {}),
+                "finish_reason": choice.get("finish_reason")}
+
+    def complete_n(self, messages: list[dict[str, str]], model: str, n: int, **params: Any) -> list[dict[str, Any]]:
+        """`n` completions of one prompt in one request (the server shares the prompt's cache): [{"text",
+        "finish_reason"}] in choice order."""
+        data = self._post(messages, model, n=n, **params)
+        choices = sorted(data["choices"], key=lambda c: c.get("index", 0))
+        return [{"text": c["message"].get("content") or "", "finish_reason": c.get("finish_reason")} for c in choices]
+
+    def _post(self, messages: list[dict[str, str]], model: str, **params: Any) -> dict[str, Any]:
         body = json.dumps({"model": model, "messages": messages, **params}).encode("utf-8")
         headers = {"Content-Type": "application/json"}
         if self.api_key:
@@ -41,10 +54,7 @@ class ChatClient:
             req = urllib.request.Request(self.url, data=body, headers=headers, method="POST")
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                choice = data["choices"][0]
-                return {"text": choice["message"].get("content") or "", "usage": data.get("usage", {}),
-                        "finish_reason": choice.get("finish_reason")}
+                    return json.loads(resp.read().decode("utf-8"))
             except urllib.error.HTTPError as e:
                 retryable = e.code in (408, 409, 425, 429) or e.code >= 500
                 detail = e.read().decode("utf-8", "replace")[:300]

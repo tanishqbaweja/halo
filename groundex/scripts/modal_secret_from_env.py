@@ -2,13 +2,16 @@
 
     python scripts/modal_secret_from_env.py --env ../../.env --name groundex-keys --keys HF_TOKEN WHITECIRCLE_API_KEY
 
-The values go through a temporary file that is deleted at once; they never appear on a command line or in output.
+The values go through a temporary JSON file that is deleted at once (the Modal CLI's --from-dotenv needs python-dotenv
+in its own environment, --from-json does not); they never appear on a command line or in output.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import subprocess
 import tempfile
 
@@ -29,17 +32,19 @@ def main() -> int:
     missing = [k for k in args.keys if not values.get(k)]
     if missing:
         raise SystemExit(f"missing in {args.env}: {missing}")
-    fd, path = tempfile.mkstemp(suffix=".env")
+    fd, path = tempfile.mkstemp(suffix=".json")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
-            for k in args.keys:
-                fh.write(f"{k}={values[k]}\n")
-        proc = subprocess.run(["modal", "secret", "create", args.name, "--from-dotenv", path, "--force"],
-                              capture_output=True, text=True)
+            json.dump({k: values[k] for k in args.keys}, fh)
+        # The CLI prints a check mark; on a Windows pipe its default code page cannot encode it.
+        proc = subprocess.run(["modal", "secret", "create", args.name, "--from-json", path, "--force"],
+                              env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                              capture_output=True, text=True, encoding="utf-8", errors="replace")
     finally:
         os.remove(path)
     if proc.returncode != 0:
-        raise SystemExit(f"modal secret create failed (exit {proc.returncode})")
+        tail = re.sub(r"[A-Za-z0-9_-]{20,}", "<redacted>", (proc.stderr or proc.stdout or "")[-600:])
+        raise SystemExit(f"modal secret create failed (exit {proc.returncode}): {tail}")
     print(f"secret {args.name} set with keys: {', '.join(args.keys)}")
     return 0
 

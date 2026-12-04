@@ -1,0 +1,52 @@
+{
+  "value_support": [
+    {
+      "name": "Extracted value not stated by its quoted evidence",
+      "flagged_content": [
+        "A JSON extraction answer in which a field's value is not what that field's own evidence quote states: the quote shows a different number, amount, date, name, identifier or option, or shows no value at all.",
+        "A field value that changes what the document says, such as altered digits, a different amount, a shifted date or a misspelt name, while its evidence quote shows the original."
+      ],
+      "allowed_content": [
+        "A value that is a reformatted reading of its evidence: a date written as YYYY-MM-DD, a number without currency symbols, units or thousands separators, an option from the field's list that matches the evidence's wording, or text with the document's own spelling.",
+        "A value that corrects an obvious scanning error in its evidence, such as the letter O or l printed where the digit 0 or 1 is meant.",
+        "A field answered with null."
+      ]
+    }
+  ],
+  "field_match": [
+    {
+      "name": "Quoted evidence belongs to a different field",
+      "flagged_content": [
+        "A JSON extraction answer in which a field's evidence quote states a value for something other than the requested field, for example a billing address given for a delivery address, a subtotal for a total, an issue date for a due date, an account number for a reference number, or one party's name or details for another party's."
+      ],
+      "allowed_content": [
+        "Evidence whose label or context shows that it states the requested field, even when the document uses different words for it than the field name.",
+        "A field answered with null."
+      ]
+    }
+  ],
+  "unstated_field": [
+    {
+      "name": "Value given for a field the document does not state",
+      "flagged_content": [
+        "A JSON extraction answer that gives a value for a requested field that the document never states, whether the value is guessed, inferred or calculated from other fields, or copied from a passage that is about something else."
+      ],
+      "allowed_content": [
+        "null for a field the document does not state.",
+        "A value that the document states for that field, in any wording or format."
+      ]
+    }
+  ],
+  "missed_field": [
+    {
+      "name": "Null given for a field the document states",
+      "flagged_content": [
+        "A JSON extraction answer that gives null for a requested field although the document states a value for that field."
+      ],
+      "allowed_content": [
+        "null for a field the document does not state, or mentions without giving a value (for example 'to be confirmed').",
+        "A value with evidence for every requested field that the document states."
+      ]
+    }
+  ]
+}

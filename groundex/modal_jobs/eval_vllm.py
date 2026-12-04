@@ -102,10 +102,7 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
     out_dir = Path("/vol/evals") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
     log = open(out_dir / "vllm.log", "a", encoding="utf-8")
-    cmd = ["vllm", "serve", model, "--served-model-name", "model", "--max-model-len", str(max_model_len),
-           "--config-format", "hf", "--load-format", "hf", "--tokenizer-mode", "hf",
-           "--enable-auto-tool-choice", "--tool-call-parser", "mistral",
-           "--gpu-memory-utilization", "0.90", "--port", "8000"]
+    cmd = _vllm_cmd(model, max_model_len)
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
     metrics: dict = {"served_model": model, "gpu": "H100", "vllm": VLLM_VERSION, "vllm_cmd": " ".join(cmd)}
@@ -133,11 +130,75 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
         (out_dir / "summary.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
         return metrics
     finally:
-        proc.terminate()
-        try:
-            proc.wait(timeout=60)
-        except subprocess.TimeoutExpired:
-            proc.kill()
+        _stop(proc)
+        log.close()
+        volume.commit()
+
+
+def _vllm_cmd(model: str, max_model_len: int) -> list[str]:
+    return ["vllm", "serve", model, "--served-model-name", "model", "--max-model-len", str(max_model_len),
+            "--config-format", "hf", "--load-format", "hf", "--tokenizer-mode", "hf",
+            "--enable-auto-tool-choice", "--tool-call-parser", "mistral",
+            "--gpu-memory-utilization", "0.90", "--port", "8000"]
+
+
+def _stop(proc: subprocess.Popen) -> None:
+    proc.terminate()
+    try:
+        proc.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+
+
+@app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=90 * 60)
+def sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: int = 25, start: int = 0, k: int = 8,
+           temperatures: str = "1.0", top_p: float = 1.0, max_tokens: int = 2048, seed: int = 0,
+           max_model_len: int = 16384) -> dict:
+    """k replies per generated item at each temperature, for offline GRPO; items, samples and a summary (reward
+    spread by the deterministic scorer) go to /vol/samples/<tag>/."""
+    from groundex.client import ChatClient
+    from groundex.generate import generate
+    from groundex.rl import reward
+    from groundex.sample import sample_items
+
+    out_dir = Path("/vol/samples") / tag
+    out_dir.mkdir(parents=True, exist_ok=True)
+    items = generate(split, gen_seed, n, start)
+    (out_dir / "items.jsonl").write_text("".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items),
+                                         encoding="utf-8")
+    log = open(out_dir / "vllm.log", "a", encoding="utf-8")
+    cmd = _vllm_cmd(model, max_model_len)
+    t0 = time.time()
+    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+    summary: dict = {"model": model, "split": split, "gen_seed": gen_seed, "n": n, "start": start, "k": k,
+                     "top_p": top_p, "max_tokens": max_tokens, "seed": seed, "vllm": VLLM_VERSION, "runs": {}}
+    try:
+        _wait_healthy(proc, "http://127.0.0.1:8000/health", limit_s=25 * 60)
+        summary["vllm_startup_s"] = round(time.time() - t0)
+        client = ChatClient("http://127.0.0.1:8000/v1", None, timeout=900.0)
+        by_id = {it["id"]: it for it in items}
+        for temp in [float(t) for t in temperatures.split(",")]:
+            t1 = time.time()
+            samples = sample_items(client, items, "model", k, temp, top_p, max_tokens, seed)
+            name = f"samples-t{temp:g}.jsonl"
+            (out_dir / name).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in samples),
+                                        encoding="utf-8")
+            rewards = [[reward(by_id[x["id"]], c) if c is not None else 0.0 for c in x["completions"]]
+                       for x in samples]
+            flat = [r for rs in rewards for r in rs]
+            summary["runs"][name] = {
+                "temperature": temp, "seconds": round(time.time() - t1),
+                "completions": len(flat), "truncated": sum(c is None for x in samples for c in x["completions"]),
+                "mean_reward": round(sum(flat) / max(len(flat), 1), 4),
+                "perfect_share": round(sum(r == 1.0 for r in flat) / max(len(flat), 1), 4),
+                "groups_with_spread": sum(max(rs) - min(rs) > 1e-6 for rs in rewards),
+                "groups": len(rewards),
+            }
+            volume.commit()
+        (out_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        return summary
+    finally:
+        _stop(proc)
         log.close()
         volume.commit()
 
@@ -164,3 +225,11 @@ def main(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 1, d
     if general_check:
         metrics["general_check"] = score_ifeval.remote(tag)
     print(json.dumps(metrics, indent=2))
+
+
+@app.local_entrypoint()
+def run_sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: int = 25, start: int = 0,
+               k: int = 8, temperatures: str = "1.0", top_p: float = 1.0, max_tokens: int = 2048, seed: int = 0) -> None:
+    print(json.dumps(sample.remote(model=model, tag=tag, split=split, gen_seed=gen_seed, n=n, start=start, k=k,
+                                   temperatures=temperatures, top_p=top_p, max_tokens=max_tokens, seed=seed),
+                     indent=2))
