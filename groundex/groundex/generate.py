@@ -13,12 +13,31 @@ import random
 import sys
 from typing import Any
 
-from .core import ALT_SUFFIX, Family, Record, Value, evidence_for, strip_marks
+from .core import ALT_SUFFIX, END, START, Family, Record, Value, evidence_for, strip_marks
 from .families import FAMILIES
 from .noise import page_furniture, scan_noise
 from .padding import wrap
 
-GENERATOR_VERSION = "0.2.0"
+GENERATOR_VERSION = "0.2.1"
+# The random stream is keyed by RNG_VERSION, not by the label above: 0.2.1 adds a train-only augmentation on its own
+# stream, so every eval item (and every train item it does not touch) is the same as under 0.2.0.
+RNG_VERSION = "0.2.0"
+
+
+def _quote_values(marked: str, rng: random.Random) -> str:
+    """Wrap some stated values in double quotes, as CSV and JSON exports do. The quotes sit outside the value's markup,
+    so gold values and anchors are unchanged; the evidence then holds quotes the answer must escape correctly."""
+    out, i = [], 0
+    while True:
+        j = marked.find(START, i)
+        if j == -1:
+            out.append(marked[i:])
+            return "".join(out)
+        k = marked.index(END, j) + 1
+        out.append(marked[i:j])
+        piece = marked[j:k]
+        out.append(f'"{piece}"' if rng.random() < 0.6 else piece)
+        i = k
 
 _OCR_DIGITS = {"0": "O", "1": "l", "5": "S", "8": "B"}
 
@@ -62,7 +81,7 @@ def _request(family: Family, stated: list[str], rng: random.Random) -> list[str]
 
 
 def make_item(split: str, seed: int, index: int, families: tuple[Family, ...] = FAMILIES) -> dict[str, Any]:
-    rng = random.Random(f"groundex|{GENERATOR_VERSION}|{split}|{seed}|{index}")
+    rng = random.Random(f"groundex|{RNG_VERSION}|{split}|{seed}|{index}")
     family = rng.choice(families_for(split, families))
     skins = family.train_skins if split == "train" else (family.eval_skins + (family.train_skins if family.eval_only else ()))
     skin = rng.choice(skins)
@@ -77,6 +96,12 @@ def make_item(split: str, seed: int, index: int, families: tuple[Family, ...] = 
         marked = page_furniture(marked, rng, header=f"{family.name.replace('_', ' ').title()} (continued)")
     if noisy:
         marked = scan_noise(marked, rng, rate=rng.choice([0.02, 0.03, 0.04]))
+    quoted = False
+    if split == "train":  # its own stream: items it leaves alone stay exactly as generator 0.2.0 made them
+        qrng = random.Random(f"groundex-quote|{split}|{seed}|{index}")
+        quoted = qrng.random() < 0.12
+        if quoted:
+            marked = _quote_values(marked, qrng)
     document, spans = strip_marks(marked)
     alt_spans = {k[: -len(ALT_SUFFIX)]: spans.pop(k) for k in [k for k in spans if k.endswith(ALT_SUFFIX)]}
     missing = sorted(set(record.values) - set(spans))
@@ -105,7 +130,7 @@ def make_item(split: str, seed: int, index: int, families: tuple[Family, ...] = 
     return {
         "id": f"{split}-{seed}-{index:06d}", "split": split, "seed": seed, "index": index,
         "generator": GENERATOR_VERSION, "family": family.name, "skin": skin.__name__,
-        "noise": {"pages": pages, "scan": noisy, "misread_values": misread, "cover_note": bool(before),
+        "noise": {"pages": pages, "scan": noisy, "quoted_values": quoted, "misread_values": misread, "cover_note": bool(before),
                   "notes_after": bool(after)},
         "fields": fields, "document": document, "gold": gold,
     }
