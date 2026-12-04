@@ -144,17 +144,40 @@ def _key(row: dict, completion: list) -> str:
     return json.dumps([row["prompt"], completion], ensure_ascii=False, sort_keys=True)
 
 
+def _score_sharded(terms: str, rows: str, out: str, max_concurrency: int, max_retries: int, shard_rows: int) -> None:
+    """Halo's scorer rewrites its output from the start, so a long run goes in shards of `shard_rows` rows; a shard
+    whose output already exists (from an earlier, interrupted call) is kept, not sent again."""
+    lines = [line for line in open(rows, encoding="utf-8") if line.strip()]
+    parts = []
+    for i in range(0, len(lines), shard_rows):
+        stem = str(Path(out).with_suffix("")) + f".part{i // shard_rows:03d}"
+        part_in, part_out = stem + ".in.jsonl", stem + ".jsonl"
+        parts.append(part_out)
+        if Path(part_out).exists() and Path(part_out).stat().st_size > 0:
+            continue
+        Path(part_in).write_text("".join(lines[i:i + shard_rows]), encoding="utf-8")
+        _score_once(terms, part_in, part_out, max_concurrency, max_retries)
+        volume.commit()
+        time.sleep(2)
+    with open(out, "w", encoding="utf-8") as fh:
+        for p in parts:
+            fh.write(Path(p).read_text(encoding="utf-8"))
+
+
 @app.function(image=image, cpu=2.0, memory=4096, volumes={"/vol": volume}, secrets=[secret], timeout=3 * 3600)
 def score(rows: str, out: str, terms: str, max_concurrency: int = 2, max_retries: int = 8,
-          one_term_at_a_time: bool = False) -> dict:
+          one_term_at_a_time: bool = False, shard_rows: int = 0) -> dict:
     """Score `rows` into `out`. With `one_term_at_a_time`, each term runs as its own Halo pass (out.<name>.jsonl) and
     the passes are summed per completion; a completion any pass dropped is dropped. Halo probes every term at start,
-    and several probes at once can trip a 5-events-per-second project limit."""
+    and several probes at once can trip a 5-events-per-second project limit. With `shard_rows`, one term spec runs
+    in resumable shards."""
     volume.reload()
     inputs = [json.loads(line) for line in open(rows, encoding="utf-8") if line.strip()]
     t0 = time.time()
     try:
-        if not one_term_at_a_time:
+        if shard_rows > 0:
+            _score_sharded(terms, rows, out, max_concurrency, max_retries, shard_rows)
+        elif not one_term_at_a_time:
             _score_once(terms, rows, out, max_concurrency, max_retries)
         else:
             parts = [p.split("=") for p in terms.split(",")]
@@ -198,6 +221,7 @@ def create(dry_run: bool = False) -> None:
 
 @app.local_entrypoint()
 def run_score(rows: str, out: str, terms: str, max_concurrency: int = 2, max_retries: int = 8,
-              one_term_at_a_time: bool = False) -> None:
+              one_term_at_a_time: bool = False, shard_rows: int = 0) -> None:
     print(json.dumps(score.remote(rows=rows, out=out, terms=terms, max_concurrency=max_concurrency,
-                                  max_retries=max_retries, one_term_at_a_time=one_term_at_a_time), indent=1))
+                                  max_retries=max_retries, one_term_at_a_time=one_term_at_a_time,
+                                  shard_rows=shard_rows), indent=1))
