@@ -96,6 +96,17 @@ def build(raw_path: str, labels_path: str, out_path: str) -> None:
             span = [ev_at + sf_at, ev_at + sf_at + len(f["surface"])]
             gold[f["name"]] = {"value": f["value"], "surface": f["surface"], "anchors": [span],
                                "evidence": evidence_for(doc, span)}
+            # other places the document states the same field (a name repeated in page headers, net pay in the header
+            # and on the deposit line), chosen by hand: positions in the (cropped) document where the surface starts
+            alts = []
+            for p in f.get("alt_positions", []):
+                if doc[p:p + len(f["surface"])] != f["surface"]:
+                    problems.append(f"{lab['source_url']} / {f['name']}: alt position {p} does not hold the surface")
+                    continue
+                if [p, p + len(f["surface"])] != span:
+                    alts.append([p, p + len(f["surface"])])
+            if alts:
+                gold[f["name"]]["alt_anchors"] = alts
         items.append({"id": f"real-{n:04d}", "split": "eval", "seed": None, "index": n, "generator": "real",
                       "family": lab.get("family", "real"), "skin": "real", "noise": {}, "source_url": lab["source_url"],
                       "fields": fields, "document": doc, "gold": gold})
