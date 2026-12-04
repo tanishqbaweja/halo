@@ -1,24 +1,26 @@
 """Offline GRPO rows from sampled replies, under each experiment arm's reward.
 
-    # rows to price with White Circle (no rewards yet; every group with two or more finished replies)
-    python -m groundex.grpo_rows --items items.jsonl --samples samples.jsonl --arm raw --out raw.jsonl
-    # training rows
-    python -m groundex.grpo_rows --items items.jsonl --samples samples.jsonl --arm gold --out gold.jsonl
-    python -m groundex.grpo_rows --items items.jsonl --samples samples.jsonl --arm citation --out citation.jsonl
-    python -m groundex.grpo_rows --items items.jsonl --samples samples.jsonl --arm citation_wc \
-        --wc-scored raw-scored.jsonl --wc-weight 1.0 --out citation_wc.jsonl
+    # rows for White Circle to price: each distinct reply once, only groups whose citation reward differs
+    python -m groundex.grpo_rows raw --items items.jsonl --samples samples.jsonl --out raw.jsonl --fold-system
+    # the main model's rows: gold strict F1
+    python -m groundex.grpo_rows gold --items items.jsonl --samples samples.jsonl --out gold.jsonl --groups 200
+    # the White Circle study's two arms, from identical groups and replies
+    python -m groundex.grpo_rows pair --items items.jsonl --samples samples.jsonl --wc-scored raw-scored.jsonl \
+        --wc-weight 1.0 --out-a citation.jsonl --out-b citation_wc.jsonl --groups 200
 
-Arms: `gold` = strict field F1 against the labels; `citation` = what code can check without labels
-(`rewards.citation`); `citation_wc` = citation + weight x White Circle score (the share of the grounding policies that
-did not flag the reply, from Halo's score-offline-grpo over the raw rows; a reply White Circle left unscored is
-dropped). Training rows keep only Halo's columns (prompt, completions, rewards), one group per row, and drop groups
-whose replies all earn the same reward (no advantage to learn from).
+Arms: `gold` = strict field F1 against the labels; A = `citation` (rewards.citation: what code can check without
+labels); B = citation + weight x White Circle score (the share of the grounding policies that did not flag the reply,
+from Halo's score-offline-grpo over the raw rows). The pair keeps exactly the same groups and replies in A and B: a
+reply White Circle left unscored leaves both, and a group flat under either reward leaves both, so the arms differ
+only in the White Circle term. `--groups N` keeps N groups drawn with a fixed seed (one epoch = N x k / 16 steps
+for every arm). Training rows hold only Halo's columns (prompt, completions, rewards), one group per row.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import random
 from collections import Counter
 from typing import Any
 
@@ -31,93 +33,162 @@ def _load(path: str) -> list[dict[str, Any]]:
         return [json.loads(line) for line in fh if line.strip()]
 
 
-def _key(row_id: str, text: str) -> tuple[str, str]:
-    return row_id, text
+def _write(path: str, rows: list[dict[str, Any]]) -> None:
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
 
 
-def wc_scores(path: str) -> dict[tuple[str, str], float]:
-    """(row id, reply text) -> White Circle score, from Halo's scored raw rows."""
-    out = {}
-    for row in _load(path):
-        for comp, r in zip(row["completions"], row["rewards"], strict=True):
-            out[_key(row["id"], comp[0]["content"])] = float(r)
-    return out
+def _texts(sample: dict[str, Any]) -> list[str]:
+    return [t for t in sample["completions"] if t is not None and t.strip()]
 
 
-def build(items: dict[str, dict[str, Any]], samples: list[dict[str, Any]], arm: str,
-          wc: dict[tuple[str, str], float] | None = None, wc_weight: float = 1.0,
-          raw_citation_spread_only: bool = True) -> tuple[list, dict]:
+def _row(item: dict[str, Any], texts: list[str], rewards: list[float]) -> dict[str, Any]:
+    return {"prompt": messages(item), "completions": [[{"role": "assistant", "content": t}] for t in texts],
+            "rewards": [round(r, 6) for r in rewards]}
+
+
+def _flat(rewards: list[float]) -> bool:
+    return len(rewards) < 2 or max(rewards) - min(rewards) <= 1e-9
+
+
+def _check_train(item: dict[str, Any]) -> None:
+    if item["split"] != "train":
+        raise SystemExit(f"refusing to build training rows from {item['split']} item {item['id']}")
+
+
+def _subset(keys: list[str], n: int | None, seed: int) -> set[str]:
+    if n is None or len(keys) <= n:
+        return set(keys)
+    return set(random.Random(seed).sample(sorted(keys), n))
+
+
+def raw_rows(items: dict, samples: list, fold_system: bool = False, all_groups: bool = False) -> tuple[list, dict]:
+    """Rows for White Circle: each distinct reply of a group once (its verdict serves every copy: a cached call),
+    and by default only groups whose citation reward differs (the groups the citation arms can train on). With
+    `fold_system` the system text opens the user turn, so a check is 2 events instead of 3 (the project limit counts
+    events); the training rows keep the system turn."""
     stats: Counter = Counter()
     rows = []
     for s in samples:
         item = items[s["id"]]
-        if item["split"] != "train":
-            raise SystemExit(f"refusing to build training rows from {item['split']} item {item['id']}")
-        texts = [t for t in s["completions"] if t is not None]
+        _check_train(item)
+        texts = _texts(s)
         stats["groups_in"] += 1
-        stats["truncated"] += sum(t is None for t in s["completions"])
         if len(texts) < 2:
             stats["groups_too_small"] += 1
             continue
-        if arm == "raw":
-            # Rows for White Circle: each distinct reply once (its verdict is reused for every copy, a cached call),
-            # and only groups where the label-free citation reward differs, the groups the citation arms train on.
-            if raw_citation_spread_only:
-                cits = [citation(item, t) for t in texts]
-                if max(cits) - min(cits) <= 1e-9:
-                    stats["groups_flat_citation"] += 1
-                    continue
-            unique = list(dict.fromkeys(texts))
-            stats["duplicates_skipped"] += len(texts) - len(unique)
-            rows.append({"id": item["id"], "prompt": messages(item),
-                         "completions": [[{"role": "assistant", "content": t}] for t in unique]})
-            stats["completions"] += len(unique)
+        if not all_groups and _flat([citation(item, t) for t in texts]):
+            stats["groups_flat_citation"] += 1
             continue
-        kept, rewards = [], []
-        for t in texts:
-            if arm == "gold":
-                r = gold_f1(item, t)
-            elif arm == "citation":
-                r = citation(item, t)
-            elif arm == "citation_wc":
-                w = (wc or {}).get(_key(item["id"], t))
-                if w is None:
-                    stats["wc_unscored"] += 1
-                    continue
-                r = citation(item, t) + wc_weight * w
-            else:
-                raise ValueError(arm)
-            kept.append(t)
-            rewards.append(round(r, 6))
-        if len(kept) < 2 or max(rewards) - min(rewards) <= 1e-9:
-            stats["groups_flat"] += 1
-            continue
-        rows.append({"prompt": messages(item), "completions": [[{"role": "assistant", "content": t}] for t in kept],
-                     "rewards": rewards})
-        stats["completions"] += len(kept)
+        unique = list(dict.fromkeys(texts))
+        stats["duplicates_skipped"] += len(texts) - len(unique)
+        prompt = messages(item)
+        if fold_system:
+            prompt = [{"role": "user", "content": prompt[0]["content"] + "\n\n" + prompt[1]["content"]}]
+        rows.append({"id": item["id"], "prompt": prompt,
+                     "completions": [[{"role": "assistant", "content": t}] for t in unique]})
+        stats["completions"] += len(unique)
     stats["rows"] = len(rows)
     return rows, dict(stats)
 
 
+def wc_scores(path: str) -> tuple[dict[tuple[str, str], float], set[str]]:
+    """(item id, reply text) -> White Circle score from Halo's scored raw rows, and the ids of the groups sent."""
+    out, ids = {}, set()
+    for row in _load(path):
+        ids.add(row["id"])
+        for comp, r in zip(row["completions"], row["rewards"], strict=True):
+            r = float(r)
+            if not 0.0 <= r <= 1.0:
+                raise SystemExit(f"White Circle score {r} outside [0, 1] in {path}: score with --terms grounding=1")
+            out[(row["id"], comp[0]["content"])] = r
+    return out, ids
+
+
+def gold_rows(items: dict, samples: list, groups: int | None, seed: int) -> tuple[list, dict]:
+    stats: Counter = Counter()
+    kept: dict[str, dict] = {}
+    for s in samples:
+        item = items[s["id"]]
+        _check_train(item)
+        texts = _texts(s)
+        stats["groups_in"] += 1
+        rewards = [gold_f1(item, t) for t in texts]
+        if _flat(rewards):
+            stats["groups_flat"] += 1
+            continue
+        kept[item["id"]] = _row(item, texts, rewards)
+    chosen = _subset(list(kept), groups, seed)
+    rows = [kept[k] for k in kept if k in chosen]
+    stats.update({"groups_nonflat": len(kept), "rows": len(rows), "completions": sum(len(r["completions"]) for r in rows)})
+    return rows, dict(stats)
+
+
+def pair_rows(items: dict, samples: list, wc: dict, sent: set[str], wc_weight: float, groups: int | None,
+              seed: int) -> tuple[list, list, dict]:
+    stats: Counter = Counter()
+    kept: dict[str, tuple[dict, dict]] = {}
+    for s in samples:
+        item = items[s["id"]]
+        _check_train(item)
+        stats["groups_in"] += 1
+        if item["id"] not in sent:
+            stats["groups_not_sent"] += 1  # flat under citation (or too small): never priced
+            continue
+        texts, cit, both = [], [], []
+        for t in _texts(s):
+            w = wc.get((item["id"], t))
+            if w is None:
+                stats["replies_wc_unscored"] += 1
+                continue
+            c = citation(item, t)
+            texts.append(t)
+            cit.append(c)
+            both.append(c + wc_weight * w)
+        if _flat(cit) or _flat(both):
+            stats["groups_flat_after_wc"] += 1
+            continue
+        kept[item["id"]] = (_row(item, texts, cit), _row(item, texts, both))
+    chosen = _subset(list(kept), groups, seed)
+    a = [kept[k][0] for k in kept if k in chosen]
+    b = [kept[k][1] for k in kept if k in chosen]
+    stats.update({"groups_nonflat": len(kept), "rows": len(a), "completions": sum(len(r["completions"]) for r in a)})
+    return a, b, dict(stats)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--items", required=True)
-    ap.add_argument("--samples", required=True)
-    ap.add_argument("--arm", required=True, choices=["raw", "gold", "citation", "citation_wc"])
-    ap.add_argument("--wc-scored", default="")
-    ap.add_argument("--wc-weight", type=float, default=1.0)
-    ap.add_argument("--raw-all-groups", action="store_true",
-                    help="raw rows for every group, not only those where the citation reward differs")
-    ap.add_argument("--out", required=True)
+    sub = ap.add_subparsers(dest="arm", required=True)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--items", required=True)
+    common.add_argument("--samples", required=True)
+    common.add_argument("--groups", type=int, default=None, help="keep this many non-flat groups (fixed-seed draw)")
+    common.add_argument("--subset-seed", type=int, default=0)
+    r = sub.add_parser("raw", parents=[common])
+    r.add_argument("--out", required=True)
+    r.add_argument("--fold-system", action="store_true")
+    r.add_argument("--all-groups", action="store_true", help="also groups whose citation reward is flat")
+    g = sub.add_parser("gold", parents=[common])
+    g.add_argument("--out", required=True)
+    p = sub.add_parser("pair", parents=[common])
+    p.add_argument("--wc-scored", required=True)
+    p.add_argument("--wc-weight", type=float, required=True)
+    p.add_argument("--out-a", required=True)
+    p.add_argument("--out-b", required=True)
     args = ap.parse_args(argv)
     items = {it["id"]: it for it in _load(args.items)}
-    if args.arm == "citation_wc" and not args.wc_scored:
-        raise SystemExit("--arm citation_wc needs --wc-scored")
-    wc = wc_scores(args.wc_scored) if args.arm == "citation_wc" else None
-    rows, stats = build(items, _load(args.samples), args.arm, wc, args.wc_weight,
-                        raw_citation_spread_only=not args.raw_all_groups)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    samples = _load(args.samples)
+    if args.arm == "raw":
+        rows, stats = raw_rows(items, samples, args.fold_system, args.all_groups)
+        _write(args.out, rows)
+    elif args.arm == "gold":
+        rows, stats = gold_rows(items, samples, args.groups, args.subset_seed)
+        _write(args.out, rows)
+    else:
+        wc, sent = wc_scores(args.wc_scored)
+        a, b, stats = pair_rows(items, samples, wc, sent, args.wc_weight, args.groups, args.subset_seed)
+        _write(args.out_a, a)
+        _write(args.out_b, b)
     print(json.dumps(stats, indent=1))
     return 0
 

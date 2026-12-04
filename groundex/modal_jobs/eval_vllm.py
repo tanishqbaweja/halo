@@ -183,15 +183,15 @@ def sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: i
             name = f"samples-t{temp:g}.jsonl"
             (out_dir / name).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in samples),
                                         encoding="utf-8")
-            rewards = [[reward(by_id[x["id"]], c) if c is not None else 0.0 for c in x["completions"]]
-                       for x in samples]
+            # as the row builder sees them: unfinished replies (null) are left out, not scored 0
+            rewards = [[reward(by_id[x["id"]], c) for c in x["completions"] if c is not None] for x in samples]
             flat = [r for rs in rewards for r in rs]
             summary["runs"][name] = {
                 "temperature": temp, "seconds": round(time.time() - t1),
-                "completions": len(flat), "truncated": sum(c is None for x in samples for c in x["completions"]),
+                "completions": len(flat), "unfinished": sum(c is None for x in samples for c in x["completions"]),
                 "mean_reward": round(sum(flat) / max(len(flat), 1), 4),
                 "perfect_share": round(sum(r == 1.0 for r in flat) / max(len(flat), 1), 4),
-                "groups_with_spread": sum(max(rs) - min(rs) > 1e-6 for rs in rewards),
+                "groups_with_spread": sum(len(rs) > 1 and max(rs) - min(rs) > 1e-6 for rs in rewards),
                 "groups": len(rewards),
             }
             volume.commit()

@@ -4,8 +4,9 @@
         --k 8 --temperature 1.0 --out samples.jsonl
 
 Each output line is {"id", "completions": [text or null], "finish": [reason]}: one request per item asks for all k
-replies at once (the server shares the prompt's cache), with a per-item seed so a rerun gives the same samples. A reply
-cut at max_tokens is kept as null: it never finished, so it is not a reply to reward or train on.
+replies at once (the server shares the prompt's cache), seeded per item (vLLM is not batch-invariant, so a rerun is
+close to, not exactly, the same). A reply cut at max_tokens, or empty, is kept as null: not a reply to reward or train
+on (the chat template refuses an empty assistant turn).
 """
 
 from __future__ import annotations
@@ -22,10 +23,13 @@ from .prompt import messages
 def sample_items(client: ChatClient, items: list[dict[str, Any]], model: str, k: int, temperature: float,
                  top_p: float, max_tokens: int, seed: int, workers: int = 32) -> list[dict[str, Any]]:
     def one(i: int, item: dict[str, Any]) -> dict[str, Any]:
+        # vLLM seeds the k children of one request seed, seed+1, ...: space items k apart, keyed by the item itself
+        # (not its position in this call), so no two items share a stream and a split run seeds an item the same way
         choices = client.complete_n(messages(item), model, n=k, temperature=temperature, top_p=top_p,
-                                    max_tokens=max_tokens, seed=seed * 1_000_003 + i)
+                                    max_tokens=max_tokens, seed=seed * 1_000_003 + item.get("index", i) * k)
         return {"id": item["id"],
-                "completions": [c["text"] if c["finish_reason"] == "stop" else None for c in choices],
+                "completions": [c["text"] if c["finish_reason"] == "stop" and c["text"].strip() else None
+                                for c in choices],
                 "finish": [c["finish_reason"] for c in choices]}
 
     out: list[dict[str, Any] | None] = [None] * len(items)

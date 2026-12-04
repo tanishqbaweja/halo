@@ -8,12 +8,14 @@ model_name_or_path: null
 use_liger_kernel: false               # Liger has no applier for this class
 
 # --- Dataset (filled per run: rows of prompt / completions / rewards, one group per row) ---
-dataset: null
-test_size: 0.05
+dataset: null                         # no held-out split: offline GRPO's eval loss is not the train estimator
 
 # --- Offline GRPO ---
 loss_type: dapo
 advantage_method: quantile_norm
+# reinforce trains -(log p x A): the default prob_weighted, -(p x A), scales a rare choice's gradient by its own small
+# probability (about 20x weaker at p = 0.03), and the choices RL is about here (filling a field or not) are rare
+policy_gradient_formulation: reinforce
 kl_beta: 0.0                          # PEFT: the reference would be the SFT model itself (adapters off)
 initial_min_log_prob: -0.5            # schedules to the default floor, -3.0
 drop_degenerate_groups: true          # the row builder already drops flat groups; this keeps Halo's own check on
@@ -44,8 +46,7 @@ max_prompt_length: 8192
 max_completion_length: 2048
 
 # --- Output ---
-eval_strategy: steps
-eval_steps: 25
+eval_strategy: "no"
 save_strategy: steps
 save_steps: 100
 save_total_limit: 2
