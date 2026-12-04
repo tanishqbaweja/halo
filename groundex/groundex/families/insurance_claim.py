@@ -380,7 +380,7 @@ def claim_letter(r: Record, rng: random.Random) -> str:
         refs.append(("Vehicle", r.m("vehicle_registration")))
     out += ["", f"Re: your {r.m('policy_type')} insurance claim"] + kv_lines(rng, refs, "colon")
     out += ["", f"Dear {r.m('claimant_name')},", ""]
-    p1 = [LETTER_OPENING[status], f"Claim status: {r.m('claim_status')}."]
+    p1 = [r.alt("claim_status", LETTER_OPENING[status]), f"Claim status: {r.m('claim_status')}."]
     if r.has("date_reported"):
         p1.append(f"You first reported this loss to us on {r.m('date_reported')}.")
     p2 = []

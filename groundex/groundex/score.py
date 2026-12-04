@@ -52,7 +52,9 @@ def value_matches(ftype: str, pred: Any, gold: Any) -> bool:
         p = loose_key(_CREDENTIAL.sub("", _HONORIFIC.sub("", str(pred).strip())))
         g = loose_key(_CREDENTIAL.sub("", _HONORIFIC.sub("", str(gold).strip())))
         # the same words in another order also count ("Sharma, Priya" = "Priya Sharma")
-        return g != "" and (p == g or sorted(p.split()) == sorted(g.split()))
+        # the same words in another order also count ("Sharma, Priya" = "Priya Sharma"), and so does the same text
+        # with its spaces dropped or moved ("NL47 NIMB 1756" = "NL47NIMB1756", a phone number without its gaps)
+        return g != "" and (p == g or sorted(p.split()) == sorted(g.split()) or p.replace(" ", "") == g.replace(" ", ""))
     if ftype == "date":
         return isinstance(pred, str) and pred.strip() == gold
     if ftype == "number":
@@ -87,16 +89,23 @@ def squash_map(document: str) -> tuple[str, list[int]]:
     return "".join(out), idx
 
 
+def compact_map(document: str) -> tuple[str, list[int]]:
+    """The document with every whitespace character removed, plus the original index of each remaining character."""
+    idx = [i for i, ch in enumerate(document) if not ch.isspace()]
+    return "".join(document[i] for i in idx), idx
+
+
 def evidence_ok(evidence: Any, document: str, anchors: list[list[int]],
-                squashed: tuple[str, list[int]] | None = None) -> bool:
-    """The evidence is short, copied verbatim from the document (whitespace aside), and covers a place where the
-    document states this field (one of its `anchors`), so quoting the right number from the wrong line fails."""
+                compacted: tuple[str, list[int]] | None = None) -> bool:
+    """The evidence is short, copied verbatim from the document (whitespace is ignored entirely, since text pulled
+    from PDFs and scans puts it anywhere), and covers a place where the document states this field (one of its
+    `anchors`), so quoting the right number from the wrong line fails."""
     if not isinstance(evidence, str):
         return False
-    ev = squash_map(evidence)[0]
-    if not ev or len(ev) > MAX_EVIDENCE_CHARS:
+    if not squash_map(evidence)[0] or len(squash_map(evidence)[0]) > MAX_EVIDENCE_CHARS:
         return False
-    sq, idx = squashed or squash_map(document)
+    ev = compact_map(evidence)[0]
+    sq, idx = compacted or compact_map(document)
     pos = sq.find(ev)
     while pos != -1:
         o_start, o_end = idx[pos], idx[pos + len(ev) - 1] + 1
@@ -123,7 +132,7 @@ def score_item(item: dict[str, Any], reply: str) -> dict[str, Any]:
     obj = parse_reply(reply)
     names = [f["name"] for f in item["fields"]]
     keys_ok = obj is not None and list(obj.keys()) == names
-    squashed = squash_map(item["document"])
+    compacted = compact_map(item["document"])
     fields = []
     for f in item["fields"]:
         g = item["gold"][f["name"]]
@@ -134,7 +143,7 @@ def score_item(item: dict[str, Any], reply: str) -> dict[str, Any]:
             fields.append({"name": f["name"], "outcome": outcome, "value_ok": not predicted, "strict_ok": not predicted})
             continue
         v_ok = predicted and value_matches(f["type"], value, g["value"])
-        e_ok = v_ok and evidence_ok(evidence, item["document"], g["anchors"], squashed)
+        e_ok = v_ok and evidence_ok(evidence, item["document"], g["anchors"] + g.get("alt_anchors", []), compacted)
         if not predicted:
             outcome = "missed"
         elif not v_ok:

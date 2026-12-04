@@ -16,7 +16,10 @@ Rules:
 - Reply with one JSON object whose keys are exactly the listed field names, in the listed order.
 - For a field the document states, give {"value": ..., "evidence": "..."}. The value uses the field's format. The evidence is the shortest passage of the document that states the value (one line or sentence), copied character for character.
 - For a field the document does not state, give null. Do not guess or infer it from other fields.
-- Formats: date = YYYY-MM-DD; number and integer = a JSON number without currency symbols, units or thousands separators; enum = exactly one of the listed options; string = the text as the document writes it."""
+- Formats: date = a string "YYYY-MM-DD"; number and integer = a JSON number without currency symbols, units or thousands separators; enum = exactly one of the listed options, as a string; string = the text as the document writes it.
+
+Example of the reply's shape (not about this document):
+{"invoice_date": {"value": "2024-03-01", "evidence": "Date: 1 March 2024"}, "total": {"value": 1250.5, "evidence": "Total due: $1,250.50"}, "po_number": null}"""
 
 
 def field_line(f: dict[str, Any]) -> str:

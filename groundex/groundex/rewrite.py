@@ -81,7 +81,8 @@ def accept(item: dict[str, Any], text: str) -> dict[str, Any] | None:
             i = find_token(text, g["surface"], i + 1)
         if not spans:
             return None
-        gold[name] = {**g, "anchors": spans, "evidence": evidence_for(text, spans[0])}
+        gold[name] = {**{k: v for k, v in g.items() if k != "alt_anchors"}, "anchors": spans,
+                      "evidence": evidence_for(text, spans[0])}
     for name, g in item["gold"].items():  # a value of one field must not sit inside another field's text
         if g is None:
             continue

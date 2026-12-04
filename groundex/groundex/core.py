@@ -12,6 +12,7 @@ MAX_EVIDENCE_CHARS = 200
 # Renderers wrap every stated value in these private-use characters: START key SEP text END. The generator strips
 # them and keeps the character spans, so it knows exactly where the document states each field.
 START, SEP, END = "", "", ""
+ALT_SUFFIX = "#alt"  # marks a restatement of a field in other words: valid evidence, not the value's own text
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,13 @@ class Record:
     def m(self, key: str) -> str:
         """The value's text, marked as the place where the document states field `key`."""
         return mark(key, self.values[key].surface)
+
+    def alt(self, key: str, text: str) -> str:
+        """Mark `text` as another statement of field `key` in other words (a sentence that restates a status, say).
+        Evidence quoting it counts too; the value's own text must still appear somewhere through m()."""
+        if key not in self.values:
+            raise KeyError(f"alt statement of {key}, which the record does not state")
+        return mark(key + ALT_SUFFIX, text)
 
 
 Skin = Callable[[Record, random.Random], str]

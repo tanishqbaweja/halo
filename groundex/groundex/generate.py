@@ -13,11 +13,34 @@ import random
 import sys
 from typing import Any
 
-from .core import Family, evidence_for, strip_marks
+from .core import ALT_SUFFIX, Family, Record, Value, evidence_for, strip_marks
 from .families import FAMILIES
 from .noise import page_furniture, scan_noise
+from .padding import wrap
 
-GENERATOR_VERSION = "0.1.0"
+GENERATOR_VERSION = "0.2.0"
+
+_OCR_DIGITS = {"0": "O", "1": "l", "5": "S", "8": "B"}
+
+
+def _ocr_values(record: Record, family: Family, rng: random.Random) -> list[str]:
+    """In a scanned document, let OCR misread one digit of a few dates and numbers ("1,234.5O" for "1,234.50").
+    The gold value stays the true one; the document, and so the evidence, shows the misread text."""
+    keys = [k for k, v in record.values.items()
+            if family.spec(k).type in ("number", "integer", "date") and any(d in v.surface for d in _OCR_DIGITS)]
+    others = {v.surface for v in record.values.values()}
+    changed = []
+    for k in rng.sample(keys, len(keys)):
+        if len(changed) == 3 or rng.random() > 0.35:
+            continue
+        v = record.values[k]
+        spots = [i for i, ch in enumerate(v.surface) if ch in _OCR_DIGITS]
+        i = rng.choice(spots)
+        surface = v.surface[:i] + _OCR_DIGITS[v.surface[i]] + v.surface[i + 1:]
+        if surface not in others:
+            record.values[k] = Value(v.value, surface)
+            changed.append(k)
+    return changed
 
 
 def families_for(split: str, families: tuple[Family, ...] = FAMILIES) -> list[Family]:
@@ -31,8 +54,8 @@ def families_for(split: str, families: tuple[Family, ...] = FAMILIES) -> list[Fa
 def _request(family: Family, stated: list[str], rng: random.Random) -> list[str]:
     """Which fields to ask for: mostly stated ones, plus a few the document does not state (gold null)."""
     unstated = [f.key for f in family.fields if f.key not in stated]
-    n_absent = min(len(unstated), rng.choice([0, 1, 1, 2, 2, 3]))
-    n_present = min(len(stated), rng.randint(5, 12))
+    n_absent = min(len(unstated), rng.choice([1, 1, 2, 2, 3, 4]))
+    n_present = min(len(stated), rng.randint(7, 15))
     keys = rng.sample(stated, n_present) + rng.sample(unstated, n_absent)
     rng.shuffle(keys)
     return keys
@@ -44,14 +67,18 @@ def make_item(split: str, seed: int, index: int, families: tuple[Family, ...] = 
     skins = family.train_skins if split == "train" else (family.eval_skins + (family.train_skins if family.eval_only else ()))
     skin = rng.choice(skins)
     record = family.sample(rng)
+    noisy = rng.random() < 0.3
+    misread = _ocr_values(record, family, rng) if noisy else []
     marked = skin(record, rng)
+    before, after = wrap(marked, split, rng)
+    marked = before + marked + after
     pages = rng.random() < 0.15
     if pages:
         marked = page_furniture(marked, rng, header=f"{family.name.replace('_', ' ').title()} (continued)")
-    noisy = rng.random() < 0.2
     if noisy:
-        marked = scan_noise(marked, rng, rate=rng.choice([0.01, 0.02, 0.03]))
+        marked = scan_noise(marked, rng, rate=rng.choice([0.02, 0.03, 0.04]))
     document, spans = strip_marks(marked)
+    alt_spans = {k[: -len(ALT_SUFFIX)]: spans.pop(k) for k in [k for k in spans if k.endswith(ALT_SUFFIX)]}
     missing = sorted(set(record.values) - set(spans))
     if missing:
         raise AssertionError(f"{family.name}/{skin.__name__} does not state {missing}")
@@ -71,12 +98,16 @@ def make_item(split: str, seed: int, index: int, families: tuple[Family, ...] = 
             v = record.values[key]
             gold[name] = {"value": v.value, "evidence": evidence_for(document, spans[key][0]),
                           "surface": v.surface, "anchors": spans[key]}
+            if key in alt_spans:
+                gold[name]["alt_anchors"] = alt_spans[key]
         else:
             gold[name] = None
     return {
         "id": f"{split}-{seed}-{index:06d}", "split": split, "seed": seed, "index": index,
         "generator": GENERATOR_VERSION, "family": family.name, "skin": skin.__name__,
-        "noise": {"pages": pages, "scan": noisy}, "fields": fields, "document": document, "gold": gold,
+        "noise": {"pages": pages, "scan": noisy, "misread_values": misread, "cover_note": bool(before),
+                  "notes_after": bool(after)},
+        "fields": fields, "document": document, "gold": gold,
     }
 
 

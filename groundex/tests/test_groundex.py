@@ -109,3 +109,26 @@ def test_outcomes(items):
     assert out[null_name] == "hallucinated"
     assert out[present[0]] == "missed"
     assert out[present[1]] == "bad_evidence"
+
+
+def test_whitespace_never_decides():
+    doc = 'Branch;"Hauptstrasse 154\n18496 Hannover"\nIBAN NL47 NIMB 1756 6353 64'
+    s = doc.index("Hauptstrasse")
+    anchors = [[s, s + len("Hauptstrasse 154\n18496 Hannover")]]
+    assert evidence_ok('Branch;\n"Hauptstrasse 154 18496 Hannover"', doc, anchors)  # a line break added
+    assert value_matches("string", "NL47NIMB1756635364", "NL47 NIMB 1756 6353 64")
+    assert value_matches("string", "900 252 1404", "900 252 1403") is False  # a different character still counts
+
+
+def test_alternate_statement_is_valid_evidence():
+    from groundex.families import FAMILIES
+
+    fam = next(f for f in FAMILIES if f.name == "insurance_claim")
+    for it in generate("eval", 31, 120, families=(fam,)):
+        for name, g in it["gold"].items():
+            if g and g.get("alt_anchors"):
+                s, e = g["alt_anchors"][0]
+                assert evidence_ok(it["document"][s:e], it["document"], g["anchors"] + g["alt_anchors"])
+                assert not evidence_ok(it["document"][s:e], it["document"], g["anchors"])
+                return
+    raise AssertionError("no item with an alternate statement found")
