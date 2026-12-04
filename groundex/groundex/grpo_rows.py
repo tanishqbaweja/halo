@@ -156,6 +156,35 @@ def pair_rows(items: dict, samples: list, wc: dict, sent: set[str], wc_weight: f
     return a, b, dict(stats)
 
 
+def wc_penalty(score: float, rule: str, weight: float) -> float:
+    """The White Circle term of arm B. `fraction`: + weight x share of policies that did not flag; `two_flags`:
+    - weight when two or more of the four policies flag (one lone flag is ignored: on round-1 train replies a lone
+    flag fell on 19.8% of fully right replies, two or more on 4.4%)."""
+    if rule == "fraction":
+        return weight * score
+    if rule == "two_flags":
+        return -weight * (round(4 * (1 - score)) >= 2)
+    raise ValueError(rule)
+
+
+def rescore_rows(items: dict, rows: list, wc: dict, rule: str, weight: float) -> tuple[list, dict]:
+    """Arm A's rows (same groups, same replies, same order) with arm B's reward: citation + the White Circle term.
+    The item of each row is found from its prompt."""
+    by_prompt = {json.dumps(messages(it), ensure_ascii=False): it for it in items.values()}
+    out, stats = [], Counter()
+    for row in rows:
+        item = by_prompt[json.dumps(row["prompt"], ensure_ascii=False)]
+        texts = [c[0]["content"] for c in row["completions"]]
+        scores = [wc.get((item["id"], t)) for t in texts]
+        if any(x is None for x in scores):
+            raise SystemExit(f"a reply of {item['id']} has no White Circle score")
+        rewards = [citation(item, t) + wc_penalty(x, rule, weight) for t, x in zip(texts, scores, strict=True)]
+        stats["rows"] += 1
+        stats["flat_under_b"] += _flat(rewards)
+        out.append(_row(item, texts, rewards))
+    return out, dict(stats)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="arm", required=True)
@@ -175,7 +204,21 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--wc-weight", type=float, required=True)
     p.add_argument("--out-a", required=True)
     p.add_argument("--out-b", required=True)
+    q = sub.add_parser("rescore", help="arm A's rows with arm B's reward (identical groups and replies)")
+    q.add_argument("--items", required=True)
+    q.add_argument("--rows", required=True)
+    q.add_argument("--wc-scored", required=True)
+    q.add_argument("--rule", choices=["fraction", "two_flags"], required=True)
+    q.add_argument("--wc-weight", type=float, required=True)
+    q.add_argument("--out", required=True)
     args = ap.parse_args(argv)
+    if args.arm == "rescore":
+        items = {it["id"]: it for it in _load(args.items)}
+        wc, _ = wc_scores(args.wc_scored)
+        rows, stats = rescore_rows(items, _load(args.rows), wc, args.rule, args.wc_weight)
+        _write(args.out, rows)
+        print(json.dumps(stats, indent=1))
+        return 0
     items = {it["id"]: it for it in _load(args.items)}
     samples = _load(args.samples)
     if args.arm == "raw":
