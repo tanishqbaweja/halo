@@ -1,0 +1,54 @@
+# SFT, Ministral 3 3B LoRA (companion run, same data and recipe as the 8B) on grounded-extraction rows (+ general rows), one H100.
+# Derived from examples/sft/ministral3/ministral3-14b-ultrachat-lora.yaml (same LoRA targets, template marker and
+# unpacked rows); batch and steps sized for one GPU. Launch on Modal: modal_jobs/train_sft.py.
+
+# --- Model ---
+model_name_or_path: mistralai/Ministral-3-3B-Instruct-2512-BF16
+use_liger_kernel: false               # Liger has no applier for this class
+
+# --- Dataset ---
+dataset:
+- /vol/data/sft-v1-3b/train.jsonl
+conversation_field: messages
+test_size: 0.02
+
+# --- LoRA: the language model's projections only (not the Pixtral tower) ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+
+# --- Training ---
+seed: 42
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+gradient_accumulation_steps: 8        # 16 conversations per optimizer step
+num_train_epochs: 2.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 20
+
+# --- Sequence length ---
+max_length: 8192
+packing: false
+# Flatten each batch into one varlen sequence (FA3 on Hopper): no compute spent on padding between rows of 1k-4k tokens.
+padding_free: true
+
+# --- Output ---
+eval_strategy: steps
+eval_steps: 100
+save_strategy: steps
+save_steps: 200
+save_total_limit: 2
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+
+# --- Chat template: [/INST] precedes the assistant reply; the span ends at </s> ---
+assistant_message_template: "[/INST]"

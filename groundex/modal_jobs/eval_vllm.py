@@ -41,7 +41,8 @@ image = (
 )
 score_image = (
     modal.Image.debian_slim(python_version="3.12")
-    .pip_install("lm-eval==0.4.9", "langdetect==1.0.9", "immutabledict==4.2.1", "nltk==3.9.1")
+    # lm-eval 0.4.9 imports transformers.AutoModelForVision2Seq, which transformers 5 removed
+    .pip_install("lm-eval==0.4.9", "transformers==4.57.3", "langdetect==1.0.9", "immutabledict==4.2.1", "nltk==3.9.1")
     .run_commands("python -c \"import nltk; nltk.download('punkt'); nltk.download('punkt_tab')\"")
     .env({"PYTHONPATH": "/root/src"})
     .add_local_dir(STAGING / "data" / "general_check", "/root/data/general_check")

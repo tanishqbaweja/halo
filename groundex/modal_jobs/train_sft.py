@@ -42,6 +42,36 @@ def _run(cmd: list[str], log_path: Path) -> None:
         raise RuntimeError(f"command failed ({proc.returncode}): {' '.join(cmd)}\n{tail}")
 
 
+def _adapter_dir(out: Path) -> Path:
+    """Where the trained adapter is: the output dir itself, else its newest checkpoint-<step> (Halo's last save)."""
+    if (out / "adapter_config.json").exists():
+        return out
+    checkpoints = sorted(out.glob("checkpoint-*"), key=lambda p: int(p.name.rsplit("-", 1)[-1]))
+    if not checkpoints or not (checkpoints[-1] / "adapter_config.json").exists():
+        raise RuntimeError(f"no saved adapter under {out}")
+    return checkpoints[-1]
+
+
+def _merge(run_dir: Path, log: Path) -> Path:
+    adapter = _adapter_dir(run_dir / "model")
+    merged = run_dir / "merged"
+    _run(["halo", "run", "merge-peft-adapters", f"--adapter_dir={adapter}", f"--output_dir={merged}"], log)
+    (run_dir / "merged_from.txt").write_text(str(adapter) + "\n", encoding="utf-8")
+    return merged
+
+
+@app.function(image=image, cpu=8, memory=65536, volumes={"/vol": volume}, timeout=3600)
+def merge(run: str) -> dict:
+    """Fold a finished run's adapter into a standalone checkpoint, on CPU (no GPU needed for a LoRA merge)."""
+    run_dir = Path("/vol/ckpt") / run
+    t0 = time.time()
+    try:
+        merged = _merge(run_dir, run_dir / "train.log")
+        return {"run": run, "merged": str(merged), "merge_s": round(time.time() - t0)}
+    finally:
+        volume.commit()
+
+
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=3 * 3600)
 def train(config: str, run: str, max_steps: int = -1, merge: bool = True, extra: str = "") -> dict:
     for d in ("hf/datasets", "tmp", "halo", "ckpt"):
@@ -59,10 +89,7 @@ def train(config: str, run: str, max_steps: int = -1, merge: bool = True, extra:
     try:
         _run(cmd, log)
         train_s = time.time() - t0
-        merged = None
-        if merge and max_steps <= 0:
-            merged = run_dir / "merged"
-            _run(["halo", "run", "merge-peft-adapters", f"--adapter_dir={out}", f"--output_dir={merged}"], log)
+        merged = _merge(run_dir, log) if merge and max_steps <= 0 else None
         return {"run": run, "train_s": round(train_s), "total_s": round(time.time() - t0),
                 "merged": str(merged) if merged else None, "log": str(log)}
     finally:
