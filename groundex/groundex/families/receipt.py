@@ -15,7 +15,7 @@ FIELDS = (
     FieldSpec("merchant_name", "string", ("merchant_name", "store_name", "business_name"),
               ("Name of the shop, cafe or restaurant that issued the receipt.", "Who the receipt is from.")),
     FieldSpec("merchant_address", "string", ("merchant_address", "store_address", "business_address"),
-              ("Street address of the shop or restaurant as printed on the receipt.",)),
+              ("Full postal address of the shop or restaurant (street, town and postcode) as printed on the receipt.",)),
     FieldSpec("merchant_phone", "string", ("merchant_phone", "store_phone", "business_telephone"),
               ("Telephone number of the shop or restaurant.",)),
     FieldSpec("merchant_tax_id", "string", ("merchant_tax_id", "vat_number", "gst_registration"),
