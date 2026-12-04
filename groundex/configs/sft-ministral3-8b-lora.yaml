@@ -35,6 +35,8 @@ warmup_steps: 20
 # --- Sequence length ---
 max_length: 8192
 packing: false
+# Flatten each batch into one varlen sequence (FA3 on Hopper): no compute spent on padding between rows of 1k-4k tokens.
+padding_free: true
 
 # --- Output ---
 eval_strategy: steps

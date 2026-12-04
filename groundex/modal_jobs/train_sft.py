@@ -3,7 +3,7 @@
     modal run modal_jobs/train_sft.py --config sft-ministral3-8b-lora.yaml --run sft-smoke --max-steps 10 --no-merge
 
 The config's `dataset` points at JSONL files on the `groundex` Volume (upload with `modal volume put`). Everything
-the run writes (checkpoints, merged model, log) stays on the Volume under /vol/ckpt/<run>.
+the run writes stays on the Volume: /vol/ckpt/<run>/model (adapter), /merged, and train.log.
 """
 
 from __future__ import annotations
@@ -46,9 +46,10 @@ def _run(cmd: list[str], log_path: Path) -> None:
 def train(config: str, run: str, max_steps: int = -1, merge: bool = True, extra: str = "") -> dict:
     for d in ("hf/datasets", "tmp", "halo", "ckpt"):
         Path("/vol", d).mkdir(parents=True, exist_ok=True)
-    out = Path("/vol/ckpt") / run
-    out.mkdir(parents=True, exist_ok=True)
-    log = out / "train.log"
+    run_dir = Path("/vol/ckpt") / run
+    run_dir.mkdir(parents=True, exist_ok=True)
+    out = run_dir / "model"  # Halo refuses a non-empty output_dir, so the log lives beside it, not in it
+    log = run_dir / "train.log"
     cmd = ["halo", "launch", "sft", f"/root/configs/{config}", "-n", "1",
            f"--output_dir={out}", "--report_to=none"]
     if max_steps > 0:
@@ -60,7 +61,7 @@ def train(config: str, run: str, max_steps: int = -1, merge: bool = True, extra:
         train_s = time.time() - t0
         merged = None
         if merge and max_steps <= 0:
-            merged = out / "merged"
+            merged = run_dir / "merged"
             _run(["halo", "run", "merge-peft-adapters", f"--adapter_dir={out}", f"--output_dir={merged}"], log)
         return {"run": run, "train_s": round(train_s), "total_s": round(time.time() - t0),
                 "merged": str(merged) if merged else None, "log": str(log)}

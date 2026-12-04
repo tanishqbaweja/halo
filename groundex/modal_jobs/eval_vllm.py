@@ -21,15 +21,21 @@ from pathlib import Path
 
 import modal
 
-VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
+VLLM_VERSION = "0.32.0"
 STAGING = Path(__file__).resolve().parent.parent
 
 app = modal.App("groundex-eval")
 volume = modal.Volume.from_name("groundex", create_if_missing=True, version=2)
 image = (
-    modal.Image.from_registry(VLLM_IMAGE)
+    # Modal's standard vLLM setup: its own Python 3.12 with the vLLM release that Halo 1.3.0's rollout image carries
+    # (public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0). That image itself does not start under Modal's runtime
+    # (no `python`, and Modal cannot import its own dependencies there), so the version is matched instead.
+    # on a CUDA 13.0.2 devel base (as that image is), since vLLM compiles some kernels at start and needs nvcc
+    modal.Image.from_registry("nvidia/cuda:13.0.2-devel-ubuntu24.04", add_python="3.12")
     .entrypoint([])
-    .env({"HF_HOME": "/vol/hf", "PYTHONPATH": "/root/src", "VLLM_LOGGING_LEVEL": "WARNING"})
+    .uv_pip_install(f"vllm=={VLLM_VERSION}")
+    .env({"HF_HOME": "/vol/hf", "PYTHONPATH": "/root/src", "VLLM_LOGGING_LEVEL": "WARNING",
+          "CUDA_HOME": "/usr/local/cuda"})
     .add_local_dir(STAGING / "data" / "general_check", "/root/data/general_check")
     .add_local_dir(STAGING / "groundex", "/root/src/groundex", ignore=["__pycache__", "*.pyc"])
 )
@@ -101,7 +107,7 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
            "--gpu-memory-utilization", "0.90", "--port", "8000"]
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
-    metrics: dict = {"served_model": model, "gpu": "H100", "vllm_image": VLLM_IMAGE, "vllm_cmd": " ".join(cmd)}
+    metrics: dict = {"served_model": model, "gpu": "H100", "vllm": VLLM_VERSION, "vllm_cmd": " ".join(cmd)}
     try:
         _wait_healthy(proc, "http://127.0.0.1:8000/health", limit_s=25 * 60)
         metrics["vllm_startup_s"] = round(time.time() - t0)
