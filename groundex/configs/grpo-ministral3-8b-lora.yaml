@@ -21,8 +21,9 @@ advantage_method: z_norm
 policy_gradient_formulation: reinforce
 # KL to the SFT model (PEFT: the same weights with the adapters off, scored live): an anchor against drift; with
 # kl 0 and quantile_norm, run 20261204-grpo-c-r1 collapsed into short broken replies (strict F1 0.0)
-kl_beta: 0.05
-initial_min_log_prob: -0.5            # schedules to the default floor, -3.0
+kl_beta: 0.2                          # 0.05 did not hold: z_norm runs drifted after ~130-200 steps (EXPERIMENTS 20261205-grpo-b2c-r1)
+initial_min_log_prob: -0.5            # schedules to the floor below
+min_log_prob: -1.0                    # a bad reply's tokens are never pushed below p ~ 0.37 (default floor -3.0)
 drop_degenerate_groups: true          # the row builder already drops flat groups; this keeps Halo's own check on
 
 # --- LoRA: the language model's projections only (not the Pixtral tower), as in SFT ---

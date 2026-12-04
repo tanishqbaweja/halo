@@ -3,7 +3,8 @@
 Fetch (needs FIRECRAWL_API_KEY; the redeemed credits allow 10 scrapes a minute):
     python -m groundex.real fetch --urls urls.txt --out data/real/raw.jsonl --env-file ../../.env
 
-Labels are written by hand in a JSONL file, one document per line:
+Labels are written by hand in a JSONL file, one document per line (optionally "crop": {"start", "end"}: the specimen
+inside a longer page, from the first marker through the second, each found once):
     {"source_url": ..., "fields": [{"name", "type", "description", "options"?, "value", "evidence", "surface"} ...]}
 A present field gives `evidence` (copied from the document) and `surface` (the part of the evidence that states the
 value); an absent field gives "value": null. Build checks every evidence is verbatim and every surface sits inside its
@@ -66,6 +67,14 @@ def build(raw_path: str, labels_path: str, out_path: str) -> None:
     for n, line in enumerate(x for x in open(labels_path, encoding="utf-8") if x.strip()):
         lab = json.loads(line)
         doc = lab.get("document") or raw[lab["source_url"]]["markdown"]
+        if lab.get("crop"):  # the specimen inside a longer page: from the start marker through the end marker
+            start, end = lab["crop"]["start"], lab["crop"]["end"]
+            i = doc.find(start)
+            j = doc.find(end, i + 1 if i >= 0 else 0)
+            if i == -1 or j == -1 or doc.count(start) != 1:
+                problems.append(f"{lab['source_url']}: crop markers not found once in order")
+                continue
+            doc = doc[i:j + len(end)]
         fields, gold = [], {}
         for f in lab["fields"]:
             spec = {k: f[k] for k in ("name", "type", "description") if k in f}
@@ -80,6 +89,9 @@ def build(raw_path: str, labels_path: str, out_path: str) -> None:
             sf_at = f["evidence"].find(f["surface"])
             if ev_at == -1 or sf_at == -1:
                 problems.append(f"{lab['source_url']} / {f['name']}: evidence not verbatim or surface not in evidence")
+                continue
+            if doc.count(f["evidence"]) > 1:
+                problems.append(f"{lab['source_url']} / {f['name']}: evidence occurs more than once; quote more")
                 continue
             span = [ev_at + sf_at, ev_at + sf_at + len(f["surface"])]
             gold[f["name"]] = {"value": f["value"], "surface": f["surface"], "anchors": [span],
