@@ -105,6 +105,11 @@ def build(raw_path: str, labels_path: str, out_path: str) -> None:
                     continue
                 if [p, p + len(f["surface"])] != span:
                     alts.append([p, p + len(f["surface"])])
+            for s, e in f.get("alt_spans", []):  # a restatement written differently ("JENNIFER WASHINGTON", "1,392.71")
+                if not (0 <= s < e <= len(doc)):
+                    problems.append(f"{lab['source_url']} / {f['name']}: alt span {s}-{e} outside the document")
+                    continue
+                alts.append([s, e])
             if alts:
                 gold[f["name"]]["alt_anchors"] = alts
         items.append({"id": f"real-{n:04d}", "split": "eval", "seed": None, "index": n, "generator": "real",
