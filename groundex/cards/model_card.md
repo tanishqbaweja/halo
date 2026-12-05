@@ -5,7 +5,7 @@ language: [en]
 tags: [information-extraction, grounded-extraction, json, halo, halo-competition]
 ---
 
-# Ministral 3 8B, grounded extraction (DRAFT: numbers filled from the final runs before publishing)
+# Ministral 3 8B, grounded extraction
 
 Given a document and a list of fields (name, type, description), the model replies with one JSON object: each field
 is `{"value": ..., "evidence": "..."}`, the evidence copied verbatim from the document, or `null` when the document
@@ -27,14 +27,15 @@ vllm serve <this repo> --max-model-len 16384 --config-format hf --load-format hf
 
 ## Results
 
-<!-- filled from work/EXPERIMENTS.md at publishing time; every number from a logged run -->
-
 | Set | Metric | Base | This model |
 |---|---|---|---|
-| Generated eval, 500 items (eval-only layouts and 2 unseen document families) | strict field F1 / document exact | 0.919 / 0.506 | TBD |
-| Fresh generator seeds 2 and 3 (1,000 items) | strict F1 / document exact | TBD | TBD |
-| 22 real public documents (US federal specimens) | strict F1 / document exact | 0.639 / 0.18 | TBD |
-| General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | TBD |
+| Generated eval, 3 generator seeds x 500 items (eval-only layouts; 2 document families never trained on) | document exact (mean) | 0.543 | 0.927 |
+| same | strict field F1 (mean) | 0.926 | 0.994 |
+| same | answers for fields the document does not state | 2.7-5.1% | 0.3-1.4% |
+| 22 real public documents (US federal specimens) | strict F1 / document exact | 0.639 / 0.18 | 0.882 / 0.45 |
+| General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
+
+On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68.
 
 Strict field F1 counts a field right only when the value is right (after type normalisation) and the evidence is a
 verbatim quote that covers a place where the document states that field; an answer for a field the document does

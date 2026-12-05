@@ -1,0 +1,21 @@
+{
+ "model": "SFT v3 (configs/sft-ministral3-8b-lora-v3.yaml, seed 42, data v3)",
+ "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "eval_settings": "groundex/scripts/eval.sh: vLLM 0.32.0, temperature 0, max 2,048 output tokens, max model length 16,384",
+ "generated_eval": {
+  "seed_1": {"base": {"strict_f1": 0.9193, "doc_exact": 0.506, "hallucination": 0.0379}, "sft_v3": {"strict_f1": 0.9935, "doc_exact": 0.920, "hallucination": 0.0137}},
+  "seed_2": {"base": {"strict_f1": 0.9318, "doc_exact": 0.614, "hallucination": 0.0267}, "sft_v3": {"strict_f1": 0.9939, "doc_exact": 0.934, "hallucination": 0.0031}},
+  "seed_3": {"base": {"strict_f1": 0.9254, "doc_exact": 0.508, "hallucination": 0.0510}, "sft_v3": {"strict_f1": 0.9938, "doc_exact": 0.926, "hallucination": 0.0104}},
+  "mean": {"base": {"strict_f1": 0.9255, "doc_exact": 0.5427}, "sft_v3": {"strict_f1": 0.9937, "doc_exact": 0.9267}}
+ },
+ "probe_4000_fresh_train_split": {"sft_v2": {"doc_exact": 0.9705, "hallucination": 0.0056}, "sft_v3": {"doc_exact": 0.9842, "hallucination": 0.0016}},
+ "real_documents_22": {
+  "base": {"strict_f1": 0.6392, "doc_exact": 0.1818}, "sft_v3": {"strict_f1": 0.8822, "doc_exact": 0.4545},
+  "mistral_large_3": {"strict_f1": 0.8904, "doc_exact": 0.50}, "claude_sonnet_5_5": {"strict_f1": 0.9517, "doc_exact": 0.6818}
+ },
+ "general_check": {
+  "base": {"gsm8k": 0.930, "mmlu": 0.713, "ifeval": 0.573, "bfcl_simple": 0.920},
+  "sft_v3": {"gsm8k": 0.910, "mmlu": 0.702, "ifeval": 0.593, "bfcl_simple": 0.915}
+ },
+ "source": "work/EXPERIMENTS.md run ids 20261204-eval-base, 20261205-eval-base-fresh, 20261205-eval-b3-sftv3, 20261205-eval-queue, 20261205-eval-real, 20261205-ref-real"
+}
