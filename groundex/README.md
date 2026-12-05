@@ -34,12 +34,35 @@ evidence validity, JSON validity, document exact match; per family.
 ## Run the eval
 
 ```bash
-bash scripts/eval.sh --model <hub id or path> --seed 0            # starts vLLM, generates the eval split, scores
-VLLM_SERVER_URL=http://host:8000/v1 bash scripts/eval.sh --model model --seed 0   # against a running server
-python -m groundex.generate --split eval --seed <new seed> --n 300 --out fresh.jsonl   # fresh items
-bash scripts/eval.sh --model <hub id> --seed 0 --data fresh.jsonl
+bash scripts/eval.sh --model <hub id or path> --seed 1            # starts vLLM, generates 500 eval items, scores
+VLLM_SERVER_URL=http://host:8000/v1 bash scripts/eval.sh --model model --seed 1   # against a running server
+bash scripts/eval.sh --model <hub id> --seed 1 --data items.jsonl  # items from a file instead of the generator
 ```
+
+Decoding is greedy, so `--seed` chooses the eval items: it is also the generator seed unless `--gen-seed` is given.
+Seeds 1, 2 and 3 are the reported runs; any other seed generates fresh items from the eval-only layouts.
 
 ## Results
 
-(to be filled from measured runs only)
+Final model: SFT v3, one Halo SFT stage (`configs/sft-ministral3-8b-lora-v3.yaml`, seed 42; the same recipe reading the
+dataset from the Hub is `configs/sft-ministral3-8b-lora-final.yaml`). Every number below is in `results/final.json`
+(greedy decoding, vLLM 0.32.0, one H100).
+
+| Eval set | Metric | Base | SFT v3 |
+|---|---|---|---|
+| Generated eval, generator seeds 1 / 2 / 3, 500 items each | document exact | 0.506 / 0.614 / 0.508 (mean 0.543) | 0.920 / 0.934 / 0.926 (mean 0.927) |
+| same | strict field F1 | 0.919 / 0.932 / 0.925 (mean 0.926) | 0.994 / 0.994 / 0.994 |
+| 22 real public documents (US federal specimens) | strict field F1 / document exact | 0.639 / 0.18 | 0.882 / 0.45 |
+| General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
+
+On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68. The training data has
+no exact or near duplicate of any eval document (`results/contamination.json`).
+
+![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
+
+A study with Halo's offline GRPO (`groundex/grpo_rows.py`, `configs/grpo-ministral3-8b-lora.yaml`, two training
+seeds): a label-free reward that checks only that each value is quoted verbatim teaches the model to fill fields the
+document does not state from related lines; adding a White Circle policy term that judges only the contested fills
+prevents it. Numbers in `results/white_circle_study.json`.
+
+![Hallucination on absent fields: start, citation reward, citation reward with White Circle](results/white_circle_study.png)

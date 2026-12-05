@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
 # Score a model on grounded extraction with one command (base model and fine-tune alike):
 #
-#   bash scripts/eval.sh --model <hub id or local path> --seed <n> [--n 300] [--gen-seed 1] [--data items.jsonl]
+#   bash scripts/eval.sh --model <hub id or local path> --seed <n> [--n 500] [--gen-seed <n>] [--data items.jsonl]
 #
 # If VLLM_SERVER_URL is set (e.g. http://host:8000/v1) the model must already be served there under the name given
 # in --model or as "model"; otherwise this script starts vLLM itself on this machine (the Halo 1.3.0 vLLM image has
 # it) with the settings every reported number used, and stops it at the end. Prints the metrics as JSON; replies,
 # per-item scores and metrics are written under --out (default: ./eval_out/<model>-seed<seed>, outside the repo when
-# run from elsewhere). The eval items come from the generator (--gen-seed, --n) or from --data.
+# run from elsewhere). The eval items come from the generator (--n items of the eval split) or from --data.
+# --seed also picks the generator seed unless --gen-seed is given: decoding is greedy, so the seed's job is to choose
+# the items. Seeds 1, 2 and 3 are the three reported runs; any other seed gives fresh items.
 set -euo pipefail
 
-MODEL="" SEED=0 N=300 GEN_SEED=1 DATA="" OUT="" PORT="${PORT:-8123}"
+MODEL="" SEED=0 N=500 GEN_SEED="" DATA="" OUT="" PORT="${PORT:-8123}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --model) MODEL=$2; shift ;;
@@ -24,6 +26,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$MODEL" ] || { echo "--model is required" >&2; exit 2; }
+GEN_SEED=${GEN_SEED:-$SEED}
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${OUT:-$PWD/eval_out/$(echo "$MODEL" | tr '/:' '__')-seed$SEED}
 mkdir -p "$OUT"

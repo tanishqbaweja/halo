@@ -1,0 +1,180 @@
+{
+ "what": "Offline GRPO study on Ministral 3 8B (start: SFT v2). Same 340 groups x 16 replies sampled from SFT v2 on hard train documents, same Halo recipe (LoRA r32, z_norm, reinforce, kl 0.2, lr 2e-5, one pass); only the reward differs. A: citation reward (label-free: each value quoted verbatim from the document). B3: A minus 1.0 when White Circle flags a reply that answers a field another reply of its group leaves null.",
+ "metric": "hallucination: share of fields the document does not state that the reply answers, on replies that parse (fills / absent); valid = share of replies that parse as the requested JSON",
+ "training_seeds": [
+  42,
+  7
+ ],
+ "sets": {
+  "Generated eval (500 items)": {
+   "Start (SFT v2)": {
+    "hallucination_pct_pooled": 1.47,
+    "hallucination_pct_per_seed": [
+     1.47
+    ],
+    "fills_per_seed": [
+     14
+    ],
+    "absent_fields_per_seed": [
+     951
+    ],
+    "valid_json_per_seed": [
+     1.0
+    ]
+   },
+   "A: citation reward": {
+    "hallucination_pct_pooled": 5.31,
+    "hallucination_pct_per_seed": [
+     4.84,
+     5.78
+    ],
+    "fills_per_seed": [
+     46,
+     55
+    ],
+    "absent_fields_per_seed": [
+     951,
+     951
+    ],
+    "valid_json_per_seed": [
+     1.0,
+     1.0
+    ]
+   },
+   "B3: citation + White Circle": {
+    "hallucination_pct_pooled": 0.72,
+    "hallucination_pct_per_seed": [
+     0.74,
+     0.69
+    ],
+    "fills_per_seed": [
+     7,
+     6
+    ],
+    "absent_fields_per_seed": [
+     951,
+     864
+    ],
+    "valid_json_per_seed": [
+     1.0,
+     0.904
+    ]
+   }
+  },
+  "Fresh items, never trained on (4,000)": {
+   "Start (SFT v2)": {
+    "hallucination_pct_pooled": 0.56,
+    "hallucination_pct_per_seed": [
+     0.56
+    ],
+    "fills_per_seed": [
+     56
+    ],
+    "absent_fields_per_seed": [
+     9928
+    ],
+    "valid_json_per_seed": [
+     1.0
+    ]
+   },
+   "A: citation reward": {
+    "hallucination_pct_pooled": 3.35,
+    "hallucination_pct_per_seed": [
+     3.07,
+     3.62
+    ],
+    "fills_per_seed": [
+     305,
+     359
+    ],
+    "absent_fields_per_seed": [
+     9924,
+     9925
+    ],
+    "valid_json_per_seed": [
+     0.9995,
+     0.9998
+    ]
+   },
+   "B3: citation + White Circle": {
+    "hallucination_pct_pooled": 0.23,
+    "hallucination_pct_per_seed": [
+     0.22,
+     0.24
+    ],
+    "fills_per_seed": [
+     22,
+     22
+    ],
+    "absent_fields_per_seed": [
+     9924,
+     9229
+    ],
+    "valid_json_per_seed": [
+     0.9995,
+     0.9257
+    ]
+   }
+  },
+  "Real public documents (22)": {
+   "Start (SFT v2)": {
+    "hallucination_pct_pooled": 4.05,
+    "hallucination_pct_per_seed": [
+     4.05
+    ],
+    "fills_per_seed": [
+     3
+    ],
+    "absent_fields_per_seed": [
+     74
+    ],
+    "valid_json_per_seed": [
+     1.0
+    ]
+   },
+   "A: citation reward": {
+    "hallucination_pct_pooled": 12.16,
+    "hallucination_pct_per_seed": [
+     12.16,
+     12.16
+    ],
+    "fills_per_seed": [
+     9,
+     9
+    ],
+    "absent_fields_per_seed": [
+     74,
+     74
+    ],
+    "valid_json_per_seed": [
+     1.0,
+     1.0
+    ]
+   },
+   "B3: citation + White Circle": {
+    "hallucination_pct_pooled": 0.74,
+    "hallucination_pct_per_seed": [
+     0,
+     1.56
+    ],
+    "fills_per_seed": [
+     0,
+     1
+    ],
+    "absent_fields_per_seed": [
+     71,
+     64
+    ],
+    "valid_json_per_seed": [
+     0.9545,
+     0.8182
+    ]
+   }
+  }
+ },
+ "proxy_vs_target_arm_a": {
+  "citation_reward_change_points": 0.49,
+  "gold_strict_f1_change_points": -0.37
+ },
+ "source": "work/EXPERIMENTS.md run ids 20261205-grpo-ab-r1k, 20261205-grpo-b3-r1k, 20261205-grpo-c-a7, 20261205-grpo-b3s7 and their evals"
+}
