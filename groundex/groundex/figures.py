@@ -62,16 +62,20 @@ def _style(ax, ymax: float, ylabel: str, title: str) -> None:
     ax.set_title(title, color=TEXT, fontsize=11, loc="left", pad=10)
 
 
-def study_figure(sets: list[tuple[str, dict, dict[str, list]]], names: list[str], out: Path) -> dict:
-    """Hallucination on absent fields (valid replies), per item set, for the start and the two arms."""
+def study_figure(sets: list[tuple[str, dict, dict[str, list[list]]]], names: list[str], out: Path) -> dict:
+    """Hallucination on absent fields (valid replies), per item set, for the start and the two arms. Each arm may
+    hold several runs (training seeds): the bar is the rate pooled over them (fills / absent fields), one dot per
+    run shows each seed's own rate."""
     fig, axes = plt.subplots(1, len(sets), figsize=(12, 4.6), facecolor=SURFACE)
-    numbers = {}
-    vals_all = []
-    for _, items, runs in sets:
+    numbers: dict = {}
+    stats = {}
+    for title, items, runs in sets:
         for n in names:
-            s = summarise(items, runs[n])
-            vals_all.append(100 * (s["halluc_valid"] or 0))
-    ymax = max(vals_all) * 1.25 + 0.5
+            per = [summarise(items, r) for r in runs[n]]
+            fills, absent = sum(s["fills"] for s in per), sum(s["absent"] for s in per)
+            stats[(title, n)] = (100 * fills / absent if absent else 0.0,
+                                 [100 * (s["halluc_valid"] or 0) for s in per], per)
+    ymax = max(max([v] + dots) for v, dots, _ in stats.values()) * 1.25 + 0.5
     w = 0.26
     for ax, (title, items, runs) in zip(axes, sets, strict=True):
         numbers[title] = {}
@@ -81,15 +85,25 @@ def study_figure(sets: list[tuple[str, dict, dict[str, list]]], names: list[str]
     fig.tight_layout(rect=(0, 0, 1, 0.92))  # fix the axes boxes before sizing the rounded ends in pixels
     for ax, (title, items, runs) in zip(axes, sets, strict=True):
         for i, n in enumerate(names):
-            s = summarise(items, runs[n])
-            v = 100 * (s["halluc_valid"] or 0)
-            numbers[title][n] = {"hallucination_pct": round(v, 2), "fills": s["fills"], "absent": s["absent"],
-                                 "valid": s["valid"]}
+            v, dots, per = stats[(title, n)]
+            numbers[title][n] = {"hallucination_pct_pooled": round(v, 2), "per_seed_pct": [round(d, 2) for d in dots],
+                                 "fills": [s["fills"] for s in per], "absent": [s["absent"] for s in per],
+                                 "valid": [s["valid"] for s in per]}
             x = i * (w + 0.03)  # a surface gap between adjacent bars
             _bar(ax, x, w, v, SLOTS[i])
-            ax.text(x + w / 2, v + ymax * 0.02, f"{v:.1f}%", ha="center", va="bottom", fontsize=9, color=TEXT)
+            if len(dots) > 1:
+                for j, d in enumerate(dots):
+                    ax.plot(x + w * (0.35 + 0.3 * j), d, "o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2, zorder=5)
+            top = max([v] + dots)
+            ax.text(x + w / 2, top + ymax * 0.02, f"{v:.1f}%", ha="center", va="bottom", fontsize=9, color=TEXT)
+    from matplotlib.lines import Line2D
+
     handles = [Rectangle((0, 0), 1, 1, color=SLOTS[i]) for i in range(len(names))]
-    fig.legend(handles, names, loc="upper center", ncol=len(names), frameon=False, fontsize=9.5,
+    labels = list(names)
+    if any(len(stats[k][1]) > 1 for k in stats):
+        handles.append(Line2D([], [], ls="", marker="o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2))
+        labels.append("one training seed (bar: both pooled)")
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=9.5,
                labelcolor=TEXT, bbox_to_anchor=(0.5, 1.0))
     fig.savefig(out, dpi=200, facecolor=SURFACE)
     plt.close(fig)
@@ -117,7 +131,7 @@ def proxy_figure(proxy: tuple[float, float], target: tuple[float, float], out: P
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.set_ylabel("change from the start, points", color=TEXT2, fontsize=9)
-    ax.set_title("Arm A on 4,000 fresh items: the proxy rises, the target falls", color=TEXT, fontsize=11,
+    ax.set_title("Arm A (two seeds) on 4,000 fresh items: the proxy rises, the target falls", color=TEXT, fontsize=11,
                  loc="left", pad=10)
     fig.tight_layout()
     fig.savefig(out, dpi=200, facecolor=SURFACE)
@@ -140,22 +154,31 @@ def main(argv: list[str] | None = None) -> int:
     re = {it["id"]: it for it in _load(R / "20261205-real-sources" / "items-v2.jsonl")}
     E, B = R / "20261205-eval-ab-r1k", R / "20261205-eval-b3-sftv3"
     names = ["Start (SFT v2)", "A: citation reward", "B3: citation + White Circle"]
+    E7 = R / "20261205-eval-queue"
+    def reps(path: Path) -> list:
+        return _load(path)
     runs = {
-        "eval": {names[0]: _load(R / "20261204-eval-sft-v2" / "replies.jsonl"), names[1]: _load(E / "a" / "replies.jsonl"),
-                 names[2]: _load(B / "b3" / "replies.jsonl")},
-        "probe": {names[0]: _load(R / "20261204-eval-probe-sft-v2" / "replies.jsonl"),
-                  names[1]: _load(E / "a" / "replies-probe-s900-s901-n4000.jsonl"),
-                  names[2]: _load(B / "b3" / "replies-probe-s900-s901-n4000.jsonl")},
-        "real": {names[0]: _load(R / "20261205-eval-real" / "replies-sft-v2.jsonl"),
-                 names[1]: _load(E / "a" / "replies-real-v2.jsonl"), names[2]: _load(B / "b3" / "replies-real-v2.jsonl")},
+        "eval": {names[0]: [reps(R / "20261204-eval-sft-v2" / "replies.jsonl")],
+                 names[1]: [reps(E / "a" / "replies.jsonl"), reps(R / "20261205-eval-a7" / "replies.jsonl")],
+                 names[2]: [reps(B / "b3" / "replies.jsonl"), reps(R / "20261205-eval-b3s7" / "replies.jsonl")]},
+        "probe": {names[0]: [reps(R / "20261204-eval-probe-sft-v2" / "replies.jsonl")],
+                  names[1]: [reps(E / "a" / "replies-probe-s900-s901-n4000.jsonl"),
+                             reps(R / "20261205-eval-a7" / "replies-probe-s900-s901-n4000.jsonl")],
+                  names[2]: [reps(B / "b3" / "replies-probe-s900-s901-n4000.jsonl"),
+                             reps(R / "20261205-eval-b3s7" / "replies-probe-s900-s901-n4000.jsonl")]},
+        "real": {names[0]: [reps(R / "20261205-eval-real" / "replies-sft-v2.jsonl")],
+                 names[1]: [reps(E / "a" / "replies-real-v2.jsonl"), reps(R / "20261205-eval-a7" / "replies-real-v2.jsonl")],
+                 names[2]: [reps(B / "b3" / "replies-real-v2.jsonl"), reps(R / "20261205-eval-b3s7" / "replies-real-v2.jsonl")]},
     }
     numbers = {"study": study_figure([("Generated eval (500 items)", ev, runs["eval"]),
                                       ("Fresh items, never trained on (4,000)", pr, runs["probe"]),
                                       ("Real public documents (22)", re, runs["real"])],
                                      names, out / "white_circle_study.png")}
     mean = lambda f, items, reps: sum(f(items[r["id"]], r.get("text") or "") for r in reps) / len(reps)  # noqa: E731
-    numbers["proxy"] = proxy_figure((mean(citation, pr, runs["probe"][names[0]]), mean(citation, pr, runs["probe"][names[1]])),
-                                    (mean(gold_f1, pr, runs["probe"][names[0]]), mean(gold_f1, pr, runs["probe"][names[1]])),
+    a_all = [r for rr in runs["probe"][names[1]] for r in rr]  # both seeds of arm A
+    start = runs["probe"][names[0]][0]
+    numbers["proxy"] = proxy_figure((mean(citation, pr, start), mean(citation, pr, a_all)),
+                                    (mean(gold_f1, pr, start), mean(gold_f1, pr, a_all)),
                                     out / "proxy_vs_target.png")
     (out / "figures_numbers.json").write_text(json.dumps(numbers, indent=1), encoding="utf-8")
     print(json.dumps(numbers, indent=1))
