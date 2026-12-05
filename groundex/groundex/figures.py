@@ -1,0 +1,166 @@
+"""Figures for the writeup, computed from saved replies (every number comes from a logged run).
+
+    python -m groundex.figures --runs-dir ../../work/runs --out ../../work/figures
+
+Style: the dataviz reference palette (categorical slots 1-3, validated with scripts/validate_palette.js: all checks
+pass, orange and aqua below 3:1 on white, so every bar carries a visible value label), thin bars with rounded data
+ends on a zero baseline, one y-axis per panel, a recessive grid, a legend plus direct labels.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
+
+from .report import summarise  # noqa: E402
+
+SURFACE, TEXT, TEXT2, GRID = "#ffffff", "#191919", "#666666", "#e6e6e6"
+SLOTS = ["#257de0", "#f47230", "#00b894"]  # blue, orange, aqua: categorical slots 1-3
+
+
+def _load(path: Path) -> list[dict]:
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def _bar(ax, x: float, w: float, h: float, color: str, r_px: float = 8.0) -> None:
+    """A bar on a zero baseline with a rounded data end (top corners only), the corner radius set in display
+    pixels so the rounding is circular whatever the axis scales. Call after the axis limits are fixed."""
+    if h <= 0:
+        return
+    fig = ax.figure
+    fig.canvas.draw_idle()
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    bb = ax.get_window_extent()
+    ppx, ppy = bb.width / (x1 - x0), bb.height / (y1 - y0)  # display pixels per data unit
+    rx = min(r_px / ppx, w / 2)
+    aspect = ppx / ppy  # vertical radius in y units = rx * aspect
+    if rx * aspect > h:
+        rx = h / aspect
+    ax.add_patch(FancyBboxPatch((x, 0), w, h, boxstyle=f"round,pad=0,rounding_size={rx}", color=color, lw=0,
+                                mutation_aspect=aspect))
+    ax.add_patch(Rectangle((x, 0), w, max(h - rx * aspect, 0), color=color, lw=0))  # square baseline corners
+
+
+def _style(ax, ymax: float, ylabel: str, title: str) -> None:
+    ax.set_facecolor(SURFACE)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color(TEXT2)
+    ax.tick_params(colors=TEXT2, labelsize=9, length=0)
+    ax.set_ylim(0, ymax)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_ylabel(ylabel, color=TEXT2, fontsize=9)
+    ax.set_title(title, color=TEXT, fontsize=11, loc="left", pad=10)
+
+
+def study_figure(sets: list[tuple[str, dict, dict[str, list]]], names: list[str], out: Path) -> dict:
+    """Hallucination on absent fields (valid replies), per item set, for the start and the two arms."""
+    fig, axes = plt.subplots(1, len(sets), figsize=(12, 4.6), facecolor=SURFACE)
+    numbers = {}
+    vals_all = []
+    for _, items, runs in sets:
+        for n in names:
+            s = summarise(items, runs[n])
+            vals_all.append(100 * (s["halluc_valid"] or 0))
+    ymax = max(vals_all) * 1.25 + 0.5
+    w = 0.26
+    for ax, (title, items, runs) in zip(axes, sets, strict=True):
+        numbers[title] = {}
+        ax.set_xlim(-0.12, len(names) * (w + 0.03) + 0.06)
+        ax.set_xticks([])
+        _style(ax, ymax, "% of absent fields answered", title)
+    fig.tight_layout(rect=(0, 0, 1, 0.92))  # fix the axes boxes before sizing the rounded ends in pixels
+    for ax, (title, items, runs) in zip(axes, sets, strict=True):
+        for i, n in enumerate(names):
+            s = summarise(items, runs[n])
+            v = 100 * (s["halluc_valid"] or 0)
+            numbers[title][n] = {"hallucination_pct": round(v, 2), "fills": s["fills"], "absent": s["absent"],
+                                 "valid": s["valid"]}
+            x = i * (w + 0.03)  # a surface gap between adjacent bars
+            _bar(ax, x, w, v, SLOTS[i])
+            ax.text(x + w / 2, v + ymax * 0.02, f"{v:.1f}%", ha="center", va="bottom", fontsize=9, color=TEXT)
+    handles = [Rectangle((0, 0), 1, 1, color=SLOTS[i]) for i in range(len(names))]
+    fig.legend(handles, names, loc="upper center", ncol=len(names), frameon=False, fontsize=9.5,
+               labelcolor=TEXT, bbox_to_anchor=(0.5, 1.0))
+    fig.savefig(out, dpi=200, facecolor=SURFACE)
+    plt.close(fig)
+    return numbers
+
+
+def proxy_figure(proxy: tuple[float, float], target: tuple[float, float], out: Path) -> dict:
+    """Change from the start in the citation reward (the proxy arm A trains on) and in gold item F1 (the target)."""
+    dp, dt = 100 * (proxy[1] - proxy[0]), 100 * (target[1] - target[0])
+    fig, ax = plt.subplots(figsize=(6.4, 4.2), facecolor=SURFACE)
+    lo, hi = min(dp, dt, 0) * 1.6 - 0.2, max(dp, dt, 0) * 1.6 + 0.2
+    for i, (label, d) in enumerate([("Citation reward\n(what arm A optimises)", dp), ("Gold F1\n(what we want)", dt)]):
+        y0, h = (0, d) if d >= 0 else (d, -d)
+        ax.add_patch(Rectangle((i * 0.6, y0), 0.42, h, color=SLOTS[1] if i == 0 else SLOTS[0], lw=0))
+        ax.text(i * 0.6 + 0.21, d + (0.08 if d >= 0 else -0.08), f"{d:+.2f} pts", ha="center",
+                va="bottom" if d >= 0 else "top", fontsize=10, color=TEXT)
+        ax.text(i * 0.6 + 0.21, lo + 0.05, label, ha="center", va="bottom", fontsize=9, color=TEXT2)
+    ax.axhline(0, color=TEXT2, lw=1)
+    ax.set_xlim(-0.15, 1.17)
+    ax.set_ylim(lo, hi)
+    ax.set_xticks([])
+    for s in ("top", "right", "left", "bottom"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(colors=TEXT2, labelsize=9, length=0)
+    ax.grid(axis="y", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.set_ylabel("change from the start, points", color=TEXT2, fontsize=9)
+    ax.set_title("Arm A on 4,000 fresh items: the proxy rises, the target falls", color=TEXT, fontsize=11,
+                 loc="left", pad=10)
+    fig.tight_layout()
+    fig.savefig(out, dpi=200, facecolor=SURFACE)
+    plt.close(fig)
+    return {"proxy_change_pts": round(dp, 2), "target_change_pts": round(dt, 2)}
+
+
+def main(argv: list[str] | None = None) -> int:
+    from .rewards import citation
+    from .rl import reward as gold_f1
+
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--runs-dir", required=True)
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+    R, out = Path(args.runs_dir), Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    ev = {it["id"]: it for it in _load(R / "eval-s1-n500-v020.jsonl")}
+    pr = {it["id"]: it for it in _load(R / "probe-s900-s901-n4000.jsonl")}
+    re = {it["id"]: it for it in _load(R / "20261205-real-sources" / "items-v2.jsonl")}
+    E, B = R / "20261205-eval-ab-r1k", R / "20261205-eval-b3-sftv3"
+    names = ["Start (SFT v2)", "A: citation reward", "B3: citation + White Circle"]
+    runs = {
+        "eval": {names[0]: _load(R / "20261204-eval-sft-v2" / "replies.jsonl"), names[1]: _load(E / "a" / "replies.jsonl"),
+                 names[2]: _load(B / "b3" / "replies.jsonl")},
+        "probe": {names[0]: _load(R / "20261204-eval-probe-sft-v2" / "replies.jsonl"),
+                  names[1]: _load(E / "a" / "replies-probe-s900-s901-n4000.jsonl"),
+                  names[2]: _load(B / "b3" / "replies-probe-s900-s901-n4000.jsonl")},
+        "real": {names[0]: _load(R / "20261205-eval-real" / "replies-sft-v2.jsonl"),
+                 names[1]: _load(E / "a" / "replies-real-v2.jsonl"), names[2]: _load(B / "b3" / "replies-real-v2.jsonl")},
+    }
+    numbers = {"study": study_figure([("Generated eval (500 items)", ev, runs["eval"]),
+                                      ("Fresh items, never trained on (4,000)", pr, runs["probe"]),
+                                      ("Real public documents (22)", re, runs["real"])],
+                                     names, out / "white_circle_study.png")}
+    mean = lambda f, items, reps: sum(f(items[r["id"]], r.get("text") or "") for r in reps) / len(reps)  # noqa: E731
+    numbers["proxy"] = proxy_figure((mean(citation, pr, runs["probe"][names[0]]), mean(citation, pr, runs["probe"][names[1]])),
+                                    (mean(gold_f1, pr, runs["probe"][names[0]]), mean(gold_f1, pr, runs["probe"][names[1]])),
+                                    out / "proxy_vs_target.png")
+    (out / "figures_numbers.json").write_text(json.dumps(numbers, indent=1), encoding="utf-8")
+    print(json.dumps(numbers, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
