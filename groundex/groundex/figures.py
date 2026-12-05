@@ -110,6 +110,54 @@ def study_figure(sets: list[tuple[str, dict, dict[str, list[list]]]], names: lis
     return numbers
 
 
+SLOTS4 = ["#257de0", "#f47230", "#00b894", "#f2a600"]  # slots 1-4 in the validated order (adjacent pairs pass)
+
+
+def main_figure(gen: dict[str, list[tuple[dict, list]]], real_items: dict, real: dict[str, list], out: Path) -> dict:
+    """Left: document exact on generated eval items (bar: pooled over generator seeds; dot: each seed). Right: strict
+    field F1 on the 22 real documents, our model beside the base and two frontier references."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.6), facecolor=SURFACE, gridspec_kw={"width_ratios": [1, 1.6]})
+    numbers: dict = {"generated": {}, "real": {}}
+    w = 0.3
+    _style(ax1, 100, "% of documents fully right", "Generated eval, 3 seeds x 500 items")
+    ax1.set_xlim(-0.15, 2 * (w + 0.04) + 0.05)
+    ax1.set_xticks([])
+    names2 = list(real)
+    _style(ax2, 100, "strict field F1, %", "22 real public documents")
+    ax2.set_xlim(-0.15, len(names2) * (w + 0.04) + 0.05)
+    ax2.set_xticks([])
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    for i, (name, seeds) in enumerate(gen.items()):
+        per = [summarise(items, reps) for items, reps in seeds]
+        docs = [s["doc_exact"] for s in per]
+        pooled = 100 * sum(d * s["replies"] for d, s in zip(docs, per)) / sum(s["replies"] for s in per)
+        numbers["generated"][name] = {"doc_exact_pooled_pct": round(pooled, 1), "per_seed": docs}
+        x = i * (w + 0.04)
+        _bar(ax1, x, w, pooled, SLOTS4[i])
+        for j, d in enumerate(docs):
+            ax1.plot(x + w * (0.25 + 0.25 * j), 100 * d, "o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2, zorder=5)
+        ax1.text(x + w / 2, max([pooled] + [100 * d for d in docs]) + 2, f"{pooled:.1f}%", ha="center", va="bottom",
+                 fontsize=9, color=TEXT)
+    for i, name in enumerate(names2):
+        s = summarise(real_items, real[name])
+        v = 100 * (s["strict_f1"] or 0)
+        numbers["real"][name] = {"strict_f1_pct": round(v, 1), "doc_exact": s["doc_exact"]}
+        x = i * (w + 0.04)
+        _bar(ax2, x, w, v, SLOTS4[i])
+        ax2.text(x + w / 2, v + 2, f"{v:.1f}", ha="center", va="bottom", fontsize=9, color=TEXT)
+    from matplotlib.lines import Line2D
+
+    labels = list(dict.fromkeys(list(gen) + names2))
+    handles = [Rectangle((0, 0), 1, 1, color=SLOTS4[labels.index(n)]) for n in labels]
+    handles.append(Line2D([], [], ls="", marker="o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2))
+    labels.append("one generator seed")
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=9.5, labelcolor=TEXT,
+               bbox_to_anchor=(0.5, 1.0))
+    fig.savefig(out, dpi=200, facecolor=SURFACE)
+    plt.close(fig)
+    return numbers
+
+
 def proxy_figure(proxy: tuple[float, float], target: tuple[float, float], out: Path) -> dict:
     """Change from the start in the citation reward (the proxy arm A trains on) and in gold item F1 (the target)."""
     dp, dt = 100 * (proxy[1] - proxy[0]), 100 * (target[1] - target[0])
@@ -180,6 +228,22 @@ def main(argv: list[str] | None = None) -> int:
     numbers["proxy"] = proxy_figure((mean(citation, pr, start), mean(citation, pr, a_all)),
                                     (mean(gold_f1, pr, start), mean(gold_f1, pr, a_all)),
                                     out / "proxy_vs_target.png")
+    ev2 = {it["id"]: it for it in _load(R / "eval-s2-n500-v022.jsonl")}
+    ev3 = {it["id"]: it for it in _load(R / "eval-s3-n500-v022.jsonl")}
+    import glob
+    ref = lambda name: _load(Path(sorted(glob.glob(str(R / "20261205-ref-real" / name / "replies-*.jsonl")))[0]))  # noqa: E731
+    numbers["main"] = main_figure(
+        {"Ministral 3 8B base": [(ev, _load(R / "20261204-eval-base" / "replies.jsonl")),
+                                 (ev2, _load(R / "20261205-eval-base-fresh" / "replies-s2.jsonl")),
+                                 (ev3, _load(R / "20261205-eval-base-fresh" / "replies-s3.jsonl"))],
+         "Ours (SFT v3)": [(ev, _load(B / "sftv3" / "replies.jsonl")),
+                           (ev2, _load(R / "20261205-eval-v3-fresh" / "replies-s2.jsonl")),
+                           (ev3, _load(R / "20261205-eval-v3-fresh" / "replies-s3.jsonl"))]},
+        re,
+        {"Ministral 3 8B base": _load(R / "20261205-eval-real" / "replies-base.jsonl"),
+         "Ours (SFT v3)": _load(B / "sftv3" / "replies-real-v2.jsonl"),
+         "Mistral Large 3": ref("mistral-large-v2"), "Claude Sonnet 5.5": ref("sonnet-v2")},
+        out / "main_results.png")
     (out / "figures_numbers.json").write_text(json.dumps(numbers, indent=1), encoding="utf-8")
     print(json.dumps(numbers, indent=1))
     return 0
