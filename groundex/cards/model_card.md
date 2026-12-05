@@ -1,42 +1,58 @@
 ---
 license: apache-2.0
 base_model: mistralai/Ministral-3-8B-Instruct-2512-BF16
-tags: [information-extraction, grounded-extraction, halo-competition, halo]
+language: [en]
+tags: [information-extraction, grounded-extraction, json, halo, halo-competition]
 ---
 
-# Ministral 3 8B groundex
+# Ministral 3 8B, grounded extraction (DRAFT: numbers filled from the final runs before publishing)
 
-Made for the **White Circle Halo Competition** (`ft-mistral` track) and trained with **Halo** 1.3.0 (White Circle's
-post-training framework) from `mistralai/Ministral-3-8B-Instruct-2512-BF16`. Writeup: `<writeup URL>`.
+Given a document and a list of fields (name, type, description), the model replies with one JSON object: each field
+is `{"value": ..., "evidence": "..."}`, the evidence copied verbatim from the document, or `null` when the document
+does not state the field. Every value can be checked against its quote, and a field the document leaves out stays
+empty instead of being guessed.
 
-A specialist model for document extraction that runs locally: given a document and a list of fields (name, type,
-description), it replies with one JSON object in which every value comes with the passage of the document it was
-taken from, and fields the document does not state are `null`.
+Fine-tuned from `mistralai/Ministral-3-8B-Instruct-2512-BF16` with [Halo](https://github.com/whitecircle/halo)
+1.3.0 (LoRA r32 on the language model's projections, merged) for White Circle's Halo Competition (track
+`ft-mistral`).
 
-## Use
+## How to use
 
-Prompt format: `groundex/prompt.py` in `<fork URL>` (the system prompt and the user message the model was trained on).
-Serve with vLLM: `vllm serve <this repo> --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf`.
+The prompt format is in `groundex/prompt.py` of the code repository (a system turn and one user turn with the
+instructions, the field list and the document). Serve with vLLM:
 
-## Training
+```bash
+vllm serve <this repo> --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf
+```
 
-| Stage | Method | Data | Config | Hardware |
-|---|---|---|---|---|
-| 1 | SFT, LoRA (r 32, language-model projections), merged | `<dataset repo>` | `groundex/configs/` | |
+## Results
 
-## Evaluation
+<!-- filled from work/EXPERIMENTS.md at publishing time; every number from a logged run -->
 
-`bash groundex/scripts/eval.sh --model <repo> --seed <n>` (greedy). Strict field F1 counts a field only when the value
-is right and its evidence is copied verbatim from the place the document states it.
+| Set | Metric | Base | This model |
+|---|---|---|---|
+| Generated eval, 500 items (eval-only layouts and 2 unseen document families) | strict field F1 / document exact | 0.919 / 0.506 | TBD |
+| Fresh generator seeds 2 and 3 (1,000 items) | strict F1 / document exact | TBD | TBD |
+| 22 real public documents (US federal specimens) | strict F1 / document exact | 0.639 / 0.18 | TBD |
+| General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | TBD |
 
-| Model | Strict F1 | Value F1 | Hallucination rate | JSON valid |
-|---|---|---|---|---|
-| base | | | | |
-| this model | | | | |
+Strict field F1 counts a field right only when the value is right (after type normalisation) and the evidence is a
+verbatim quote that covers a place where the document states that field; an answer for a field the document does
+not state counts as a false positive.
 
-General skills (our check: GSM8K, MMLU, IFEval, BFCL simple): `<base vs this model>`.
+## Training data
+
+- Generated documents from a seeded generator (10 document families, 2 of them never in training; eval-only layouts):
+  the targets are built from the generator's records, so no model wrote the labels.
+- LLM rewrites of training documents (Nebius Token Factory: gpt-oss-120b, Qwen3.8-27B, DeepSeek-V4.1-Flash), kept
+  only when every stated value survives verbatim.
+- General instruction rows answered by the base model itself (UltraChat prompts, GSM8K questions) to keep general
+  skills.
+- Full dataset: TBD (Hugging Face dataset repository).
 
 ## Limitations
 
-Trained on synthetic documents; English; documents up to about 16k tokens. Not a replacement for review where errors
-matter: the evidence spans are there so a person can check each value quickly.
+- English documents; the 10 document families of the generator. Real-document results are on 22 documents only.
+- Frontier models (Claude Sonnet 5.5, Mistral Large 3) are still ahead on whole-document exactness on real documents.
+- Evidence must be verbatim: a document that rewrites a value between two places is judged against the place
+  labelled in the eval.
