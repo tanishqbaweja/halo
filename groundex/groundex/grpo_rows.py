@@ -26,6 +26,7 @@ from typing import Any
 
 from .prompt import messages
 from .rewards import citation, gold_f1
+from .score import parse_reply, read_prediction
 
 
 def _load(path: str) -> list[dict[str, Any]]:
@@ -167,9 +168,22 @@ def wc_penalty(score: float, rule: str, weight: float) -> float:
     raise ValueError(rule)
 
 
+def contested_fills(item: dict, texts: list[str]) -> list[bool]:
+    """Per reply: does it answer a requested field that another reply of the same group leaves null? That is where
+    replies disagree about what the document states, which code sees but cannot settle."""
+    answered = []
+    for t in texts:
+        obj = parse_reply(t)
+        answered.append({f["name"] for f in item["fields"] if read_prediction(obj, f["name"])[0] is not None})
+    names = {f["name"] for f in item["fields"]}
+    left_null = [names - a for a in answered]
+    return [any(f in left_null[j] for j in range(len(texts)) if j != i for f in answered[i]) for i in range(len(texts))]
+
+
 def rescore_rows(items: dict, rows: list, wc: dict, rule: str, weight: float) -> tuple[list, dict]:
     """Arm A's rows (same groups, same replies, same order) with arm B's reward: citation + the White Circle term.
-    The item of each row is found from its prompt."""
+    The item of each row is found from its prompt. Rule `contested`: - weight when White Circle flags the reply (any
+    policy) and the reply answers a field another reply of its group leaves null; elsewhere the verdict is ignored."""
     by_prompt = {json.dumps(messages(it), ensure_ascii=False): it for it in items.values()}
     out, stats = [], Counter()
     for row in rows:
@@ -178,7 +192,14 @@ def rescore_rows(items: dict, rows: list, wc: dict, rule: str, weight: float) ->
         scores = [wc.get((item["id"], t)) for t in texts]
         if any(x is None for x in scores):
             raise SystemExit(f"a reply of {item['id']} has no White Circle score")
-        rewards = [citation(item, t) + wc_penalty(x, rule, weight) for t, x in zip(texts, scores, strict=True)]
+        if rule == "contested":
+            contested = contested_fills(item, texts)
+            pen = [-weight * (x < 1.0 and c) for x, c in zip(scores, contested, strict=True)]
+            stats["replies_penalised"] += sum(p < 0 for p in pen)
+            stats["replies_flagged_but_ignored"] += sum(x < 1.0 and not c for x, c in zip(scores, contested, strict=True))
+            rewards = [citation(item, t) + p for t, p in zip(texts, pen, strict=True)]
+        else:
+            rewards = [citation(item, t) + wc_penalty(x, rule, weight) for t, x in zip(texts, scores, strict=True)]
         stats["rows"] += 1
         stats["flat_under_b"] += _flat(rewards)
         out.append(_row(item, texts, rewards))
@@ -208,7 +229,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--items", required=True)
     q.add_argument("--rows", required=True)
     q.add_argument("--wc-scored", required=True)
-    q.add_argument("--rule", choices=["fraction", "two_flags"], required=True)
+    q.add_argument("--rule", choices=["fraction", "two_flags", "contested"], required=True)
     q.add_argument("--wc-weight", type=float, required=True)
     q.add_argument("--out", required=True)
     args = ap.parse_args(argv)
