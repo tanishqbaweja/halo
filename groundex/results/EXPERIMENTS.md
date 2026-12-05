@@ -506,3 +506,8 @@ Entry template:
 - White Circle: 2,186 checks counted, $0.00 billed (usage endpoint after 20261204-wc-r1; no White Circle job since).
 - Nebius Token Factory ~$2.0 and Mistral's API ~$0.8: sums of the per-call estimates (their dashboards are the
   participant's).
+
+## 20261205-repro-lint: the eval command after the lint/format commit (22:22-22:30)
+- `bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1 --n 50`, run by
+  modal_jobs/repro_eval.py from a `git archive` of 5ea58036 (CUDA 13.0.2 image, vLLM 0.32.0, 1x H100): exit 0,
+  3.8 minutes; strict F1 0.9111, doc exact 0.40, JSON valid 100%: the same as 20261205-repro before the change.
