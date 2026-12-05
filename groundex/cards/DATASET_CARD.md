@@ -32,7 +32,7 @@ for White Circle's Halo Competition. Code that generates and checks all of it: `
 |---|---|---|
 | `sft` | 6,748 | The full training set of the released model: Halo SFT rows (`messages`: system, user, assistant); 5,841 extraction rows and 907 general rows. Extraction rows: generated documents (generator seed 100, and 1,000 "hard" documents, seed 500) and LLM rewrites of generated documents; targets are built from the generator's records. General rows: UltraChat prompts and GSM8K questions answered by the base model (Ministral 3 8B through Mistral's API), to keep general skills. |
 | `eval` | 3 x 500 | The eval split, generator seeds 1, 2, 3: eval-only layouts of the 8 training families plus 2 families that never appear in training (insurance claims, utility bills). Each item: document, requested fields (name, type, description, options), gold value, verbatim reference evidence, anchor spans. |
-| `real` | 22 | Real public specimen documents from US federal sources (CFPB, FDIC, CMS, GSA, DOI, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy, DOE; US government works, public domain), with hand-checked labels; values are the documents' own fictitious sample data. |
+| `real` | 22 | Real public specimen documents from US federal sources (CFPB, FDIC, CMS, GSA, DOI, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy, DOE), with hand-checked labels; values are the documents' own fictitious sample data. Every row keeps `source_url`, `publisher` and `license` (the basis for republishing it). Two rows were made by contractors for the agency (`real-0004`, ONC training material; `real-0010`, a DOE webinar deck prepared by Oak Ridge National Laboratory staff), so their licence is not confirmed and their text is not republished: they keep their labels, the URL, the crop markers and the SHA-256 of the scored text. `python -m groundex.real rebuild` (code repository; needs a Firecrawl key) restores `real-0004` and checks its hash; `real-0010` no longer scrapes to the same text, so the rebuilt file has 21 rows. |
 | `probe` | 4,000 | Fresh train-split items (generator seeds 900 and 901, standard and "hard" profiles) never used for training: a larger check of answers for fields the document does not state. |
 | `study_rows_citation`, `study_rows_citation_whitecircle` | 340 each | The offline-GRPO rows of the White Circle study (Halo format: `prompt`, 16 `completions`, `rewards`), sampled from the SFT v2 checkpoint on hard train items. Rewards: the label-free citation reward, and the same minus 1.0 when White Circle flags a reply that answers a field another reply of its group leaves `null`. |
 | `study_items` | 800 | The hard-profile train items (generator seed 400) the study's replies were sampled on, with gold records. |
@@ -45,13 +45,15 @@ for White Circle's Halo Competition. Code that generates and checks all of it: `
   the document does not state.
 - Rewrites (Nebius Token Factory: `openai/gpt-oss-120b`, `Qwen/Qwen3.8-27B`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`):
   kept only when every stated value survives verbatim and no new number appears; anchors recomputed.
-- Real documents: scraped with Firecrawl from the public URLs listed in each item (`source_url`), cropped to the
-  specimen, labels drafted with model help and every one reviewed by hand; restatements of a field are accepted as
+- Real documents: found by a search for federal specimen documents with a licence basis checked per URL, scraped with
+  Firecrawl from the public URLs listed in each item (`source_url`), cropped to the specimen; labels drafted by two
+  Claude Code agents (Claude Opus 5.5) and every one reviewed by hand; restatements of a field are accepted as
   alternative evidence.
 - Overlap: 0 exact and 0 near duplicates (MinHash on word 5-grams, Jaccard 0.8) between training documents and any
   eval set (report: `groundex/results/contamination.json` in the code repository).
 
 ## Licence
 
-Generated data and labels: Apache-2.0. Real documents: US federal government works (public domain), source URLs kept.
+Generated data and labels: Apache-2.0. Real documents: US federal government works (public domain) as each row's
+`license` states, source URLs kept; the two contractor-made documents are published as labels and pointers only.
 General rows: prompts from UltraChat 200k (MIT) and GSM8K (MIT); answers by Ministral 3 8B (Apache-2.0).

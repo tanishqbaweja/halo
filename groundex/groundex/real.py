@@ -10,6 +10,11 @@ A present field gives `evidence` (copied from the document) and `surface` (the p
 value); an absent field gives "value": null. Build checks every evidence is verbatim and every surface sits inside its
 evidence, and writes eval items in the generator's format:
     python -m groundex.real build --raw data/real/raw.jsonl --labels data/real/labels.jsonl --out data/real/items.jsonl
+
+A published items file holds some documents only as pointers (licence not confirmed, so the text is not
+republished): source URL, crop markers and the SHA-256 of the text. Rebuild them before an eval (needs
+FIRECRAWL_API_KEY; every rebuilt text is checked against its hash):
+    python -m groundex.real rebuild --items real/items.jsonl --out real/items-full.jsonl --env-file .env
 """
 
 from __future__ import annotations
@@ -61,20 +66,28 @@ def fetch(urls_path: str, out_path: str, env_file: str, per_minute: int = 9) -> 
             time.sleep(60 / per_minute)
 
 
+def crop_text(doc: str, crop: dict[str, str] | None) -> str | None:
+    """The specimen inside a longer page: from the start marker (found once) through the next end marker; None when
+    the markers are not found that way. Without crop markers the whole page is the document."""
+    if not crop:
+        return doc
+    start, end = crop["start"], crop["end"]
+    i = doc.find(start)
+    j = doc.find(end, i + 1 if i >= 0 else 0)
+    if i == -1 or j == -1 or doc.count(start) != 1:
+        return None
+    return doc[i:j + len(end)]
+
+
 def build(raw_path: str, labels_path: str, out_path: str) -> None:
     raw = {json.loads(x)["source_url"]: json.loads(x) for x in open(raw_path, encoding="utf-8") if x.strip()}
     items, problems = [], []
     for n, line in enumerate(x for x in open(labels_path, encoding="utf-8") if x.strip()):
         lab = json.loads(line)
-        doc = lab.get("document") or raw[lab["source_url"]]["markdown"]
-        if lab.get("crop"):  # the specimen inside a longer page: from the start marker through the end marker
-            start, end = lab["crop"]["start"], lab["crop"]["end"]
-            i = doc.find(start)
-            j = doc.find(end, i + 1 if i >= 0 else 0)
-            if i == -1 or j == -1 or doc.count(start) != 1:
-                problems.append(f"{lab['source_url']}: crop markers not found once in order")
-                continue
-            doc = doc[i:j + len(end)]
+        doc = crop_text(lab.get("document") or raw[lab["source_url"]]["markdown"], lab.get("crop"))
+        if doc is None:
+            problems.append(f"{lab['source_url']}: crop markers not found once in order")
+            continue
         fields, gold = [], {}
         for f in lab["fields"]:
             spec = {k: f[k] for k in ("name", "type", "description") if k in f}
@@ -123,6 +136,39 @@ def build(raw_path: str, labels_path: str, out_path: str) -> None:
     print(f"{len(items)} real items -> {out_path}")
 
 
+def rebuild(items_path: str, out_path: str, env_file: str) -> None:
+    """Fill in the text of pointer rows: items published without their document (`document` null) because its
+    licence could not be confirmed. Each is scraped again from `source_url`, cropped with `pointer.crop` exactly as
+    `build` did, and must match `pointer.sha256`; every other row is copied as it is. A row marked
+    `pointer.rebuildable: false` (its source no longer scrapes to the same text) is left out of the output."""
+    import hashlib
+
+    items = [json.loads(x) for x in open(items_path, encoding="utf-8") if x.strip()]
+    skipped = [it["id"] for it in items if it.get("document") is None and not it["pointer"].get("rebuildable", True)]
+    items = [it for it in items if it["id"] not in skipped]
+    if skipped:
+        print(f"left out (no exact rebuild possible): {', '.join(skipped)}", file=sys.stderr)
+    key = None
+    for it in items:
+        if it.get("document") is not None:
+            continue
+        if key is None:
+            load_env(env_file)
+            key = os.environ.get("FIRECRAWL_API_KEY")
+            if not key:
+                raise SystemExit("FIRECRAWL_API_KEY is not set: it is needed to rebuild the pointer rows")
+        ptr = it["pointer"]
+        doc = crop_text(scrape(it["source_url"], key)["markdown"], ptr.get("crop"))
+        if doc is None or hashlib.sha256(doc.encode("utf-8")).hexdigest() != ptr["sha256"]:
+            raise SystemExit(f"{it['id']}: the rebuilt text does not match the published SHA-256 (the source changed)")
+        it["document"] = doc
+        print(f"[ok] {it['id']}: rebuilt and verified ({len(doc)} chars)", file=sys.stderr)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        for it in items:
+            fh.write(json.dumps(it, ensure_ascii=False) + "\n")
+    print(f"{len(items)} real items -> {out_path}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -134,11 +180,17 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--raw", required=True)
     b.add_argument("--labels", required=True)
     b.add_argument("--out", required=True)
+    r = sub.add_parser("rebuild", help="fill in the pointer rows of a published items file (needs FIRECRAWL_API_KEY)")
+    r.add_argument("--items", required=True)
+    r.add_argument("--out", required=True)
+    r.add_argument("--env-file", default="")
     args = ap.parse_args(argv)
     if args.cmd == "fetch":
         fetch(args.urls, args.out, args.env_file)
-    else:
+    elif args.cmd == "build":
         build(args.raw, args.labels, args.out)
+    else:
+        rebuild(args.items, args.out, args.env_file)
     return 0
 
 
