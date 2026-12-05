@@ -1,0 +1,40 @@
+{
+ "command": "python -m groundex.dedup --train sft/train.jsonl --eval eval/eval-s1.jsonl eval/eval-s2.jsonl eval/eval-s3.jsonl eval/probe-s900-s901.jsonl real/items.jsonl",
+ "paths_are_in": "the groundex-data dataset repository",
+ "method": "exact duplicates by hash of the whitespace-normalised document; near duplicates by MinHash over word 5-grams (128 permutations, 32 bands), candidates confirmed by exact Jaccard",
+ "train": "sft/train.jsonl (data v3, 6,748 rows; the 907 general rows hold no document)",
+ "train_documents": 5841,
+ "threshold": 0.8,
+ "eval": {
+  "eval/eval-s1.jsonl": {
+   "documents": 500,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
+  },
+  "eval/eval-s2.jsonl": {
+   "documents": 500,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
+  },
+  "eval/eval-s3.jsonl": {
+   "documents": 500,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
+  },
+  "eval/probe-s900-s901.jsonl": {
+   "documents": 4000,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.487
+  },
+  "real/items.jsonl": {
+   "documents": 22,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
+  }
+ }
+}
