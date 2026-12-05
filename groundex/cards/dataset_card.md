@@ -1,44 +1,43 @@
 ---
 license: apache-2.0
 language: [en]
-task_categories: [text-generation]
 tags: [information-extraction, grounded-extraction, synthetic, halo-competition]
-pretty_name: groundex grounded extraction
+configs:
+- config_name: sft
+  data_files: sft/train.jsonl
+- config_name: eval
+  data_files: [eval/eval-s1.jsonl, eval/eval-s2.jsonl, eval/eval-s3.jsonl]
+- config_name: real
+  data_files: real/items.jsonl
 ---
 
-# groundex: grounded document extraction data
+# Grounded extraction: training and evaluation data (DRAFT: published only with the participant's OK)
 
-Made for the **White Circle Halo Competition** (`ft-mistral` track). The model trained on it,
-`<model repo>`, was trained with **Halo** (White Circle's post-training framework). Writeup: `<writeup URL>`.
+Data for fine-tuning Ministral 3 8B to extract fields from documents with a verbatim quote for every value, made
+for White Circle's Halo Competition. Code that generates and checks all of it: `groundex/` in the code repository.
 
-## What it is
+## Splits
 
-Documents (invoices, lab reports, leases, bank statements, purchase orders, receipts, payslips, offer letters; eval
-also has insurance claims and utility bills) with a list of fields to extract and the reference answer: JSON where
-each value carries the passage of the document that states it, and fields the document does not state are `null`.
+| Config | Rows | What |
+|---|---|---|
+| `sft` | TBD | Halo SFT rows (`messages`: system, user, assistant). Extraction rows: generated documents (generator seed 100, and 1,000 "hard" documents, seed 500) and LLM rewrites of generated documents; targets are built from the generator's records. General rows: UltraChat prompts and GSM8K questions answered by the base model (Ministral 3 8B through Mistral's API), to keep general skills. |
+| `eval` | 3 x 500 | The eval split, generator seeds 1, 2, 3: eval-only layouts of the 8 training families plus 2 families that never appear in training (insurance claims, utility bills). Each item: document, requested fields (name, type, description, options), gold value, verbatim reference evidence, anchor spans. |
+| `real` | 22 | Real public specimen documents from US federal sources (CFPB, FDIC, CMS, GSA, DOI, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy, DOE; US government works, public domain), with hand-checked labels; values are the documents' own fictitious sample data. |
 
 ## How it was made
 
-Every document is generated from a sampled record by the `groundex` generator (code: `<fork URL>/groundex`), so the
-answers are known by construction: no model wrote the labels. The renderers mark where each value is stated; the
-gold keeps the value, its text in the document, and those positions. Documents come in several layouts per kind, with
-scan-style noise and page breaks on some; eval layouts and two eval-only document kinds never appear in training.
-General rows: public prompts (UltraChat 200k, GSM8K; MIT) answered by the base model itself, to keep its general skills.
+- Generator (no model): seeded Python; each document family has train and eval layouts, scan noise, misread digits,
+  page furniture and wrapping text; the "hard" profile (train split only) raises the noise and asks for more fields
+  the document does not state.
+- Rewrites (Nebius Token Factory: `openai/gpt-oss-120b`, `Qwen/Qwen3.8-27B`, `deepseek-ai/DeepSeek-V4.1-Flash-1017`):
+  kept only when every stated value survives verbatim and no new number appears; anchors recomputed.
+- Real documents: scraped with Firecrawl from the public URLs listed in each item (`source_url`), cropped to the
+  specimen, labels drafted with model help and every one reviewed by hand; restatements of a field are accepted as
+  alternative evidence.
+- Overlap: 0 exact and 0 near duplicates (MinHash on word 5-grams, Jaccard 0.8) between training documents and any
+  eval set.
 
-| Split / config | Rows | Produced by |
-|---|---|---|
-| `train` | | generator 0.1.0, `--split train --seed 100` |
-| `general` | | base model answers (temperature 0.15) to public prompts |
-| `eval` | | generator 0.1.0, `--split eval --seed 1` |
+## Licence
 
-Fresh eval items of the same kind: `python -m groundex.generate --split eval --seed <any> --n <n>`.
-
-## Overlap checks
-
-Exact and near-duplicate (MinHash, word 5-grams, Jaccard >= 0.8) overlap between training and eval documents:
-`<numbers from groundex.dedup>`.
-
-## Limitations
-
-Synthetic documents: realistic layouts and formats from nine countries, but not real people or companies. Amounts and
-deductions are internally consistent, not statutory calculations. English only.
+Generated data and labels: Apache-2.0. Real documents: US federal government works (public domain), source URLs kept.
+General rows: prompts from UltraChat 200k (MIT) and GSM8K (MIT); answers by Ministral 3 8B (Apache-2.0).
