@@ -1,0 +1,47 @@
+"""Run the submission's eval command from a clean export of the committed code, as the judges will.
+
+    rm -rf <export> && mkdir -p <export> && git -C <repo> archive HEAD | tar -x -C <export>
+    REPRO_EXPORT_DIR=<export> modal run modal_jobs/repro_eval.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --n 50
+
+The export holds only what git tracks at HEAD (no local files, no caches). The job runs
+`bash groundex/scripts/eval.sh --model <model> --seed <seed> --n <n>` in a CUDA image with vLLM 0.32.0, the version
+Halo 1.3.0's vLLM image carries, with VLLM_SERVER_URL unset so the script starts and stops vLLM itself.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import time
+from pathlib import Path
+
+import modal
+
+EXPORT = Path(os.environ.get("REPRO_EXPORT_DIR", "repro-export"))
+app = modal.App("groundex-repro")
+volume = modal.Volume.from_name("groundex", create_if_missing=True, version=2)
+image = (
+    modal.Image.from_registry("nvidia/cuda:13.0.2-devel-ubuntu24.04", add_python="3.12")
+    .entrypoint([])
+    .uv_pip_install("vllm==0.32.0")
+    .env({"HF_HOME": "/vol/hf", "CUDA_HOME": "/usr/local/cuda", "VLLM_LOGGING_LEVEL": "WARNING"})
+    .add_local_dir(EXPORT, "/root/repo")
+)
+
+
+@app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=60 * 60)
+def repro(model: str, seed: int = 0, n: int = 50) -> dict:
+    t0 = time.time()
+    cmd = ["bash", "groundex/scripts/eval.sh", "--model", model, "--seed", str(seed), "--n", str(n), "--out", "/tmp/out"]
+    proc = subprocess.run(cmd, cwd="/root/repo", capture_output=True, text=True, env={**os.environ})
+    tail = (proc.stdout or "")[-3000:]
+    err = (proc.stderr or "")[-2000:]
+    return {"command": " ".join(cmd), "exit": proc.returncode, "minutes": round((time.time() - t0) / 60, 1),
+            "stdout_tail": tail, "stderr_tail": err if proc.returncode else ""}
+
+
+@app.local_entrypoint()
+def main(model: str, seed: int = 0, n: int = 50) -> None:
+    import json
+
+    print(json.dumps(repro.remote(model=model, seed=seed, n=n), indent=1))

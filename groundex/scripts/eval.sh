@@ -32,6 +32,9 @@ SERVER_PID=""
 cleanup() { [ -n "$SERVER_PID" ] && kill "$SERVER_PID" 2>/dev/null || true; }
 trap cleanup EXIT
 
+# python3 where the image has no `python` (the health check below uses it too, so curl is not needed)
+PY=$(command -v python3 || command -v python)
+
 if [ -z "${VLLM_SERVER_URL:-}" ]; then
   vllm serve "$MODEL" --served-model-name model --max-model-len 16384 \
     --config-format hf --load-format hf --tokenizer-mode hf \
@@ -39,11 +42,14 @@ if [ -z "${VLLM_SERVER_URL:-}" ]; then
     --gpu-memory-utilization 0.90 --port "$PORT" > "$OUT/vllm.log" 2>&1 &
   SERVER_PID=$!
   URL="http://127.0.0.1:$PORT/v1"
+  HEALTHY=0
   for _ in $(seq 1 300); do
-    curl -sf "http://127.0.0.1:$PORT/health" > /dev/null && break
+    if "$PY" -c "import sys, urllib.request; urllib.request.urlopen(sys.argv[1], timeout=5)" \
+        "http://127.0.0.1:$PORT/health" > /dev/null 2>&1; then HEALTHY=1; break; fi
     kill -0 "$SERVER_PID" 2>/dev/null || { echo "vLLM exited; see $OUT/vllm.log" >&2; exit 1; }
     sleep 5
   done
+  [ "$HEALTHY" = 1 ] || { echo "vLLM did not become healthy in 25 minutes; see $OUT/vllm.log" >&2; exit 1; }
   SERVED=model
 else
   URL=$VLLM_SERVER_URL
@@ -52,4 +58,4 @@ fi
 
 ARGS=(--model "$SERVED" --seed "$SEED" --base-url "$URL" --temperature 0 --max-tokens 2048 --workers 32 --out "$OUT")
 if [ -n "$DATA" ]; then ARGS+=(--data "$DATA"); else ARGS+=(--gen-seed "$GEN_SEED" --n "$N"); fi
-PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" python -m groundex.run_eval "${ARGS[@]}"
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" "$PY" -m groundex.run_eval "${ARGS[@]}"
