@@ -24,7 +24,7 @@ def parse_reply(text: str) -> dict[str, Any] | None:
     if start == -1 or end <= start:
         return None
     try:
-        obj = json.loads(text[start:end + 1])
+        obj = json.loads(text[start : end + 1])
     except json.JSONDecodeError:
         return None
     return obj if isinstance(obj, dict) else None
@@ -54,7 +54,9 @@ def value_matches(ftype: str, pred: Any, gold: Any) -> bool:
         # the same words in another order also count ("Sharma, Priya" = "Priya Sharma")
         # the same words in another order also count ("Sharma, Priya" = "Priya Sharma"), and so does the same text
         # with its spaces dropped or moved ("NL47 NIMB 1756" = "NL47NIMB1756", a phone number without its gaps)
-        return g != "" and (p == g or sorted(p.split()) == sorted(g.split()) or p.replace(" ", "") == g.replace(" ", ""))
+        return g != "" and (
+            p == g or sorted(p.split()) == sorted(g.split()) or p.replace(" ", "") == g.replace(" ", "")
+        )
     if ftype == "date":
         return isinstance(pred, str) and pred.strip() == gold
     if ftype == "number":
@@ -95,8 +97,9 @@ def compact_map(document: str) -> tuple[str, list[int]]:
     return "".join(document[i] for i in idx), idx
 
 
-def evidence_ok(evidence: Any, document: str, anchors: list[list[int]],
-                compacted: tuple[str, list[int]] | None = None) -> bool:
+def evidence_ok(
+    evidence: Any, document: str, anchors: list[list[int]], compacted: tuple[str, list[int]] | None = None
+) -> bool:
     """The evidence is short, copied verbatim from the document (whitespace is ignored entirely, since text pulled
     from PDFs and scans puts it anywhere), and covers a place where the document states this field (one of its
     `anchors`), so quoting the right number from the wrong line fails."""
@@ -140,7 +143,9 @@ def score_item(item: dict[str, Any], reply: str) -> dict[str, Any]:
         predicted = value is not None
         if g is None:
             outcome = "hallucinated" if predicted else "correct_null"
-            fields.append({"name": f["name"], "outcome": outcome, "value_ok": not predicted, "strict_ok": not predicted})
+            fields.append(
+                {"name": f["name"], "outcome": outcome, "value_ok": not predicted, "strict_ok": not predicted}
+            )
             continue
         v_ok = predicted and value_matches(f["type"], value, g["value"])
         e_ok = v_ok and evidence_ok(evidence, item["document"], g["anchors"] + g.get("alt_anchors", []), compacted)
@@ -154,8 +159,12 @@ def score_item(item: dict[str, Any], reply: str) -> dict[str, Any]:
             outcome = "correct"
         fields.append({"name": f["name"], "outcome": outcome, "value_ok": v_ok, "strict_ok": v_ok and e_ok})
     return {
-        "id": item["id"], "family": item["family"], "json_ok": obj is not None, "keys_ok": keys_ok,
-        "exact": all(x["strict_ok"] for x in fields), "fields": fields,
+        "id": item["id"],
+        "family": item["family"],
+        "json_ok": obj is not None,
+        "keys_ok": keys_ok,
+        "exact": all(x["strict_ok"] for x in fields),
+        "fields": fields,
     }
 
 
@@ -177,8 +186,11 @@ def aggregate(results: list[dict[str, Any]]) -> dict[str, Any]:
         tp = c["correct"]
         tp_v = c["correct"] + c["bad_evidence"]
         # a wrong or badly-evidenced value is both a false positive and a false negative
-        strict = _f1(tp, c["hallucinated"] + c["wrong_value"] + c["bad_evidence"],
-                     c["missed"] + c["wrong_value"] + c["bad_evidence"])
+        strict = _f1(
+            tp,
+            c["hallucinated"] + c["wrong_value"] + c["bad_evidence"],
+            c["missed"] + c["wrong_value"] + c["bad_evidence"],
+        )
         value = _f1(tp_v, c["hallucinated"] + c["wrong_value"], c["missed"] + c["wrong_value"])
         return strict, value
 
@@ -197,7 +209,8 @@ def aggregate(results: list[dict[str, Any]]) -> dict[str, Any]:
         "hallucination_rate": round(c["hallucinated"] / absent, 4) if absent else None,
         "miss_rate": round(c["missed"] / present, 4) if present else None,
         "evidence_ok_rate": round(c["correct"] / (c["correct"] + c["bad_evidence"]), 4)
-        if c["correct"] + c["bad_evidence"] else None,
+        if c["correct"] + c["bad_evidence"]
+        else None,
         "json_ok_rate": round(sum(r["json_ok"] for r in results) / n, 4),
         "keys_ok_rate": round(sum(r["keys_ok"] for r in results) / n, 4),
         "doc_exact_rate": round(sum(r["exact"] for r in results) / n, 4),

@@ -35,7 +35,9 @@ def walk(tpl, cur, path, problems):
         return
     if tpl is None or cur is None:
         return  # the template leaves these empty; a filled value is checked by the judges' reading
-    if isinstance(tpl, bool) != isinstance(cur, bool) or (isinstance(tpl, (int, float)) and not isinstance(cur, (int, float))):
+    if isinstance(tpl, bool) != isinstance(cur, bool) or (
+        isinstance(tpl, (int, float)) and not isinstance(cur, (int, float))
+    ):
         problems.append(f"{path}: type {type(cur).__name__}, template has {type(tpl).__name__}")
     elif isinstance(tpl, str) and not isinstance(cur, str):
         problems.append(f"{path}: type {type(cur).__name__}, template has str")
@@ -46,8 +48,15 @@ def walk(tpl, cur, path, problems):
 def main() -> int:
     root = sys.argv[1] if len(sys.argv) > 1 else "."
     subprocess.run(["git", "-C", root, "fetch", "-q", "halo", "competition"], check=True)
-    tpl = yaml.safe_load(subprocess.run(["git", "-C", root, "show", "FETCH_HEAD:competition/submission.yaml"],
-                                        check=True, capture_output=True, text=True, encoding="utf-8").stdout)
+    tpl = yaml.safe_load(
+        subprocess.run(
+            ["git", "-C", root, "show", "FETCH_HEAD:competition/submission.yaml"],
+            check=True,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        ).stdout
+    )
     with open(f"{root}/competition/submission.yaml", encoding="utf-8") as fh:
         cur = yaml.safe_load(fh)
     problems: list[str] = []

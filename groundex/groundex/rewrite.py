@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import contextlib
 import json
+import os
 import random
 import re
 import sys
@@ -38,7 +40,9 @@ SYSTEM = "You rewrite documents faithfully. You keep facts exactly as written an
 _FACTLIKE = re.compile(r"\d[\d.,/:\-]*\d|\d")
 
 
-_LIST_MARKER = re.compile(r"^([\s*#>-]*)(?:\d{1,2}(?:\.\d{1,2})*[.)](?=\s)|\d{1,2}\.\d{1,2}(?=\s+[A-Z]))", re.MULTILINE)
+_LIST_MARKER = re.compile(
+    r"^([\s*#>-]*)(?:\d{1,2}(?:\.\d{1,2})*[.)](?=\s)|\d{1,2}\.\d{1,2}(?=\s+[A-Z]))", re.MULTILINE
+)
 _ODD_SPACE = re.compile("[\u00a0\u2002-\u200b\u202f\u205f\u3000]")
 _DASHES = re.compile("[\u2010-\u2015\u2212]")
 
@@ -65,10 +69,8 @@ def _values(token: str) -> set[float]:
     out = set()
     parts = [token] + [q for q in re.split(r"[-/:]", token) if q]  # a range or a date gives its parts too
     for cand in [c for q in parts for c in (q.replace(",", ""), q.replace(".", "").replace(",", "."), q)]:
-        try:
+        with contextlib.suppress(ValueError):
             out.add(round(float(cand), 6))
-        except ValueError:
-            pass
     return out
 
 
@@ -83,12 +85,19 @@ def drop_ambiguous(item: dict[str, Any]) -> dict[str, Any]:
     """The item without the requested fields whose text another stated field shares or contains (their anchors would
     be ambiguous after a rewrite); the rest of the request is kept."""
     present = {n: g for n, g in item["gold"].items() if g is not None}
-    bad = {n for n, g in present.items() for m, h in present.items()
-           if m != n and (g["surface"] == h["surface"] or g["surface"] in h["surface"] or h["surface"] in g["surface"])}
+    bad = {
+        n
+        for n, g in present.items()
+        for m, h in present.items()
+        if m != n and (g["surface"] == h["surface"] or g["surface"] in h["surface"] or h["surface"] in g["surface"])
+    }
     if not bad:
         return item
-    return {**item, "fields": [f for f in item["fields"] if f["name"] not in bad],
-            "gold": {n: g for n, g in item["gold"].items() if n not in bad}}
+    return {
+        **item,
+        "fields": [f for f in item["fields"] if f["name"] not in bad],
+        "gold": {n: g for n, g in item["gold"].items() if n not in bad},
+    }
 
 
 def rewrite_prompt(item: dict[str, Any], style: str, surfaces: list[str]) -> list[dict[str, str]]:
@@ -143,8 +152,12 @@ def check(item: dict[str, Any], text: str) -> tuple[dict[str, Any] | None, str]:
                 break
         if not spans:
             return None, f"lost value of {name} ({g['surface'][:30]!r})"
-        gold[name] = {**{k: v for k, v in g.items() if k != "alt_anchors"}, "surface": surface, "anchors": spans,
-                      "evidence": evidence_for(text, spans[0])}
+        gold[name] = {
+            **{k: v for k, v in g.items() if k != "alt_anchors"},
+            "surface": surface,
+            "anchors": spans,
+            "evidence": evidence_for(text, spans[0]),
+        }
     return {**item, "id": item["id"] + "-rw", "document": text, "gold": gold}, "ok"
 
 
@@ -165,7 +178,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--temperature", type=float, default=0.8)
     args = ap.parse_args(argv)
-    import os
     load_env(args.env_file)
     client = ChatClient(args.base_url, os.environ.get(args.api_key_env))
     with open(args.items, encoding="utf-8") as fh:
@@ -177,30 +189,46 @@ def main(argv: list[str] | None = None) -> int:
     raw_path = args.out + ".raw.jsonl"  # every reply, kept or not, with the reason: paid for once, inspectable
     seen = set()
     if os.path.exists(raw_path):
-        seen = {json.loads(x)["id"] for x in open(raw_path, encoding="utf-8") if x.strip()}
+        with open(raw_path, encoding="utf-8") as fh:
+            seen = {json.loads(x)["id"] for x in fh if x.strip()}
     # items whose anchors would be ambiguous fail whatever the model writes: skip them before paying for a call
     items = [drop_ambiguous(it) for it in items]  # keep the item, drop only fields whose anchors would be ambiguous
-    todo = [it for it in items if it["id"] not in seen and check(it, it["document"])[0] is not None
-            and sum(g is not None for g in it["gold"].values()) >= 4]
+    todo = [
+        it
+        for it in items
+        if it["id"] not in seen
+        and check(it, it["document"])[0] is not None
+        and sum(g is not None for g in it["gold"].values()) >= 4
+    ]
     skipped = len(items) - len(seen) - len(todo)
 
     def one(it: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None, dict[str, Any]]:
         rng = random.Random(f"rewrite|{it['id']}")
         style = rng.choice(STYLES)
         surfaces = sorted({g["surface"] for g in it["gold"].values() if g is not None})
-        res = client.complete(rewrite_prompt(it, style, surfaces), args.model, temperature=args.temperature,
-                              max_tokens=3000)
+        res = client.complete(
+            rewrite_prompt(it, style, surfaces), args.model, temperature=args.temperature, max_tokens=3000
+        )
         out, reason = check(it, res["text"]) if res["finish_reason"] == "stop" else (None, "truncated")
         if out is not None:
             out["rewrite"] = {"model": args.model, "style": style, "source_id": it["id"]}
-        raw = {"id": it["id"], "model": args.model, "style": style, "reason": reason, "text": res["text"],
-               "usage": res.get("usage", {})}
+        raw = {
+            "id": it["id"],
+            "model": args.model,
+            "style": style,
+            "reason": reason,
+            "text": res["text"],
+            "usage": res.get("usage", {}),
+        }
         return out, raw
 
     kept = rejected = tokens_in = tokens_out = 0
     reasons: dict[str, int] = {}
-    with open(args.out, "a", encoding="utf-8") as fh, open(raw_path, "a", encoding="utf-8") as rfh, \
-            cf.ThreadPoolExecutor(args.workers) as pool:
+    with (
+        open(args.out, "a", encoding="utf-8") as fh,
+        open(raw_path, "a", encoding="utf-8") as rfh,
+        cf.ThreadPoolExecutor(args.workers) as pool,
+    ):
         for out, raw in pool.map(one, todo):
             tokens_in += raw["usage"].get("prompt_tokens", 0)
             tokens_out += raw["usage"].get("completion_tokens", 0)
@@ -212,9 +240,20 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             kept += 1
             fh.write(json.dumps(out, ensure_ascii=False) + "\n")
-    print(json.dumps({"kept": kept, "rejected": rejected, "reasons": reasons, "already_done": len(seen),
-                      "skipped_ambiguous": skipped,
-                      "prompt_tokens": tokens_in, "completion_tokens": tokens_out}), file=sys.stderr)
+    print(
+        json.dumps(
+            {
+                "kept": kept,
+                "rejected": rejected,
+                "reasons": reasons,
+                "already_done": len(seen),
+                "skipped_ambiguous": skipped,
+                "prompt_tokens": tokens_in,
+                "completion_tokens": tokens_out,
+            }
+        ),
+        file=sys.stderr,
+    )
     return 0
 
 

@@ -34,8 +34,14 @@ image = (
     modal.Image.from_registry("nvidia/cuda:13.0.2-devel-ubuntu24.04", add_python="3.12")
     .entrypoint([])
     .uv_pip_install(f"vllm=={VLLM_VERSION}")
-    .env({"HF_HOME": "/vol/hf", "PYTHONPATH": "/root/src", "VLLM_LOGGING_LEVEL": "WARNING",
-          "CUDA_HOME": "/usr/local/cuda"})
+    .env(
+        {
+            "HF_HOME": "/vol/hf",
+            "PYTHONPATH": "/root/src",
+            "VLLM_LOGGING_LEVEL": "WARNING",
+            "CUDA_HOME": "/usr/local/cuda",
+        }
+    )
     .add_local_dir(STAGING / "data" / "general_check", "/root/data/general_check")
     .add_local_dir(STAGING / "groundex", "/root/src/groundex", ignore=["__pycache__", "*.pyc"])
 )
@@ -76,8 +82,18 @@ def _general_answers(prompts_path: str, out_path: str, model_label: str) -> dict
     client = ChatClient("http://127.0.0.1:8000/v1", None, timeout=600.0)
     kept, dropped = [], 0
     with cf.ThreadPoolExecutor(32) as pool:
-        futs = {pool.submit(client.complete, prompt_messages(p["prompt"]), "model", temperature=0.15, top_p=1.0,
-                            max_tokens=1024, seed=0): p for p in prompts}
+        futs = {
+            pool.submit(
+                client.complete,
+                prompt_messages(p["prompt"]),
+                "model",
+                temperature=0.15,
+                top_p=1.0,
+                max_tokens=1024,
+                seed=0,
+            ): p
+            for p in prompts
+        }
         for fut in cf.as_completed(futs):
             res = fut.result()
             if res["finish_reason"] != "stop" or not res["text"].strip():
@@ -91,9 +107,21 @@ def _general_answers(prompts_path: str, out_path: str, model_label: str) -> dict
 
 
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=50 * 60)
-def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 1, data: str = "",
-             max_tokens: int = 2048, temperature: float = 0.0, max_model_len: int = 16384,
-             general_check: bool = False, general_in: str = "", general_out: str = "", also_data: str = "") -> dict:
+def evaluate(
+    model: str,
+    tag: str,
+    seed: int = 0,
+    n: int = 100,
+    gen_seed: int = 1,
+    data: str = "",
+    max_tokens: int = 2048,
+    temperature: float = 0.0,
+    max_model_len: int = 16384,
+    general_check: bool = False,
+    general_in: str = "",
+    general_out: str = "",
+    also_data: str = "",
+) -> dict:
     import argparse
 
     from groundex import general_check as gc
@@ -101,7 +129,7 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
 
     out_dir = Path("/vol/evals") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
-    log = open(out_dir / "vllm.log", "a", encoding="utf-8")
+    log = open(out_dir / "vllm.log", "a", encoding="utf-8")  # noqa: SIM115  (the vLLM server's output while it runs)
     cmd = _vllm_cmd(model, max_model_len)
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
@@ -111,10 +139,23 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
         metrics["vllm_startup_s"] = round(time.time() - t0)
         if n > 0 or data:
             args = argparse.Namespace(
-                model="model", seed=seed, data=data, gen_seed=gen_seed, n=n, limit=0,
-                base_url="http://127.0.0.1:8000/v1", api_key_env="", env_file="", seed_param="seed",
-                temperature=temperature, top_p=1.0, max_tokens=max_tokens, workers=32, timeout=600.0,
-                out=str(out_dir))
+                model="model",
+                seed=seed,
+                data=data,
+                gen_seed=gen_seed,
+                n=n,
+                limit=0,
+                base_url="http://127.0.0.1:8000/v1",
+                api_key_env="",
+                env_file="",
+                seed_param="seed",
+                temperature=temperature,
+                top_p=1.0,
+                max_tokens=max_tokens,
+                workers=32,
+                timeout=600.0,
+                out=str(out_dir),
+            )
             t1 = time.time()
             metrics.update(run(args))
             metrics["eval_s"] = round(time.time() - t1)
@@ -123,9 +164,23 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
             sub = out_dir / Path(extra).stem
             sub.mkdir(parents=True, exist_ok=True)
             args = argparse.Namespace(
-                model="model", seed=seed, data=extra, gen_seed=gen_seed, n=0, limit=0,
-                base_url="http://127.0.0.1:8000/v1", api_key_env="", env_file="", seed_param="seed",
-                temperature=temperature, top_p=1.0, max_tokens=max_tokens, workers=32, timeout=600.0, out=str(sub))
+                model="model",
+                seed=seed,
+                data=extra,
+                gen_seed=gen_seed,
+                n=0,
+                limit=0,
+                base_url="http://127.0.0.1:8000/v1",
+                api_key_env="",
+                env_file="",
+                seed_param="seed",
+                temperature=temperature,
+                top_p=1.0,
+                max_tokens=max_tokens,
+                workers=32,
+                timeout=600.0,
+                out=str(sub),
+            )
             t1 = time.time()
             res = run(args)
             res["eval_s"] = round(time.time() - t1)
@@ -133,8 +188,13 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
             volume.commit()
         if general_check:
             t2 = time.time()
-            metrics["general_check"] = gc.run("http://127.0.0.1:8000/v1", "model", "/root/data/general_check",
-                                              ["gsm8k", "mmlu", "ifeval", "tools"], str(out_dir / "general"))
+            metrics["general_check"] = gc.run(
+                "http://127.0.0.1:8000/v1",
+                "model",
+                "/root/data/general_check",
+                ["gsm8k", "mmlu", "ifeval", "tools"],
+                str(out_dir / "general"),
+            )
             metrics["general_check_s"] = round(time.time() - t2)
         if general_in:
             t3 = time.time()
@@ -149,10 +209,28 @@ def evaluate(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 
 
 
 def _vllm_cmd(model: str, max_model_len: int) -> list[str]:
-    return ["vllm", "serve", model, "--served-model-name", "model", "--max-model-len", str(max_model_len),
-            "--config-format", "hf", "--load-format", "hf", "--tokenizer-mode", "hf",
-            "--enable-auto-tool-choice", "--tool-call-parser", "mistral",
-            "--gpu-memory-utilization", "0.90", "--port", "8000"]
+    return [
+        "vllm",
+        "serve",
+        model,
+        "--served-model-name",
+        "model",
+        "--max-model-len",
+        str(max_model_len),
+        "--config-format",
+        "hf",
+        "--load-format",
+        "hf",
+        "--tokenizer-mode",
+        "hf",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "mistral",
+        "--gpu-memory-utilization",
+        "0.90",
+        "--port",
+        "8000",
+    ]
 
 
 def _stop(proc: subprocess.Popen) -> None:
@@ -164,9 +242,21 @@ def _stop(proc: subprocess.Popen) -> None:
 
 
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=90 * 60)
-def sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: int = 25, start: int = 0, k: int = 8,
-           temperatures: str = "1.0", top_p: float = 1.0, max_tokens: int = 2048, seed: int = 0,
-           max_model_len: int = 16384, profile: str = "standard") -> dict:
+def sample(
+    model: str,
+    tag: str,
+    split: str = "train",
+    gen_seed: int = 400,
+    n: int = 25,
+    start: int = 0,
+    k: int = 8,
+    temperatures: str = "1.0",
+    top_p: float = 1.0,
+    max_tokens: int = 2048,
+    seed: int = 0,
+    max_model_len: int = 16384,
+    profile: str = "standard",
+) -> dict:
     """k replies per generated item at each temperature, for offline GRPO; items, samples and a summary (reward
     spread by the deterministic scorer) go to /vol/samples/<tag>/."""
     from groundex.client import ChatClient
@@ -177,14 +267,27 @@ def sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: i
     out_dir = Path("/vol/samples") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
     items = generate(split, gen_seed, n, start, profile=profile)
-    (out_dir / "items.jsonl").write_text("".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items),
-                                         encoding="utf-8")
-    log = open(out_dir / "vllm.log", "a", encoding="utf-8")
+    (out_dir / "items.jsonl").write_text(
+        "".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items), encoding="utf-8"
+    )
+    log = open(out_dir / "vllm.log", "a", encoding="utf-8")  # noqa: SIM115  (the vLLM server's output while it runs)
     cmd = _vllm_cmd(model, max_model_len)
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
-    summary: dict = {"model": model, "split": split, "profile": profile, "gen_seed": gen_seed, "n": n, "start": start, "k": k,
-                     "top_p": top_p, "max_tokens": max_tokens, "seed": seed, "vllm": VLLM_VERSION, "runs": {}}
+    summary: dict = {
+        "model": model,
+        "split": split,
+        "profile": profile,
+        "gen_seed": gen_seed,
+        "n": n,
+        "start": start,
+        "k": k,
+        "top_p": top_p,
+        "max_tokens": max_tokens,
+        "seed": seed,
+        "vllm": VLLM_VERSION,
+        "runs": {},
+    }
     try:
         _wait_healthy(proc, "http://127.0.0.1:8000/health", limit_s=25 * 60)
         summary["vllm_startup_s"] = round(time.time() - t0)
@@ -194,14 +297,17 @@ def sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: i
             t1 = time.time()
             samples = sample_items(client, items, "model", k, temp, top_p, max_tokens, seed)
             name = f"samples-t{temp:g}.jsonl"
-            (out_dir / name).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in samples),
-                                        encoding="utf-8")
+            (out_dir / name).write_text(
+                "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in samples), encoding="utf-8"
+            )
             # as the row builder sees them: unfinished replies (null) are left out, not scored 0
             rewards = [[reward(by_id[x["id"]], c) for c in x["completions"] if c is not None] for x in samples]
             flat = [r for rs in rewards for r in rs]
             summary["runs"][name] = {
-                "temperature": temp, "seconds": round(time.time() - t1),
-                "completions": len(flat), "unfinished": sum(c is None for x in samples for c in x["completions"]),
+                "temperature": temp,
+                "seconds": round(time.time() - t1),
+                "completions": len(flat),
+                "unfinished": sum(c is None for x in samples for c in x["completions"]),
                 "mean_reward": round(sum(flat) / max(len(flat), 1), 4),
                 "perfect_share": round(sum(r == 1.0 for r in flat) / max(len(flat), 1), 4),
                 "groups_with_spread": sum(len(rs) > 1 and max(rs) - min(rs) > 1e-6 for rs in rewards),
@@ -230,21 +336,68 @@ def score_ifeval(tag: str) -> dict:
 
 
 @app.local_entrypoint()
-def main(model: str, tag: str, seed: int = 0, n: int = 100, gen_seed: int = 1, data: str = "",
-         max_tokens: int = 2048, general_check: bool = False, general_in: str = "", general_out: str = "",
-         also_data: str = "") -> None:
-    metrics = evaluate.remote(model=model, tag=tag, seed=seed, n=n, gen_seed=gen_seed, data=data,
-                              max_tokens=max_tokens, general_check=general_check, general_in=general_in,
-                              general_out=general_out, also_data=also_data)
+def main(
+    model: str,
+    tag: str,
+    seed: int = 0,
+    n: int = 100,
+    gen_seed: int = 1,
+    data: str = "",
+    max_tokens: int = 2048,
+    general_check: bool = False,
+    general_in: str = "",
+    general_out: str = "",
+    also_data: str = "",
+) -> None:
+    metrics = evaluate.remote(
+        model=model,
+        tag=tag,
+        seed=seed,
+        n=n,
+        gen_seed=gen_seed,
+        data=data,
+        max_tokens=max_tokens,
+        general_check=general_check,
+        general_in=general_in,
+        general_out=general_out,
+        also_data=also_data,
+    )
     if general_check:
         metrics["general_check"] = score_ifeval.remote(tag)
     print(json.dumps(metrics, indent=2))
 
 
 @app.local_entrypoint()
-def run_sample(model: str, tag: str, split: str = "train", gen_seed: int = 400, n: int = 25, start: int = 0,
-               k: int = 8, temperatures: str = "1.0", top_p: float = 1.0, max_tokens: int = 2048, seed: int = 0,
-               profile: str = "standard") -> None:
-    print(json.dumps(sample.remote(model=model, tag=tag, split=split, gen_seed=gen_seed, n=n, start=start, k=k,
-                                   temperatures=temperatures, top_p=top_p, max_tokens=max_tokens, seed=seed,
-                                   profile=profile), indent=2))
+def run_sample(
+    model: str,
+    tag: str,
+    split: str = "train",
+    gen_seed: int = 400,
+    n: int = 25,
+    start: int = 0,
+    k: int = 8,
+    temperatures: str = "1.0",
+    top_p: float = 1.0,
+    max_tokens: int = 2048,
+    seed: int = 0,
+    profile: str = "standard",
+) -> None:
+    print(
+        json.dumps(
+            sample.remote(
+                model=model,
+                tag=tag,
+                split=split,
+                gen_seed=gen_seed,
+                n=n,
+                start=start,
+                k=k,
+                temperatures=temperatures,
+                top_p=top_p,
+                max_tokens=max_tokens,
+                seed=seed,
+                profile=profile,
+            ),
+            indent=2,
+        )
+    )

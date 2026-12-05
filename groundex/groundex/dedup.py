@@ -12,7 +12,7 @@ import hashlib
 import json
 import re
 from collections import defaultdict
-from typing import Iterable
+from collections.abc import Iterable
 
 _TOKEN = re.compile(r"\w+", re.UNICODE)
 _PRIME = (1 << 61) - 1
@@ -35,8 +35,10 @@ def shingles(text: str, n: int = 5) -> set[int]:
     toks = _TOKEN.findall(text.lower())
     if len(toks) < n:
         return {int.from_bytes(hashlib.blake2b(" ".join(toks).encode(), digest_size=8).digest(), "big")}
-    return {int.from_bytes(hashlib.blake2b(" ".join(toks[i:i + n]).encode(), digest_size=8).digest(), "big")
-            for i in range(len(toks) - n + 1)}
+    return {
+        int.from_bytes(hashlib.blake2b(" ".join(toks[i : i + n]).encode(), digest_size=8).digest(), "big")
+        for i in range(len(toks) - n + 1)
+    }
 
 
 def signature(sh: set[int]) -> list[int]:
@@ -53,7 +55,7 @@ def document_of(row: dict) -> str:
         return row["document"]
     user = next(m["content"] for m in row["messages"] if m["role"] == "user")
     start = user.find('Document:\n"""\n')
-    return user[start + 14:].rsplit('\n"""', 1)[0] if start != -1 else user
+    return user[start + 14 :].rsplit('\n"""', 1)[0] if start != -1 else user
 
 
 def load(path: str) -> list[dict]:
@@ -70,7 +72,7 @@ def check(train_rows: Iterable[dict], eval_sets: dict[str, list[dict]], threshol
     for i, sh in enumerate(train_sh):
         sig = signature(sh)
         for b in range(_BANDS):
-            buckets[(b, hash(tuple(sig[b * rows_per_band:(b + 1) * rows_per_band])))].append(i)
+            buckets[(b, hash(tuple(sig[b * rows_per_band : (b + 1) * rows_per_band])))].append(i)
     report = {"train_documents": len(train_docs), "threshold": threshold, "eval": {}}
     for name, rows in eval_sets.items():
         best_all, n_exact, n_near = 0.0, 0, 0
@@ -83,13 +85,16 @@ def check(train_rows: Iterable[dict], eval_sets: dict[str, list[dict]], threshol
             sig = signature(sh)
             cands = set()
             for b in range(_BANDS):
-                cands.update(buckets.get((b, hash(tuple(sig[b * rows_per_band:(b + 1) * rows_per_band]))), ()))
+                cands.update(buckets.get((b, hash(tuple(sig[b * rows_per_band : (b + 1) * rows_per_band]))), ()))
             best = max((jaccard(sh, train_sh[i]) for i in cands), default=0.0)
             best_all = max(best_all, best)
             n_near += best >= threshold
-        report["eval"][name] = {"documents": len(texts), "exact_duplicates": n_exact,
-                                f"near_duplicates_at_{threshold}": n_near,
-                                "max_jaccard_among_lsh_candidates": round(best_all, 4)}
+        report["eval"][name] = {
+            "documents": len(texts),
+            "exact_duplicates": n_exact,
+            f"near_duplicates_at_{threshold}": n_near,
+            "max_jaccard_among_lsh_candidates": round(best_all, 4),
+        }
         if len(texts) < len(rows):
             report["eval"][name]["rows_without_text"] = len(rows) - len(texts)
     return report

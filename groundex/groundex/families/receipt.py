@@ -12,102 +12,266 @@ from ..render import pad, pick, table, two_columns, upper_unmarked, vlen
 METHODS = ("cash", "card", "mobile_wallet", "gift_card")
 
 FIELDS = (
-    FieldSpec("merchant_name", "string", ("merchant_name", "store_name", "business_name"),
-              ("Name of the shop, cafe or restaurant that issued the receipt.", "Who the receipt is from.")),
-    FieldSpec("merchant_address", "string", ("merchant_address", "store_address", "business_address"),
-              ("Full postal address of the shop or restaurant (street, town and postcode) as printed on the receipt.",)),
-    FieldSpec("merchant_phone", "string", ("merchant_phone", "store_phone", "business_telephone"),
-              ("Telephone number of the shop or restaurant.",)),
-    FieldSpec("merchant_tax_id", "string", ("merchant_tax_id", "vat_number", "gst_registration"),
-              ("The merchant's VAT, GST or tax registration number, without its label (not a store, terminal or "
-               "merchant ID).",)),
-    FieldSpec("transaction_date", "date", ("transaction_date", "purchase_date", "receipt_date"),
-              ("Date of the purchase (not a return-by or other later date).",)),
-    FieldSpec("transaction_time", "string", ("transaction_time", "purchase_time", "time_of_sale"),
-              ("Time of the purchase exactly as printed, e.g. '14:32' or '2:32 PM'.",)),
-    FieldSpec("receipt_number", "string", ("receipt_number", "receipt_no", "bill_number"),
-              ("The receipt's, bill's or check's own number as printed (not a store, till, terminal, order, "
-               "authorisation or table number).",)),
-    FieldSpec("cashier_name", "string", ("cashier_name", "server_name", "served_by"),
-              ("Name of the cashier or server who handled the sale, as printed (often a first name).",)),
-    FieldSpec("table_number", "integer", ("table_number", "table_no", "table"),
-              ("Number of the restaurant table the bill is for.",)),
-    FieldSpec("guest_count", "integer", ("guest_count", "number_of_guests", "covers"),
-              ("Number of guests (covers) on a restaurant bill.",)),
-    FieldSpec("subtotal", "number", ("subtotal", "sub_total", "items_total"),
-              ("The printed subtotal: the items before discount, service charge, tip and any tax added on top "
-               "(not the net-of-tax amount in a VAT summary).",)),
-    FieldSpec("discount_amount", "number", ("discount_amount", "discount", "savings"),
-              ("Discount or coupon savings deducted from the receipt, as a positive number.",)),
-    FieldSpec("tax_amount", "number", ("tax_amount", "total_tax", "tax"),
-              ("Total tax on the receipt: sales tax added on top, or the VAT/GST included in the prices; when it "
-               "is split over several lines or rates, their stated total.",)),
-    FieldSpec("tip_amount", "number", ("tip_amount", "tip", "gratuity"),
-              ("Tip added by the customer (not a service charge added by the restaurant).",)),
-    FieldSpec("total_amount", "number", ("total_amount", "grand_total", "receipt_total"),
-              ("Final total of the receipt, including tax, any service charge and tip.",)),
-    FieldSpec("payment_method", "enum", ("payment_method", "tender_type", "paid_with"),
-              ("How the receipt was paid.",), options=METHODS),
-    FieldSpec("card_last_four", "string", ("card_last_four", "card_last4", "last_four_digits"),
-              ("Last four digits of the payment card as printed after the masking, digits only.",)),
-    FieldSpec("change_given", "number", ("change_given", "change_due", "change"),
-              ("Change handed back after a cash payment.",)),
-    FieldSpec("loyalty_points_earned", "integer", ("loyalty_points_earned", "points_earned", "reward_points"),
-              ("Loyalty points earned on this purchase (not the points balance).",)),
+    FieldSpec(
+        "merchant_name",
+        "string",
+        ("merchant_name", "store_name", "business_name"),
+        ("Name of the shop, cafe or restaurant that issued the receipt.", "Who the receipt is from."),
+    ),
+    FieldSpec(
+        "merchant_address",
+        "string",
+        ("merchant_address", "store_address", "business_address"),
+        ("Full postal address of the shop or restaurant (street, town and postcode) as printed on the receipt.",),
+    ),
+    FieldSpec(
+        "merchant_phone",
+        "string",
+        ("merchant_phone", "store_phone", "business_telephone"),
+        ("Telephone number of the shop or restaurant.",),
+    ),
+    FieldSpec(
+        "merchant_tax_id",
+        "string",
+        ("merchant_tax_id", "vat_number", "gst_registration"),
+        (
+            "The merchant's VAT, GST or tax registration number, without its label (not a store, terminal or "
+            "merchant ID).",
+        ),
+    ),
+    FieldSpec(
+        "transaction_date",
+        "date",
+        ("transaction_date", "purchase_date", "receipt_date"),
+        ("Date of the purchase (not a return-by or other later date).",),
+    ),
+    FieldSpec(
+        "transaction_time",
+        "string",
+        ("transaction_time", "purchase_time", "time_of_sale"),
+        ("Time of the purchase exactly as printed, e.g. '14:32' or '2:32 PM'.",),
+    ),
+    FieldSpec(
+        "receipt_number",
+        "string",
+        ("receipt_number", "receipt_no", "bill_number"),
+        (
+            "The receipt's, bill's or check's own number as printed (not a store, till, terminal, order, "
+            "authorisation or table number).",
+        ),
+    ),
+    FieldSpec(
+        "cashier_name",
+        "string",
+        ("cashier_name", "server_name", "served_by"),
+        ("Name of the cashier or server who handled the sale, as printed (often a first name).",),
+    ),
+    FieldSpec(
+        "table_number",
+        "integer",
+        ("table_number", "table_no", "table"),
+        ("Number of the restaurant table the bill is for.",),
+    ),
+    FieldSpec(
+        "guest_count",
+        "integer",
+        ("guest_count", "number_of_guests", "covers"),
+        ("Number of guests (covers) on a restaurant bill.",),
+    ),
+    FieldSpec(
+        "subtotal",
+        "number",
+        ("subtotal", "sub_total", "items_total"),
+        (
+            "The printed subtotal: the items before discount, service charge, tip and any tax added on top "
+            "(not the net-of-tax amount in a VAT summary).",
+        ),
+    ),
+    FieldSpec(
+        "discount_amount",
+        "number",
+        ("discount_amount", "discount", "savings"),
+        ("Discount or coupon savings deducted from the receipt, as a positive number.",),
+    ),
+    FieldSpec(
+        "tax_amount",
+        "number",
+        ("tax_amount", "total_tax", "tax"),
+        (
+            "Total tax on the receipt: sales tax added on top, or the VAT/GST included in the prices; when it "
+            "is split over several lines or rates, their stated total.",
+        ),
+    ),
+    FieldSpec(
+        "tip_amount",
+        "number",
+        ("tip_amount", "tip", "gratuity"),
+        ("Tip added by the customer (not a service charge added by the restaurant).",),
+    ),
+    FieldSpec(
+        "total_amount",
+        "number",
+        ("total_amount", "grand_total", "receipt_total"),
+        ("Final total of the receipt, including tax, any service charge and tip.",),
+    ),
+    FieldSpec(
+        "payment_method",
+        "enum",
+        ("payment_method", "tender_type", "paid_with"),
+        ("How the receipt was paid.",),
+        options=METHODS,
+    ),
+    FieldSpec(
+        "card_last_four",
+        "string",
+        ("card_last_four", "card_last4", "last_four_digits"),
+        ("Last four digits of the payment card as printed after the masking, digits only.",),
+    ),
+    FieldSpec(
+        "change_given",
+        "number",
+        ("change_given", "change_due", "change"),
+        ("Change handed back after a cash payment.",),
+    ),
+    FieldSpec(
+        "loyalty_points_earned",
+        "integer",
+        ("loyalty_points_earned", "points_earned", "reward_points"),
+        ("Loyalty points earned on this purchase (not the points balance).",),
+    ),
 )
 
 # store words and items: name, lowest and highest price in US dollars, reduced tax rate (food, books)
 SHOPS = {
-    "grocery": (("Market", "Fresh Foods", "Grocers", "Supermarket"), [
-        ("Whole milk 1L", 1.0, 1.9, True), ("Sourdough loaf", 2.5, 5.5, True), ("Free-range eggs x12", 3.0, 6.0, True),
-        ("Bananas 1kg", 1.0, 2.2, True), ("Cheddar 400g", 3.5, 7.0, True), ("Coffee beans 500g", 6.0, 14.0, True),
-        ("Penne pasta 500g", 0.9, 2.5, True), ("Olive oil 750ml", 5.0, 11.0, True),
-        ("Greek yoghurt 500g", 1.8, 4.0, True),
-        ("Dish soap 500ml", 1.5, 3.5, False), ("Paper towels x4", 3.0, 7.0, False),
-        ("Laundry liquid 2L", 6.0, 14.0, False),
-        ("Kitchen foil 30m", 2.0, 5.0, False)]),
-    "pharmacy": (("Pharmacy", "Chemist", "Health & Beauty"), [
-        ("Ibuprofen 200mg x24", 2.5, 6.0, False), ("Toothpaste 75ml", 1.8, 4.5, False),
-        ("Plasters x20", 2.0, 5.0, False),
-        ("Hand cream 100ml", 3.0, 9.0, False), ("Vitamin D3 x60", 5.0, 12.0, False), ("Shampoo 250ml", 3.0, 8.0, False),
-        ("Sunscreen SPF50 200ml", 8.0, 18.0, False), ("Cotton pads x100", 1.5, 3.5, False)]),
-    "hardware": (("Hardware", "DIY", "Tools & Garden"), [
-        ("Wood screws 4x40 x100", 4.0, 9.0, False), ("Masking tape 25m", 2.5, 6.0, False),
-        ("LED bulb E27 9W", 3.0, 8.0, False), ("Paint brush 50mm", 3.0, 9.0, False),
-        ("Extension lead 3m", 9.0, 20.0, False),
-        ("Cable ties x100", 3.0, 7.0, False), ("Sandpaper P120 x5", 2.0, 5.0, False),
-        ("Wall plugs x50", 2.0, 4.5, False)]),
-    "books": (("Books", "Bookshop", "Books & Stationery"), [
-        ("Paperback novel", 8.0, 16.0, True), ("Hardback cookbook", 18.0, 35.0, True),
-        ("Notebook A5 ruled", 3.0, 9.0, False),
-        ("Ballpoint pens x10", 3.0, 7.0, False), ("Greeting card", 2.5, 5.0, False),
-        ("Gift wrap roll", 2.0, 5.0, False)]),
-    "cafe": (("Coffee", "Coffee House", "Espresso Bar", "Bakery"), [
-        ("Flat white", 3.2, 4.8, False), ("Cappuccino", 3.0, 4.6, False), ("Croissant", 2.2, 3.8, False),
-        ("Banana bread slice", 2.8, 4.2, False), ("Iced latte", 3.8, 5.5, False),
-        ("Bagel, cream cheese", 3.5, 6.0, False),
-        ("Hot chocolate", 3.0, 4.5, False), ("Orange juice 330ml", 2.5, 4.0, False)]),
+    "grocery": (
+        ("Market", "Fresh Foods", "Grocers", "Supermarket"),
+        [
+            ("Whole milk 1L", 1.0, 1.9, True),
+            ("Sourdough loaf", 2.5, 5.5, True),
+            ("Free-range eggs x12", 3.0, 6.0, True),
+            ("Bananas 1kg", 1.0, 2.2, True),
+            ("Cheddar 400g", 3.5, 7.0, True),
+            ("Coffee beans 500g", 6.0, 14.0, True),
+            ("Penne pasta 500g", 0.9, 2.5, True),
+            ("Olive oil 750ml", 5.0, 11.0, True),
+            ("Greek yoghurt 500g", 1.8, 4.0, True),
+            ("Dish soap 500ml", 1.5, 3.5, False),
+            ("Paper towels x4", 3.0, 7.0, False),
+            ("Laundry liquid 2L", 6.0, 14.0, False),
+            ("Kitchen foil 30m", 2.0, 5.0, False),
+        ],
+    ),
+    "pharmacy": (
+        ("Pharmacy", "Chemist", "Health & Beauty"),
+        [
+            ("Ibuprofen 200mg x24", 2.5, 6.0, False),
+            ("Toothpaste 75ml", 1.8, 4.5, False),
+            ("Plasters x20", 2.0, 5.0, False),
+            ("Hand cream 100ml", 3.0, 9.0, False),
+            ("Vitamin D3 x60", 5.0, 12.0, False),
+            ("Shampoo 250ml", 3.0, 8.0, False),
+            ("Sunscreen SPF50 200ml", 8.0, 18.0, False),
+            ("Cotton pads x100", 1.5, 3.5, False),
+        ],
+    ),
+    "hardware": (
+        ("Hardware", "DIY", "Tools & Garden"),
+        [
+            ("Wood screws 4x40 x100", 4.0, 9.0, False),
+            ("Masking tape 25m", 2.5, 6.0, False),
+            ("LED bulb E27 9W", 3.0, 8.0, False),
+            ("Paint brush 50mm", 3.0, 9.0, False),
+            ("Extension lead 3m", 9.0, 20.0, False),
+            ("Cable ties x100", 3.0, 7.0, False),
+            ("Sandpaper P120 x5", 2.0, 5.0, False),
+            ("Wall plugs x50", 2.0, 4.5, False),
+        ],
+    ),
+    "books": (
+        ("Books", "Bookshop", "Books & Stationery"),
+        [
+            ("Paperback novel", 8.0, 16.0, True),
+            ("Hardback cookbook", 18.0, 35.0, True),
+            ("Notebook A5 ruled", 3.0, 9.0, False),
+            ("Ballpoint pens x10", 3.0, 7.0, False),
+            ("Greeting card", 2.5, 5.0, False),
+            ("Gift wrap roll", 2.0, 5.0, False),
+        ],
+    ),
+    "cafe": (
+        ("Coffee", "Coffee House", "Espresso Bar", "Bakery"),
+        [
+            ("Flat white", 3.2, 4.8, False),
+            ("Cappuccino", 3.0, 4.6, False),
+            ("Croissant", 2.2, 3.8, False),
+            ("Banana bread slice", 2.8, 4.2, False),
+            ("Iced latte", 3.8, 5.5, False),
+            ("Bagel, cream cheese", 3.5, 6.0, False),
+            ("Hot chocolate", 3.0, 4.5, False),
+            ("Orange juice 330ml", 2.5, 4.0, False),
+        ],
+    ),
 }
-DISHES = [("Garlic bread", 4.0, 7.0), ("Caesar salad", 9.0, 15.0), ("Margherita pizza", 11.0, 17.0),
-          ("Grilled salmon", 18.0, 28.0), ("Ribeye steak", 24.0, 38.0), ("Chicken curry", 12.0, 19.0),
-          ("Mushroom risotto", 13.0, 20.0), ("Fish and chips", 13.0, 19.0), ("House red, glass", 6.0, 11.0),
-          ("Draught beer, pint", 5.0, 8.0), ("Sparkling water 750ml", 3.0, 6.0), ("Espresso", 2.0, 3.5),
-          ("Tiramisu", 6.0, 9.0), ("Lemonade", 3.0, 5.0), ("Veggie burger", 12.0, 17.0), ("Soup of the day", 6.0, 9.0)]
-RESTAURANT_NAMES = ["The {a} Grill", "{a} Kitchen", "{a} Bistro", "{a} Tandoor", "Trattoria {a}", "The {a} Arms",
-                    "{a} Noodle Bar", "Café {a}"]
+DISHES = [
+    ("Garlic bread", 4.0, 7.0),
+    ("Caesar salad", 9.0, 15.0),
+    ("Margherita pizza", 11.0, 17.0),
+    ("Grilled salmon", 18.0, 28.0),
+    ("Ribeye steak", 24.0, 38.0),
+    ("Chicken curry", 12.0, 19.0),
+    ("Mushroom risotto", 13.0, 20.0),
+    ("Fish and chips", 13.0, 19.0),
+    ("House red, glass", 6.0, 11.0),
+    ("Draught beer, pint", 5.0, 8.0),
+    ("Sparkling water 750ml", 3.0, 6.0),
+    ("Espresso", 2.0, 3.5),
+    ("Tiramisu", 6.0, 9.0),
+    ("Lemonade", 3.0, 5.0),
+    ("Veggie burger", 12.0, 17.0),
+    ("Soup of the day", 6.0, 9.0),
+]
+RESTAURANT_NAMES = [
+    "The {a} Grill",
+    "{a} Kitchen",
+    "{a} Bistro",
+    "{a} Tandoor",
+    "Trattoria {a}",
+    "The {a} Arms",
+    "{a} Noodle Bar",
+    "Café {a}",
+]
 SCALE = {"USD": 1.0, "GBP": 0.8, "EUR": 0.92, "INR": 60.0, "CAD": 1.35, "AUD": 1.5, "SGD": 1.35}
-DATE_STYLES = {"US": ("slash_us", "slash_us", "short_us", "iso"), "CA": ("iso", "short_us", "slash_us"),
-               "UK": ("slash_eu", "slash_eu", "dash_mon", "iso"), "DE": ("dotted", "dotted", "iso"),
-               "FR": ("slash_eu", "slash_eu", "iso"), "NL": ("dash_mon", "iso", "long_eu"),
-               "IN": ("slash_eu", "dash_mon"), "AU": ("slash_eu", "iso"), "SG": ("slash_eu", "dash_mon")}
+DATE_STYLES = {
+    "US": ("slash_us", "slash_us", "short_us", "iso"),
+    "CA": ("iso", "short_us", "slash_us"),
+    "UK": ("slash_eu", "slash_eu", "dash_mon", "iso"),
+    "DE": ("dotted", "dotted", "iso"),
+    "FR": ("slash_eu", "slash_eu", "iso"),
+    "NL": ("dash_mon", "iso", "long_eu"),
+    "IN": ("slash_eu", "dash_mon"),
+    "AU": ("slash_eu", "iso"),
+    "SG": ("slash_eu", "dash_mon"),
+}
 # prices include tax: tax name, standard rate, reduced rate (None: one rate), restaurant rate
-INCLUDED = {"UK": ("VAT", 20.0, 0.0, 20.0), "DE": ("MwSt", 19.0, 7.0, 19.0), "FR": ("TVA", 20.0, 5.5, 10.0),
-            "NL": ("BTW", 21.0, 9.0, 9.0), "AU": ("GST", 10.0, 0.0, 10.0), "SG": ("GST", 9.0, None, 9.0),
-            "IN": ("GST", 18.0, None, 5.0)}
-TAX_ID = {"UK": ("VAT No.", "GB 999 9999 99"), "DE": ("USt-IdNr", "DE999999999"), "FR": ("N° TVA", "FR99999999999"),
-          "NL": ("BTW-nr", "NL999999999B01"), "IN": ("GSTIN", "99AAAAA9999A1Z9"),
-          "CA": ("GST/HST #", "999999999 RT0001"),
-          "AU": ("ABN", "99 999 999 999"), "SG": ("GST Reg No", "M9-9999999-9")}
+INCLUDED = {
+    "UK": ("VAT", 20.0, 0.0, 20.0),
+    "DE": ("MwSt", 19.0, 7.0, 19.0),
+    "FR": ("TVA", 20.0, 5.5, 10.0),
+    "NL": ("BTW", 21.0, 9.0, 9.0),
+    "AU": ("GST", 10.0, 0.0, 10.0),
+    "SG": ("GST", 9.0, None, 9.0),
+    "IN": ("GST", 18.0, None, 5.0),
+}
+TAX_ID = {
+    "UK": ("VAT No.", "GB 999 9999 99"),
+    "DE": ("USt-IdNr", "DE999999999"),
+    "FR": ("N° TVA", "FR99999999999"),
+    "NL": ("BTW-nr", "NL999999999B01"),
+    "IN": ("GSTIN", "99AAAAA9999A1Z9"),
+    "CA": ("GST/HST #", "999999999 RT0001"),
+    "AU": ("ABN", "99 999 999 999"),
+    "SG": ("GST Reg No", "M9-9999999-9"),
+}
 CARDS = ["VISA", "Visa Debit", "MASTERCARD", "Mastercard", "AMEX", "Debit card", "Credit card"]
 LOCAL_CARDS = {"AU": "EFTPOS", "CA": "Interac debit", "IN": "RuPay Debit", "DE": "girocard", "FR": "Carte bancaire"}
 WALLETS = {"IN": ("Paytm Wallet", "Google Pay"), "SG": ("GrabPay", "Apple Pay")}
@@ -117,7 +281,7 @@ RECEIPT_PATTERNS = ["9999", "99999", "999999", "9999-99999", "R-999999", "A99999
 def _tender(rng: random.Random, total: float, inr: bool, taken: set[float]) -> float:
     """Cash handed over: a round amount strictly above the total that repeats no other amount on the receipt."""
     opts: list[int] = []
-    for step in ((10, 50, 100, 500, 2000, 5000) if inr else (1, 5, 10, 20, 50, 100, 200, 500)):
+    for step in (10, 50, 100, 500, 2000, 5000) if inr else (1, 5, 10, 20, 50, 100, 200, 500):
         t = (int(total // step) + 1) * step
         if t not in opts and t not in taken:
             opts.append(t)
@@ -202,9 +366,12 @@ def sample(rng: random.Random) -> Record:
     if c.code in ("US", "CA") or (restaurant and c.code in ("SG", "IN")):
         mode = "added"
         us_rate = rng.choice([6.25, 7.0, 7.25, 8.25, 8.875, 9.5])
-        tax_name, rate = {"US": (rng.choice(["Sales Tax", "Tax", "TAX"]), us_rate),
-                          "CA": rng.choice([("HST", 13.0), ("HST", 15.0), ("GST", 5.0)]),
-                          "SG": ("GST", 9.0), "IN": ("GST", 5.0)}[c.code]
+        tax_name, rate = {
+            "US": (rng.choice(["Sales Tax", "Tax", "TAX"]), us_rate),
+            "CA": rng.choice([("HST", 13.0), ("HST", 15.0), ("GST", 5.0)]),
+            "SG": ("GST", 9.0),
+            "IN": ("GST", 5.0),
+        }[c.code]
         taxable = subtotal - discount + service
         if c.code == "IN":
             half = round(taxable * rate / 200, 2)
@@ -216,7 +383,7 @@ def sample(rng: random.Random) -> Record:
         tax_name, std, red, rest_rate = INCLUDED[c.code]
         rate = rest_rate if restaurant else (rng.choice([18.0, 12.0, 5.0]) if c.code == "IN" else std)
         two = red is not None and kind in ("grocery", "books") and len({x["reduced"] for x in lines}) == 2
-        for code, grp_rate, reduced in ([("A", rate, False), ("B", red, True)] if two else [("A", rate, None)]):
+        for code, grp_rate, reduced in [("A", rate, False), ("B", red, True)] if two else [("A", rate, None)]:
             gross = sum(x["total"] for x in lines if reduced is None or x["reduced"] == reduced)
             if disc_item is not None and (reduced is None or disc_item["reduced"] == reduced):
                 gross -= discount
@@ -239,19 +406,26 @@ def sample(rng: random.Random) -> Record:
     method = None
     if not restaurant or rng.random() < 0.88:
         method = rng.choices(METHODS, weights=[25, 50, 15, 3 if restaurant else 10])[0]
-        surface = {"cash": pick(rng, "Cash", "CASH"),
-                   "card": rng.choice(CARDS + [LOCAL_CARDS[c.code]] * 2 if c.code in LOCAL_CARDS else CARDS),
-                   "mobile_wallet": rng.choice(WALLETS.get(c.code, ("Apple Pay", "Google Pay", "Samsung Pay"))),
-                   "gift_card": pick(rng, "Gift card", "GIFT CARD", "Store gift card")}[method]
+        surface = {
+            "cash": pick(rng, "Cash", "CASH"),
+            "card": rng.choice(CARDS + [LOCAL_CARDS[c.code]] * 2 if c.code in LOCAL_CARDS else CARDS),
+            "mobile_wallet": rng.choice(WALLETS.get(c.code, ("Apple Pay", "Google Pay", "Samsung Pay"))),
+            "gift_card": pick(rng, "Gift card", "GIFT CARD", "Store gift card"),
+        }[method]
         v["payment_method"] = Value(method, surface)
     tip = 0.0
-    if restaurant and method in ("card", "mobile_wallet") and not svc_rate:
-        if rng.random() < (0.7 if c.code in ("US", "CA") else 0.25):
-            if c.code in ("US", "CA"):
-                tip = round((subtotal + tax) * rng.choice([0.15, 0.18, 0.2, 0.22]), rng.choice([0, 2]))
-            else:
-                tip = float(rng.choice([1, 2, 3, 5, 10]) * (50 if inr else 1))
-            v["tip_amount"] = money(tip)
+    # one condition: the draw happens only for a restaurant card payment without a service charge, as before
+    if (
+        restaurant
+        and method in ("card", "mobile_wallet")
+        and not svc_rate
+        and rng.random() < (0.7 if c.code in ("US", "CA") else 0.25)
+    ):
+        if c.code in ("US", "CA"):
+            tip = round((subtotal + tax) * rng.choice([0.15, 0.18, 0.2, 0.22]), rng.choice([0, 2]))
+        else:
+            tip = float(rng.choice([1, 2, 3, 5, 10]) * (50 if inr else 1))
+        v["tip_amount"] = money(tip)
     total = round(subtotal - discount + service + (tax if mode == "added" else 0.0) + tip, 2)
     round_off = 0.0
     if inr:
@@ -265,8 +439,11 @@ def sample(rng: random.Random) -> Record:
     if method == "card" and rng.random() < 0.8:
         d4 = V.ident(rng, "9999")
         v["card_last_four"] = Value(d4, d4)
-    taken = {round(x.value, 2) for k, x in v.items() if k in ("subtotal", "discount_amount", "tax_amount", "tip_amount",
-                                                                "total_amount", "change_given")}
+    taken = {
+        round(x.value, 2)
+        for k, x in v.items()
+        if k in ("subtotal", "discount_amount", "tax_amount", "tip_amount", "total_amount", "change_given")
+    }
     if method == "gift_card":
         gift_left = round(rng.uniform(1, 60) * scale, 2)
         while gift_left in taken:
@@ -283,13 +460,28 @@ def sample(rng: random.Random) -> Record:
         points = (earned + rng.randint(40, 4000), V.ident(rng, "9999 9999 99"))
 
     ctx = {
-        "country": c, "brand": a.lower(), "fmt": fmt, "plain": plain, "restaurant": restaurant, "kind": kind,
+        "country": c,
+        "brand": a.lower(),
+        "fmt": fmt,
+        "plain": plain,
+        "restaurant": restaurant,
+        "kind": kind,
         "lines": lines,
-        "block": block, "disc_label": rng.choice(["Member savings", "Coupon", "Promo discount", "Multi-buy saving"]),
-        "service": service, "svc_rate": svc_rate, "mode": mode, "tax_name": tax_name, "tax_rate": rate,
-        "groups": groups if len(groups) > 1 else [], "half": half, "round_off": round_off,
-        "tax_label": TAX_ID.get(c.code, ("Tax ID", ""))[0], "tendered": tendered, "gift_left": gift_left,
-        "tip_hint": tip_hint, "points": points,
+        "block": block,
+        "disc_label": rng.choice(["Member savings", "Coupon", "Promo discount", "Multi-buy saving"]),
+        "service": service,
+        "svc_rate": svc_rate,
+        "mode": mode,
+        "tax_name": tax_name,
+        "tax_rate": rate,
+        "groups": groups if len(groups) > 1 else [],
+        "half": half,
+        "round_off": round_off,
+        "tax_label": TAX_ID.get(c.code, ("Tax ID", ""))[0],
+        "tendered": tendered,
+        "gift_left": gift_left,
+        "tip_hint": tip_hint,
+        "points": points,
         "store_no": V.ident(rng, "9999") if not restaurant and rng.random() < 0.6 else None,
         "till": rng.choice(["Till", "Reg", "POS"]) + f" {rng.randint(1, 12):02d}" if rng.random() < 0.6 else None,
         "order_no": str(rng.randint(10, 199)) if kind == "cafe" and rng.random() < 0.6 else None,
@@ -297,12 +489,14 @@ def sample(rng: random.Random) -> Record:
         "auth": V.ident(rng, "999999") if method in ("card", "mobile_wallet") and rng.random() < 0.6 else None,
         "mask": rng.choice(["************", "**** **** **** ", "XXXXXXXXXXXX", "xxxx xxxx xxxx "]),
         "return_by": V.fmt_date(day + dt.timedelta(days=rng.choice([14, 28, 30])), date_style)
-        if kind in ("grocery", "pharmacy", "hardware", "books") and rng.random() < 0.35 else None,
+        if kind in ("grocery", "pharmacy", "hardware", "books") and rng.random() < 0.35
+        else None,
     }
     return Record(v, ctx)
 
 
 # ---------- shared pieces ----------
+
 
 def _lr(left: str, right: str, width: int) -> str:
     """A till line: text on the left, the amount flush right."""
@@ -312,8 +506,15 @@ def _lr(left: str, right: str, width: int) -> str:
 def _items(r: Record) -> list[tuple[str, str, str, str]]:
     """Quantity, description, unit price and line amount (with its VAT code when a VAT summary follows)."""
     fmt, coded = r.context["fmt"], bool(r.context["groups"]) and r.has("tax_amount")
-    return [(str(x["qty"]), x["desc"], fmt(x["unit"]),
-             fmt(x["total"]) + ((" B" if x["reduced"] else " A") if coded else "")) for x in r.context["lines"]]
+    return [
+        (
+            str(x["qty"]),
+            x["desc"],
+            fmt(x["unit"]),
+            fmt(x["total"]) + ((" B" if x["reduced"] else " A") if coded else ""),
+        )
+        for x in r.context["lines"]
+    ]
 
 
 def _groups(r: Record) -> list[tuple[str, str, str, str]]:
@@ -321,8 +522,10 @@ def _groups(r: Record) -> list[tuple[str, str, str, str]]:
     if not r.has("tax_amount"):
         return []
     fmt, whole = r.context["fmt"], r.values["tax_amount"].value
-    return [(code, f"{rate:g}%", fmt(net), r.m("tax_amount") if tax == whole else fmt(tax))
-            for code, rate, net, tax in r.context["groups"]]
+    return [
+        (code, f"{rate:g}%", fmt(net), r.m("tax_amount") if tax == whole else fmt(tax))
+        for code, rate, net, tax in r.context["groups"]
+    ]
 
 
 def _tax_lines(r: Record, rng: random.Random, incl: str) -> list[tuple[str, str]]:
@@ -334,13 +537,17 @@ def _tax_lines(r: Record, rng: random.Random, incl: str) -> list[tuple[str, str]
     pre = f"{incl} " if ctx["mode"] == "included" else ""
     if ctx["half"] is not None:
         h = ctx["fmt"](ctx["half"])
-        return [(f"{pre}CGST {rate / 2:g}%", h), (f"{pre}SGST {rate / 2:g}%", h),
-                (pick(rng, "Total GST", "GST total"), r.m("tax_amount"))]
+        return [
+            (f"{pre}CGST {rate / 2:g}%", h),
+            (f"{pre}SGST {rate / 2:g}%", h),
+            (pick(rng, "Total GST", "GST total"), r.m("tax_amount")),
+        ]
     return [(f"{pre}{name} {rate:g}%" if pre or rng.random() < 0.6 else name, r.m("tax_amount"))]
 
 
-def _totals(r: Record, rng: random.Random, sub: str, total: str, tip: str = "Tip",
-            service: str = "Service charge") -> list[tuple[str, str]]:
+def _totals(
+    r: Record, rng: random.Random, sub: str, total: str, tip: str = "Tip", service: str = "Service charge"
+) -> list[tuple[str, str]]:
     """Subtotal down to the total; tax that is added on top sits between them."""
     ctx = r.context
     out = [(sub, r.m("subtotal"))]
@@ -383,9 +590,18 @@ def _staff(r: Record, rng: random.Random) -> str:
 
 # ---------- train skins ----------
 
-_THERMAL_BYE = ["Thank you for shopping with us!", "Please keep your receipt.", "Thank you, come again!",
-                "Have a nice day!", "Follow us online for weekly offers."]
-_THERMAL_BYE_DINING = ["Thank you for dining with us!", "We hope to see you again soon.", "Enjoy the rest of your day!"]
+_THERMAL_BYE = [
+    "Thank you for shopping with us!",
+    "Please keep your receipt.",
+    "Thank you, come again!",
+    "Have a nice day!",
+    "Follow us online for weekly offers.",
+]
+_THERMAL_BYE_DINING = [
+    "Thank you for dining with us!",
+    "We hope to see you again soon.",
+    "Enjoy the rest of your day!",
+]
 
 
 def thermal(r: Record, rng: random.Random) -> str:
@@ -404,11 +620,13 @@ def thermal(r: Record, rng: random.Random) -> str:
     out += ["  ".join(ids)] if ids else []
     when = r.m("transaction_date") + (f" {r.m('transaction_time')}" if r.has("transaction_time") else "")
     if r.has("receipt_number"):
-        label = pick(rng, "Check #", "Bill No.") if ctx["restaurant"] else pick(rng, "Receipt #", "Trans #", "Rcpt No.")
+        label = (
+            pick(rng, "Check #", "Bill No.") if ctx["restaurant"] else pick(rng, "Receipt #", "Trans #", "Rcpt No.")
+        )
         out.append(_lr(when, f"{label} {r.m('receipt_number')}", w))
     else:
         out.append(when)
-    seat = ([f"Table {r.m('table_number')}"] if r.has("table_number") else [])
+    seat = [f"Table {r.m('table_number')}"] if r.has("table_number") else []
     seat += [f"{pick(rng, 'Guests', 'Covers')} {r.m('guest_count')}"] if r.has("guest_count") else []
     seat += [f"Order #{ctx['order_no']}"] if ctx["order_no"] else []
     out += (["   ".join(seat)] if seat else []) + ["-" * w]
@@ -421,8 +639,12 @@ def thermal(r: Record, rng: random.Random) -> str:
         else:
             out.append(_lr(f"{qty} x {desc}", amount, w))
     out.append("-" * w)
-    out += [_lr(a, b, w) for a, b in _totals(r, rng, pick(rng, "SUBTOTAL", "Subtotal", "Sub-total"),
-                                             pick(rng, "TOTAL", "Total", "TOTAL DUE"))]
+    out += [
+        _lr(a, b, w)
+        for a, b in _totals(
+            r, rng, pick(rng, "SUBTOTAL", "Subtotal", "Sub-total"), pick(rng, "TOTAL", "Total", "TOTAL DUE")
+        )
+    ]
     if ctx["restaurant"] and not r.has("payment_method"):
         out.append("Tip: ____________")
     out += [_lr(a, b, w) for a, b in _tender_lines(r, pick(rng, "CHANGE", "Change"), "Card")]
@@ -448,33 +670,45 @@ def thermal(r: Record, rng: random.Random) -> str:
     return "\n".join(out)
 
 
-_MAIL_LINES = ["You are receiving this email because you asked for a digital receipt at checkout.",
-               "Manage your receipt preferences in your account settings.",
-               "Questions about your purchase? Simply reply to this email."]
+_MAIL_LINES = [
+    "You are receiving this email because you asked for a digital receipt at checkout.",
+    "Manage your receipt preferences in your account settings.",
+    "Questions about your purchase? Simply reply to this email.",
+]
 
 
 def e_receipt(r: Record, rng: random.Random) -> str:
     """A receipt sent by email after the purchase: a few sentences, an item table and a summary."""
     ctx = r.context
-    out = [f"From: {r.m('merchant_name')} <receipts@{ctx['brand']}.com>",
-           f"Subject: {pick(rng, 'Your receipt from', 'Receipt for your visit to', 'Thanks for visiting')} "
-           f"{r.m('merchant_name')}", ""]
+    out = [
+        f"From: {r.m('merchant_name')} <receipts@{ctx['brand']}.com>",
+        f"Subject: {pick(rng, 'Your receipt from', 'Receipt for your visit to', 'Thanks for visiting')} "
+        f"{r.m('merchant_name')}",
+        "",
+    ]
     visit = "dining with us" if ctx["restaurant"] else pick(rng, "shopping with us", "your visit")
     when = f"Thanks for {visit} on {r.m('transaction_date')}"
     when += f" at {r.m('transaction_time')}." if r.has("transaction_time") else "."
     below = " Your receipt is below." if r.has("payment_method") else " Your bill is below."
     out += [f"{pick(rng, 'Hi there,', 'Hello,')}", "", when + below, ""]
     meta = [("Receipt number", r.m("receipt_number"))] if r.has("receipt_number") else []
-    meta += [("Served by" if ctx["restaurant"] else pick(rng, "Cashier", "Served by"), r.m("cashier_name"))] \
-        if r.has("cashier_name") else []
+    meta += (
+        [("Served by" if ctx["restaurant"] else pick(rng, "Cashier", "Served by"), r.m("cashier_name"))]
+        if r.has("cashier_name")
+        else []
+    )
     meta += [("Table", r.m("table_number"))] if r.has("table_number") else []
     meta += [("Guests", r.m("guest_count"))] if r.has("guest_count") else []
     meta += [("Order number", ctx["order_no"])] if ctx["order_no"] else []
     meta += [("Store number", ctx["store_no"])] if ctx["store_no"] else []
     out += [f"{a}: {b}" for a, b in meta] + [""]
     out += table(rng, ["Item", "Qty", "Price", "Amount"], [[d, q, u, a] for q, d, u, a in _items(r)], style="pipe")
-    out += [""] + [f"{a}: {b}" for a, b in _totals(r, rng, "Subtotal", pick(rng, "Total", "Total paid", "Order total"),
-                                                     tip=pick(rng, "Tip", "Gratuity"))]
+    out += [""] + [
+        f"{a}: {b}"
+        for a, b in _totals(
+            r, rng, "Subtotal", pick(rng, "Total", "Total paid", "Order total"), tip=pick(rng, "Tip", "Gratuity")
+        )
+    ]
     if r.has("tax_amount") and ctx["mode"] == "included":
         if ctx["groups"]:
             out += [f"{ctx['tax_name']} {rate} on {net}: {tax}" for _, rate, net, tax in _groups(r)]
@@ -530,20 +764,30 @@ def ocr_photo(r: Record, rng: random.Random) -> str:
     staff = [f"{_staff(r, rng).upper()}{sp()}{r.m('cashier_name')}"] if r.has("cashier_name") else []
     staff += [f"TABLE{sp()}{r.m('table_number')}"] if r.has("table_number") else []
     staff += [f"GUESTS{sp()}{r.m('guest_count')}"] if r.has("guest_count") else []
-    staff += [x for x in (ctx["till"].upper() if ctx["till"] else None,
-                          f"ORDER {ctx['order_no']}" if ctx["order_no"] else None) if x]
+    staff += [
+        x
+        for x in (
+            ctx["till"].upper() if ctx["till"] else None,
+            f"ORDER {ctx['order_no']}" if ctx["order_no"] else None,
+        )
+        if x
+    ]
     out += [sp().join(staff)] if staff else []
     out.append(rng.choice(["* * * * * * * * *", "~~~~~~~~~~~~~~~~", ".................."]))
     for qty, desc, unit, amount in _items(r):
-        out.append(f"{qty}{sp()}{desc.upper()}{sp()}{amount}" if qty == "1" else
-                   f"{qty} @ {unit}{sp()}{desc.upper()}{sp()}{amount}")
-    pairs = _totals(r, rng, "SUBTOTAL", pick(rng, "TOTAL", "BALANCE DUE", "AMOUNT DUE"), tip="TIP",
-                    service="SERVICE CHG")
+        out.append(
+            f"{qty}{sp()}{desc.upper()}{sp()}{amount}"
+            if qty == "1"
+            else f"{qty} @ {unit}{sp()}{desc.upper()}{sp()}{amount}"
+        )
+    pairs = _totals(
+        r, rng, "SUBTOTAL", pick(rng, "TOTAL", "BALANCE DUE", "AMOUNT DUE"), tip="TIP", service="SERVICE CHG"
+    )
     pairs += _tender_lines(r, "CHANGE", "CARD NO")
     i = 0
     while i < len(pairs):  # the photo's OCR sometimes runs two lines into one
         take = 2 if i + 1 < len(pairs) and rng.random() < 0.3 else 1
-        out.append(sp().join(f"{upper_unmarked(a)}{sp()}{b}" for a, b in pairs[i:i + take]))
+        out.append(sp().join(f"{upper_unmarked(a)}{sp()}{b}" for a, b in pairs[i : i + take]))
         i += take
     out += [f"AUTH CODE{sp()}{ctx['auth']}"] if ctx["auth"] else []
     groups = _groups(r)
@@ -565,13 +809,17 @@ def ocr_photo(r: Record, rng: random.Random) -> str:
 
 # ---------- eval skins (layouts never trained on) ----------
 
-_BILL_NOTES = ["This document serves as proof of purchase for warranty claims.",
-               "Card payments are processed by our payment partner and appear on your statement under our name.",
-               "Kindly check the items listed before you leave.",
-               "Prices include all statutory charges unless stated otherwise."]
-_BILL_NOTES_DINING = ["Allergen information is available from our staff on request.",
-                      "Card payments are processed by our payment partner and appear on your statement under our name.",
-                      "Tables can be reserved by phone or on our website."]
+_BILL_NOTES = [
+    "This document serves as proof of purchase for warranty claims.",
+    "Card payments are processed by our payment partner and appear on your statement under our name.",
+    "Kindly check the items listed before you leave.",
+    "Prices include all statutory charges unless stated otherwise.",
+]
+_BILL_NOTES_DINING = [
+    "Allergen information is available from our staff on request.",
+    "Card payments are processed by our payment partner and appear on your statement under our name.",
+    "Tables can be reserved by phone or on our website.",
+]
 
 
 def wide_bill(r: Record, rng: random.Random) -> str:
@@ -593,16 +841,24 @@ def wide_bill(r: Record, rng: random.Random) -> str:
     out = two_columns(left, right, gap=rng.randint(8, 20))
     if r.has("merchant_address") and ctx["block"]:
         out += ["", "Address:", r.m("merchant_address")]
-    out += [""] + table(rng, ["Description", "Qty", "Unit price", "Amount"],
-                        [[d, q, u, a] for q, d, u, a in _items(r)], style="ragged")
+    out += [""] + table(
+        rng, ["Description", "Qty", "Unit price", "Amount"], [[d, q, u, a] for q, d, u, a in _items(r)], style="ragged"
+    )
     indent = " " * rng.randint(20, 34)
-    pairs = _totals(r, rng, pick(rng, "Items total", "Sub total"), pick(rng, "Amount payable", "Bill total"),
-                    tip="Gratuity", service="Service")
+    pairs = _totals(
+        r,
+        rng,
+        pick(rng, "Items total", "Sub total"),
+        pick(rng, "Amount payable", "Bill total"),
+        tip="Gratuity",
+        service="Service",
+    )
     out += [""] + [f"{indent}{a} {b}" for a, b in pairs]
     groups = _groups(r)
     if groups:
-        out += ["", "Tax analysis"] + table(rng, ["Code", "Rate", "Net", "Tax"], [list(g) for g in groups],
-                                            style="spaces")
+        out += ["", "Tax analysis"] + table(
+            rng, ["Code", "Rate", "Net", "Tax"], [list(g) for g in groups], style="spaces"
+        )
         out.append(f"Total tax included: {r.m('tax_amount')}")
     elif ctx["mode"] == "included":
         out += [""] + [f"{a}: {b}" for a, b in _tax_lines(r, rng, "Contains")]
@@ -632,17 +888,30 @@ def wide_bill(r: Record, rng: random.Random) -> str:
 def pos_journal(r: Record, rng: random.Random) -> str:
     """A till's electronic journal export: one tagged record per line, fields after pipes."""
     ctx, fmt = r.context, r.context["fmt"]
-    s = [f"EJ|EXPORT|STORE={ctx['store_no'] or V.ident(rng, '999')}|TILL={(ctx['till'] or 'POS 01').split(' ')[1]}",
-         f"TRX|BEGIN|DATE={r.m('transaction_date')}"
-         + (f"|TIME={r.m('transaction_time')}" if r.has("transaction_time") else ""),
-         f"HDR|MERCHANT={r.m('merchant_name')}"]
+    s = [
+        f"EJ|EXPORT|STORE={ctx['store_no'] or V.ident(rng, '999')}|TILL={(ctx['till'] or 'POS 01').split(' ')[1]}",
+        f"TRX|BEGIN|DATE={r.m('transaction_date')}"
+        + (f"|TIME={r.m('transaction_time')}" if r.has("transaction_time") else ""),
+        f"HDR|MERCHANT={r.m('merchant_name')}",
+    ]
     if r.has("merchant_address"):
-        s += ["HDR|ADDRESS|BEGIN", r.m("merchant_address"), "HDR|ADDRESS|END"] if ctx["block"] else \
-            [f"HDR|ADDRESS={r.m('merchant_address')}"]
-    s += [f"HDR|{k}={r.m(key)}" for key, k in [("merchant_phone", "PHONE"), ("merchant_tax_id", "TAX_REG"),
-                                              ("receipt_number", "RECEIPT_NO"),
-                                              ("cashier_name", "SERVER" if ctx["restaurant"] else "CASHIER"),
-                                              ("table_number", "TABLE"), ("guest_count", "COVERS")] if r.has(key)]
+        s += (
+            ["HDR|ADDRESS|BEGIN", r.m("merchant_address"), "HDR|ADDRESS|END"]
+            if ctx["block"]
+            else [f"HDR|ADDRESS={r.m('merchant_address')}"]
+        )
+    s += [
+        f"HDR|{k}={r.m(key)}"
+        for key, k in [
+            ("merchant_phone", "PHONE"),
+            ("merchant_tax_id", "TAX_REG"),
+            ("receipt_number", "RECEIPT_NO"),
+            ("cashier_name", "SERVER" if ctx["restaurant"] else "CASHIER"),
+            ("table_number", "TABLE"),
+            ("guest_count", "COVERS"),
+        ]
+        if r.has(key)
+    ]
     s += [f"HDR|ORDER_NO={ctx['order_no']}"] if ctx["order_no"] else []
     s += [f"ITM|{i + 1}|{d}|QTY={q}|UNIT={u}|AMT={a}" for i, (q, d, u, a) in enumerate(_items(r))]
     s.append(f"TTL|SUBTOTAL={r.m('subtotal')}")
@@ -677,5 +946,6 @@ def pos_journal(r: Record, rng: random.Random) -> str:
     return "\n".join(s)
 
 
-FAMILY = Family("receipt", FIELDS, sample, train_skins=(thermal, e_receipt, ocr_photo),
-                eval_skins=(wide_bill, pos_journal))
+FAMILY = Family(
+    "receipt", FIELDS, sample, train_skins=(thermal, e_receipt, ocr_photo), eval_skins=(wide_bill, pos_journal)
+)

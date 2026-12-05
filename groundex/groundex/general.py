@@ -6,8 +6,15 @@ fixed date, so a row renders the same on any day; the chat template would otherw
 
 from __future__ import annotations
 
+import argparse
+import concurrent.futures as cf
+import json
+import os
+import sys
 from pathlib import Path
 from typing import Any
+
+from .client import ChatClient, load_env
 
 FIXED_TODAY, FIXED_YESTERDAY = "2026-12-05", "2026-12-04"
 _PROMPT_FILE = Path(__file__).with_name("data") / "ministral3_default_system_prompt.txt"
@@ -23,25 +30,21 @@ def prompt_messages(prompt: str) -> list[dict[str, str]]:
 
 
 def general_row(p: dict[str, Any], answer: str, model: str) -> dict[str, Any]:
-    return {"id": p["id"], "source": f"{p['source']} prompt, answer by {model}", "license": p["license"],
-            "messages": prompt_messages(p["prompt"]) + [{"role": "assistant", "content": answer}]}
+    return {
+        "id": p["id"],
+        "source": f"{p['source']} prompt, answer by {model}",
+        "license": p["license"],
+        "messages": prompt_messages(p["prompt"]) + [{"role": "assistant", "content": answer}],
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
     """Answer general prompts with the base model through any OpenAI-compatible endpoint; resumable.
 
-        python -m groundex.general --prompts data/general_prompts.jsonl --out general.jsonl --model ministral-8b-2512
-            --base-url https://api.mistral.ai/v1 --api-key-env MISTRAL_API_KEY --env-file ../../.env
-            --seed-param random_seed [--limit 46]
+    python -m groundex.general --prompts data/general_prompts.jsonl --out general.jsonl --model ministral-8b-2512
+        --base-url https://api.mistral.ai/v1 --api-key-env MISTRAL_API_KEY --env-file ../../.env
+        --seed-param random_seed [--limit 46]
     """
-    import argparse
-    import concurrent.futures as cf
-    import json
-    import os
-    import sys
-
-    from .client import ChatClient, load_env
-
     ap = argparse.ArgumentParser(description="general rows: the base model's own answers")
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--out", required=True)
@@ -77,10 +80,22 @@ def main(argv: list[str] | None = None) -> int:
                 dropped += 1
                 continue
             kept += 1
-            fh.write(json.dumps(general_row(futs[fut], res["text"].strip(), args.label or args.model),
-                                ensure_ascii=False) + "\n")
-    print(json.dumps({"kept": kept, "dropped_truncated_or_empty": dropped, "already_done": len(done),
-                      "prompt_tokens": tok_in, "completion_tokens": tok_out}), file=sys.stderr)
+            fh.write(
+                json.dumps(general_row(futs[fut], res["text"].strip(), args.label or args.model), ensure_ascii=False)
+                + "\n"
+            )
+    print(
+        json.dumps(
+            {
+                "kept": kept,
+                "dropped_truncated_or_empty": dropped,
+                "already_done": len(done),
+                "prompt_tokens": tok_in,
+                "completion_tokens": tok_out,
+            }
+        ),
+        file=sys.stderr,
+    )
     return 0
 
 

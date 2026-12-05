@@ -44,7 +44,9 @@ def reward(item: dict[str, Any], completion: str) -> float:
     return round(item_f1(r), 4)
 
 
-def build_rows(items: dict[str, dict[str, Any]], samples: list[dict[str, Any]], min_spread: float = 1e-6) -> tuple[list, dict]:
+def build_rows(
+    items: dict[str, dict[str, Any]], samples: list[dict[str, Any]], min_spread: float = 1e-6
+) -> tuple[list, dict]:
     rows, stats = [], {"groups": 0, "dropped_flat": 0, "completions": 0}
     for s in samples:
         it = items[s["id"]]
@@ -57,8 +59,14 @@ def build_rows(items: dict[str, dict[str, Any]], samples: list[dict[str, Any]], 
             stats["dropped_flat"] += 1
             continue
         stats["completions"] += len(comps)
-        rows.append({"id": it["id"], "prompt": messages(it),
-                     "completions": [[{"role": "assistant", "content": c}] for c in comps], "rewards": rewards})
+        rows.append(
+            {
+                "id": it["id"],
+                "prompt": messages(it),
+                "completions": [[{"role": "assistant", "content": c}] for c in comps],
+                "rewards": rewards,
+            }
+        )
     stats["rows"] = len(rows)
     return rows, stats
 

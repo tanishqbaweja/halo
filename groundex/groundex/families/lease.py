@@ -10,37 +10,96 @@ from ..core import Family, FieldSpec, Record, Value
 from ..render import kv_lines, pick
 
 FIELDS = (
-    FieldSpec("landlord_name", "string", ("landlord_name", "lessor", "owner_name"),
-              ("Name of the landlord (lessor).",)),
+    FieldSpec(
+        "landlord_name", "string", ("landlord_name", "lessor", "owner_name"), ("Name of the landlord (lessor).",)
+    ),
     FieldSpec("tenant_name", "string", ("tenant_name", "lessee", "renter_name"), ("Name of the tenant (lessee).",)),
-    FieldSpec("property_address", "string", ("property_address", "premises_address", "rental_address"),
-              ("Address of the rented property.",)),
-    FieldSpec("agreement_date", "date", ("agreement_date", "signing_date", "date_of_agreement"),
-              ("Date the agreement was made or signed.",)),
-    FieldSpec("lease_start_date", "date", ("lease_start_date", "commencement_date", "move_in_date"),
-              ("First day of the lease term.",)),
-    FieldSpec("lease_end_date", "date", ("lease_end_date", "expiry_date", "term_end_date"),
-              ("Last day of the lease term.",)),
-    FieldSpec("lease_term_months", "integer", ("lease_term_months", "term_in_months", "duration_months"),
-              ("Length of the lease term in months.",)),
-    FieldSpec("monthly_rent", "number", ("monthly_rent", "rent_per_month", "rent_amount"),
-              ("Rent payable each month.",)),
-    FieldSpec("security_deposit", "number", ("security_deposit", "deposit", "bond_amount"),
-              ("Security deposit (bond) amount.",)),
-    FieldSpec("rent_due_day", "integer", ("rent_due_day", "rent_payment_day"),
-              ("Day of the month on which rent is due, as a number.",)),
-    FieldSpec("late_fee", "number", ("late_fee", "late_payment_fee"),
-              ("Fixed fee charged when rent is paid late.",)),
-    FieldSpec("pets_allowed", "enum", ("pets_allowed", "pets_permitted"), ("Whether pets are allowed.",),
-              options=("yes", "no")),
-    FieldSpec("notice_period_days", "integer", ("notice_period_days", "termination_notice_days"),
-              ("Days of written notice required to end or not renew the lease.",)),
-    FieldSpec("max_occupants", "integer", ("max_occupants", "occupancy_limit"),
-              ("Maximum number of people allowed to live in the property.",)),
+    FieldSpec(
+        "property_address",
+        "string",
+        ("property_address", "premises_address", "rental_address"),
+        ("Address of the rented property.",),
+    ),
+    FieldSpec(
+        "agreement_date",
+        "date",
+        ("agreement_date", "signing_date", "date_of_agreement"),
+        ("Date the agreement was made or signed.",),
+    ),
+    FieldSpec(
+        "lease_start_date",
+        "date",
+        ("lease_start_date", "commencement_date", "move_in_date"),
+        ("First day of the lease term.",),
+    ),
+    FieldSpec(
+        "lease_end_date", "date", ("lease_end_date", "expiry_date", "term_end_date"), ("Last day of the lease term.",)
+    ),
+    FieldSpec(
+        "lease_term_months",
+        "integer",
+        ("lease_term_months", "term_in_months", "duration_months"),
+        ("Length of the lease term in months.",),
+    ),
+    FieldSpec(
+        "monthly_rent", "number", ("monthly_rent", "rent_per_month", "rent_amount"), ("Rent payable each month.",)
+    ),
+    FieldSpec(
+        "security_deposit",
+        "number",
+        ("security_deposit", "deposit", "bond_amount"),
+        ("Security deposit (bond) amount.",),
+    ),
+    FieldSpec(
+        "rent_due_day",
+        "integer",
+        ("rent_due_day", "rent_payment_day"),
+        ("Day of the month on which rent is due, as a number.",),
+    ),
+    FieldSpec("late_fee", "number", ("late_fee", "late_payment_fee"), ("Fixed fee charged when rent is paid late.",)),
+    FieldSpec(
+        "pets_allowed",
+        "enum",
+        ("pets_allowed", "pets_permitted"),
+        ("Whether pets are allowed.",),
+        options=("yes", "no"),
+    ),
+    FieldSpec(
+        "notice_period_days",
+        "integer",
+        ("notice_period_days", "termination_notice_days"),
+        ("Days of written notice required to end or not renew the lease.",),
+    ),
+    FieldSpec(
+        "max_occupants",
+        "integer",
+        ("max_occupants", "occupancy_limit"),
+        ("Maximum number of people allowed to live in the property.",),
+    ),
 )
 
-_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
-          "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_WORDS = [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+]
 _TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
 
 
@@ -101,28 +160,49 @@ def sample(rng: random.Random) -> Record:
         v["late_fee"] = Value(fee, V.money_text(fee, c, money_style))
     if rng.random() < 0.7:
         pets = rng.choice(["yes", "no"])
-        v["pets_allowed"] = Value(pets, {"yes": rng.choice(["One domestic cat or dog is permitted",
-                                                            "Pets are allowed with prior written consent"]),
-                                         "no": rng.choice(["No pets are permitted", "Pets are not allowed",
-                                                           "Tenant shall not keep any animals"])}[pets])
+        v["pets_allowed"] = Value(
+            pets,
+            {
+                "yes": rng.choice(
+                    ["One domestic cat or dog is permitted", "Pets are allowed with prior written consent"]
+                ),
+                "no": rng.choice(
+                    ["No pets are permitted", "Pets are not allowed", "Tenant shall not keep any animals"]
+                ),
+            }[pets],
+        )
     if rng.random() < 0.7:
         notice = rng.choice([30, 30, 60, 90])
         v["notice_period_days"] = Value(notice, str(notice))
     if rng.random() < 0.5:
         occ = rng.randint(1, 6)
         v["max_occupants"] = Value(occ, str(occ))
-    ctx = {"country": c, "witness": V.person_name(rng), "agent": V.person_name(rng),
-           "rent_words": words(int(rent)), "money_style": money_style, "currency_word":
-           {"USD": "Dollars", "GBP": "Pounds", "EUR": "Euros", "INR": "Rupees", "CAD": "Canadian Dollars",
-            "AUD": "Australian Dollars", "SGD": "Singapore Dollars"}[c.currency],
-           "inspection": V.fmt_date(start - dt.timedelta(days=rng.randint(1, 4)), date_style),
-           "pet_fee": V.money_text(float(rng.choice([200, 250, 300, 400])), c, money_style)}
+    ctx = {
+        "country": c,
+        "witness": V.person_name(rng),
+        "agent": V.person_name(rng),
+        "rent_words": words(int(rent)),
+        "money_style": money_style,
+        "currency_word": {
+            "USD": "Dollars",
+            "GBP": "Pounds",
+            "EUR": "Euros",
+            "INR": "Rupees",
+            "CAD": "Canadian Dollars",
+            "AUD": "Australian Dollars",
+            "SGD": "Singapore Dollars",
+        }[c.currency],
+        "inspection": V.fmt_date(start - dt.timedelta(days=rng.randint(1, 4)), date_style),
+        "pet_fee": V.money_text(float(rng.choice([200, 250, 300, 400])), c, money_style),
+    }
     return Record(v, ctx)
 
 
 def _rent_sentence(r: Record, rng: random.Random) -> str:
-    s = (f"Tenant shall pay rent of {r.context['rent_words'].title()} {r.context['currency_word']} "
-         f"({r.m('monthly_rent')}) per month")
+    s = (
+        f"Tenant shall pay rent of {r.context['rent_words'].title()} {r.context['currency_word']} "
+        f"({r.m('monthly_rent')}) per month"
+    )
     if r.has("rent_due_day"):
         s += f", due on the {r.m('rent_due_day')} day of each month"
     return s + "."
@@ -131,20 +211,33 @@ def _rent_sentence(r: Record, rng: random.Random) -> str:
 def _term_sentence(r: Record) -> str:
     s = f"The term of this lease begins on {r.m('lease_start_date')}"
     if r.has("lease_end_date"):
-        s += (f" and ends on {r.m('lease_end_date')}, a term of {words(r.values['lease_term_months'].value)} "
-              f"({r.m('lease_term_months')}) months")
+        s += (
+            f" and ends on {r.m('lease_end_date')}, a term of {words(r.values['lease_term_months'].value)} "
+            f"({r.m('lease_term_months')}) months"
+        )
     return s + "."
 
 
 _FORMAL_EXTRA = [
-    ("UTILITIES", "Tenant shall pay for electricity, gas, internet and water used at the Premises unless Landlord "
-                  "agrees otherwise in writing."),
-    ("ENTRY", "Landlord may enter the Premises at reasonable times with at least twenty-four hours' notice, except in "
-              "an emergency."),
-    ("INSURANCE", "Tenant is advised to obtain renter's insurance; Landlord's insurance does not cover Tenant's "
-                  "belongings."),
-    ("ASSIGNMENT", "Tenant shall not assign this Agreement or sublet any part of the Premises without Landlord's "
-                   "prior written consent."),
+    (
+        "UTILITIES",
+        "Tenant shall pay for electricity, gas, internet and water used at the Premises unless Landlord "
+        "agrees otherwise in writing.",
+    ),
+    (
+        "ENTRY",
+        "Landlord may enter the Premises at reasonable times with at least twenty-four hours' notice, except in "
+        "an emergency.",
+    ),
+    (
+        "INSURANCE",
+        "Tenant is advised to obtain renter's insurance; Landlord's insurance does not cover Tenant's belongings.",
+    ),
+    (
+        "ASSIGNMENT",
+        "Tenant shall not assign this Agreement or sublet any part of the Premises without Landlord's "
+        "prior written consent.",
+    ),
     ("ALTERATIONS", "Tenant shall make no alterations, painting or installations without written approval."),
     ("GOVERNING LAW", "This Agreement is governed by the laws of the jurisdiction in which the Premises are located."),
     ("SEVERABILITY", "If any provision of this Agreement is held invalid, the remaining provisions remain in force."),
@@ -161,28 +254,39 @@ _SCAN_EXTRA = [
 
 # ---------- train skins ----------
 
+
 def formal_agreement(r: Record, rng: random.Random) -> str:
     made = f" on {r.m('agreement_date')}" if r.has("agreement_date") else ""
     n = 1
     out = [pick(rng, "RESIDENTIAL LEASE AGREEMENT", "RESIDENTIAL TENANCY AGREEMENT", "LEASE AGREEMENT"), ""]
-    out.append(f"{n}. PARTIES. This Lease Agreement (the \"Agreement\") is made{made} between "
-               f"{r.m('landlord_name')} (\"Landlord\") and {r.m('tenant_name')} (\"Tenant\").")
+    out.append(
+        f'{n}. PARTIES. This Lease Agreement (the "Agreement") is made{made} between '
+        f'{r.m("landlord_name")} ("Landlord") and {r.m("tenant_name")} ("Tenant").'
+    )
     n += 1
-    out.append(f"{n}. PREMISES. Landlord leases to Tenant the residential premises located at "
-               f"{r.m('property_address')} (the \"Premises\"), together with the fixtures listed in Schedule A.")
+    out.append(
+        f"{n}. PREMISES. Landlord leases to Tenant the residential premises located at "
+        f'{r.m("property_address")} (the "Premises"), together with the fixtures listed in Schedule A.'
+    )
     n += 1
     out.append(f"{n}. TERM. {_term_sentence(r)}")
     n += 1
-    out.append(f"{n}. RENT. {_rent_sentence(r, rng)} Rent shall be paid by bank transfer or another method "
-               "Landlord approves in writing.")
+    out.append(
+        f"{n}. RENT. {_rent_sentence(r, rng)} Rent shall be paid by bank transfer or another method "
+        "Landlord approves in writing."
+    )
     if r.has("late_fee"):
         n += 1
-        out.append(f"{n}. LATE CHARGES. If rent is not received within five (5) days after its due date, Tenant "
-                   f"shall pay a late fee of {r.m('late_fee')}.")
+        out.append(
+            f"{n}. LATE CHARGES. If rent is not received within five (5) days after its due date, Tenant "
+            f"shall pay a late fee of {r.m('late_fee')}."
+        )
     if r.has("security_deposit"):
         n += 1
-        out.append(f"{n}. SECURITY DEPOSIT. On signing, Tenant shall deposit {r.m('security_deposit')} as security "
-                   "for the performance of this Agreement, refundable as provided by law.")
+        out.append(
+            f"{n}. SECURITY DEPOSIT. On signing, Tenant shall deposit {r.m('security_deposit')} as security "
+            "for the performance of this Agreement, refundable as provided by law."
+        )
     if r.has("max_occupants"):
         n += 1
         out.append(f"{n}. OCCUPANCY. The Premises shall be occupied by no more than {r.m('max_occupants')} persons.")
@@ -192,23 +296,31 @@ def formal_agreement(r: Record, rng: random.Random) -> str:
         out.append(f"{n}. PETS. {r.m('pets_allowed')}.{extra}")
     if r.has("notice_period_days"):
         n += 1
-        out.append(f"{n}. NOTICE. Either party may end this Agreement at the end of the term by giving at least "
-                   f"{r.m('notice_period_days')} days' written notice.")
+        out.append(
+            f"{n}. NOTICE. Either party may end this Agreement at the end of the term by giving at least "
+            f"{r.m('notice_period_days')} days' written notice."
+        )
     n += 1
-    out.append(f"{n}. MAINTENANCE. Tenant shall keep the Premises clean and report any damage promptly. "
-               f"A move-in inspection is scheduled for {r.context['inspection']}.")
+    out.append(
+        f"{n}. MAINTENANCE. Tenant shall keep the Premises clean and report any damage promptly. "
+        f"A move-in inspection is scheduled for {r.context['inspection']}."
+    )
     for title, text in rng.sample(_FORMAL_EXTRA, rng.randint(2, 5)):
         n += 1
         out.append(f"{n}. {title}. {text}")
-    out += ["", "IN WITNESS WHEREOF the parties have signed this Agreement.", "",
-            "Landlord: ____________________", "Tenant: ______________________",
-            f"Witness: {r.context['witness']}"]
+    out += [
+        "",
+        "IN WITNESS WHEREOF the parties have signed this Agreement.",
+        "",
+        "Landlord: ____________________",
+        "Tenant: ______________________",
+        f"Witness: {r.context['witness']}",
+    ]
     return "\n".join(out)
 
 
 def term_sheet(r: Record, rng: random.Random) -> str:
-    pairs = [("Landlord", r.m("landlord_name")), ("Tenant", r.m("tenant_name")),
-             ("Property", r.m("property_address"))]
+    pairs = [("Landlord", r.m("landlord_name")), ("Tenant", r.m("tenant_name")), ("Property", r.m("property_address"))]
     if r.has("agreement_date"):
         pairs.append(("Agreement date", r.m("agreement_date")))
     pairs.append(("Start date", r.m("lease_start_date")))
@@ -236,8 +348,10 @@ def manager_email(r: Record, rng: random.Random) -> str:
     out = [f"Subject: Your new lease at {r.m('property_address')}", "", f"Hi {r.m('tenant_name')},", ""]
     body = [f"Great news: {r.m('landlord_name')} has approved your application."]
     body.append(_term_sentence(r).replace("The term of this lease begins", "Your lease starts"))
-    body.append(f"Rent is {r.m('monthly_rent')} a month"
-                + (f", payable on the {r.m('rent_due_day')} of each month." if r.has("rent_due_day") else "."))
+    body.append(
+        f"Rent is {r.m('monthly_rent')} a month"
+        + (f", payable on the {r.m('rent_due_day')} of each month." if r.has("rent_due_day") else ".")
+    )
     if r.has("security_deposit"):
         body.append(f"Before move-in we need the deposit of {r.m('security_deposit')}.")
     if r.has("late_fee"):
@@ -251,18 +365,27 @@ def manager_email(r: Record, rng: random.Random) -> str:
     if r.has("agreement_date"):
         body.append(f"The agreement is dated {r.m('agreement_date')}.")
     out.append(" ".join(body))
-    out += ["", f"The move-in inspection is booked for {r.context['inspection']}.", "", "Best,", r.context["agent"],
-            "Property Manager"]
+    out += [
+        "",
+        f"The move-in inspection is booked for {r.context['inspection']}.",
+        "",
+        "Best,",
+        r.context["agent"],
+        "Property Manager",
+    ]
     return "\n".join(out)
 
 
 # ---------- eval skins ----------
 
+
 def scanned_clauses(r: Record, rng: random.Random) -> str:
     """Section-sign clauses with different wording, as scanned tenancy agreements from other jurisdictions read."""
     out = ["TENANCY AGREEMENT", "(Assured Shorthold Tenancy)" if r.context["country"].code == "UK" else "", ""]
-    out.append(f"§ 1 Parties: {r.m('landlord_name')}, hereinafter the Lessor, and {r.m('tenant_name')}, "
-               "hereinafter the Lessee.")
+    out.append(
+        f"§ 1 Parties: {r.m('landlord_name')}, hereinafter the Lessor, and {r.m('tenant_name')}, "
+        "hereinafter the Lessee."
+    )
     out.append(f"§ 2 Object of the lease: the dwelling at {r.m('property_address')}.")
     s = f"§ 3 Duration: the tenancy commences {r.m('lease_start_date')}"
     if r.has("lease_end_date"):
@@ -292,9 +415,15 @@ def scanned_clauses(r: Record, rng: random.Random) -> str:
 
 def offer_letter(r: Record, rng: random.Random) -> str:
     """A tenancy offer from a letting agency, terms as a bullet list with a reference block."""
-    out = [f"Ref: LET/{V.ident(rng, '99999')}", f"Re: {r.m('property_address')}", "",
-           f"Dear {r.m('tenant_name')},", "",
-           f"We are pleased to offer you a tenancy on behalf of our client, {r.m('landlord_name')}, on these terms:", ""]
+    out = [
+        f"Ref: LET/{V.ident(rng, '99999')}",
+        f"Re: {r.m('property_address')}",
+        "",
+        f"Dear {r.m('tenant_name')},",
+        "",
+        f"We are pleased to offer you a tenancy on behalf of our client, {r.m('landlord_name')}, on these terms:",
+        "",
+    ]
     out.append(f"* Start: {r.m('lease_start_date')}")
     if r.has("lease_end_date"):
         out.append(f"* Fixed term: {r.m('lease_term_months')} months, ending {r.m('lease_end_date')}")
@@ -318,5 +447,10 @@ def offer_letter(r: Record, rng: random.Random) -> str:
     return "\n".join(out + tail)
 
 
-FAMILY = Family("lease", FIELDS, sample, train_skins=(formal_agreement, term_sheet, manager_email),
-                eval_skins=(scanned_clauses, offer_letter))
+FAMILY = Family(
+    "lease",
+    FIELDS,
+    sample,
+    train_skins=(formal_agreement, term_sheet, manager_email),
+    eval_skins=(scanned_clauses, offer_letter),
+)

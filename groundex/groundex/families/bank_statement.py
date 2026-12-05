@@ -10,79 +10,181 @@ from ..core import Family, FieldSpec, Record, Value, strip_marks
 from ..render import kv_lines, pad, pick, table, vlen
 
 FIELDS = (
-    FieldSpec("bank_name", "string", ("bank_name", "bank", "issuing_bank"),
-              ("Name of the bank, building society or credit union that issued the statement.",
-               "The financial institution whose statement this is.")),
-    FieldSpec("account_holder", "string", ("account_holder", "account_holder_name", "account_owner"),
-              ("Name of the account holder as printed on the statement.", "Whose account the statement is for.")),
-    FieldSpec("account_holder_address", "string", ("account_holder_address", "holder_address", "mailing_address"),
-              ("Postal address of the account holder as printed on the statement (not the branch address).",)),
-    FieldSpec("customer_number", "string", ("customer_number", "customer_id", "client_number"),
-              ("The bank's customer or client number for the holder, without its label; not the account number.",)),
-    FieldSpec("account_number", "string", ("account_number", "account_no", "acct_number"),
-              ("The account number exactly as printed (masked or not), without its label; not the IBAN, the sort "
-               "code or the customer number.",)),
-    FieldSpec("account_type", "enum", ("account_type", "type_of_account"),
-              ("Kind of account: checking (a current, checking, chequing or everyday transaction account) or "
-               "savings.",),
-              options=("checking", "savings")),
-    FieldSpec("iban", "string", ("iban", "iban_number", "international_account_number"),
-              ("The account's IBAN as printed.",)),
+    FieldSpec(
+        "bank_name",
+        "string",
+        ("bank_name", "bank", "issuing_bank"),
+        (
+            "Name of the bank, building society or credit union that issued the statement.",
+            "The financial institution whose statement this is.",
+        ),
+    ),
+    FieldSpec(
+        "account_holder",
+        "string",
+        ("account_holder", "account_holder_name", "account_owner"),
+        ("Name of the account holder as printed on the statement.", "Whose account the statement is for."),
+    ),
+    FieldSpec(
+        "account_holder_address",
+        "string",
+        ("account_holder_address", "holder_address", "mailing_address"),
+        ("Postal address of the account holder as printed on the statement (not the branch address).",),
+    ),
+    FieldSpec(
+        "customer_number",
+        "string",
+        ("customer_number", "customer_id", "client_number"),
+        ("The bank's customer or client number for the holder, without its label; not the account number.",),
+    ),
+    FieldSpec(
+        "account_number",
+        "string",
+        ("account_number", "account_no", "acct_number"),
+        (
+            "The account number exactly as printed (masked or not), without its label; not the IBAN, the sort "
+            "code or the customer number.",
+        ),
+    ),
+    FieldSpec(
+        "account_type",
+        "enum",
+        ("account_type", "type_of_account"),
+        ("Kind of account: checking (a current, checking, chequing or everyday transaction account) or savings.",),
+        options=("checking", "savings"),
+    ),
+    FieldSpec(
+        "iban", "string", ("iban", "iban_number", "international_account_number"), ("The account's IBAN as printed.",)
+    ),
     FieldSpec("bic", "string", ("bic", "swift_code", "bic_swift"), ("The bank's BIC (SWIFT) code.",)),
-    FieldSpec("sort_code_or_routing", "string", ("sort_code_or_routing", "routing_code", "domestic_bank_code"),
-              ("The domestic bank code printed as its own item: UK sort code, US routing number, Canadian transit "
-               "number, Australian BSB, Indian IFSC or German BLZ. Not the BIC and not read out of the IBAN.",)),
-    FieldSpec("statement_number", "integer", ("statement_number", "statement_no", "sheet_number"),
-              ("The statement's sequence number (statement or sheet number), not a page number.",)),
-    FieldSpec("statement_date", "date", ("statement_date", "date_of_statement", "statement_issued_on"),
-              ("Date the statement was issued or produced, not the first or last day of the period it covers.",)),
-    FieldSpec("statement_period_start", "date", ("statement_period_start", "period_start", "period_from"),
-              ("First day covered by the statement.",)),
-    FieldSpec("statement_period_end", "date", ("statement_period_end", "period_end", "period_to"),
-              ("Last day covered by the statement.",)),
-    FieldSpec("opening_balance", "number", ("opening_balance", "starting_balance", "balance_brought_forward"),
-              ("Balance at the start of the statement period (brought forward).",)),
-    FieldSpec("closing_balance", "number", ("closing_balance", "ending_balance", "balance_carried_forward"),
-              ("Balance at the end of the statement period (carried forward).",)),
-    FieldSpec("total_credits", "number", ("total_credits", "money_in", "total_deposits"),
-              ("Total of all money paid into the account during the period, as a positive number.",)),
-    FieldSpec("total_debits", "number", ("total_debits", "money_out", "total_withdrawals"),
-              ("Total of all money paid out of the account during the period, as a positive number.",)),
-    FieldSpec("overdraft_limit", "number", ("overdraft_limit", "arranged_overdraft", "overdraft_facility"),
-              ("The arranged overdraft limit or overdraft line of credit on the account.",)),
-    FieldSpec("interest_paid", "number", ("interest_paid", "credit_interest", "interest_earned"),
-              ("Credit interest paid into the account in this period; not overdraft interest charged and not a "
-               "year-to-date total.",)),
-    FieldSpec("branch_address", "string", ("branch_address", "branch_location", "home_branch_address"),
-              ("Address of the account's branch; not the holder's address and not the bank's registered or head "
-               "office.",)),
-    FieldSpec("customer_service_phone", "string", ("customer_service_phone", "bank_phone", "helpline_number"),
-              ("The bank's general customer service telephone number; not a lost or stolen card or fraud line.",)),
+    FieldSpec(
+        "sort_code_or_routing",
+        "string",
+        ("sort_code_or_routing", "routing_code", "domestic_bank_code"),
+        (
+            "The domestic bank code printed as its own item: UK sort code, US routing number, Canadian transit "
+            "number, Australian BSB, Indian IFSC or German BLZ. Not the BIC and not read out of the IBAN.",
+        ),
+    ),
+    FieldSpec(
+        "statement_number",
+        "integer",
+        ("statement_number", "statement_no", "sheet_number"),
+        ("The statement's sequence number (statement or sheet number), not a page number.",),
+    ),
+    FieldSpec(
+        "statement_date",
+        "date",
+        ("statement_date", "date_of_statement", "statement_issued_on"),
+        ("Date the statement was issued or produced, not the first or last day of the period it covers.",),
+    ),
+    FieldSpec(
+        "statement_period_start",
+        "date",
+        ("statement_period_start", "period_start", "period_from"),
+        ("First day covered by the statement.",),
+    ),
+    FieldSpec(
+        "statement_period_end",
+        "date",
+        ("statement_period_end", "period_end", "period_to"),
+        ("Last day covered by the statement.",),
+    ),
+    FieldSpec(
+        "opening_balance",
+        "number",
+        ("opening_balance", "starting_balance", "balance_brought_forward"),
+        ("Balance at the start of the statement period (brought forward).",),
+    ),
+    FieldSpec(
+        "closing_balance",
+        "number",
+        ("closing_balance", "ending_balance", "balance_carried_forward"),
+        ("Balance at the end of the statement period (carried forward).",),
+    ),
+    FieldSpec(
+        "total_credits",
+        "number",
+        ("total_credits", "money_in", "total_deposits"),
+        ("Total of all money paid into the account during the period, as a positive number.",),
+    ),
+    FieldSpec(
+        "total_debits",
+        "number",
+        ("total_debits", "money_out", "total_withdrawals"),
+        ("Total of all money paid out of the account during the period, as a positive number.",),
+    ),
+    FieldSpec(
+        "overdraft_limit",
+        "number",
+        ("overdraft_limit", "arranged_overdraft", "overdraft_facility"),
+        ("The arranged overdraft limit or overdraft line of credit on the account.",),
+    ),
+    FieldSpec(
+        "interest_paid",
+        "number",
+        ("interest_paid", "credit_interest", "interest_earned"),
+        (
+            "Credit interest paid into the account in this period; not overdraft interest charged and not a "
+            "year-to-date total.",
+        ),
+    ),
+    FieldSpec(
+        "branch_address",
+        "string",
+        ("branch_address", "branch_location", "home_branch_address"),
+        ("Address of the account's branch; not the holder's address and not the bank's registered or head office.",),
+    ),
+    FieldSpec(
+        "customer_service_phone",
+        "string",
+        ("customer_service_phone", "bank_phone", "helpline_number"),
+        ("The bank's general customer service telephone number; not a lost or stolen card or fraud line.",),
+    ),
 )
 
 # ---------- reference data ----------
 
 # local-currency scale of a US-dollar amount (purchasing power, not the exchange rate, so rupee amounts look Indian)
 _SCALE = {"USD": 1.0, "GBP": 0.8, "EUR": 0.92, "INR": 28.0, "CAD": 1.36, "AUD": 1.52, "SGD": 1.34}
-_FEES = {"USD": [12.0, 15.0, 5.0, 25.0], "GBP": [3.0, 13.0, 17.0, 2.0], "EUR": [4.95, 6.9, 9.9, 3.5],
-         "INR": [17.7, 590.0, 354.0, 118.0], "CAD": [16.95, 11.95, 4.0], "AUD": [4.0, 5.0, 6.0],
-         "SGD": [2.0, 7.5, 5.0]}
-_CASH = {"USD": [20, 40, 60, 80, 100, 200], "GBP": [10, 20, 30, 50, 100], "EUR": [20, 50, 100, 150, 200],
-         "INR": [500, 1000, 2000, 5000, 10000], "CAD": [20, 40, 60, 100], "AUD": [20, 50, 100, 200],
-         "SGD": [50, 100, 200, 300]}
-_OD = {"USD": [500, 1000, 1500, 2500], "GBP": [250, 500, 750, 1000, 1500, 2000], "EUR": [500, 1000, 1500, 2000, 3000],
-       "CAD": [500, 1000, 2000, 5000], "AUD": [500, 1000, 2000], "SGD": [500, 1000, 3000], "INR": [25000, 50000]}
+_FEES = {
+    "USD": [12.0, 15.0, 5.0, 25.0],
+    "GBP": [3.0, 13.0, 17.0, 2.0],
+    "EUR": [4.95, 6.9, 9.9, 3.5],
+    "INR": [17.7, 590.0, 354.0, 118.0],
+    "CAD": [16.95, 11.95, 4.0],
+    "AUD": [4.0, 5.0, 6.0],
+    "SGD": [2.0, 7.5, 5.0],
+}
+_CASH = {
+    "USD": [20, 40, 60, 80, 100, 200],
+    "GBP": [10, 20, 30, 50, 100],
+    "EUR": [20, 50, 100, 150, 200],
+    "INR": [500, 1000, 2000, 5000, 10000],
+    "CAD": [20, 40, 60, 100],
+    "AUD": [20, 50, 100, 200],
+    "SGD": [50, 100, 200, 300],
+}
+_OD = {
+    "USD": [500, 1000, 1500, 2500],
+    "GBP": [250, 500, 750, 1000, 1500, 2000],
+    "EUR": [500, 1000, 1500, 2000, 3000],
+    "CAD": [500, 1000, 2000, 5000],
+    "AUD": [500, 1000, 2000],
+    "SGD": [500, 1000, 3000],
+    "INR": [25000, 50000],
+}
 # how often each optional item appears, per country
 _P = {
-    "US": dict(iban=0, routing=0.5, cust=0.1, stno=0.1, od=0.2, branch=0.25, bic=0.0, mask=0.5),
-    "UK": dict(iban=0.5, routing=1.0, cust=0.15, stno=0.45, od=0.55, branch=0.5, bic=0.7, mask=0),
-    "DE": dict(iban=1.0, routing=0.4, cust=0.45, stno=0.85, od=0.55, branch=0.3, bic=0.85, mask=0),
-    "FR": dict(iban=1.0, routing=0, cust=0.5, stno=0.6, od=0.45, branch=0.6, bic=0.85, mask=0),
-    "NL": dict(iban=1.0, routing=0, cust=0.2, stno=0.3, od=0.3, branch=0.1, bic=0.75, mask=0),
-    "IN": dict(iban=0, routing=0.9, cust=0.8, stno=0.1, od=0.0, branch=0.95, bic=0.2, mask=0),
-    "CA": dict(iban=0, routing=0.7, cust=0.15, stno=0.1, od=0.4, branch=0.4, bic=0, mask=0.3),
-    "AU": dict(iban=0, routing=0.95, cust=0.2, stno=0.15, od=0.25, branch=0.25, bic=0.05, mask=0),
-    "SG": dict(iban=0, routing=0, cust=0.4, stno=0.1, od=0.15, branch=0.3, bic=0.35, mask=0),
+    "US": {"iban": 0, "routing": 0.5, "cust": 0.1, "stno": 0.1, "od": 0.2, "branch": 0.25, "bic": 0.0, "mask": 0.5},
+    "UK": {"iban": 0.5, "routing": 1.0, "cust": 0.15, "stno": 0.45, "od": 0.55, "branch": 0.5, "bic": 0.7, "mask": 0},
+    "DE": {"iban": 1.0, "routing": 0.4, "cust": 0.45, "stno": 0.85, "od": 0.55, "branch": 0.3, "bic": 0.85, "mask": 0},
+    "FR": {"iban": 1.0, "routing": 0, "cust": 0.5, "stno": 0.6, "od": 0.45, "branch": 0.6, "bic": 0.85, "mask": 0},
+    "NL": {"iban": 1.0, "routing": 0, "cust": 0.2, "stno": 0.3, "od": 0.3, "branch": 0.1, "bic": 0.75, "mask": 0},
+    "IN": {"iban": 0, "routing": 0.9, "cust": 0.8, "stno": 0.1, "od": 0.0, "branch": 0.95, "bic": 0.2, "mask": 0},
+    "CA": {"iban": 0, "routing": 0.7, "cust": 0.15, "stno": 0.1, "od": 0.4, "branch": 0.4, "bic": 0, "mask": 0.3},
+    "AU": {"iban": 0, "routing": 0.95, "cust": 0.2, "stno": 0.15, "od": 0.25, "branch": 0.25, "bic": 0.05, "mask": 0},
+    "SG": {"iban": 0, "routing": 0, "cust": 0.4, "stno": 0.1, "od": 0.15, "branch": 0.3, "bic": 0.35, "mask": 0},
 }
 _BANK_FORMS = {
     "US": ["{a} Bank", "{a} National Bank", "{a} Bank, N.A.", "{a} Federal Credit Union", "First {a} Bank"],
@@ -95,10 +197,21 @@ _BANK_FORMS = {
     "AU": ["{a} Bank", "{a} Bank Limited", "{a} Building Society"],
     "SG": ["{a} Bank (Singapore) Limited", "{a} Bank Ltd"],
 }
-_BANK_CITY = {"DE": ["Berlin", "Hamburg", "München", "Köln", "Leipzig", "Hannover", "Bremen", "Nürnberg"],
-              "FR": ["Lyon", "Nantes", "Lille", "Toulouse", "Bordeaux", "Rennes"]}
-_TLD = {"US": "com", "UK": "co.uk", "DE": "de", "FR": "fr", "NL": "nl", "IN": "co.in", "CA": "ca", "AU": "com.au",
-        "SG": "com.sg"}
+_BANK_CITY = {
+    "DE": ["Berlin", "Hamburg", "München", "Köln", "Leipzig", "Hannover", "Bremen", "Nürnberg"],
+    "FR": ["Lyon", "Nantes", "Lille", "Toulouse", "Bordeaux", "Rennes"],
+}
+_TLD = {
+    "US": "com",
+    "UK": "co.uk",
+    "DE": "de",
+    "FR": "fr",
+    "NL": "nl",
+    "IN": "co.in",
+    "CA": "ca",
+    "AU": "com.au",
+    "SG": "com.sg",
+}
 _ACCOUNT_TYPES = {
     "checking": {
         "UK": ["Current Account", "Classic Current Account", "Select Current Account", "Premier Current Account"],
@@ -135,16 +248,57 @@ _CITIES = {
     "SG": ["ORCHARD", "TAMPINES", "JURONG EAST", "ANG MO KIO", "RAFFLES PLACE"],
 }
 _MERCHANTS = {
-    "UK": ["TESCO STORES", "SAINSBURYS", "PRET A MANGER", "BOOTS", "ARGOS", "TFL TRAVEL CH", "COSTA COFFEE",
-           "AMAZON.CO.UK", "DELIVEROO", "GREGGS", "WAITROSE"],
-    "US": ["WHOLE FOODS MKT", "TARGET", "STARBUCKS", "CVS/PHARMACY", "AMAZON.COM", "UBER TRIP", "WALGREENS",
-           "HOME DEPOT", "CHIPOTLE", "COSTCO WHSE", "TRADER JOE'S"],
-    "DE": ["REWE", "EDEKA", "ALDI SUED", "DM-DROGERIE", "LIDL", "DB VERTRIEB", "ARAL", "ROSSMANN", "AMAZON EU",
-           "LIEFERANDO"],
+    "UK": [
+        "TESCO STORES",
+        "SAINSBURYS",
+        "PRET A MANGER",
+        "BOOTS",
+        "ARGOS",
+        "TFL TRAVEL CH",
+        "COSTA COFFEE",
+        "AMAZON.CO.UK",
+        "DELIVEROO",
+        "GREGGS",
+        "WAITROSE",
+    ],
+    "US": [
+        "WHOLE FOODS MKT",
+        "TARGET",
+        "STARBUCKS",
+        "CVS/PHARMACY",
+        "AMAZON.COM",
+        "UBER TRIP",
+        "WALGREENS",
+        "HOME DEPOT",
+        "CHIPOTLE",
+        "COSTCO WHSE",
+        "TRADER JOE'S",
+    ],
+    "DE": [
+        "REWE",
+        "EDEKA",
+        "ALDI SUED",
+        "DM-DROGERIE",
+        "LIDL",
+        "DB VERTRIEB",
+        "ARAL",
+        "ROSSMANN",
+        "AMAZON EU",
+        "LIEFERANDO",
+    ],
     "FR": ["CARREFOUR", "MONOPRIX", "FNAC", "SNCF", "TOTALENERGIES", "PHARMACIE", "LECLERC", "DECATHLON", "PICARD"],
     "NL": ["ALBERT HEIJN", "JUMBO", "HEMA", "NS GROEP", "KRUIDVAT", "BOL.COM", "ACTION", "THUISBEZORGD"],
-    "IN": ["SWIGGY", "ZOMATO", "BIGBASKET", "AMAZON PAY", "FLIPKART", "IRCTC", "RELIANCE SMART", "APOLLO PHARMACY",
-           "BPCL FUEL"],
+    "IN": [
+        "SWIGGY",
+        "ZOMATO",
+        "BIGBASKET",
+        "AMAZON PAY",
+        "FLIPKART",
+        "IRCTC",
+        "RELIANCE SMART",
+        "APOLLO PHARMACY",
+        "BPCL FUEL",
+    ],
     "CA": ["LOBLAWS", "TIM HORTONS", "SHOPPERS DRUG MART", "CANADIAN TIRE", "PETRO-CANADA", "METRO", "SOBEYS"],
     "AU": ["WOOLWORTHS", "COLES", "BUNNINGS", "OPAL TRAVEL", "AMPOL", "CHEMIST WAREHOUSE", "JB HI-FI", "KMART"],
     "SG": ["NTUC FAIRPRICE", "COLD STORAGE", "GRAB", "BUS/MRT", "GUARDIAN", "SHENG SIONG", "KOPITIAM", "WATSONS"],
@@ -163,81 +317,172 @@ _BILLERS = {
 # booking texts: {e} employer, {p} other person, {m} merchant, {b} biller, {c} city, {r} reference,
 # {n} cheque number, {u} payment reference, {a} the holder's other account
 _TX = {
-    "UK": {"salary": ["BGC {e} SALARY", "{e} PAYROLL"], "transfer_in": ["FPI {p} {r}", "FASTER PAYMENT FROM {p}"],
-           "refund": ["REFUND {m}"], "card": ["{m} {c}", "CONTACTLESS {m}", "CARD PAYMENT TO {m}"],
-           "bill": ["DD {b}", "DIRECT DEBIT {b}"], "rent": ["SO {p} RENT", "STANDING ORDER {p}"],
-           "cash": ["CASH WITHDRAWAL {c}", "LINK ATM {c}"], "transfer_out": ["FPO {p} {r}", "FASTER PAYMENT TO {p}"],
-           "cheque": ["CHEQUE {n}"], "fee": ["MONTHLY ACCOUNT FEE", "PACKAGED ACCOUNT FEE"],
-           "od_interest": ["OVERDRAFT INTEREST", "ARRANGED OVERDRAFT INTEREST"],
-           "interest": ["INTEREST PAID", "GROSS INTEREST"]},
-    "US": {"salary": ["DIRECT DEP {e} PAYROLL", "ACH CREDIT {e} PAYROLL PPD"],
-           "transfer_in": ["ZELLE FROM {p}", "ONLINE TRANSFER FROM {p}"], "refund": ["{m} REFUND"],
-           "card": ["POS PURCHASE {m} {c}", "DEBIT CARD {m} {c}"], "bill": ["ACH DEBIT {b} BILL PAY", "{b} AUTOPAY"],
-           "rent": ["BILL PAY {p} RENT"], "cash": ["ATM WITHDRAWAL {c}", "NON-BANK ATM {c}"],
-           "transfer_out": ["ZELLE TO {p}", "ONLINE TRANSFER TO {p}"], "cheque": ["CHECK {n}"],
-           "fee": ["MONTHLY SERVICE FEE", "MAINTENANCE FEE"], "od_interest": ["OVERDRAFT LINE INTEREST"],
-           "interest": ["INTEREST PAYMENT", "INTEREST EARNED"]},
-    "DE": {"salary": ["GEHALT {e}", "LOHN/GEHALT {e}"], "transfer_in": ["GUTSCHRIFT {p}", "UEBERWEISUNG VON {p}"],
-           "refund": ["RUECKERSTATTUNG {m}"], "card": ["KARTENZAHLUNG {m} {c}", "GIROCARD {m} {c}"],
-           "bill": ["SEPA-LASTSCHRIFT {b}", "LASTSCHRIFT {b}"], "rent": ["DAUERAUFTRAG MIETE {p}"],
-           "cash": ["BARGELDAUSZAHLUNG GA {c}", "GELDAUTOMAT {c}"],
-           "transfer_out": ["UEBERWEISUNG AN {p}", "ONLINE-UEBERWEISUNG {p}"], "cheque": [],
-           "fee": ["KONTOFUEHRUNGSENTGELT", "ENTGELT KONTOFUEHRUNG"], "od_interest": ["SOLLZINSEN", "DISPOZINSEN"],
-           "interest": ["HABENZINSEN", "ZINSGUTSCHRIFT"]},
-    "FR": {"salary": ["VIR SEPA RECU /DE {e} /MOTIF SALAIRE", "VIREMENT SALAIRE {e}"],
-           "transfer_in": ["VIR INST RECU {p}", "VIR SEPA RECU /DE {p}"], "refund": ["AVOIR CB {m}"],
-           "card": ["CB {m} {c}", "PAIEMENT CB {m}"], "bill": ["PRLV SEPA {b}"], "rent": ["VIR PERMANENT LOYER {p}"],
-           "cash": ["RETRAIT DAB {c}"], "transfer_out": ["VIR INST EMIS {p}", "VIR SEPA EMIS /A {p}"],
-           "cheque": ["CHEQUE N {n}"], "fee": ["COTISATION CARTE", "FRAIS TENUE DE COMPTE"],
-           "od_interest": ["INTERETS DEBITEURS"], "interest": ["INTERETS CREDITEURS", "INTERETS ACQUIS"]},
-    "NL": {"salary": ["SALARIS {e}", "SEPA OVERBOEKING {e} SALARIS"],
-           "transfer_in": ["SEPA OVERBOEKING VAN {p}", "TIKKIE {p}"], "refund": ["TERUGBOEKING {m}"],
-           "card": ["BEA BETAALPAS {m} {c}", "APPLE PAY {m} {c}"], "bill": ["SEPA INCASSO {b}"],
-           "rent": ["PERIODIEKE OVERB HUUR {p}"], "cash": ["GEA GELDAUTOMAAT {c}"],
-           "transfer_out": ["SEPA OVERBOEKING AAN {p}", "IDEAL BETALING {m}"], "cheque": [],
-           "fee": ["KOSTEN BETAALPAKKET"], "od_interest": ["DEBETRENTE"], "interest": ["CREDITRENTE", "RENTE"]},
-    "IN": {"salary": ["NEFT CR-{e}-SALARY", "SALARY CREDIT {e}"],
-           "transfer_in": ["UPI/{u}/{p}/RECEIVED", "IMPS/{u}/{p}"], "refund": ["UPI/{u}/REFUND/{m}"],
-           "card": ["POS {m} {c}", "UPI/{u}/{m}/PAY"], "bill": ["ACH D- {b}", "BILLPAY {b}"],
-           "rent": ["UPI/{u}/{p}/RENT"], "cash": ["ATM WDL {c}", "NWD-ATM {c}"],
-           "transfer_out": ["UPI/{u}/{p}/SENT", "NEFT DR-{p}"], "cheque": ["CHQ PAID {n} {p}"],
-           "fee": ["SMS ALERT CHARGES", "DEBIT CARD ANNUAL FEE"], "od_interest": ["OD INTEREST"],
-           "interest": ["INT.PD", "SB INTEREST CREDIT", "CREDIT INTEREST"]},
-    "CA": {"salary": ["PAYROLL DEP {e}", "DIRECT DEPOSIT {e}"],
-           "transfer_in": ["E-TRANSFER RECEIVED {p}", "INTERAC E-TRF FROM {p}"], "refund": ["REFUND {m}"],
-           "card": ["INTERAC PURCHASE {m}", "DEBIT {m} {c}"], "bill": ["PRE-AUTH DEBIT {b}", "BILL PAYMENT {b}"],
-           "rent": ["E-TRANSFER SENT {p} RENT"], "cash": ["ATM WITHDRAWAL {c}"],
-           "transfer_out": ["E-TRANSFER SENT {p}", "INTERAC E-TRF TO {p}"], "cheque": ["CHEQUE #{n}"],
-           "fee": ["MONTHLY FEE", "PLAN FEE"], "od_interest": ["OVERDRAFT INTEREST"],
-           "interest": ["INTEREST PAID", "INTEREST"]},
-    "AU": {"salary": ["SALARY {e}", "PAY/SALARY FROM {e}"],
-           "transfer_in": ["OSKO PAYMENT FROM {p}", "TRANSFER FROM {p}"], "refund": ["REFUND {m}"],
-           "card": ["EFTPOS {m} {c}", "VISA PURCHASE {m} {c}"], "bill": ["DIRECT DEBIT {b}", "BPAY {b}"],
-           "rent": ["TRANSFER TO {p} RENT"], "cash": ["ATM WITHDRAWAL {c}"],
-           "transfer_out": ["OSKO PAYMENT TO {p}", "TRANSFER TO {p}"], "cheque": [],
-           "fee": ["ACCOUNT FEE", "MONTHLY ACCOUNT FEE"], "od_interest": ["OVERDRAFT INTEREST"],
-           "interest": ["CREDIT INTEREST", "INTEREST CREDIT"]},
-    "SG": {"salary": ["GIRO - SALARY {e}", "SALARY {e}"],
-           "transfer_in": ["PAYNOW TRANSFER FROM {p}", "FAST PAYMENT FROM {p}"], "refund": ["REFUND {m}"],
-           "card": ["NETS {m}", "DEBIT CARD {m} SI SGP"], "bill": ["GIRO {b}", "BILL PAYMENT {b}"],
-           "rent": ["PAYNOW TO {p} RENT"], "cash": ["ATM CASH WITHDRAWAL {c}"],
-           "transfer_out": ["PAYNOW TRANSFER TO {p}", "FAST PAYMENT TO {p}"], "cheque": [],
-           "fee": ["FALL BELOW FEE", "SERVICE CHARGE"], "od_interest": ["OVERDRAFT INTEREST"],
-           "interest": ["INTEREST CREDIT", "INTEREST EARNED"]},
+    "UK": {
+        "salary": ["BGC {e} SALARY", "{e} PAYROLL"],
+        "transfer_in": ["FPI {p} {r}", "FASTER PAYMENT FROM {p}"],
+        "refund": ["REFUND {m}"],
+        "card": ["{m} {c}", "CONTACTLESS {m}", "CARD PAYMENT TO {m}"],
+        "bill": ["DD {b}", "DIRECT DEBIT {b}"],
+        "rent": ["SO {p} RENT", "STANDING ORDER {p}"],
+        "cash": ["CASH WITHDRAWAL {c}", "LINK ATM {c}"],
+        "transfer_out": ["FPO {p} {r}", "FASTER PAYMENT TO {p}"],
+        "cheque": ["CHEQUE {n}"],
+        "fee": ["MONTHLY ACCOUNT FEE", "PACKAGED ACCOUNT FEE"],
+        "od_interest": ["OVERDRAFT INTEREST", "ARRANGED OVERDRAFT INTEREST"],
+        "interest": ["INTEREST PAID", "GROSS INTEREST"],
+    },
+    "US": {
+        "salary": ["DIRECT DEP {e} PAYROLL", "ACH CREDIT {e} PAYROLL PPD"],
+        "transfer_in": ["ZELLE FROM {p}", "ONLINE TRANSFER FROM {p}"],
+        "refund": ["{m} REFUND"],
+        "card": ["POS PURCHASE {m} {c}", "DEBIT CARD {m} {c}"],
+        "bill": ["ACH DEBIT {b} BILL PAY", "{b} AUTOPAY"],
+        "rent": ["BILL PAY {p} RENT"],
+        "cash": ["ATM WITHDRAWAL {c}", "NON-BANK ATM {c}"],
+        "transfer_out": ["ZELLE TO {p}", "ONLINE TRANSFER TO {p}"],
+        "cheque": ["CHECK {n}"],
+        "fee": ["MONTHLY SERVICE FEE", "MAINTENANCE FEE"],
+        "od_interest": ["OVERDRAFT LINE INTEREST"],
+        "interest": ["INTEREST PAYMENT", "INTEREST EARNED"],
+    },
+    "DE": {
+        "salary": ["GEHALT {e}", "LOHN/GEHALT {e}"],
+        "transfer_in": ["GUTSCHRIFT {p}", "UEBERWEISUNG VON {p}"],
+        "refund": ["RUECKERSTATTUNG {m}"],
+        "card": ["KARTENZAHLUNG {m} {c}", "GIROCARD {m} {c}"],
+        "bill": ["SEPA-LASTSCHRIFT {b}", "LASTSCHRIFT {b}"],
+        "rent": ["DAUERAUFTRAG MIETE {p}"],
+        "cash": ["BARGELDAUSZAHLUNG GA {c}", "GELDAUTOMAT {c}"],
+        "transfer_out": ["UEBERWEISUNG AN {p}", "ONLINE-UEBERWEISUNG {p}"],
+        "cheque": [],
+        "fee": ["KONTOFUEHRUNGSENTGELT", "ENTGELT KONTOFUEHRUNG"],
+        "od_interest": ["SOLLZINSEN", "DISPOZINSEN"],
+        "interest": ["HABENZINSEN", "ZINSGUTSCHRIFT"],
+    },
+    "FR": {
+        "salary": ["VIR SEPA RECU /DE {e} /MOTIF SALAIRE", "VIREMENT SALAIRE {e}"],
+        "transfer_in": ["VIR INST RECU {p}", "VIR SEPA RECU /DE {p}"],
+        "refund": ["AVOIR CB {m}"],
+        "card": ["CB {m} {c}", "PAIEMENT CB {m}"],
+        "bill": ["PRLV SEPA {b}"],
+        "rent": ["VIR PERMANENT LOYER {p}"],
+        "cash": ["RETRAIT DAB {c}"],
+        "transfer_out": ["VIR INST EMIS {p}", "VIR SEPA EMIS /A {p}"],
+        "cheque": ["CHEQUE N {n}"],
+        "fee": ["COTISATION CARTE", "FRAIS TENUE DE COMPTE"],
+        "od_interest": ["INTERETS DEBITEURS"],
+        "interest": ["INTERETS CREDITEURS", "INTERETS ACQUIS"],
+    },
+    "NL": {
+        "salary": ["SALARIS {e}", "SEPA OVERBOEKING {e} SALARIS"],
+        "transfer_in": ["SEPA OVERBOEKING VAN {p}", "TIKKIE {p}"],
+        "refund": ["TERUGBOEKING {m}"],
+        "card": ["BEA BETAALPAS {m} {c}", "APPLE PAY {m} {c}"],
+        "bill": ["SEPA INCASSO {b}"],
+        "rent": ["PERIODIEKE OVERB HUUR {p}"],
+        "cash": ["GEA GELDAUTOMAAT {c}"],
+        "transfer_out": ["SEPA OVERBOEKING AAN {p}", "IDEAL BETALING {m}"],
+        "cheque": [],
+        "fee": ["KOSTEN BETAALPAKKET"],
+        "od_interest": ["DEBETRENTE"],
+        "interest": ["CREDITRENTE", "RENTE"],
+    },
+    "IN": {
+        "salary": ["NEFT CR-{e}-SALARY", "SALARY CREDIT {e}"],
+        "transfer_in": ["UPI/{u}/{p}/RECEIVED", "IMPS/{u}/{p}"],
+        "refund": ["UPI/{u}/REFUND/{m}"],
+        "card": ["POS {m} {c}", "UPI/{u}/{m}/PAY"],
+        "bill": ["ACH D- {b}", "BILLPAY {b}"],
+        "rent": ["UPI/{u}/{p}/RENT"],
+        "cash": ["ATM WDL {c}", "NWD-ATM {c}"],
+        "transfer_out": ["UPI/{u}/{p}/SENT", "NEFT DR-{p}"],
+        "cheque": ["CHQ PAID {n} {p}"],
+        "fee": ["SMS ALERT CHARGES", "DEBIT CARD ANNUAL FEE"],
+        "od_interest": ["OD INTEREST"],
+        "interest": ["INT.PD", "SB INTEREST CREDIT", "CREDIT INTEREST"],
+    },
+    "CA": {
+        "salary": ["PAYROLL DEP {e}", "DIRECT DEPOSIT {e}"],
+        "transfer_in": ["E-TRANSFER RECEIVED {p}", "INTERAC E-TRF FROM {p}"],
+        "refund": ["REFUND {m}"],
+        "card": ["INTERAC PURCHASE {m}", "DEBIT {m} {c}"],
+        "bill": ["PRE-AUTH DEBIT {b}", "BILL PAYMENT {b}"],
+        "rent": ["E-TRANSFER SENT {p} RENT"],
+        "cash": ["ATM WITHDRAWAL {c}"],
+        "transfer_out": ["E-TRANSFER SENT {p}", "INTERAC E-TRF TO {p}"],
+        "cheque": ["CHEQUE #{n}"],
+        "fee": ["MONTHLY FEE", "PLAN FEE"],
+        "od_interest": ["OVERDRAFT INTEREST"],
+        "interest": ["INTEREST PAID", "INTEREST"],
+    },
+    "AU": {
+        "salary": ["SALARY {e}", "PAY/SALARY FROM {e}"],
+        "transfer_in": ["OSKO PAYMENT FROM {p}", "TRANSFER FROM {p}"],
+        "refund": ["REFUND {m}"],
+        "card": ["EFTPOS {m} {c}", "VISA PURCHASE {m} {c}"],
+        "bill": ["DIRECT DEBIT {b}", "BPAY {b}"],
+        "rent": ["TRANSFER TO {p} RENT"],
+        "cash": ["ATM WITHDRAWAL {c}"],
+        "transfer_out": ["OSKO PAYMENT TO {p}", "TRANSFER TO {p}"],
+        "cheque": [],
+        "fee": ["ACCOUNT FEE", "MONTHLY ACCOUNT FEE"],
+        "od_interest": ["OVERDRAFT INTEREST"],
+        "interest": ["CREDIT INTEREST", "INTEREST CREDIT"],
+    },
+    "SG": {
+        "salary": ["GIRO - SALARY {e}", "SALARY {e}"],
+        "transfer_in": ["PAYNOW TRANSFER FROM {p}", "FAST PAYMENT FROM {p}"],
+        "refund": ["REFUND {m}"],
+        "card": ["NETS {m}", "DEBIT CARD {m} SI SGP"],
+        "bill": ["GIRO {b}", "BILL PAYMENT {b}"],
+        "rent": ["PAYNOW TO {p} RENT"],
+        "cash": ["ATM CASH WITHDRAWAL {c}"],
+        "transfer_out": ["PAYNOW TRANSFER TO {p}", "FAST PAYMENT TO {p}"],
+        "cheque": [],
+        "fee": ["FALL BELOW FEE", "SERVICE CHARGE"],
+        "od_interest": ["OVERDRAFT INTEREST"],
+        "interest": ["INTEREST CREDIT", "INTEREST EARNED"],
+    },
 }
 _SAVINGS_TX = {"sav_in": ["TRANSFER FROM {a}", "STANDING ORDER FROM {a}"], "sav_out": ["TRANSFER TO {a}"]}
 _REFS = ["RENT SHARE", "DINNER", "THANKS", "BILLS", "HOLIDAY", "GIFT", "TICKETS", "SPLIT", "LOAN REPAY"]
-_ROUTING_LABEL = {"UK": ("Sort code", "Sort Code", "S/C"), "US": ("Routing number", "ABA routing number", "Routing (ABA)"),
-                  "CA": ("Transit number", "Branch transit", "Transit no."), "AU": ("BSB", "BSB number"),
-                  "IN": ("IFSC", "IFSC Code", "RTGS/NEFT IFSC"), "DE": ("BLZ", "Bank code (BLZ)", "Bankleitzahl")}
-_ACCOUNT_LABEL = {"DE": ("Account no.", "Kontonummer", "Konto-Nr."), "FR": ("Account no.", "N° de compte", "Compte n°"),
-                  "IN": ("Account No", "A/c No.", "Account Number"), "US": ("Account number", "Account Number", "Acct #")}
-_CUSTOMER_LABEL = {"IN": ("Cust ID", "Customer ID"), "DE": ("Customer no.", "Kundennummer"),
-                   "FR": ("Client no.", "N° client")}
-_CUSTOMER_PATTERN = {"IN": "999999999", "DE": "999 999 999", "FR": "99999999", "NL": "99999999", "SG": "C9999999",
-                     "UK": "9999999999", "US": "AA-9999999", "CA": "9999-999", "AU": "99999999"}
-_SHORT_STYLES = {"US": ("us_slash", "us_mon"), "CA": ("us_slash", "us_mon"), "DE": ("dotted",), "FR": ("eu_slash",),
-                 "NL": ("eu_dash",)}
+_ROUTING_LABEL = {
+    "UK": ("Sort code", "Sort Code", "S/C"),
+    "US": ("Routing number", "ABA routing number", "Routing (ABA)"),
+    "CA": ("Transit number", "Branch transit", "Transit no."),
+    "AU": ("BSB", "BSB number"),
+    "IN": ("IFSC", "IFSC Code", "RTGS/NEFT IFSC"),
+    "DE": ("BLZ", "Bank code (BLZ)", "Bankleitzahl"),
+}
+_ACCOUNT_LABEL = {
+    "DE": ("Account no.", "Kontonummer", "Konto-Nr."),
+    "FR": ("Account no.", "N° de compte", "Compte n°"),
+    "IN": ("Account No", "A/c No.", "Account Number"),
+    "US": ("Account number", "Account Number", "Acct #"),
+}
+_CUSTOMER_LABEL = {
+    "IN": ("Cust ID", "Customer ID"),
+    "DE": ("Customer no.", "Kundennummer"),
+    "FR": ("Client no.", "N° client"),
+}
+_CUSTOMER_PATTERN = {
+    "IN": "999999999",
+    "DE": "999 999 999",
+    "FR": "99999999",
+    "NL": "99999999",
+    "SG": "C9999999",
+    "UK": "9999999999",
+    "US": "AA-9999999",
+    "CA": "9999-999",
+    "AU": "99999999",
+}
+_SHORT_STYLES = {
+    "US": ("us_slash", "us_mon"),
+    "CA": ("us_slash", "us_mon"),
+    "DE": ("dotted",),
+    "FR": ("eu_slash",),
+    "NL": ("eu_dash",),
+}
 _FULL_STYLE = {"US": "us", "CA": "iso", "DE": "dotted", "FR": "eu", "NL": "iso"}
 # deposit protection wording differs per layout so train and eval share no sentences
 _PROTECTION_PAPER = {
@@ -250,7 +495,7 @@ _PROTECTION_PAPER = {
     "CA": "Eligible deposits are protected by the Canada Deposit Insurance Corporation (CDIC).",
     "AU": "Deposits may be protected under the Australian Government's Financial Claims Scheme.",
     "SG": "Singapore dollar deposits of non-bank depositors are insured by the Singapore Deposit Insurance "
-          "Corporation (SDIC).",
+    "Corporation (SDIC).",
 }
 _PROTECTION_SHEET = {
     "UK": "FSCS: compensation cover applies to eligible deposits held with us.",
@@ -267,6 +512,7 @@ _PROTECTION_SHEET = {
 
 # ---------- small helpers ----------
 
+
 def _add_month(d: dt.date) -> dt.date:
     y, m = divmod(d.month, 12)
     return dt.date(d.year + y, m + 1, d.day)
@@ -278,10 +524,20 @@ def _plain(c: V.Country, cents: int) -> str:
 
 def _wrap_for(c: V.Country, style: str) -> tuple[str, str]:
     return {
-        "symbol": (c.symbol, ""), "code_prefix": (c.currency + " ", ""), "code_suffix": ("", " " + c.currency),
-        "eu_suffix": ("", " €"), "fr_suffix": ("", " €"), "eu_prefix": ("€ ", ""), "code_prefix_eu": ("EUR ", ""),
-        "eu_suffix_code": ("", " EUR"), "inr_symbol": ("₹", ""), "inr_rs": ("Rs. ", ""), "inr_code": ("INR ", ""),
-        "ca_symbol": ("C$", ""), "au_symbol": ("A$", ""), "sg_symbol": ("S$", ""),
+        "symbol": (c.symbol, ""),
+        "code_prefix": (c.currency + " ", ""),
+        "code_suffix": ("", " " + c.currency),
+        "eu_suffix": ("", " €"),
+        "fr_suffix": ("", " €"),
+        "eu_prefix": ("€ ", ""),
+        "code_prefix_eu": ("EUR ", ""),
+        "eu_suffix_code": ("", " EUR"),
+        "inr_symbol": ("₹", ""),
+        "inr_rs": ("Rs. ", ""),
+        "inr_code": ("INR ", ""),
+        "ca_symbol": ("C$", ""),
+        "au_symbol": ("A$", ""),
+        "sg_symbol": ("S$", ""),
     }[style]
 
 
@@ -304,26 +560,39 @@ def _bal(r: Record, cents: int) -> str:
     c = r.context["country"]
     if cents >= 0:
         return _plain(c, cents)
-    return f"{_plain(c, -cents)} {'OD' if c.code == 'UK' else 'DR'}" if c.code in ("UK", "IN") else "-" + _plain(c, -cents)
+    return (
+        f"{_plain(c, -cents)} {'OD' if c.code == 'UK' else 'DR'}"
+        if c.code in ("UK", "IN")
+        else "-" + _plain(c, -cents)
+    )
 
 
 def _short(r: Record, d: dt.date) -> str:
     mon = V.MONTHS[d.month - 1][:3]
-    return {"us_slash": f"{d.month:02d}/{d.day:02d}", "us_mon": f"{mon} {d.day:02d}", "eu_mon": f"{d.day:02d} {mon}",
-            "eu_slash": f"{d.day:02d}/{d.month:02d}", "dotted": f"{d.day:02d}.{d.month:02d}.",
-            "eu_dash": f"{d.day:02d}-{d.month:02d}"}[r.context["short_style"]]
+    return {
+        "us_slash": f"{d.month:02d}/{d.day:02d}",
+        "us_mon": f"{mon} {d.day:02d}",
+        "eu_mon": f"{d.day:02d} {mon}",
+        "eu_slash": f"{d.day:02d}/{d.month:02d}",
+        "dotted": f"{d.day:02d}.{d.month:02d}.",
+        "eu_dash": f"{d.day:02d}-{d.month:02d}",
+    }[r.context["short_style"]]
 
 
 def _full(r: Record, d: dt.date) -> str:
-    return {"us": f"{d.month:02d}/{d.day:02d}/{d.year}", "eu": f"{d.day:02d}/{d.month:02d}/{d.year}",
-            "dotted": f"{d.day:02d}.{d.month:02d}.{d.year}", "iso": d.isoformat()}[r.context["full_style"]]
+    return {
+        "us": f"{d.month:02d}/{d.day:02d}/{d.year}",
+        "eu": f"{d.day:02d}/{d.month:02d}/{d.year}",
+        "dotted": f"{d.day:02d}.{d.month:02d}.{d.year}",
+        "iso": d.isoformat(),
+    }[r.context["full_style"]]
 
 
 def _iban(cc: str, bban: str) -> str:
     country = "GB" if cc == "UK" else cc
     digits = "".join(str(int(ch, 36)) for ch in bban + country + "00")
     raw = f"{country}{98 - int(digits) % 97:02d}{bban}"
-    return " ".join(raw[i:i + 4] for i in range(0, len(raw), 4))
+    return " ".join(raw[i : i + 4] for i in range(0, len(raw), 4))
 
 
 def _aba(rng: random.Random) -> str:
@@ -340,7 +609,8 @@ def _hotline(rng: random.Random, c: V.Country) -> str:
         "CA": f"1-{rng.choice(['800', '866', '888'])}-{d(3)}-{d(4)}",
         "UK": f"0{rng.choice(['345', '300', '800'])} {d(3)} {d(4)}",
         "DE": (lambda area: rng.choice([f"+49 {area} {d(3)} {d(4)}", f"0{area} {d(3)}-{d(4)}"]))(
-            rng.choice(["30", "40", "69", "89", "221", "211", "711", "341"])),
+            rng.choice(["30", "40", "69", "89", "221", "211", "711", "341"])
+        ),
         "FR": f"09 69 {d(2)} {d(2)} {d(2)}",
         "NL": rng.choice([f"020 {d(3)} {d(4)}", f"+31 {rng.randint(10, 79)} {d(3)} {d(4)}"]),
         "IN": rng.choice([f"1800 {d(3)} {d(4)}", f"1860 {d(3)} {d(4)}", f"+91 22 {d(4)} {d(4)}"]),
@@ -373,8 +643,12 @@ def _labeled(label: str, marked: str, block: bool) -> list[str]:
 
 def _groups(txs: list[dict]) -> list[tuple[str, list[dict]]]:
     """Debit groups as a US-style statement sections them (empty groups left out)."""
-    names = [("cheques", ("cheque",)), ("card", ("card", "cash")),
-             ("electronic", ("bill", "rent", "transfer_out", "sav_out")), ("fees", ("fee", "od_interest"))]
+    names = [
+        ("cheques", ("cheque",)),
+        ("card", ("card", "cash")),
+        ("electronic", ("bill", "rent", "transfer_out", "sav_out")),
+        ("fees", ("fee", "od_interest")),
+    ]
     out = []
     for name, cats in names:
         rows = [t for t in txs if t["cat"] in cats]
@@ -384,6 +658,7 @@ def _groups(txs: list[dict]) -> list[tuple[str, list[dict]]]:
 
 
 # ---------- sampling ----------
+
 
 def _slug(s: str) -> str:
     s = s.lower()
@@ -404,8 +679,16 @@ def _bank(rng: random.Random, c: V.Country) -> tuple[str, str, str, str]:
     return name, code, stem, f"www.{host}.{_TLD[c.code]}"
 
 
-def _draw(rng: random.Random, c: V.Country, profile: str, start: dt.date, end: dt.date, od: int,
-          rate: float | None, names: dict) -> tuple[int, list[dict]] | None:
+def _draw(
+    rng: random.Random,
+    c: V.Country,
+    profile: str,
+    start: dt.date,
+    end: dt.date,
+    od: int,
+    rate: float | None,
+    names: dict,
+) -> tuple[int, list[dict]] | None:
     """Opening balance and transactions (strictly inside the period), or None if this draw breaks a constraint."""
     scale = _SCALE[c.currency]
     inner = (end - start).days - 1
@@ -421,11 +704,16 @@ def _draw(rng: random.Random, c: V.Country, profile: str, start: dt.date, end: d
     def text(cat: str) -> str:
         options = tx.get(cat) or _SAVINGS_TX.get(cat) or []
         return rng.choice(options).format(
-            e=names["employer"], p=rng.choice(names["people"]), m=rng.choice(_MERCHANTS[c.code]),
+            e=names["employer"],
+            p=rng.choice(names["people"]),
+            m=rng.choice(_MERCHANTS[c.code]),
             b=(billers.pop() if cat == "bill" else billers[0]).format(c=rng.choice(_CITIES[c.code])),
             c=rng.choice(_CITIES[c.code]),
-            r=rng.choice(_REFS), n=V.ident(rng, "000999") if c.code != "US" else str(rng.randint(1001, 1499)),
-            u=V.ident(rng, "999999999999"), a=names["other_account"])
+            r=rng.choice(_REFS),
+            n=V.ident(rng, "000999") if c.code != "US" else str(rng.randint(1001, 1499)),
+            u=V.ident(rng, "999999999999"),
+            a=names["other_account"],
+        )
 
     items: list[tuple[dt.date, str, int]] = []
     if profile == "everyday":
@@ -530,11 +818,17 @@ def sample(rng: random.Random) -> Record:
         v["customer_number"] = Value(cust, cust)
 
     # account identifiers, consistent with each other (the IBAN embeds the domestic numbers)
-    acct = {"UK": "99999999", "US": rng.choice(["999999999", "9999999999", "999999999999"]), "DE": "9999999999",
-            "FR": "99999999999", "NL": "9999999999", "CA": "9999999",
-            "IN": rng.choice(["99999999999", "999999999999", "99999999999999"]),
-            "AU": rng.choice(["9999 9999", "999999999", "99-999-9999"]),
-            "SG": rng.choice(["999-999999-9", "999-99999-9", "999-9-999999"])}[cc]
+    acct = {
+        "UK": "99999999",
+        "US": rng.choice(["999999999", "9999999999", "999999999999"]),
+        "DE": "9999999999",
+        "FR": "99999999999",
+        "NL": "9999999999",
+        "CA": "9999999",
+        "IN": rng.choice(["99999999999", "999999999999", "99999999999999"]),
+        "AU": rng.choice(["9999 9999", "999999999", "99-999-9999"]),
+        "SG": rng.choice(["999-999999-9", "999-99999-9", "999-9-999999"]),
+    }[cc]
     number = V.ident(rng, acct)
     shown = number
     if rng.random() < p["mask"]:
@@ -610,8 +904,11 @@ def sample(rng: random.Random) -> Record:
     while employer.split(" ")[0] == stem:
         employer = V.company_name(rng, c)
     other = V.ident(rng, acct.replace("A", "9"))
-    names = {"employer": employer.upper(), "people": people,
-             "other_account": f"{rng.choice(['A/C', 'ACCOUNT', 'ACCT'])} {other if other != number else other[::-1]}"}
+    names = {
+        "employer": employer.upper(),
+        "people": people,
+        "other_account": f"{rng.choice(['A/C', 'ACCOUNT', 'ACCT'])} {other if other != number else other[::-1]}",
+    }
     for _ in range(200):
         drawn = _draw(rng, c, profile, start, end, od, rate, names)
         if drawn is None:
@@ -648,7 +945,12 @@ def sample(rng: random.Random) -> Record:
     if rng.random() < p["branch"]:
         b_addr = V.address(rng, c)
         for _ in range(60):
-            if "{a}" in bank or stem not in ("Sparkasse", "Volksbank", "Caisse") or bank.split()[-1] in b_addr[-1]                     or bank.split()[-2] in b_addr[-1]:
+            if (
+                "{a}" in bank
+                or stem not in ("Sparkasse", "Volksbank", "Caisse")
+                or bank.split()[-1] in b_addr[-1]
+                or bank.split()[-2] in b_addr[-1]
+            ):
                 break
             b_addr = V.address(rng, c)
         v["branch_address"] = Value(", ".join(b_addr), ("\n" if branch_block else ", ").join(b_addr))
@@ -668,23 +970,35 @@ def sample(rng: random.Random) -> Record:
     while ytd_interest is not None and any(_clash(ytd_interest, f, cc) for f in field_vals):
         ytd_interest += 1
     ctx = {
-        "country": c, "wrap": _wrap_for(c, rng.choice(c.money_styles)), "date_style": date_style,
+        "country": c,
+        "wrap": _wrap_for(c, rng.choice(c.money_styles)),
+        "date_style": date_style,
         "short_style": rng.choice(_SHORT_STYLES.get(cc, ("eu_mon", "eu_slash"))),
         "full_style": _FULL_STYLE.get(cc, rng.choice(["eu", "iso"])),
-        "txs": txs, "holder_block": holder_block, "branch_block": branch_block, "lost_phone": lost,
-        "prev_end": V.fmt_date(start - dt.timedelta(days=1), date_style), "reg_office": reg,
-        "reg_no": (f"L{V.ident(rng, '99999')}{rng.choice(['MH', 'KA', 'TN', 'DL', 'WB', 'GJ'])}"
-                   f"{rng.randint(1935, 2005)}PLC{V.ident(rng, '999999')}") if cc == "IN" else
-        V.ident(rng, {"UK": "99999999", "FR": "999 999 999"}.get(cc, "9999999")),
+        "txs": txs,
+        "holder_block": holder_block,
+        "branch_block": branch_block,
+        "lost_phone": lost,
+        "prev_end": V.fmt_date(start - dt.timedelta(days=1), date_style),
+        "reg_office": reg,
+        "reg_no": (
+            f"L{V.ident(rng, '99999')}{rng.choice(['MH', 'KA', 'TN', 'DL', 'WB', 'GJ'])}"
+            f"{rng.randint(1935, 2005)}PLC{V.ident(rng, '999999')}"
+        )
+        if cc == "IN"
+        else V.ident(rng, {"UK": "99999999", "FR": "999 999 999"}.get(cc, "9999999")),
         "website": website,
-        "rate": f"{rate:.2f}%" if rate is not None else None, "ytd_interest": ytd_interest,
-        "available": closing + od if od and cc != "FR" else None, "year": end.year,
+        "rate": f"{rate:.2f}%" if rate is not None else None,
+        "ytd_interest": ytd_interest,
+        "available": closing + od if od and cc != "FR" else None,
+        "year": end.year,
         "mail_box": (f"P.O. Box {V.ident(rng, '99999')}, " + V.address(rng, c)[-1]) if cc == "US" else None,
     }
     return Record(v, ctx)
 
 
 # ---------- pieces shared by the layouts ----------
+
 
 def _routing_label(r: Record, rng: random.Random) -> str:
     return pick(rng, *_ROUTING_LABEL[r.context["country"].code])
@@ -728,6 +1042,7 @@ def _overdraft_label(r: Record, rng: random.Random) -> str:
 
 # ---------- train layouts ----------
 
+
 def branch_paper(r: Record, rng: random.Random) -> str:
     """A posted paper statement: address window, summary box, running-balance table, regulatory footer."""
     x, c = r.context, r.context["country"]
@@ -743,19 +1058,31 @@ def branch_paper(r: Record, rng: random.Random) -> str:
         meta.append((pick(rng, "Statement date", "Date of statement", "Issued"), r.m("statement_date")))
     if r.has("statement_number"):
         meta.append((pick(rng, "Statement number", "Sheet number", "Statement no."), r.m("statement_number")))
-    meta.append((pick(rng, "Statement period", "Period", "For the period"),
-                 f"{r.m('statement_period_start')} {pick(rng, 'to', '-', 'until')} {r.m('statement_period_end')}"))
+    meta.append(
+        (
+            pick(rng, "Statement period", "Period", "For the period"),
+            f"{r.m('statement_period_start')} {pick(rng, 'to', '-', 'until')} {r.m('statement_period_end')}",
+        )
+    )
     out += kv_lines(rng, meta + _identifier_pairs(r, rng)) + ["", pick(rng, "Account summary", "Your account summary")]
-    summary = [(pick(rng, "Opening balance", "Balance brought forward", "Start balance"), _cash(r, r.m("opening_balance"))),
-               (pick(rng, "Money in", "Total paid in", "Payments in"), _cash(r, r.m("total_credits"))),
-               (pick(rng, "Money out", "Total paid out", "Payments out"), _cash(r, r.m("total_debits"))),
-               (pick(rng, "Closing balance", "Balance carried forward", "End balance"), _cash(r, r.m("closing_balance")))]
+    summary = [
+        (pick(rng, "Opening balance", "Balance brought forward", "Start balance"), _cash(r, r.m("opening_balance"))),
+        (pick(rng, "Money in", "Total paid in", "Payments in"), _cash(r, r.m("total_credits"))),
+        (pick(rng, "Money out", "Total paid out", "Payments out"), _cash(r, r.m("total_debits"))),
+        (pick(rng, "Closing balance", "Balance carried forward", "End balance"), _cash(r, r.m("closing_balance"))),
+    ]
     if r.has("overdraft_limit"):
         summary.append((_overdraft_label(r, rng), _cash(r, r.m("overdraft_limit"))))
     if r.has("interest_paid") and rng.random() < 0.5:
-        summary.append((pick(rng, "Interest paid this period", "Credit interest paid"), _cash(r, r.m("interest_paid"))))
-        summary.append((pick(rng, "Interest paid this tax year", "Interest paid year to date"),
-                        _cash(r, _plain(c, x["ytd_interest"]))))
+        summary.append(
+            (pick(rng, "Interest paid this period", "Credit interest paid"), _cash(r, r.m("interest_paid")))
+        )
+        summary.append(
+            (
+                pick(rng, "Interest paid this tax year", "Interest paid year to date"),
+                _cash(r, _plain(c, x["ytd_interest"])),
+            )
+        )
     # no wide gap between a label and its amount, so the stating line keeps its label
     out += kv_lines(rng, summary, style=rng.choice(["dots", "colon"]))
     if x["rate"]:
@@ -765,23 +1092,41 @@ def branch_paper(r: Record, rng: random.Random) -> str:
     for i, t in enumerate(x["txs"]):
         balance = r.m("closing_balance") if i == len(x["txs"]) - 1 else _bal(r, t["bal"])
         amount = _tx_amount(r, t)
-        rows.append([_short(r, t["date"]), t["desc"], amount if t["cents"] < 0 else "", amount if t["cents"] > 0 else "",
-                     balance])
+        rows.append(
+            [
+                _short(r, t["date"]),
+                t["desc"],
+                amount if t["cents"] < 0 else "",
+                amount if t["cents"] > 0 else "",
+                balance,
+            ]
+        )
     rows.append(["", pick(rng, "BALANCE CARRIED FORWARD", "Balance carried forward"), "", "", r.m("closing_balance")])
-    headers = ["Date", pick(rng, "Description", "Details", "Payment type and details"),
-               pick(rng, "Paid out", "Money out", "Withdrawals"), pick(rng, "Paid in", "Money in", "Deposits"),
-               pick(rng, "Balance", f"Balance ({c.currency})")]
+    headers = [
+        "Date",
+        pick(rng, "Description", "Details", "Payment type and details"),
+        pick(rng, "Paid out", "Money out", "Withdrawals"),
+        pick(rng, "Paid in", "Money in", "Deposits"),
+        pick(rng, "Balance", f"Balance ({c.currency})"),
+    ]
     if rng.random() < 0.7:
         out += _grid(headers, rows, right=(2, 3, 4)) + [""]
     else:
         out += table(rng, headers, rows, style="pipe") + [""]
     if r.has("customer_service_phone"):
-        out.append(f"{pick(rng, 'Call us on', 'Telephone banking', 'Customer services')}: "
-                   f"{r.m('customer_service_phone')}")
+        out.append(
+            f"{pick(rng, 'Call us on', 'Telephone banking', 'Customer services')}: {r.m('customer_service_phone')}"
+        )
     if x["lost_phone"]:
         out.append(f"{pick(rng, 'Lost or stolen cards', 'To report a lost or stolen card')}: {x['lost_phone']}")
-    out += ["", pick(rng, "Please check this statement carefully and tell us about any entries you do not recognise.",
-                     "Keep this statement safe; you may need it for tax purposes.")]
+    out += [
+        "",
+        pick(
+            rng,
+            "Please check this statement carefully and tell us about any entries you do not recognise.",
+            "Keep this statement safe; you may need it for tax purposes.",
+        ),
+    ]
     out.append(_PROTECTION_PAPER[c.code])
     if x["reg_office"]:
         out.append(f"Registered office: {x['reg_office']}. Registered number {x['reg_no']}.")
@@ -796,8 +1141,11 @@ def sectioned_summary(r: Record, rng: random.Random) -> str:
     if x["mail_box"]:
         out.append(x["mail_box"])
     period = f"{r.m('statement_period_start')} through {r.m('statement_period_end')}"
-    out += ["", period if rng.random() < 0.5 else f"Statement Period: {period.replace(' through ', ' to ')}",
-            f"{pick(rng, 'Account Number', 'Primary Account')}: {r.m('account_number')}"]
+    out += [
+        "",
+        period if rng.random() < 0.5 else f"Statement Period: {period.replace(' through ', ' to ')}",
+        f"{pick(rng, 'Account Number', 'Primary Account')}: {r.m('account_number')}",
+    ]
     if r.has("statement_date"):
         out.append(f"Statement Date: {r.m('statement_date')}")
     if r.has("statement_number"):
@@ -807,7 +1155,9 @@ def sectioned_summary(r: Record, rng: random.Random) -> str:
         out.append(r.m("account_holder_address"))
     out += ["", "CUSTOMER SERVICE INFORMATION", f"Web site: {x['website']}"]
     if r.has("customer_service_phone"):
-        out.append(f"{pick(rng, 'Service Center', 'Customer Service', 'Questions? Call')}: {r.m('customer_service_phone')}")
+        out.append(
+            f"{pick(rng, 'Service Center', 'Customer Service', 'Questions? Call')}: {r.m('customer_service_phone')}"
+        )
     if x["lost_phone"]:
         out.append(f"{pick(rng, 'Lost or stolen card', 'Report a lost card')}: {x['lost_phone']}")
     if r.has("branch_address"):
@@ -816,12 +1166,18 @@ def sectioned_summary(r: Record, rng: random.Random) -> str:
     if details:
         out += [""] + [f"{label}: {val}" for label, val in details]
     groups = _groups(x["txs"])
-    titles = {"cheques": f"{cheque} Paid", "card": "ATM & Debit Card Withdrawals",
-              "electronic": "Electronic Withdrawals", "fees": "Fees and Charges"}
+    titles = {
+        "cheques": f"{cheque} Paid",
+        "card": "ATM & Debit Card Withdrawals",
+        "electronic": "Electronic Withdrawals",
+        "fees": "Fees and Charges",
+    }
     credits = [t for t in x["txs"] if t["cents"] > 0]
     out += ["", f"{r.m('account_type')} {pick(rng, 'SUMMARY', 'Summary')}"]
-    summary = [("Beginning Balance", r.m("opening_balance"), ""),
-               ("Deposits and Additions", r.m("total_credits"), str(len(credits)))]
+    summary = [
+        ("Beginning Balance", r.m("opening_balance"), ""),
+        ("Deposits and Additions", r.m("total_credits"), str(len(credits))),
+    ]
     if len(groups) > 1:
         summary += [(titles[g], "-" + _plain(c, -sum(t["cents"] for t in rows)), str(len(rows))) for g, rows in groups]
     summary.append(("Total Withdrawals and Debits", r.m("total_debits"), str(sum(len(rw) for _, rw in groups))))
@@ -830,26 +1186,37 @@ def sectioned_summary(r: Record, rng: random.Random) -> str:
     out.append(f"{'':<{width}}{'INSTANCES':>10}{'AMOUNT (' + c.currency + ')':>16}")
     out += [f"{label:<{width}}{count:>10}" + pad(val, 16, right=True) for label, val, count in summary]
     if r.has("interest_paid"):
-        out += ["", f"Interest Paid This Period: {_cash(r, r.m('interest_paid'))}",
-                f"Interest Paid Year-to-Date: {_cash(r, _plain(c, x['ytd_interest']))}",
-                f"Annual Percentage Yield Earned: {x['rate']}"]
+        out += [
+            "",
+            f"Interest Paid This Period: {_cash(r, r.m('interest_paid'))}",
+            f"Interest Paid Year-to-Date: {_cash(r, _plain(c, x['ytd_interest']))}",
+            f"Annual Percentage Yield Earned: {x['rate']}",
+        ]
     if r.has("overdraft_limit"):
         out += ["", f"{_overdraft_label(r, rng)}: {_cash(r, r.m('overdraft_limit'))}"]
         if x["available"]:
             out.append(f"Available balance including overdraft: {_cash(r, _plain(c, x['available']))}")
     out += ["", "DEPOSITS AND ADDITIONS"]
-    out += _grid(["DATE", "DESCRIPTION", "AMOUNT"], [[_short(r, t["date"]), t["desc"], _tx_amount(r, t)]
-                                                    for t in credits], right=(2,))
+    out += _grid(
+        ["DATE", "DESCRIPTION", "AMOUNT"],
+        [[_short(r, t["date"]), t["desc"], _tx_amount(r, t)] for t in credits],
+        right=(2,),
+    )
     out.append(f"Total Deposits and Additions {_cash(r, r.m('total_credits'))}")
     for g, rows in groups:
         out += ["", titles[g].upper()]
         if g == "cheques":
-            out += _grid([f"{cheque[:-1].upper()} NO.", "DATE PAID", "AMOUNT"],
-                         [[t["desc"].split()[-1], _short(r, t["date"]), _plain(c, -t["cents"])] for t in rows],
-                         right=(2,))
+            out += _grid(
+                [f"{cheque[:-1].upper()} NO.", "DATE PAID", "AMOUNT"],
+                [[t["desc"].split()[-1], _short(r, t["date"]), _plain(c, -t["cents"])] for t in rows],
+                right=(2,),
+            )
         else:
-            out += _grid(["DATE", "DESCRIPTION", "AMOUNT"],
-                         [[_short(r, t["date"]), t["desc"], _plain(c, -t["cents"])] for t in rows], right=(2,))
+            out += _grid(
+                ["DATE", "DESCRIPTION", "AMOUNT"],
+                [[_short(r, t["date"]), t["desc"], _plain(c, -t["cents"])] for t in rows],
+                right=(2,),
+            )
         if len(groups) > 1:
             out.append(f"Total {titles[g]} {_cash(r, _plain(c, -sum(t['cents'] for t in rows)))}")
     daily: dict[dt.date, int] = {}
@@ -858,12 +1225,19 @@ def sectioned_summary(r: Record, rng: random.Random) -> str:
     cells = [f"{_short(r, d)} {_bal(r, b)}" for d, b in list(daily.items())[:-1]]
     cells.append(f"{_short(r, list(daily)[-1])} {r.m('closing_balance')}")
     out += ["", "DAILY ENDING BALANCE"]
-    out += ["    ".join(cells[i:i + 3]) for i in range(0, len(cells), 3)]
-    out += ["", pick(rng, "IN CASE OF ERRORS OR QUESTIONS ABOUT YOUR ELECTRONIC TRANSFERS: contact us as soon as "
-                          "you can if you think your statement is wrong.",
-                     "Please examine this statement promptly and report any discrepancy within 60 days."),
-            _PROTECTION_SHEET[c.code].replace("applies", "is provided") if c.code == "US" else
-            "Deposit insurance details are available in the account terms and conditions."]
+    out += ["    ".join(cells[i : i + 3]) for i in range(0, len(cells), 3)]
+    out += [
+        "",
+        pick(
+            rng,
+            "IN CASE OF ERRORS OR QUESTIONS ABOUT YOUR ELECTRONIC TRANSFERS: contact us as soon as "
+            "you can if you think your statement is wrong.",
+            "Please examine this statement promptly and report any discrepancy within 60 days.",
+        ),
+        _PROTECTION_SHEET[c.code].replace("applies", "is provided")
+        if c.code == "US"
+        else "Deposit insurance details are available in the account terms and conditions.",
+    ]
     return "\n".join(out)
 
 
@@ -871,22 +1245,31 @@ def estatement_email(r: Record, rng: random.Random) -> str:
     """An e-statement email: the summary in sentences, then the transaction list as plain lines."""
     x = r.context
     domain = x["website"].removeprefix("www.")
-    out = [f"From: {pick(rng, 'eStatements', 'Online Banking', 'Statements Team')} "
-           f"<{pick(rng, 'estatements', 'noreply', 'alerts')}@{domain}>",
-           f"Subject: Your {r.m('account_type')} statement is ready", ""]
+    out = [
+        f"From: {pick(rng, 'eStatements', 'Online Banking', 'Statements Team')} "
+        f"<{pick(rng, 'estatements', 'noreply', 'alerts')}@{domain}>",
+        f"Subject: Your {r.m('account_type')} statement is ready",
+        "",
+    ]
     # mail merge greets by name only when the bank holds the name in normal case
     named = r.values["account_holder"].surface.istitle()
     out += [f"Dear {r.m('account_holder')}," if named else "Dear Customer,", ""]
-    body = [f"Your statement for account {r.m('account_number')} covering {r.m('statement_period_start')} to "
-            f"{r.m('statement_period_end')} is now available in online banking."]
+    body = [
+        f"Your statement for account {r.m('account_number')} covering {r.m('statement_period_start')} to "
+        f"{r.m('statement_period_end')} is now available in online banking."
+    ]
     if r.has("statement_date"):
         body.append(f"It was produced on {r.m('statement_date')}.")
     if r.has("statement_number"):
         body.append(f"This is statement number {r.m('statement_number')}.")
-    body.append(f"You started the period with {_cash(r, r.m('opening_balance'))} and ended it with "
-                f"{_cash(r, r.m('closing_balance'))}.")
-    body.append(f"In total {_cash(r, r.m('total_credits'))} came into the account and "
-                f"{_cash(r, r.m('total_debits'))} went out.")
+    body.append(
+        f"You started the period with {_cash(r, r.m('opening_balance'))} and ended it with "
+        f"{_cash(r, r.m('closing_balance'))}."
+    )
+    body.append(
+        f"In total {_cash(r, r.m('total_credits'))} came into the account and "
+        f"{_cash(r, r.m('total_debits'))} went out."
+    )
     if r.has("interest_paid"):
         body.append(f"We paid you {_cash(r, r.m('interest_paid'))} in interest this period.")
     if r.has("overdraft_limit"):
@@ -909,15 +1292,24 @@ def estatement_email(r: Record, rng: random.Random) -> str:
         out.append(f"Questions? Call us on {r.m('customer_service_phone')}.")
     if x["lost_phone"]:
         out.append(f"Lost or stolen card? Call {x['lost_phone']} straight away.")
-    out += ["", pick(rng, "Kind regards,", "Best wishes,"), r.m("bank_name"), "",
-            pick(rng, "This email was sent because you chose paperless statements.",
-                 "We will never ask for your PIN or full password by email."),
-            "To download the full statement as a PDF, log in and open Documents > Statements. Statements stay "
-            "available online for seven years."]
+    out += [
+        "",
+        pick(rng, "Kind regards,", "Best wishes,"),
+        r.m("bank_name"),
+        "",
+        pick(
+            rng,
+            "This email was sent because you chose paperless statements.",
+            "We will never ask for your PIN or full password by email.",
+        ),
+        "To download the full statement as a PDF, log in and open Documents > Statements. Statements stay "
+        "available online for seven years.",
+    ]
     return "\n".join(out)
 
 
 # ---------- eval layouts (never trained on) ----------
+
 
 def booking_sheet(r: Record, rng: random.Random) -> str:
     """A continental account sheet: two-line bookings with value dates and signed amounts, totals at the foot."""
@@ -940,17 +1332,34 @@ def booking_sheet(r: Record, rng: random.Random) -> str:
     width = 64
     out += [f"{'Date':<8}{'Value':<8}{'Transaction details':<34}{'Amount':>14}", "-" * width]
     out.append(f"{'':<16}{'Old balance as at ' + x['prev_end']:<34}" + pad(r.m("opening_balance") + " CR", 14, True))
-    kinds = {"salary": "Credit transfer", "transfer_in": "Credit transfer", "refund": "Refund", "card": "Card payment",
-             "bill": "Direct debit", "rent": "Standing order", "cash": "Cash withdrawal", "transfer_out": "Transfer",
-             "cheque": "Cheque", "fee": "Account charges", "od_interest": "Debit interest", "interest": "Credit interest",
-             "sav_in": "Credit transfer", "sav_out": "Transfer"}
+    kinds = {
+        "salary": "Credit transfer",
+        "transfer_in": "Credit transfer",
+        "refund": "Refund",
+        "card": "Card payment",
+        "bill": "Direct debit",
+        "rent": "Standing order",
+        "cash": "Cash withdrawal",
+        "transfer_out": "Transfer",
+        "cheque": "Cheque",
+        "fee": "Account charges",
+        "od_interest": "Debit interest",
+        "interest": "Credit interest",
+        "sav_in": "Credit transfer",
+        "sav_out": "Transfer",
+    }
     for t in x["txs"]:
         value = t["date"] + dt.timedelta(days=1) if rng.random() < 0.25 else t["date"]
-        amount = (r.m("interest_paid") if t["interest"] else _plain(c, abs(t["cents"]))) + ("+" if t["cents"] > 0 else "-")
+        amount = (r.m("interest_paid") if t["interest"] else _plain(c, abs(t["cents"]))) + (
+            "+" if t["cents"] > 0 else "-"
+        )
         out.append(f"{_short(r, t['date']):<8}{_short(r, value):<8}{kinds[t['cat']]:<34}" + pad(amount, 14, True))
         out.append(f"{'':<16}{t['desc']}")
     out.append(f"{'':<16}{'New balance':<34}" + pad(r.m("closing_balance") + " CR", 14, True))
-    out += ["-" * width, f"Total debits {_cash(r, r.m('total_debits'))}    Total credits {_cash(r, r.m('total_credits'))}"]
+    out += [
+        "-" * width,
+        f"Total debits {_cash(r, r.m('total_debits'))}    Total credits {_cash(r, r.m('total_credits'))}",
+    ]
     if r.has("overdraft_limit"):
         out.append(f"{_overdraft_label(r, rng)}: {_cash(r, r.m('overdraft_limit'))}")
     if x["rate"]:
@@ -959,10 +1368,13 @@ def booking_sheet(r: Record, rng: random.Random) -> str:
     lines += [f"Card blocking {x['lost_phone']}"] if x["lost_phone"] else []
     if lines:
         out.append("    ".join(lines))
-    out += ["", "Please check the entries on this sheet. Objections must be raised within six weeks of receipt; "
-                "silence counts as approval.",
-            "Bookings after the creation date are not included. Value dates determine the interest calculation.",
-            _PROTECTION_SHEET[c.code]]
+    out += [
+        "",
+        "Please check the entries on this sheet. Objections must be raised within six weeks of receipt; "
+        "silence counts as approval.",
+        "Bookings after the creation date are not included. Value dates determine the interest calculation.",
+        _PROTECTION_SHEET[c.code],
+    ]
     return "\n".join(out)
 
 
@@ -985,8 +1397,12 @@ def csv_export(r: Record, rng: random.Random) -> str:
     meta += [("Period from", r.m("statement_period_start")), ("Period to", r.m("statement_period_end"))]
     if r.has("statement_date"):
         meta.append(("Created", r.m("statement_date")))
-    meta += [("Opening balance", r.m("opening_balance")), ("Closing balance", r.m("closing_balance")),
-             ("Sum of credits", r.m("total_credits")), ("Sum of debits", r.m("total_debits"))]
+    meta += [
+        ("Opening balance", r.m("opening_balance")),
+        ("Closing balance", r.m("closing_balance")),
+        ("Sum of credits", r.m("total_credits")),
+        ("Sum of debits", r.m("total_debits")),
+    ]
     if r.has("overdraft_limit"):
         meta.append(("Overdraft limit", r.m("overdraft_limit")))
     if r.has("interest_paid"):
@@ -1003,12 +1419,19 @@ def csv_export(r: Record, rng: random.Random) -> str:
         amount = r.m("interest_paid") if t["interest"] else _amt(r, t["cents"])
         balance = r.m("closing_balance") if i == len(x["txs"]) - 1 else _amt(r, t["bal"])
         out.append(sep.join([_full(r, t["date"]), cell(t["desc"]), cell(amount), cell(balance)]))
-    out += ["", "# This file is provided for information and is not an official statement.",
-            f"# Amounts are in {c.currency}; money paid out is shown with a minus sign.",
-            "# Booking date is the day the transaction was posted to the account; pending card payments are not "
-            "included."]
+    out += [
+        "",
+        "# This file is provided for information and is not an official statement.",
+        f"# Amounts are in {c.currency}; money paid out is shown with a minus sign.",
+        "# Booking date is the day the transaction was posted to the account; pending card payments are not included.",
+    ]
     return "\n".join(out)
 
 
-FAMILY = Family("bank_statement", FIELDS, sample, train_skins=(branch_paper, sectioned_summary, estatement_email),
-                eval_skins=(booking_sheet, csv_export))
+FAMILY = Family(
+    "bank_statement",
+    FIELDS,
+    sample,
+    train_skins=(branch_paper, sectioned_summary, estatement_email),
+    eval_skins=(booking_sheet, csv_export),
+)

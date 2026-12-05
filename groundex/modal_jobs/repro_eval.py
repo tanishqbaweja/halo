@@ -38,12 +38,29 @@ def repro(model: str, seed: int = 0, n: int = 50, cold: bool = False) -> dict:
     if cold:
         env["HF_HOME"] = tempfile.mkdtemp(prefix="hf-cold-", dir="/tmp")  # empty cache: the model comes from the Hub
     t0 = time.time()
-    cmd = ["bash", "groundex/scripts/eval.sh", "--model", model, "--seed", str(seed), "--n", str(n), "--out", "/tmp/out"]
+    cmd = [
+        "bash",
+        "groundex/scripts/eval.sh",
+        "--model",
+        model,
+        "--seed",
+        str(seed),
+        "--n",
+        str(n),
+        "--out",
+        "/tmp/out",
+    ]
     proc = subprocess.run(cmd, cwd="/root/repo", capture_output=True, text=True, env=env)
     tail = (proc.stdout or "")[-3000:]
     err = (proc.stderr or "")[-2000:]
-    return {"command": " ".join(cmd), "cold_cache": cold, "exit": proc.returncode,
-            "minutes": round((time.time() - t0) / 60, 1), "stdout_tail": tail, "stderr_tail": err if proc.returncode else ""}
+    return {
+        "command": " ".join(cmd),
+        "cold_cache": cold,
+        "exit": proc.returncode,
+        "minutes": round((time.time() - t0) / 60, 1),
+        "stdout_tail": tail,
+        "stderr_tail": err if proc.returncode else "",
+    }
 
 
 @app.local_entrypoint()

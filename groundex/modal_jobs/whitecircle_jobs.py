@@ -147,7 +147,8 @@ def _key(row: dict, completion: list) -> str:
 def _score_sharded(terms: str, rows: str, out: str, max_concurrency: int, max_retries: int, shard_rows: int) -> None:
     """Halo's scorer rewrites its output from the start, so a long run goes in shards of `shard_rows` rows; a shard
     whose output already exists (from an earlier, interrupted call) is kept, not sent again."""
-    lines = [line for line in open(rows, encoding="utf-8") if line.strip()]
+    with open(rows, encoding="utf-8") as fh:
+        lines = [line for line in fh if line.strip()]
     parts = []
     for i in range(0, len(lines), shard_rows):
         stem = str(Path(out).with_suffix("")) + f".part{i // shard_rows:03d}"
@@ -155,7 +156,7 @@ def _score_sharded(terms: str, rows: str, out: str, max_concurrency: int, max_re
         parts.append(part_out)
         if Path(part_out).exists() and Path(part_out).stat().st_size > 0:
             continue
-        Path(part_in).write_text("".join(lines[i:i + shard_rows]), encoding="utf-8")
+        Path(part_in).write_text("".join(lines[i : i + shard_rows]), encoding="utf-8")
         _score_once(terms, part_in, part_out, max_concurrency, max_retries)
         volume.commit()
         time.sleep(2)
@@ -165,14 +166,22 @@ def _score_sharded(terms: str, rows: str, out: str, max_concurrency: int, max_re
 
 
 @app.function(image=image, cpu=2.0, memory=4096, volumes={"/vol": volume}, secrets=[secret], timeout=3 * 3600)
-def score(rows: str, out: str, terms: str, max_concurrency: int = 2, max_retries: int = 8,
-          one_term_at_a_time: bool = False, shard_rows: int = 0) -> dict:
+def score(
+    rows: str,
+    out: str,
+    terms: str,
+    max_concurrency: int = 2,
+    max_retries: int = 8,
+    one_term_at_a_time: bool = False,
+    shard_rows: int = 0,
+) -> dict:
     """Score `rows` into `out`. With `one_term_at_a_time`, each term runs as its own Halo pass (out.<name>.jsonl) and
     the passes are summed per completion; a completion any pass dropped is dropped. Halo probes every term at start,
     and several probes at once can trip a 5-events-per-second project limit. With `shard_rows`, one term spec runs
     in resumable shards."""
     volume.reload()
-    inputs = [json.loads(line) for line in open(rows, encoding="utf-8") if line.strip()]
+    with open(rows, encoding="utf-8") as fh:
+        inputs = [json.loads(line) for line in fh if line.strip()]
     t0 = time.time()
     try:
         if shard_rows > 0:
@@ -188,11 +197,12 @@ def score(rows: str, out: str, terms: str, max_concurrency: int = 2, max_retries
                 part_out = str(Path(out).with_suffix("")) + f".{name}.jsonl"
                 _score_once(f"{name}=1", rows, part_out, max_concurrency, max_retries)
                 got = {}
-                for line in open(part_out, encoding="utf-8"):
-                    if line.strip():
-                        r = json.loads(line)
-                        for c, v in zip(r["completions"], r["rewards"], strict=True):
-                            got[_key(r, c)] = v
+                with open(part_out, encoding="utf-8") as part_fh:
+                    for line in part_fh:
+                        if line.strip():
+                            r = json.loads(line)
+                            for c, v in zip(r["completions"], r["rewards"], strict=True):
+                                got[_key(r, c)] = v
                 found.append((float(weight), got))
             with open(out, "w", encoding="utf-8") as fh:
                 for r in inputs:
@@ -201,17 +211,23 @@ def score(rows: str, out: str, terms: str, max_concurrency: int = 2, max_retries
                         vals = [got.get(_key(r, c)) for _, got in found]
                         if all(v is not None for v in vals):
                             kept.append(c)
-                            rewards.append(sum(w * v for (w, _), v in zip(found, vals)))
+                            rewards.append(sum(w * v for (w, _), v in zip(found, vals, strict=True)))
                     if kept:
                         fh.write(json.dumps({**r, "completions": kept, "rewards": rewards}, ensure_ascii=False) + "\n")
     finally:
         volume.commit()
-    kept = [json.loads(line) for line in open(out, encoding="utf-8") if line.strip()]
+    with open(out, encoding="utf-8") as fh:
+        kept = [json.loads(line) for line in fh if line.strip()]
     logs = sorted(Path(out).parent.glob(Path(out).stem + "*.log"))
-    return {"rows_in": len(inputs), "completions_in": sum(len(r["completions"]) for r in inputs),
-            "rows_out": len(kept), "completions_out": sum(len(r["completions"]) for r in kept),
-            "seconds": round(time.time() - t0), "logs": [str(p) for p in logs],
-            "log_tail": _redact(logs[-1].read_text(encoding="utf-8")[-800:]) if logs else ""}
+    return {
+        "rows_in": len(inputs),
+        "completions_in": sum(len(r["completions"]) for r in inputs),
+        "rows_out": len(kept),
+        "completions_out": sum(len(r["completions"]) for r in kept),
+        "seconds": round(time.time() - t0),
+        "logs": [str(p) for p in logs],
+        "log_tail": _redact(logs[-1].read_text(encoding="utf-8")[-800:]) if logs else "",
+    }
 
 
 @app.local_entrypoint()
@@ -220,8 +236,26 @@ def create(dry_run: bool = False) -> None:
 
 
 @app.local_entrypoint()
-def run_score(rows: str, out: str, terms: str, max_concurrency: int = 2, max_retries: int = 8,
-              one_term_at_a_time: bool = False, shard_rows: int = 0) -> None:
-    print(json.dumps(score.remote(rows=rows, out=out, terms=terms, max_concurrency=max_concurrency,
-                                  max_retries=max_retries, one_term_at_a_time=one_term_at_a_time,
-                                  shard_rows=shard_rows), indent=1))
+def run_score(
+    rows: str,
+    out: str,
+    terms: str,
+    max_concurrency: int = 2,
+    max_retries: int = 8,
+    one_term_at_a_time: bool = False,
+    shard_rows: int = 0,
+) -> None:
+    print(
+        json.dumps(
+            score.remote(
+                rows=rows,
+                out=out,
+                terms=terms,
+                max_concurrency=max_concurrency,
+                max_retries=max_retries,
+                one_term_at_a_time=one_term_at_a_time,
+                shard_rows=shard_rows,
+            ),
+            indent=1,
+        )
+    )

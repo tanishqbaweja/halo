@@ -15,8 +15,14 @@ from groundex.sft import build as build_sft
 
 def test_sft_rows_end_with_the_reference_answer():
     items = generate("train", 2, 20)
-    general = [{"id": f"g{i}", "source": "x", "messages": [{"role": "user", "content": "hi"},
-                                                         {"role": "assistant", "content": "hello"}]} for i in range(50)]
+    general = [
+        {
+            "id": f"g{i}",
+            "source": "x",
+            "messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "hello"}],
+        }
+        for i in range(50)
+    ]
     rows = build_sft(items, general, general_share=0.2, seed=0)
     ext = [r for r in rows if r["source"].startswith("groundex/")]
     assert len(ext) == 20 and len(rows) == 25
@@ -54,10 +60,26 @@ def test_real_build_checks_evidence(tmp_path):
     raw = tmp_path / "raw.jsonl"
     raw.write_text(json.dumps({"source_url": "u", "markdown": doc}) + "\n", encoding="utf-8")
     labels = tmp_path / "labels.jsonl"
-    labels.write_text(json.dumps({"source_url": "u", "fields": [
-        {"name": "ein", "type": "string", "description": "d", "value": "12-3456789",
-         "evidence": "IRS Employer Identification No. 12-3456789", "surface": "12-3456789"},
-        {"name": "fax", "type": "string", "description": "d", "value": None}]}) + "\n", encoding="utf-8")
+    labels.write_text(
+        json.dumps(
+            {
+                "source_url": "u",
+                "fields": [
+                    {
+                        "name": "ein",
+                        "type": "string",
+                        "description": "d",
+                        "value": "12-3456789",
+                        "evidence": "IRS Employer Identification No. 12-3456789",
+                        "surface": "12-3456789",
+                    },
+                    {"name": "fax", "type": "string", "description": "d", "value": None},
+                ],
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     out = tmp_path / "items.jsonl"
     build_real(str(raw), str(labels), str(out))
     item = json.loads(out.read_text(encoding="utf-8"))

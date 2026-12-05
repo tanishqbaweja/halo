@@ -37,9 +37,14 @@ def main() -> int:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump({k: values[k] for k in args.keys}, fh)
         # The CLI prints a check mark; on a Windows pipe its default code page cannot encode it.
-        proc = subprocess.run(["modal", "secret", "create", args.name, "--from-json", path, "--force"],
-                              env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-                              capture_output=True, text=True, encoding="utf-8", errors="replace")
+        proc = subprocess.run(
+            ["modal", "secret", "create", args.name, "--from-json", path, "--force"],
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
     finally:
         os.remove(path)
     if proc.returncode != 0:

@@ -11,76 +11,210 @@ from ..core import Family, FieldSpec, Record, Value
 from ..render import kv_lines, pick, table, two_columns, upper_unmarked
 
 FIELDS = (
-    FieldSpec("provider_name", "string", ("provider_name", "supplier_name", "utility_company"),
-              ("Name of the company that issued the bill; not a network operator.", "Who the bill is from.")),
-    FieldSpec("customer_name", "string", ("customer_name", "account_holder", "bill_to_name"),
-              ("Name of the customer (account holder) the bill is addressed to.",)),
-    FieldSpec("account_number", "string", ("account_number", "customer_account_number", "account_no"),
-              ("The customer's account number with the provider, without its label; not a bill number, meter number "
-               "or supply point number.",)),
-    FieldSpec("service_address", "string", ("service_address", "supply_address", "premises_address"),
-              ("Address of the property where the service is supplied; not a separate postal address for bills.",)),
-    FieldSpec("utility_type", "enum", ("utility_type", "service_type", "commodity"),
-              ("Which utility the bill is for.",), options=("electricity", "gas", "water")),
-    FieldSpec("billing_period_start", "date", ("billing_period_start", "period_start_date", "service_from"),
-              ("First day of the period the bill covers.",)),
-    FieldSpec("billing_period_end", "date", ("billing_period_end", "period_end_date", "service_to"),
-              ("Last day of the period the bill covers.",)),
-    FieldSpec("statement_date", "date", ("statement_date", "bill_date", "issue_date"),
-              ("Date the bill was issued; not the last day of the billing period.",)),
-    FieldSpec("due_date", "date", ("due_date", "payment_due_date", "pay_by"),
-              ("Date by which the amount due has to be paid.",)),
-    FieldSpec("meter_number", "string", ("meter_number", "meter_serial_number", "meter_serial"),
-              ("Serial number of the meter, without its label; not a supply point number (MPAN, MPRN, EAN, NMI, "
-               "service point ID) or the account number.",)),
-    FieldSpec("previous_reading", "integer", ("previous_reading", "opening_reading", "start_reading"),
-              ("Meter reading at the start of the billing period.",)),
-    FieldSpec("current_reading", "integer", ("current_reading", "closing_reading", "end_reading"),
-              ("Meter reading at the end of the billing period.",)),
-    FieldSpec("consumption", "number", ("consumption", "usage", "units_used"),
-              ("Quantity used in this billing period, in the bill's own unit (kWh, cubic metres, CCF, gallons...); "
-               "not a daily average or last year's figure.",)),
-    FieldSpec("current_charges", "number", ("current_charges", "charges_this_period", "new_charges"),
-              ("Total of this period's new charges including tax, before any previous balance or payments.",)),
-    FieldSpec("amount_due", "number", ("amount_due", "total_due", "amount_to_pay"),
-              ("Total amount the customer has to pay on this bill.",)),
-    FieldSpec("previous_balance", "number", ("previous_balance", "balance_from_last_bill", "prior_balance"),
-              ("Balance from the previous bill, before payments received since then are taken off.",)),
-    FieldSpec("payments_received", "number", ("payments_received", "payments_since_last_bill", "amount_paid"),
-              ("Total of payments received since the previous bill, as a positive number.",)),
-    FieldSpec("tariff_name", "string", ("tariff_name", "rate_plan", "tariff"),
-              ("Name of the tariff or rate plan the charges are worked out on.",)),
+    FieldSpec(
+        "provider_name",
+        "string",
+        ("provider_name", "supplier_name", "utility_company"),
+        ("Name of the company that issued the bill; not a network operator.", "Who the bill is from."),
+    ),
+    FieldSpec(
+        "customer_name",
+        "string",
+        ("customer_name", "account_holder", "bill_to_name"),
+        ("Name of the customer (account holder) the bill is addressed to.",),
+    ),
+    FieldSpec(
+        "account_number",
+        "string",
+        ("account_number", "customer_account_number", "account_no"),
+        (
+            "The customer's account number with the provider, without its label; not a bill number, meter number "
+            "or supply point number.",
+        ),
+    ),
+    FieldSpec(
+        "service_address",
+        "string",
+        ("service_address", "supply_address", "premises_address"),
+        ("Address of the property where the service is supplied; not a separate postal address for bills.",),
+    ),
+    FieldSpec(
+        "utility_type",
+        "enum",
+        ("utility_type", "service_type", "commodity"),
+        ("Which utility the bill is for.",),
+        options=("electricity", "gas", "water"),
+    ),
+    FieldSpec(
+        "billing_period_start",
+        "date",
+        ("billing_period_start", "period_start_date", "service_from"),
+        ("First day of the period the bill covers.",),
+    ),
+    FieldSpec(
+        "billing_period_end",
+        "date",
+        ("billing_period_end", "period_end_date", "service_to"),
+        ("Last day of the period the bill covers.",),
+    ),
+    FieldSpec(
+        "statement_date",
+        "date",
+        ("statement_date", "bill_date", "issue_date"),
+        ("Date the bill was issued; not the last day of the billing period.",),
+    ),
+    FieldSpec(
+        "due_date",
+        "date",
+        ("due_date", "payment_due_date", "pay_by"),
+        ("Date by which the amount due has to be paid.",),
+    ),
+    FieldSpec(
+        "meter_number",
+        "string",
+        ("meter_number", "meter_serial_number", "meter_serial"),
+        (
+            "Serial number of the meter, without its label; not a supply point number (MPAN, MPRN, EAN, NMI, "
+            "service point ID) or the account number.",
+        ),
+    ),
+    FieldSpec(
+        "previous_reading",
+        "integer",
+        ("previous_reading", "opening_reading", "start_reading"),
+        ("Meter reading at the start of the billing period.",),
+    ),
+    FieldSpec(
+        "current_reading",
+        "integer",
+        ("current_reading", "closing_reading", "end_reading"),
+        ("Meter reading at the end of the billing period.",),
+    ),
+    FieldSpec(
+        "consumption",
+        "number",
+        ("consumption", "usage", "units_used"),
+        (
+            "Quantity used in this billing period, in the bill's own unit (kWh, cubic metres, CCF, gallons...); "
+            "not a daily average or last year's figure.",
+        ),
+    ),
+    FieldSpec(
+        "current_charges",
+        "number",
+        ("current_charges", "charges_this_period", "new_charges"),
+        ("Total of this period's new charges including tax, before any previous balance or payments.",),
+    ),
+    FieldSpec(
+        "amount_due",
+        "number",
+        ("amount_due", "total_due", "amount_to_pay"),
+        ("Total amount the customer has to pay on this bill.",),
+    ),
+    FieldSpec(
+        "previous_balance",
+        "number",
+        ("previous_balance", "balance_from_last_bill", "prior_balance"),
+        ("Balance from the previous bill, before payments received since then are taken off.",),
+    ),
+    FieldSpec(
+        "payments_received",
+        "number",
+        ("payments_received", "payments_since_last_bill", "amount_paid"),
+        ("Total of payments received since the previous bill, as a positive number.",),
+    ),
+    FieldSpec(
+        "tariff_name",
+        "string",
+        ("tariff_name", "rate_plan", "tariff"),
+        ("Name of the tariff or rate plan the charges are worked out on.",),
+    ),
 )
 
 # how a bill names the utility, and words in the provider's name
-KINDS = {"electricity": (("Electricity", "Electric", "Power"), ("Energy", "Power", "Electric", "Energy Supply")),
-         "gas": (("Gas", "Natural Gas"), ("Gas", "Gas & Power", "Energy")),
-         "water": (("Water", "Water Supply"), ("Water", "Water Services", "Water Utility"))}
+KINDS = {
+    "electricity": (("Electricity", "Electric", "Power"), ("Energy", "Power", "Electric", "Energy Supply")),
+    "gas": (("Gas", "Natural Gas"), ("Gas", "Gas & Power", "Energy")),
+    "water": (("Water", "Water Supply"), ("Water", "Water Services", "Water Utility")),
+}
 UNITS = {"electricity": {}, "gas": {"US": "CCF", "IN": "SCM"}, "water": {"US": "gallons", "IN": "kL"}}
 DEFAULT_UNIT = {"electricity": "kWh", "gas": "m³", "water": "m³"}
-USE_30 = {("electricity", "kWh"): (180, 1100), ("gas", "CCF"): (12, 110), ("gas", "SCM"): (8, 40),
-          ("gas", "m³"): (25, 210), ("water", "gallons"): (2400, 9000), ("water", "kL"): (9, 32),
-          ("water", "m³"): (6, 24)}
-PRICE = {"electricity": {"USD": (0.11, 0.29), "CAD": (0.09, 0.17), "GBP": (0.22, 0.31), "EUR": (0.27, 0.42),
-                         "INR": (4.5, 8.5), "AUD": (0.26, 0.38), "SGD": (0.27, 0.33)},
-         "gas": {"USD": (1.0, 1.9), "CAD": (0.18, 0.35), "GBP": (0.62, 0.82), "EUR": (0.95, 1.6),
-                 "INR": (47.0, 56.0), "AUD": (0.9, 1.4), "SGD": (0.9, 1.3)},
-         "water": {"USD": (0.004, 0.012), "CAD": (1.3, 2.6), "GBP": (1.3, 2.4), "EUR": (1.6, 4.5),
-                   "INR": (7.0, 22.0), "AUD": (2.1, 3.6), "SGD": (1.4, 1.6)}}
-FIXED = {"GBP": ("day", 0.28, 0.62), "EUR": ("day", 0.25, 0.55), "AUD": ("day", 0.85, 1.25),
-         "SGD": ("day", 0.15, 0.30), "USD": ("month", 8, 18), "CAD": ("month", 10, 24), "INR": ("month", 40, 150)}
-TAX = {"UK": ("VAT", 5.0), "DE": ("MwSt.", 19.0), "FR": ("TVA", 20.0), "NL": ("BTW", 21.0),
-       "US": ("Utility users tax", 4.0), "CA": ("GST", 5.0), "AU": ("GST", 10.0), "SG": ("GST", 9.0),
-       "IN": ("Electricity duty", 5.0)}
-TARIFFS = {"electricity": ("Standard Variable", "Fixed Saver 12M", "Green Fixed 24", "Single Rate Home", "Flexi Home"),
-           "gas": ("Standard Variable Gas", "Fixed Gas 12", "Home Gas Flex", "Gas Saver 18M"),
-           "water": ("Metered Domestic", "Domestic Metered Tariff", "Standard Household")}
-LOCAL_TARIFFS = {("electricity", "US"): ("Residential Service RS-1",), ("electricity", "IN"): ("LT-1 Domestic",),
-                 ("gas", "US"): ("Residential Gas Service G-1",), ("gas", "IN"): ("Domestic PNG",),
-                 ("water", "US"): ("Residential Water Service",)}
+USE_30 = {
+    ("electricity", "kWh"): (180, 1100),
+    ("gas", "CCF"): (12, 110),
+    ("gas", "SCM"): (8, 40),
+    ("gas", "m³"): (25, 210),
+    ("water", "gallons"): (2400, 9000),
+    ("water", "kL"): (9, 32),
+    ("water", "m³"): (6, 24),
+}
+PRICE = {
+    "electricity": {
+        "USD": (0.11, 0.29),
+        "CAD": (0.09, 0.17),
+        "GBP": (0.22, 0.31),
+        "EUR": (0.27, 0.42),
+        "INR": (4.5, 8.5),
+        "AUD": (0.26, 0.38),
+        "SGD": (0.27, 0.33),
+    },
+    "gas": {
+        "USD": (1.0, 1.9),
+        "CAD": (0.18, 0.35),
+        "GBP": (0.62, 0.82),
+        "EUR": (0.95, 1.6),
+        "INR": (47.0, 56.0),
+        "AUD": (0.9, 1.4),
+        "SGD": (0.9, 1.3),
+    },
+    "water": {
+        "USD": (0.004, 0.012),
+        "CAD": (1.3, 2.6),
+        "GBP": (1.3, 2.4),
+        "EUR": (1.6, 4.5),
+        "INR": (7.0, 22.0),
+        "AUD": (2.1, 3.6),
+        "SGD": (1.4, 1.6),
+    },
+}
+FIXED = {
+    "GBP": ("day", 0.28, 0.62),
+    "EUR": ("day", 0.25, 0.55),
+    "AUD": ("day", 0.85, 1.25),
+    "SGD": ("day", 0.15, 0.30),
+    "USD": ("month", 8, 18),
+    "CAD": ("month", 10, 24),
+    "INR": ("month", 40, 150),
+}
+TAX = {
+    "UK": ("VAT", 5.0),
+    "DE": ("MwSt.", 19.0),
+    "FR": ("TVA", 20.0),
+    "NL": ("BTW", 21.0),
+    "US": ("Utility users tax", 4.0),
+    "CA": ("GST", 5.0),
+    "AU": ("GST", 10.0),
+    "SG": ("GST", 9.0),
+    "IN": ("Electricity duty", 5.0),
+}
+TARIFFS = {
+    "electricity": ("Standard Variable", "Fixed Saver 12M", "Green Fixed 24", "Single Rate Home", "Flexi Home"),
+    "gas": ("Standard Variable Gas", "Fixed Gas 12", "Home Gas Flex", "Gas Saver 18M"),
+    "water": ("Metered Domestic", "Domestic Metered Tariff", "Standard Household"),
+}
+LOCAL_TARIFFS = {
+    ("electricity", "US"): ("Residential Service RS-1",),
+    ("electricity", "IN"): ("LT-1 Domestic",),
+    ("gas", "US"): ("Residential Gas Service G-1",),
+    ("gas", "IN"): ("Domestic PNG",),
+    ("water", "US"): ("Residential Water Service",),
+}
 UNMETERED_TARIFFS = ("Unmeasured Domestic", "Unmetered Household", "Flat Rate Domestic")
-METER_PATTERNS = {"electricity": ("E99A999999", "99A9999999", "M999999999", "9999999"),
-                  "gas": ("G4A99999999", "M99-999999", "9999999"), "water": ("WM999999", "99W999999", "9999999")}
+METER_PATTERNS = {
+    "electricity": ("E99A999999", "99A9999999", "M999999999", "9999999"),
+    "gas": ("G4A99999999", "M99-999999", "9999999"),
+    "water": ("WM999999", "99W999999", "9999999"),
+}
 ACCOUNT_PATTERNS = ("9999 9999 9999", "999999999", "UB-99999999", "99-9999-9999", "999 999 9999")
 BILL_PATTERNS = ("B99999999", "INV-9999999", "9999-999999")
 USED_WORD = {"electricity": "Electricity used", "gas": "Gas used", "water": "Water used"}
@@ -109,8 +243,11 @@ def _supply_ref(rng: random.Random, kind: str, c: V.Country) -> tuple[str, str] 
     if kind == "water":
         return None
     if c.code == "UK":
-        return (("Supply number (MPAN)", V.ident(rng, "99 9999 9999 999")) if kind == "electricity"
-                else ("Meter point reference (MPRN)", V.ident(rng, "9999999999")))
+        return (
+            ("Supply number (MPAN)", V.ident(rng, "99 9999 9999 999"))
+            if kind == "electricity"
+            else ("Meter point reference (MPRN)", V.ident(rng, "9999999999"))
+        )
     if c.currency == "EUR":
         return ("EAN code", V.ident(rng, "999999999999999999"))
     if c.code == "AU":
@@ -187,7 +324,7 @@ def sample(rng: random.Random) -> Record:
     if mode == "read":
         qty = float(max(1, round(use)))
         digits = 7 if unit == "gallons" else rng.choice((5, 5, 6))
-        before = rng.randint(10 ** (digits - 2), 10 ** digits - int(qty) - 1)
+        before = rng.randint(10 ** (digits - 2), 10**digits - int(qty) - 1)
         zero = rng.random() < 0.5
         for key, n in (("previous_reading", before), ("current_reading", before + int(qty))):
             v[key] = Value(n, f"{n:0{digits}d}" if zero else str(n))
@@ -212,8 +349,10 @@ def sample(rng: random.Random) -> Record:
     if mode == "unmetered":
         annual = rng.uniform(380, 720) * (25 if c.code == "IN" else 1)
         parts = [round(annual * days / 365 * share, 2) for share in (0.45, 0.55)]
-        unmeasured = [("Water supply charge (unmeasured)", money(parts[0])),
-                      ("Wastewater charge (unmeasured)", money(parts[1]))]
+        unmeasured = [
+            ("Water supply charge (unmeasured)", money(parts[0])),
+            ("Wastewater charge (unmeasured)", money(parts[1])),
+        ]
         net = sum(parts)
     else:
         unmeasured = None
@@ -275,14 +414,22 @@ def sample(rng: random.Random) -> Record:
     others = [a for a in V.COMPANY_A if a != brand]
     first, last = customer.split(" ", 1)
     ctx = {
-        "country": c, "unit": unit, "kind": kind, "mode": mode, "block": block, "mail": mail,
-        "prov_lines": V.address(rng, c), "prov_phone": V.phone(rng, c),
+        "country": c,
+        "unit": unit,
+        "kind": kind,
+        "mode": mode,
+        "block": block,
+        "mail": mail,
+        "prov_lines": V.address(rng, c),
+        "prov_phone": V.phone(rng, c),
         "web": f"www.{brand.lower()}{rng.choice(('home', 'online', kind))}.com",
         "bill_email": f"bills@{brand.lower()}.com",
         "email": f"{first}.{last}".lower().replace(" ", "").replace("'", "") + "@" + rng.choice(EMAIL_DOMAINS),
         "bill_no": V.ident(rng, rng.choice(BILL_PATTERNS)),
         "flag": rng.choice((("A", "actual"), ("A", "actual"), ("E", "estimated"), ("C", "customer"))),
-        "fixed": fixed, "energy": energy, "unmeasured": unmeasured,
+        "fixed": fixed,
+        "energy": energy,
+        "unmeasured": unmeasured,
         "tax": (tax[0], tax[1], money(tax_amt)) if tax else None,
         "avg": _qty(qty / days, c, 1) if mode != "unmetered" else None,
         "last_year": other_qty(0.7, 1.3)[1] if mode != "unmetered" and rng.random() < 0.6 else None,
@@ -296,6 +443,7 @@ def sample(rng: random.Random) -> Record:
 
 
 # ---------- shared pieces ----------
+
 
 def _mail_block(r: Record) -> list[str]:
     """The postal address under the customer's name: the supply address itself unless bills go elsewhere."""
@@ -315,8 +463,10 @@ def _charge_rows(r: Record) -> list[list[str]]:
         rows = [list(p) for p in x["unmeasured"]]
     else:
         unit = x["unit"]
-        rows = [list(x["fixed"]), [f"{USED_WORD[x['kind']]}: {r.m('consumption')} {unit} at {x['energy'][0]} per {unit}",
-                                   x["energy"][1]]]
+        rows = [
+            list(x["fixed"]),
+            [f"{USED_WORD[x['kind']]}: {r.m('consumption')} {unit} at {x['energy'][0]} per {unit}", x["energy"][1]],
+        ]
     if x["tax"]:
         rows.append([f"{x['tax'][0]} at {x['tax'][1]:g}%", x["tax"][2]])
     return rows
@@ -340,40 +490,59 @@ def _decoys(r: Record) -> list[tuple[str, str]]:
 
 # ---------- layouts (all of them are eval layouts: the family never appears in training) ----------
 
+
 def paper_bill(r: Record, rng: random.Random) -> str:
     """A printed bill: letterhead and address window, label/value summary, readings and charges tables, a pay slip."""
     x = r.context
     unit = x["unit"]
     style = rng.choice(("dots", "aligned", "colon"))
-    out = [r.m("provider_name"), ", ".join(x["prov_lines"]),
-           f"{x['web']}  |  {pick(rng, 'Customer service', 'Questions about your bill? Call')} {x['prov_phone']}", ""]
+    out = [
+        r.m("provider_name"),
+        ", ".join(x["prov_lines"]),
+        f"{x['web']}  |  {pick(rng, 'Customer service', 'Questions about your bill? Call')} {x['prov_phone']}",
+        "",
+    ]
     out += [r.m("customer_name")] + _mail_block(r) + ["", f"Your {r.m('utility_type')} bill", ""]
     meta = [("Bill date", r.m("statement_date"))] if r.has("statement_date") else []
-    meta += [("Account number", r.m("account_number")), ("Bill number", x["bill_no"]),
-             ("Billing period", f"{r.m('billing_period_start')} to {r.m('billing_period_end')}")]
+    meta += [
+        ("Account number", r.m("account_number")),
+        ("Bill number", x["bill_no"]),
+        ("Billing period", f"{r.m('billing_period_start')} to {r.m('billing_period_end')}"),
+    ]
     out += kv_lines(rng, meta, style) + _supply(r, "Supply address")
     out += ["", pick(rng, "ACCOUNT SUMMARY", "Your account at a glance")]
     summary = []
     if r.has("previous_balance"):
         thanks = ", thank you" if r.values["payments_received"].value else ""
-        summary += [("Balance from your last bill", r.m("previous_balance")),
-                    (f"Payments received{thanks}", r.m("payments_received"))]
+        summary += [
+            ("Balance from your last bill", r.m("previous_balance")),
+            (f"Payments received{thanks}", r.m("payments_received")),
+        ]
     summary += [("Charges for this period", r.m("current_charges")), ("Total amount due", r.m("amount_due"))]
     out += kv_lines(rng, summary, style)
-    out.append(f"Please pay by {r.m('due_date')}." if r.has("due_date") else
-               "We will collect this amount by direct debit, so there is nothing you need to do.")
+    out.append(
+        f"Please pay by {r.m('due_date')}."
+        if r.has("due_date")
+        else "We will collect this amount by direct debit, so there is nothing you need to do."
+    )
     out.append("")
     if x["mode"] == "read":
         flag, word = x["flag"]
         meter = r.has("meter_number")
         head = (["Meter"] if meter else []) + ["Previous reading", "Current reading", f"Used ({unit})"]
-        row = ([r.m("meter_number")] if meter else []) + [f"{r.m('previous_reading')} {flag}",
-                                                          f"{r.m('current_reading')} {flag}", r.m("consumption")]
+        row = ([r.m("meter_number")] if meter else []) + [
+            f"{r.m('previous_reading')} {flag}",
+            f"{r.m('current_reading')} {flag}",
+            r.m("consumption"),
+        ]
         out += ["YOUR METER READINGS"] + table(rng, head, [row], style=rng.choice(("pipe", "spaces")))
         out.append(f"{flag} = {word} reading")
     elif x["mode"] == "smart":
         meter = f" {r.m('meter_number')}" if r.has("meter_number") else ""
-        out += ["YOUR USAGE", f"Smart meter{meter}: {r.m('consumption')} {unit} used this period, from half-hourly data."]
+        out += [
+            "YOUR USAGE",
+            f"Smart meter{meter}: {r.m('consumption')} {unit} used this period, from half-hourly data.",
+        ]
     else:
         out.append("Your water supply is not metered; you pay a fixed yearly charge, billed in instalments.")
     out += ["", pick(rng, "How we worked out your charges", "Your charges in detail")]
@@ -384,8 +553,13 @@ def paper_bill(r: Record, rng: random.Random) -> str:
     extra = _decoys(r)
     if extra:
         out += [""] + kv_lines(rng, extra, "colon")
-    out += ["", "- " * 30, "PAYMENT SLIP", f"Account number: {r.m('account_number')}",
-            f"Amount due: {r.m('amount_due')}"]
+    out += [
+        "",
+        "- " * 30,
+        "PAYMENT SLIP",
+        f"Account number: {r.m('account_number')}",
+        f"Amount due: {r.m('amount_due')}",
+    ]
     if r.has("due_date"):
         out.append(f"Due date: {r.m('due_date')}")
     out.append("Amount paid: ______________")
@@ -396,25 +570,39 @@ def ebill_email(r: Record, rng: random.Random) -> str:
     """A paperless-billing email: header lines and two paragraphs of prose."""
     x = r.context
     unit = x["unit"]
-    out = [f"From: {r.m('provider_name')} <{x['bill_email']}>", f"To: {x['email']}",
-           f"Subject: Your {r.m('utility_type')} bill is ready", "", f"Hi {r.m('customer_name')},", ""]
-    p1 = [f"Your latest bill, for {r.m('billing_period_start')} to {r.m('billing_period_end')}, is now in your "
-          f"online account."]
+    out = [
+        f"From: {r.m('provider_name')} <{x['bill_email']}>",
+        f"To: {x['email']}",
+        f"Subject: Your {r.m('utility_type')} bill is ready",
+        "",
+        f"Hi {r.m('customer_name')},",
+        "",
+    ]
+    p1 = [
+        f"Your latest bill, for {r.m('billing_period_start')} to {r.m('billing_period_end')}, is now in your "
+        f"online account."
+    ]
     if r.has("statement_date"):
         p1.append(f"It was issued on {r.m('statement_date')}.")
-    p1.append(f"The total to pay is {r.m('amount_due')}, " + (f"due by {r.m('due_date')}." if r.has("due_date") else
-                                                              "which we will take by direct debit."))
+    p1.append(
+        f"The total to pay is {r.m('amount_due')}, "
+        + (f"due by {r.m('due_date')}." if r.has("due_date") else "which we will take by direct debit.")
+    )
     if r.has("previous_balance"):
-        p1.append(f"That is your previous balance of {r.m('previous_balance')}, less the "
-                  f"{r.m('payments_received')} you have paid since your last bill, plus new charges of "
-                  f"{r.m('current_charges')}.")
+        p1.append(
+            f"That is your previous balance of {r.m('previous_balance')}, less the "
+            f"{r.m('payments_received')} you have paid since your last bill, plus new charges of "
+            f"{r.m('current_charges')}."
+        )
     else:
         p1.append(f"All of it is new charges for this period, which come to {r.m('current_charges')}.")
     p2 = []
     if x["mode"] == "read":
         meter = f", number {r.m('meter_number')}," if r.has("meter_number") else ""
-        p2.append(f"Your meter{meter} went from {r.m('previous_reading')} to {r.m('current_reading')}, so you used "
-                  f"{r.m('consumption')} {unit}.")
+        p2.append(
+            f"Your meter{meter} went from {r.m('previous_reading')} to {r.m('current_reading')}, so you used "
+            f"{r.m('consumption')} {unit}."
+        )
         if x["flag"][0] == "E":
             p2.append("The latest reading is an estimate, so please send us a reading to keep your bills accurate.")
     elif x["mode"] == "smart":
@@ -432,8 +620,12 @@ def ebill_email(r: Record, rng: random.Random) -> str:
     out += _supply(r, "Supply address") + [f"Account number: {r.m('account_number')}", ""]
     if x["paid_on"]:
         out += [f"We received your last payment on {x['paid_on']}. Thank you.", ""]
-    out += ["Thanks,", "The Billing Team", "",
-            "You are receiving this email because you chose paperless billing. Please do not reply to this address."]
+    out += [
+        "Thanks,",
+        "The Billing Team",
+        "",
+        "You are receiving this email because you chose paperless billing. Please do not reply to this address.",
+    ]
     return "\n".join(out)
 
 
@@ -443,8 +635,12 @@ def scanned_statement(r: Record, rng: random.Random) -> str:
     unit = x["unit"]
     left = [r.m("provider_name"), *x["prov_lines"], f"TEL {x['prov_phone']}"]
     right = [f"STATEMENT DATE {r.m('statement_date')}"] if r.has("statement_date") else []
-    right += [f"ACCOUNT NUMBER {r.m('account_number')}", f"INVOICE NO. {x['bill_no']}",
-              f"SERVICE FROM {r.m('billing_period_start')}", f"SERVICE TO {r.m('billing_period_end')}"]
+    right += [
+        f"ACCOUNT NUMBER {r.m('account_number')}",
+        f"INVOICE NO. {x['bill_no']}",
+        f"SERVICE FROM {r.m('billing_period_start')}",
+        f"SERVICE TO {r.m('billing_period_end')}",
+    ]
     if r.has("due_date"):
         right.append(f"PAYMENT DUE {r.m('due_date')}")
     out = two_columns(left, right, gap=rng.randint(6, 16)) + [""]
@@ -454,9 +650,11 @@ def scanned_statement(r: Record, rng: random.Random) -> str:
     if r.has("meter_number"):
         meter.append(f"METER NO. {r.m('meter_number')}")
     if x["mode"] == "read":
-        meter += [f"PREVIOUS READ {r.m('previous_reading')}",
-                  f"PRESENT READ {r.m('current_reading')} ({x['flag'][1].upper()})",
-                  f"USAGE {r.m('consumption')} {unit}"]
+        meter += [
+            f"PREVIOUS READ {r.m('previous_reading')}",
+            f"PRESENT READ {r.m('current_reading')} ({x['flag'][1].upper()})",
+            f"USAGE {r.m('consumption')} {unit}",
+        ]
     elif x["mode"] == "smart":
         meter.append(f"SMART METER USAGE {r.m('consumption')} {unit}")
     else:
@@ -471,8 +669,11 @@ def scanned_statement(r: Record, rng: random.Random) -> str:
     if r.has("tariff_name"):
         out.append(f"RATE SCHEDULE: {r.m('tariff_name')}")
     out += [f"{label.upper()} {value}" for label, value in _decoys(r)]
-    out += ["", "LATE PAYMENT MAY RESULT IN A CHARGE AS SET OUT IN OUR TERMS OF SUPPLY.",
-            "RETAIN THIS PORTION FOR YOUR RECORDS."]
+    out += [
+        "",
+        "LATE PAYMENT MAY RESULT IN A CHARGE AS SET OUT IN OUR TERMS OF SUPPLY.",
+        "RETAIN THIS PORTION FOR YOUR RECORDS.",
+    ]
     return "\n".join(out)
 
 
@@ -480,14 +681,21 @@ def account_portal(r: Record, rng: random.Random) -> str:
     """Text of the online account page: breadcrumb, a bill card, a breakdown, usage and a usage-history bar chart."""
     x = r.context
     unit = x["unit"]
-    out = [f"{r.m('provider_name')}  >  My account  >  Bills and payments",
-           f"Signed in as {r.m('customer_name')}  |  Sign out", "",
-           f"Account {r.m('account_number')} · {r.m('utility_type')}", "Property:", r.m("service_address")]
+    out = [
+        f"{r.m('provider_name')}  >  My account  >  Bills and payments",
+        f"Signed in as {r.m('customer_name')}  |  Sign out",
+        "",
+        f"Account {r.m('account_number')} · {r.m('utility_type')}",
+        "Property:",
+        r.m("service_address"),
+    ]
     if x["mail"]:
         out.append(f"Bills are posted to: {', '.join(x['mail'])}")
     card = [f"Issued {r.m('statement_date')}"] if r.has("statement_date") else []
-    card += [f"Covers {r.m('billing_period_start')} - {r.m('billing_period_end')}",
-             f"To pay: {r.m('amount_due')}" + (f" (due {r.m('due_date')})" if r.has("due_date") else " (direct debit)")]
+    card += [
+        f"Covers {r.m('billing_period_start')} - {r.m('billing_period_end')}",
+        f"To pay: {r.m('amount_due')}" + (f" (due {r.m('due_date')})" if r.has("due_date") else " (direct debit)"),
+    ]
     out += ["", "LATEST BILL"] + [f"  {line}" for line in card]
     rows = []
     if r.has("previous_balance"):
@@ -501,7 +709,10 @@ def account_portal(r: Record, rng: random.Random) -> str:
         out.append("  This property has no water meter.")
     else:
         if r.has("meter_number"):
-            out.append(f"  Meter {r.m('meter_number')}" + (f" ({x['flag'][1]} reading)" if x["mode"] == "read" else " (smart)"))
+            out.append(
+                f"  Meter {r.m('meter_number')}"
+                + (f" ({x['flag'][1]} reading)" if x["mode"] == "read" else " (smart)")
+            )
         if x["mode"] == "read":
             out += [f"  Start reading: {r.m('previous_reading')}", f"  End reading: {r.m('current_reading')}"]
         out.append(f"  You used {r.m('consumption')} {unit}")
@@ -517,5 +728,11 @@ def account_portal(r: Record, rng: random.Random) -> str:
     return "\n".join(out)
 
 
-FAMILY = Family("utility_bill", FIELDS, sample, train_skins=(paper_bill, ebill_email),
-                eval_skins=(scanned_statement, account_portal), eval_only=True)
+FAMILY = Family(
+    "utility_bill",
+    FIELDS,
+    sample,
+    train_skins=(paper_bill, ebill_email),
+    eval_skins=(scanned_statement, account_portal),
+    eval_only=True,
+)

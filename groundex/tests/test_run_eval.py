@@ -35,8 +35,10 @@ def _handler(mode: str):
                 text = json.dumps({f["name"]: None for f in it["fields"]})
             else:
                 text = "I cannot help with that."
-            out = {"choices": [{"message": {"content": text}, "finish_reason": "stop"}],
-                   "usage": {"prompt_tokens": 10, "completion_tokens": 5}}
+            out = {
+                "choices": [{"message": {"content": text}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            }
             data = json.dumps(out).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -53,10 +55,24 @@ def test_run_eval_end_to_end(tmp_path, mode):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     data = tmp_path / "items.jsonl"
     data.write_text("".join(json.dumps(i) + "\n" for i in ITEMS), encoding="utf-8")
-    args = argparse.Namespace(model="m", seed=0, data=str(data), gen_seed=1, n=0, limit=0,
-                              base_url=f"http://127.0.0.1:{server.server_address[1]}/v1", api_key_env="",
-                              env_file="", seed_param="seed", temperature=0.0, top_p=1.0, max_tokens=100,
-                              workers=4, timeout=30.0, out=str(tmp_path / "out"))
+    args = argparse.Namespace(
+        model="m",
+        seed=0,
+        data=str(data),
+        gen_seed=1,
+        n=0,
+        limit=0,
+        base_url=f"http://127.0.0.1:{server.server_address[1]}/v1",
+        api_key_env="",
+        env_file="",
+        seed_param="seed",
+        temperature=0.0,
+        top_p=1.0,
+        max_tokens=100,
+        workers=4,
+        timeout=30.0,
+        out=str(tmp_path / "out"),
+    )
     m = run(args)
     server.shutdown()
     assert m["items"] == 12 and m["missing_replies"] == 0

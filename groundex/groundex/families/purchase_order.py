@@ -14,109 +14,265 @@ INCOTERMS = ("exw", "fca", "fob", "cif", "dap", "ddp")
 SHIP_METHODS = ("ground", "air", "sea", "courier")
 
 FIELDS = (
-    FieldSpec("po_number", "string", ("po_number", "purchase_order_number", "order_number"),
-              ("The purchase order's own number, without its label (not a requisition, quote or line number).",
-               "Identifier of this purchase order as printed.")),
-    FieldSpec("po_date", "date", ("po_date", "order_date", "date_of_order"),
-              ("Date the purchase order was issued (not a quote, approval, print or delivery date).",
-               "The date of the purchase order.")),
-    FieldSpec("buyer_company", "string", ("buyer_company", "purchasing_company", "ordering_company"),
-              ("Name of the company that issues the purchase order and buys the goods or services.",
-               "The buying organisation placing the order.")),
-    FieldSpec("buyer_contact", "string", ("buyer_contact", "buyer_contact_name", "purchasing_contact"),
-              ("Person named as the buyer or purchasing contact for this order (not the requisitioner, the approver "
-               "or a delivery contact).",)),
-    FieldSpec("buyer_email", "string", ("buyer_email", "buyer_contact_email", "purchaser_email"),
-              ("Email address of the buyer contact person (not an accounts-payable mailbox or a supplier address).",)),
-    FieldSpec("supplier_name", "string", ("supplier_name", "vendor_name", "seller_name"),
-              ("Name of the supplier (vendor) the order is placed with.",
-               "Company the goods or services are ordered from.")),
-    FieldSpec("supplier_address", "string", ("supplier_address", "vendor_address", "seller_address"),
-              ("Postal address of the supplier (vendor).",)),
-    FieldSpec("vendor_number", "string", ("vendor_number", "vendor_id", "supplier_number"),
-              ("The buyer's vendor (supplier) number for this supplier, without its label (not the buyer's own "
-               "customer number at the supplier).",)),
-    FieldSpec("ship_to_address", "string", ("ship_to_address", "delivery_address", "ship_to"),
-              ("Address the goods are to be delivered to (ship-to), not the billing or supplier address.",)),
-    FieldSpec("requested_delivery_date", "date", ("requested_delivery_date", "delivery_date", "need_by_date"),
-              ("Date by which the buyer wants the goods delivered (requested or required delivery date).",)),
-    FieldSpec("payment_terms", "string", ("payment_terms", "terms_of_payment", "terms"),
-              ("Payment terms as written, e.g. 'Net 30'.",)),
-    FieldSpec("incoterm", "enum", ("incoterm", "incoterms_rule", "trade_terms"),
-              ("Incoterms rule that applies to the delivery.",), options=INCOTERMS),
-    FieldSpec("shipping_method", "enum", ("shipping_method", "ship_via", "transport_mode"),
-              ("How the goods are to be shipped (mode of transport).",), options=SHIP_METHODS),
-    FieldSpec("quote_reference", "string", ("quote_reference", "quotation_number", "quote_number"),
-              ("Number of the supplier's quotation this order is based on, without its label or date.",)),
-    FieldSpec("cost_center", "string", ("cost_center", "cost_centre", "cost_center_code"),
-              ("Cost centre the purchase is charged to, as printed (not a GL account or project code).",)),
-    FieldSpec("approver_name", "string", ("approver_name", "approved_by", "authorised_by"),
-              ("Person who approved or authorised the purchase order.",)),
-    FieldSpec("subtotal", "number", ("subtotal", "order_subtotal", "goods_total"),
-              ("Sum of the order lines before shipping and tax.",)),
-    FieldSpec("shipping_cost", "number", ("shipping_cost", "freight_charge", "freight_amount"),
-              ("Freight or shipping charge on the order.",)),
-    FieldSpec("tax_amount", "number", ("tax_amount", "total_tax", "vat_amount"),
-              ("Total tax on the order (VAT, GST or sales tax); when the tax is split into several lines, their "
-               "stated total.",)),
-    FieldSpec("total_amount", "number", ("total_amount", "order_total", "grand_total"),
-              ("Total value of the purchase order, including shipping and any tax shown.",)),
+    FieldSpec(
+        "po_number",
+        "string",
+        ("po_number", "purchase_order_number", "order_number"),
+        (
+            "The purchase order's own number, without its label (not a requisition, quote or line number).",
+            "Identifier of this purchase order as printed.",
+        ),
+    ),
+    FieldSpec(
+        "po_date",
+        "date",
+        ("po_date", "order_date", "date_of_order"),
+        (
+            "Date the purchase order was issued (not a quote, approval, print or delivery date).",
+            "The date of the purchase order.",
+        ),
+    ),
+    FieldSpec(
+        "buyer_company",
+        "string",
+        ("buyer_company", "purchasing_company", "ordering_company"),
+        (
+            "Name of the company that issues the purchase order and buys the goods or services.",
+            "The buying organisation placing the order.",
+        ),
+    ),
+    FieldSpec(
+        "buyer_contact",
+        "string",
+        ("buyer_contact", "buyer_contact_name", "purchasing_contact"),
+        (
+            "Person named as the buyer or purchasing contact for this order (not the requisitioner, the approver "
+            "or a delivery contact).",
+        ),
+    ),
+    FieldSpec(
+        "buyer_email",
+        "string",
+        ("buyer_email", "buyer_contact_email", "purchaser_email"),
+        ("Email address of the buyer contact person (not an accounts-payable mailbox or a supplier address).",),
+    ),
+    FieldSpec(
+        "supplier_name",
+        "string",
+        ("supplier_name", "vendor_name", "seller_name"),
+        ("Name of the supplier (vendor) the order is placed with.", "Company the goods or services are ordered from."),
+    ),
+    FieldSpec(
+        "supplier_address",
+        "string",
+        ("supplier_address", "vendor_address", "seller_address"),
+        ("Postal address of the supplier (vendor).",),
+    ),
+    FieldSpec(
+        "vendor_number",
+        "string",
+        ("vendor_number", "vendor_id", "supplier_number"),
+        (
+            "The buyer's vendor (supplier) number for this supplier, without its label (not the buyer's own "
+            "customer number at the supplier).",
+        ),
+    ),
+    FieldSpec(
+        "ship_to_address",
+        "string",
+        ("ship_to_address", "delivery_address", "ship_to"),
+        ("Address the goods are to be delivered to (ship-to), not the billing or supplier address.",),
+    ),
+    FieldSpec(
+        "requested_delivery_date",
+        "date",
+        ("requested_delivery_date", "delivery_date", "need_by_date"),
+        ("Date by which the buyer wants the goods delivered (requested or required delivery date).",),
+    ),
+    FieldSpec(
+        "payment_terms",
+        "string",
+        ("payment_terms", "terms_of_payment", "terms"),
+        ("Payment terms as written, e.g. 'Net 30'.",),
+    ),
+    FieldSpec(
+        "incoterm",
+        "enum",
+        ("incoterm", "incoterms_rule", "trade_terms"),
+        ("Incoterms rule that applies to the delivery.",),
+        options=INCOTERMS,
+    ),
+    FieldSpec(
+        "shipping_method",
+        "enum",
+        ("shipping_method", "ship_via", "transport_mode"),
+        ("How the goods are to be shipped (mode of transport).",),
+        options=SHIP_METHODS,
+    ),
+    FieldSpec(
+        "quote_reference",
+        "string",
+        ("quote_reference", "quotation_number", "quote_number"),
+        ("Number of the supplier's quotation this order is based on, without its label or date.",),
+    ),
+    FieldSpec(
+        "cost_center",
+        "string",
+        ("cost_center", "cost_centre", "cost_center_code"),
+        ("Cost centre the purchase is charged to, as printed (not a GL account or project code).",),
+    ),
+    FieldSpec(
+        "approver_name",
+        "string",
+        ("approver_name", "approved_by", "authorised_by"),
+        ("Person who approved or authorised the purchase order.",),
+    ),
+    FieldSpec(
+        "subtotal",
+        "number",
+        ("subtotal", "order_subtotal", "goods_total"),
+        ("Sum of the order lines before shipping and tax.",),
+    ),
+    FieldSpec(
+        "shipping_cost",
+        "number",
+        ("shipping_cost", "freight_charge", "freight_amount"),
+        ("Freight or shipping charge on the order.",),
+    ),
+    FieldSpec(
+        "tax_amount",
+        "number",
+        ("tax_amount", "total_tax", "vat_amount"),
+        (
+            "Total tax on the order (VAT, GST or sales tax); when the tax is split into several lines, their "
+            "stated total.",
+        ),
+    ),
+    FieldSpec(
+        "total_amount",
+        "number",
+        ("total_amount", "order_total", "grand_total"),
+        ("Total value of the purchase order, including shipping and any tax shown.",),
+    ),
 )
 
 # description, unit of measure, lowest and highest unit price in US dollars
 GOODS = {
     "industrial": [
-        ("Deep groove ball bearing 6205-2RS", "EA", 3.5, 12), ("Hex bolt M10x40, zinc plated, box of 100", "BOX", 9, 28),
-        ("Nitrile gloves, size L, box of 100", "BOX", 6, 15), ("Hydraulic hose 1/2in, per metre", "M", 4, 14),
-        ("Safety glasses, clear lens", "EA", 3, 11), ("Cable ties 300mm, pack of 100", "PK", 4, 12),
-        ("Cutting discs 125mm, pack of 10", "PK", 14, 40), ("Lithium grease, 400g cartridge", "EA", 5, 16),
-        ("Absorbent pads, bale of 200", "BALE", 45, 120), ("Hi-vis vest, size XL", "EA", 4, 12)],
+        ("Deep groove ball bearing 6205-2RS", "EA", 3.5, 12),
+        ("Hex bolt M10x40, zinc plated, box of 100", "BOX", 9, 28),
+        ("Nitrile gloves, size L, box of 100", "BOX", 6, 15),
+        ("Hydraulic hose 1/2in, per metre", "M", 4, 14),
+        ("Safety glasses, clear lens", "EA", 3, 11),
+        ("Cable ties 300mm, pack of 100", "PK", 4, 12),
+        ("Cutting discs 125mm, pack of 10", "PK", 14, 40),
+        ("Lithium grease, 400g cartridge", "EA", 5, 16),
+        ("Absorbent pads, bale of 200", "BALE", 45, 120),
+        ("Hi-vis vest, size XL", "EA", 4, 12),
+    ],
     "office_it": [
-        ("Laptop 14in, 16GB RAM, 512GB SSD", "EA", 650, 1400), ("Monitor 27in QHD", "EA", 180, 420),
-        ("USB-C docking station", "EA", 120, 260), ("Wireless keyboard and mouse set", "SET", 35, 90),
-        ("Toner cartridge, black, high yield", "EA", 60, 190), ("A4 copy paper 80gsm, box of 5 reams", "BOX", 18, 42),
-        ("Ergonomic mesh office chair", "EA", 160, 480), ("Network switch, 24 port", "EA", 140, 650),
-        ("Headset with noise-cancelling microphone", "EA", 40, 150), ("USB-C charger 65W", "EA", 25, 70)],
+        ("Laptop 14in, 16GB RAM, 512GB SSD", "EA", 650, 1400),
+        ("Monitor 27in QHD", "EA", 180, 420),
+        ("USB-C docking station", "EA", 120, 260),
+        ("Wireless keyboard and mouse set", "SET", 35, 90),
+        ("Toner cartridge, black, high yield", "EA", 60, 190),
+        ("A4 copy paper 80gsm, box of 5 reams", "BOX", 18, 42),
+        ("Ergonomic mesh office chair", "EA", 160, 480),
+        ("Network switch, 24 port", "EA", 140, 650),
+        ("Headset with noise-cancelling microphone", "EA", 40, 150),
+        ("USB-C charger 65W", "EA", 25, 70),
+    ],
     "laboratory": [
-        ("Nitrile gloves, size M, box of 100", "BOX", 6, 15), ("Pipette tips 200uL, rack of 96", "RACK", 6, 18),
-        ("Centrifuge tubes 50mL, pack of 500", "PK", 70, 180), ("Petri dishes 90mm, sleeve of 20", "SLV", 5, 14),
-        ("Ethanol 70%, 5 L", "CAN", 18, 45), ("Microscope slides, box of 72", "BOX", 6, 20),
-        ("Lab coat, size L", "EA", 18, 45), ("Transfer pipettes 3mL, pack of 500", "PK", 25, 60)],
+        ("Nitrile gloves, size M, box of 100", "BOX", 6, 15),
+        ("Pipette tips 200uL, rack of 96", "RACK", 6, 18),
+        ("Centrifuge tubes 50mL, pack of 500", "PK", 70, 180),
+        ("Petri dishes 90mm, sleeve of 20", "SLV", 5, 14),
+        ("Ethanol 70%, 5 L", "CAN", 18, 45),
+        ("Microscope slides, box of 72", "BOX", 6, 20),
+        ("Lab coat, size L", "EA", 18, 45),
+        ("Transfer pipettes 3mL, pack of 500", "PK", 25, 60),
+    ],
     "packaging": [
-        ("Corrugated boxes 400x300x300, bundle of 25", "BDL", 18, 45), ("Packing tape 48mm x 66m", "ROLL", 1.5, 4),
-        ("Bubble wrap 750mm x 100m", "ROLL", 25, 60), ("Void fill paper, 5kg", "BOX", 20, 45),
-        ("Shipping labels 100x150, roll of 500", "ROLL", 9, 25), ("Stretch film 500mm x 300m", "ROLL", 12, 28),
-        ("Wooden pallet 1200x800", "EA", 9, 18)],
+        ("Corrugated boxes 400x300x300, bundle of 25", "BDL", 18, 45),
+        ("Packing tape 48mm x 66m", "ROLL", 1.5, 4),
+        ("Bubble wrap 750mm x 100m", "ROLL", 25, 60),
+        ("Void fill paper, 5kg", "BOX", 20, 45),
+        ("Shipping labels 100x150, roll of 500", "ROLL", 9, 25),
+        ("Stretch film 500mm x 300m", "ROLL", 12, 28),
+        ("Wooden pallet 1200x800", "EA", 9, 18),
+    ],
     "food_service": [
-        ("Arabica coffee beans, 1 kg", "KG", 14, 32), ("Basmati rice, 25 kg sack", "SACK", 25, 60),
-        ("Extra virgin olive oil, 5 L tin", "TIN", 28, 70), ("Plain flour, 25 kg sack", "SACK", 12, 28),
-        ("Cane sugar, 25 kg sack", "SACK", 18, 40), ("Takeaway cups 12oz, case of 1000", "CS", 60, 140),
-        ("Paper napkins 2-ply, case of 3000", "CS", 25, 60)],
+        ("Arabica coffee beans, 1 kg", "KG", 14, 32),
+        ("Basmati rice, 25 kg sack", "SACK", 25, 60),
+        ("Extra virgin olive oil, 5 L tin", "TIN", 28, 70),
+        ("Plain flour, 25 kg sack", "SACK", 12, 28),
+        ("Cane sugar, 25 kg sack", "SACK", 18, 40),
+        ("Takeaway cups 12oz, case of 1000", "CS", 60, 140),
+        ("Paper napkins 2-ply, case of 3000", "CS", 25, 60),
+    ],
 }
 SERVICES = [
-    ("Consulting services, phase 1", "HR", 90, 220), ("On-site installation and commissioning", "DAY", 600, 1400),
-    ("Preventive maintenance visit", "EA", 250, 900), ("Software implementation support", "HR", 80, 180),
-    ("Annual calibration service", "EA", 300, 1200), ("Training workshop, one day", "DAY", 800, 2400),
-    ("Translation of technical manual, per page", "PAGE", 15, 45), ("Office cleaning, monthly", "MO", 400, 1800),
+    ("Consulting services, phase 1", "HR", 90, 220),
+    ("On-site installation and commissioning", "DAY", 600, 1400),
+    ("Preventive maintenance visit", "EA", 250, 900),
+    ("Software implementation support", "HR", 80, 180),
+    ("Annual calibration service", "EA", 300, 1200),
+    ("Training workshop, one day", "DAY", 800, 2400),
+    ("Translation of technical manual, per page", "PAGE", 15, 45),
+    ("Office cleaning, monthly", "MO", 400, 1800),
 ]
 SCALE = {"USD": 1.0, "GBP": 0.8, "EUR": 0.92, "INR": 80.0, "CAD": 1.35, "AUD": 1.5, "SGD": 1.35}
-PORTS = {"US": ["Los Angeles", "Savannah", "Houston", "New York"], "UK": ["Felixstowe", "Southampton", "London Gateway"],
-         "DE": ["Hamburg", "Bremerhaven"], "FR": ["Le Havre", "Marseille-Fos"], "NL": ["Rotterdam", "Amsterdam"],
-         "IN": ["Nhava Sheva", "Chennai", "Mundra"], "CA": ["Vancouver", "Montreal", "Halifax"],
-         "AU": ["Port Botany", "Melbourne", "Brisbane"], "SG": ["Singapore"]}
-TAX = {"US": (("Sales tax",), (6.25, 7.0, 7.25, 8.25, 8.875)), "UK": (("VAT",), (20.0,)),
-       "DE": (("VAT", "USt."), (19.0,)), "FR": (("VAT", "TVA"), (20.0,)), "NL": (("VAT", "BTW"), (21.0,)),
-       "IN": (("IGST",), (18.0, 12.0)), "CA": (("HST",), (13.0,)), "AU": (("GST",), (10.0,)), "SG": (("GST",), (9.0,))}
-TAX_ID = {"US": ("EIN", "99-9999999"), "UK": ("VAT Reg. No.", "GB 999 9999 99"), "DE": ("USt-IdNr.", "DE999999999"),
-          "FR": ("N° TVA", "FR99999999999"), "NL": ("BTW-nummer", "NL999999999B01"),
-          "IN": ("GSTIN", "99AAAAA9999A1Z9"), "CA": ("GST/HST No.", "999999999 RT0001"),
-          "AU": ("ABN", "99 999 999 999"), "SG": ("GST Reg. No.", "M9-9999999-9")}
-SHIP_SURFACES = {"ground": ("Ground", "Road freight", "Truck (LTL)", "Ground freight", "Road haulage"),
-                 "air": ("Air freight", "Air cargo", "Airfreight"),
-                 "sea": ("Sea freight", "Ocean freight (FCL)", "Ocean freight (LCL)", "Sea freight, 20ft container"),
-                 "courier": ("Courier", "Express courier", "Courier, next day", "Parcel courier")}
-TERMS = ["Net 30", "Net 45", "Net 60", "Net 30 days", "30 days net", "45 days from invoice date",
-         "60 days end of month", "2% 10, Net 30", "Payment within 30 days of receipt of invoice", "Net 14"]
+PORTS = {
+    "US": ["Los Angeles", "Savannah", "Houston", "New York"],
+    "UK": ["Felixstowe", "Southampton", "London Gateway"],
+    "DE": ["Hamburg", "Bremerhaven"],
+    "FR": ["Le Havre", "Marseille-Fos"],
+    "NL": ["Rotterdam", "Amsterdam"],
+    "IN": ["Nhava Sheva", "Chennai", "Mundra"],
+    "CA": ["Vancouver", "Montreal", "Halifax"],
+    "AU": ["Port Botany", "Melbourne", "Brisbane"],
+    "SG": ["Singapore"],
+}
+TAX = {
+    "US": (("Sales tax",), (6.25, 7.0, 7.25, 8.25, 8.875)),
+    "UK": (("VAT",), (20.0,)),
+    "DE": (("VAT", "USt."), (19.0,)),
+    "FR": (("VAT", "TVA"), (20.0,)),
+    "NL": (("VAT", "BTW"), (21.0,)),
+    "IN": (("IGST",), (18.0, 12.0)),
+    "CA": (("HST",), (13.0,)),
+    "AU": (("GST",), (10.0,)),
+    "SG": (("GST",), (9.0,)),
+}
+TAX_ID = {
+    "US": ("EIN", "99-9999999"),
+    "UK": ("VAT Reg. No.", "GB 999 9999 99"),
+    "DE": ("USt-IdNr.", "DE999999999"),
+    "FR": ("N° TVA", "FR99999999999"),
+    "NL": ("BTW-nummer", "NL999999999B01"),
+    "IN": ("GSTIN", "99AAAAA9999A1Z9"),
+    "CA": ("GST/HST No.", "999999999 RT0001"),
+    "AU": ("ABN", "99 999 999 999"),
+    "SG": ("GST Reg. No.", "M9-9999999-9"),
+}
+SHIP_SURFACES = {
+    "ground": ("Ground", "Road freight", "Truck (LTL)", "Ground freight", "Road haulage"),
+    "air": ("Air freight", "Air cargo", "Airfreight"),
+    "sea": ("Sea freight", "Ocean freight (FCL)", "Ocean freight (LCL)", "Sea freight, 20ft container"),
+    "courier": ("Courier", "Express courier", "Courier, next day", "Parcel courier"),
+}
+TERMS = [
+    "Net 30",
+    "Net 45",
+    "Net 60",
+    "Net 30 days",
+    "30 days net",
+    "45 days from invoice date",
+    "60 days end of month",
+    "2% 10, Net 30",
+    "Payment within 30 days of receipt of invoice",
+    "Net 14",
+]
 TERMS_IN = ["30 days credit", "45 days from date of invoice", "100% within 30 days of delivery"]
 PO_PATTERNS = ["4500999999", "PO-{y}-99999", "PO{y}9999", "AA-PO-99999", "99999999"]
 QUOTE_PATTERNS = ["Q-{y}-9999", "QT99999", "SQ/999/{y}", "QUO-99999", "{y}-Q999"]
@@ -124,8 +280,14 @@ VENDOR_PATTERNS = ["V-99999", "1000999", "SUP-9999", "70999", "VEND99999"]
 CC_PATTERNS = ["CC-9999", "9999", "99999", "CC9999", "KST 9999"]
 PART_PATTERNS = ["AA-9999-99", "999-9999", "AAA9999", "99-AA-999"]
 CONTACT_TITLES = ["Buyer", "Senior Buyer", "Purchasing Officer", "Procurement Specialist", "Category Buyer"]
-APPROVER_TITLES = ["Procurement Manager", "Head of Purchasing", "Finance Director", "Operations Manager",
-                   "Plant Manager", "Chief Financial Officer"]
+APPROVER_TITLES = [
+    "Procurement Manager",
+    "Head of Purchasing",
+    "Finance Director",
+    "Operations Manager",
+    "Plant Manager",
+    "Chief Financial Officer",
+]
 
 
 def _city(lines: list[str], code: str) -> str:
@@ -238,9 +400,14 @@ def sample(rng: random.Random) -> Record:
             big = c.code in ("US", "CA", "AU", "IN")
             method = rng.choice(["ground", "ground", "courier", "courier"] + (["air"] if big else []))
         if inco:
-            place = {"exw": _city(s_addr, sc.code), "fca": _city(s_addr, sc.code),
-                     "fob": rng.choice(PORTS[sc.code]), "cif": rng.choice(PORTS[c.code]),
-                     "dap": _city(ship, c.code), "ddp": _city(ship, c.code)}[inco]
+            place = {
+                "exw": _city(s_addr, sc.code),
+                "fca": _city(s_addr, sc.code),
+                "fob": rng.choice(PORTS[sc.code]),
+                "cif": rng.choice(PORTS[c.code]),
+                "dap": _city(ship, c.code),
+                "ddp": _city(ship, c.code),
+            }[inco]
             text = inco.upper() if rng.random() < 0.15 else f"{inco.upper()} {place}"
             text += rng.choice(["", "", " (Incoterms 2020)", ", Incoterms 2020", " (Incoterms® 2020)"])
             v["incoterm"] = Value(inco, text)
@@ -275,8 +442,9 @@ def sample(rng: random.Random) -> Record:
         unit = round(rng.uniform(lo, hi) * scale, 0 if c.currency == "INR" else 2)
         no = {"sap": f"{(k + 1) * 10:05d}", "tens": str((k + 1) * 10), "seq": str(k + 1)}[numbering]
         part = "-" if services else V.ident(rng, rng.choice(PART_PATTERNS))
-        lines.append({"no": no, "part": part, "desc": desc, "qty": qty, "uom": uom, "unit": unit,
-                      "total": round(qty * unit, 2)})
+        lines.append(
+            {"no": no, "part": part, "desc": desc, "qty": qty, "uom": uom, "unit": unit, "total": round(qty * unit, 2)}
+        )
     subtotal = round(sum(x["total"] for x in lines), 2)
     shipping = 0.0
     if not services and inco not in ("exw", "fob") and rng.random() < 0.35:
@@ -300,30 +468,50 @@ def sample(rng: random.Random) -> Record:
     tax_label, tax_pattern = TAX_ID[c.code]
     requisition = V.ident(rng, rng.choice(["REQ-999999", "PR-99999", "001009999"])) if rng.random() < 0.5 else None
     ctx = {
-        "country": c, "supplier_country": sc, "fmt": fmt, "plain": plain, "services": services, "lines": lines,
-        "hq": hq, "bill": hq if rng.random() < 0.6 else V.address(rng, c), "block": block,
-        "buyer_phone": V.phone(rng, c), "buyer_tax": (tax_label, V.ident(rng, tax_pattern)) if rng.random() < 0.5 else None,
+        "country": c,
+        "supplier_country": sc,
+        "fmt": fmt,
+        "plain": plain,
+        "services": services,
+        "lines": lines,
+        "hq": hq,
+        "bill": hq if rng.random() < 0.6 else V.address(rng, c),
+        "block": block,
+        "buyer_phone": V.phone(rng, c),
+        "buyer_tax": (tax_label, V.ident(rng, tax_pattern)) if rng.random() < 0.5 else None,
         "supplier_contact": person() if rng.random() < 0.6 else None,
         "supplier_phone": V.phone(rng, sc) if rng.random() < 0.4 else None,
         "supplier_email": f"{rng.choice(['sales', 'orders', 'info'])}@{_domain(supplier)}.com",
         "receiving": person() if not services and rng.random() < 0.35 else None,
-        "requisition": requisition, "requisitioner": person() if requisition and rng.random() < 0.6 else None,
+        "requisition": requisition,
+        "requisitioner": person() if requisition and rng.random() < 0.6 else None,
         "gl": V.ident(rng, rng.choice(["999999", "6400999", "5999-99"])) if rng.random() < 0.35 else None,
         "project": V.ident(rng, f"PRJ-{y}-99") if rng.random() < 0.25 else None,
         "customer_no": V.ident(rng, rng.choice(["C-99999", "CUST-9999", "K-99999"])) if rng.random() < 0.3 else None,
         "revision": rng.choice([0, 0, 1, 2]) if rng.random() < 0.3 else None,
-        "quote_date": quote_date, "approval_date": approval_date,
-        "contact_title": rng.choice(CONTACT_TITLES), "approver_title": rng.choice(APPROVER_TITLES),
-        "ap_email": (f"{rng.choice(['ap', 'invoices', 'accounts.payable'])}@{_domain(buyer)}."
-                     f"{rng.choice(['com', 'co', 'net'])}") if rng.random() < 0.5 else None,
-        "tax_name": rng.choice(names), "tax_rate": rate, "gst_split": split, "gst_half": half,
-        "sent": po_day + dt.timedelta(days=rng.randint(1, 3)), "sent_time": f"{rng.randint(7, 18):02d}:{rng.randint(0, 59):02d}",
-        "printed": V.fmt_date(po_day + dt.timedelta(days=rng.randint(1, 4)), "iso"), "erp_user": V.ident(rng, "AAAAAA99"),
+        "quote_date": quote_date,
+        "approval_date": approval_date,
+        "contact_title": rng.choice(CONTACT_TITLES),
+        "approver_title": rng.choice(APPROVER_TITLES),
+        "ap_email": (
+            f"{rng.choice(['ap', 'invoices', 'accounts.payable'])}@{_domain(buyer)}.{rng.choice(['com', 'co', 'net'])}"
+        )
+        if rng.random() < 0.5
+        else None,
+        "tax_name": rng.choice(names),
+        "tax_rate": rate,
+        "gst_split": split,
+        "gst_half": half,
+        "sent": po_day + dt.timedelta(days=rng.randint(1, 3)),
+        "sent_time": f"{rng.randint(7, 18):02d}:{rng.randint(0, 59):02d}",
+        "printed": V.fmt_date(po_day + dt.timedelta(days=rng.randint(1, 4)), "iso"),
+        "erp_user": V.ident(rng, "AAAAAA99"),
     }
     return Record(v, ctx)
 
 
 # ---------- shared pieces ----------
+
 
 def _present(r: Record, spec: list[tuple[str, str]]) -> list[tuple[str, str]]:
     """(label, marked value) for the fields of `spec` that this record states."""
@@ -337,8 +525,10 @@ def _known(pairs: list[tuple[str, str | None]]) -> list[tuple[str, str]]:
 
 def _rows(r: Record) -> list[list[str]]:
     fmt = r.context["fmt"]
-    return [[x["no"], x["part"], x["desc"], str(x["qty"]), x["uom"], fmt(x["unit"]), fmt(x["total"])]
-            for x in r.context["lines"]]
+    return [
+        [x["no"], x["part"], x["desc"], str(x["qty"]), x["uom"], fmt(x["unit"]), fmt(x["total"])]
+        for x in r.context["lines"]
+    ]
 
 
 def _tax_pairs(r: Record, rng: random.Random, at: str = "") -> list[tuple[str, str]]:
@@ -348,8 +538,11 @@ def _tax_pairs(r: Record, rng: random.Random, at: str = "") -> list[tuple[str, s
     rate = r.context["tax_rate"]
     if r.context["gst_split"]:
         half = r.context["fmt"](r.context["gst_half"])
-        return [(f"CGST {at}{rate / 2:g}%", half), (f"SGST {at}{rate / 2:g}%", half),
-                (pick(rng, "Total GST", "GST total", "Total tax"), r.m("tax_amount"))]
+        return [
+            (f"CGST {at}{rate / 2:g}%", half),
+            (f"SGST {at}{rate / 2:g}%", half),
+            (pick(rng, "Total GST", "GST total", "Total tax"), r.m("tax_amount")),
+        ]
     return [(f"{r.context['tax_name']} {at}{rate:g}%", r.m("tax_amount"))]
 
 
@@ -390,23 +583,39 @@ def po_form(r: Record, rng: random.Random) -> str:
         tel += "  |  {}: {}".format(*ctx["buyer_tax"])
     out += [tel, "", pick(rng, "PURCHASE ORDER", "Purchase Order", "PURCHASE ORDER - ORIGINAL"), ""]
     cc = "Cost Center" if us else "Cost Centre"
-    meta = [(pick(rng, "PO Number", "PO No.", "Purchase Order No."), r.m("po_number")),
-            (pick(rng, "PO Date", "Order Date", "Date of Order"), r.m("po_date"))]
-    meta += _known([("Revision", _revision(r)), (pick(rng, "Requisition No.", "Req. No."), ctx["requisition"]),
-                    ("Requested by", ctx["requisitioner"])])
+    meta = [
+        (pick(rng, "PO Number", "PO No.", "Purchase Order No."), r.m("po_number")),
+        (pick(rng, "PO Date", "Order Date", "Date of Order"), r.m("po_date")),
+    ]
+    meta += _known(
+        [
+            ("Revision", _revision(r)),
+            (pick(rng, "Requisition No.", "Req. No."), ctx["requisition"]),
+            ("Requested by", ctx["requisitioner"]),
+        ]
+    )
     if r.has("quote_reference"):
-        meta.append((pick(rng, "Your Quotation", "Quote Ref.", "Supplier Quote No."), _quote(r, pick(rng, "dated", "of"))))
+        meta.append(
+            (pick(rng, "Your Quotation", "Quote Ref.", "Supplier Quote No."), _quote(r, pick(rng, "dated", "of")))
+        )
     meta += _present(r, [("vendor_number", pick(rng, "Vendor No.", "Supplier No.", "Vendor ID"))])
     meta += _known([(pick(rng, "Our Customer No. with you", "Our Account No. at Supplier"), ctx["customer_no"])])
     if r.has("buyer_contact"):
         meta.append((pick(rng, "Buyer", "Purchasing Contact"), f"{r.m('buyer_contact')}, {ctx['contact_title']}"))
-    meta += _present(r, [("buyer_email", pick(rng, "Buyer Email", "Buyer E-mail")),
-                         ("payment_terms", pick(rng, "Payment Terms", "Terms of Payment")),
-                         ("incoterm", pick(rng, "Incoterms", "Delivery Terms")),
-                         ("shipping_method", pick(rng, "Ship Via", "Shipping Method")),
-                         ("requested_delivery_date", pick(rng, "Required Delivery Date", "Delivery Date Requested",
-                                                          "Need-By Date")),
-                         ("cost_center", pick(rng, cc, f"Charge to {cc}"))])
+    meta += _present(
+        r,
+        [
+            ("buyer_email", pick(rng, "Buyer Email", "Buyer E-mail")),
+            ("payment_terms", pick(rng, "Payment Terms", "Terms of Payment")),
+            ("incoterm", pick(rng, "Incoterms", "Delivery Terms")),
+            ("shipping_method", pick(rng, "Ship Via", "Shipping Method")),
+            (
+                "requested_delivery_date",
+                pick(rng, "Required Delivery Date", "Delivery Date Requested", "Need-By Date"),
+            ),
+            ("cost_center", pick(rng, cc, f"Charge to {cc}")),
+        ],
+    )
     meta += _known([("GL Account", ctx["gl"]), ("Project", ctx["project"])])
     out += kv_lines(rng, meta) + [""]
     out += [pick(rng, "Vendor:", "Supplier:", "To (Supplier):"), r.m("supplier_name")]
@@ -420,11 +629,24 @@ def po_form(r: Record, rng: random.Random) -> str:
     out += ["", pick(rng, "Bill To:", "Invoice To:"), "Accounts Payable", *ctx["bill"]]
     out += [ctx["ap_email"]] if ctx["ap_email"] else []
     out += [""] + ([f"All prices in {ctx['country'].currency}."] if ctx["plain"] else [])
-    out += table(rng, ["Line", "Item No.", "Description", "Qty", "UoM", "Unit Price", "Amount"], _rows(r),
-                 style=rng.choice(["pipe", "spaces"]))
-    out += [""] + kv_lines(rng, _totals(r, rng, pick(rng, "Subtotal", "Goods Total"), pick(rng, "Freight", "Shipping"),
-                                        pick(rng, "Total", "PO Total", "Order Total"), pick(rng, "", "@ ")),
-                           style=rng.choice(["aligned", "colon"]))
+    out += table(
+        rng,
+        ["Line", "Item No.", "Description", "Qty", "UoM", "Unit Price", "Amount"],
+        _rows(r),
+        style=rng.choice(["pipe", "spaces"]),
+    )
+    out += [""] + kv_lines(
+        rng,
+        _totals(
+            r,
+            rng,
+            pick(rng, "Subtotal", "Goods Total"),
+            pick(rng, "Freight", "Shipping"),
+            pick(rng, "Total", "PO Total", "Order Total"),
+            pick(rng, "", "@ "),
+        ),
+        style=rng.choice(["aligned", "colon"]),
+    )
     out += ["", "Terms:"] + [f"{i + 1}. {t}" for i, t in enumerate(rng.sample(_FORM_TERMS, rng.randint(2, 4)))]
     if r.has("approver_name"):
         sign = f"{pick(rng, 'Approved by', 'Authorized by' if us else 'Authorised by')}: {r.m('approver_name')}"
@@ -449,12 +671,19 @@ def portal_email(r: Record, rng: random.Random) -> str:
     p = rng.choice(_PORTALS)
     d = ctx["sent"]
     sent = f"{V.WEEKDAYS[d.weekday()][:3]}, {d.day:02d} {V.MONTHS[d.month - 1][:3]} {d.year} {ctx['sent_time']}"
-    out = [f"From: {p} Notifications <no-reply@{p.lower()}-mail.net>", f"To: {ctx['supplier_email']}",
-           f"Date: {sent}", f"Subject: {pick(rng, 'New purchase order', 'Purchase order', 'PO')} {r.m('po_number')}"
-           f" from {r.m('buyer_company')}", ""]
+    out = [
+        f"From: {p} Notifications <no-reply@{p.lower()}-mail.net>",
+        f"To: {ctx['supplier_email']}",
+        f"Date: {sent}",
+        f"Subject: {pick(rng, 'New purchase order', 'Purchase order', 'PO')} {r.m('po_number')}"
+        f" from {r.m('buyer_company')}",
+        "",
+    ]
     out += [f"{pick(rng, 'Dear', 'Hello')} {ctx['supplier_contact'] or pick(rng, 'Supplier', 'Sales Team')},", ""]
-    body = [f"{r.m('buyer_company')} has issued purchase order {r.m('po_number')} to {r.m('supplier_name')}, "
-            f"with an order date of {r.m('po_date')}."]
+    body = [
+        f"{r.m('buyer_company')} has issued purchase order {r.m('po_number')} to {r.m('supplier_name')}, "
+        f"with an order date of {r.m('po_date')}."
+    ]
     if ctx["revision"]:
         body.append(f"This is revision {ctx['revision']} and replaces all earlier versions of the order.")
     if r.has("quote_reference"):
@@ -488,8 +717,12 @@ def portal_email(r: Record, rng: random.Random) -> str:
         part = "" if x[1] == "-" else f" [{x[1]}]"
         out.append(f"{i + 1}. {x[2]}{part}: {x[3]} {x[4]} x {x[5]} = {x[6]}")
     out += [""] + ([f"Amounts are in {ctx['country'].currency}."] if ctx["plain"] else [])
-    out += [f"{a}: {b}" for a, b in _totals(r, rng, pick(rng, "Order subtotal", "Lines total"),
-                                            pick(rng, "Freight charge", "Shipping"), "Order total")]
+    out += [
+        f"{a}: {b}"
+        for a, b in _totals(
+            r, rng, pick(rng, "Order subtotal", "Lines total"), pick(rng, "Freight charge", "Shipping"), "Order total"
+        )
+    ]
     out += [""]
     if r.has("buyer_contact"):
         ask = f"Questions about this order go to {r.m('buyer_contact')} ({ctx['contact_title']})"
@@ -514,8 +747,11 @@ def erp_printout(r: Record, rng: random.Random) -> str:
     """An ERP print preview: system header, upper-case coded labels, a fixed-width item list and value totals."""
     ctx, c = r.context, r.context["country"]
     rev = f"  REV {ctx['revision']}" if ctx["revision"] is not None else ""
-    out = [f"{rng.choice(_ERP_NAMES)} MM / PURCHASING        PRINTED {ctx['printed']}   USER {ctx['erp_user']}",
-           f"PURCHASE ORDER {r.m('po_number')}{rev}        PAGE 1 OF 1", "=" * 70]
+    out = [
+        f"{rng.choice(_ERP_NAMES)} MM / PURCHASING        PRINTED {ctx['printed']}   USER {ctx['erp_user']}",
+        f"PURCHASE ORDER {r.m('po_number')}{rev}        PAGE 1 OF 1",
+        "=" * 70,
+    ]
     pairs = [("COMPANY", f"{r.m('buyer_company')}  [CODE {rng.randint(1, 9)}000]"), ("DOCUMENT DATE", r.m("po_date"))]
     if r.has("buyer_contact"):
         pairs.append(("BUYER", f"{r.m('buyer_contact')}  (PURCHASING GROUP {V.ident(rng, 'A99')})"))
@@ -528,16 +764,34 @@ def erp_printout(r: Record, rng: random.Random) -> str:
     pairs += _known([("VENDOR CONTACT", ctx["supplier_contact"]), ("OUR CUST NO AT VENDOR", ctx["customer_no"])])
     pairs += _present(r, [("ship_to_address", "SHIP-TO ADDRESS")])
     pairs += _known([("RECEIVING CONTACT", ctx["receiving"]), ("INVOICE ADDRESS", ", ".join(ctx["bill"]))])
-    pairs += _present(r, [("requested_delivery_date", "REQ DELIVERY DATE"), ("payment_terms", "PAYMENT TERMS"),
-                          ("incoterm", "INCOTERMS"), ("shipping_method", "SHIPPING CONDITION")])
+    pairs += _present(
+        r,
+        [
+            ("requested_delivery_date", "REQ DELIVERY DATE"),
+            ("payment_terms", "PAYMENT TERMS"),
+            ("incoterm", "INCOTERMS"),
+            ("shipping_method", "SHIPPING CONDITION"),
+        ],
+    )
     if r.has("quote_reference"):
         pairs.append(("QUOTATION", _quote(r, "OF")))
     pairs += _present(r, [("cost_center", "COST CENTER")])
-    pairs += _known([("G/L ACCOUNT", ctx["gl"]), ("WBS ELEMENT", ctx["project"]), ("PURCHASE REQ NO", ctx["requisition"]),
-                     ("REQUISITIONER", ctx["requisitioner"]), ("CURRENCY", c.currency)])
+    pairs += _known(
+        [
+            ("G/L ACCOUNT", ctx["gl"]),
+            ("WBS ELEMENT", ctx["project"]),
+            ("PURCHASE REQ NO", ctx["requisition"]),
+            ("REQUISITIONER", ctx["requisitioner"]),
+            ("CURRENCY", c.currency),
+        ]
+    )
     out += [f"{label:<24}: {val}" for label, val in pairs] + [""]
-    out += table(rng, ["ITEM", "MATERIAL", "SHORT TEXT", "QTY", "UN", "NET PRICE", "NET VALUE"],
-                 [[x[0], x[1], upper_unmarked(x[2]), *x[3:]] for x in _rows(r)], style="spaces")
+    out += table(
+        rng,
+        ["ITEM", "MATERIAL", "SHORT TEXT", "QTY", "UN", "NET PRICE", "NET VALUE"],
+        [[x[0], x[1], upper_unmarked(x[2]), *x[3:]] for x in _rows(r)],
+        style="spaces",
+    )
     out += ["-" * 70]
     tot = _totals(r, rng, "TOTAL NET VALUE", "FREIGHT", "TOTAL ORDER VALUE", "")
     out += [pad(upper_unmarked(a), 40) + b for a, b in tot]
@@ -568,8 +822,17 @@ def two_column_scan(r: Record, rng: random.Random) -> str:
     left += ["{} {}".format(*ctx["buyer_tax"])] if ctx["buyer_tax"] else []
     right = [pick(rng, "PURCHASE ORDER", "ORDER"), f"Order number {r.m('po_number')}", f"Order date {r.m('po_date')}"]
     right += [f"{a} {b}" for a, b in _known([("Revision no.", _revision(r)), ("Requisition", ctx["requisition"])])]
-    right += [f"{a} {b}" for a, b in _present(r, [("buyer_contact", "Contact person"), ("buyer_email", "Contact e-mail"),
-                                                  ("vendor_number", "Supplier no. (our ref.)")])]
+    right += [
+        f"{a} {b}"
+        for a, b in _present(
+            r,
+            [
+                ("buyer_contact", "Contact person"),
+                ("buyer_email", "Contact e-mail"),
+                ("vendor_number", "Supplier no. (our ref.)"),
+            ],
+        )
+    ]
     right += [f"Our customer no. at your company {ctx['customer_no']}"] if ctx["customer_no"] else []
     right += [f"Your quotation {_quote(r, 'of')}"] if r.has("quote_reference") else []
     out = two_columns(left, right, gap=rng.randint(6, 14)) + [""]
@@ -583,17 +846,33 @@ def two_column_scan(r: Record, rng: random.Random) -> str:
         out += two_columns(vend, ship, gap=rng.randint(4, 10))
     else:
         out += vend + ([""] + ship if ship else [])
-    lt = [f"{a}: {b}" for a, b in _present(r, [("payment_terms", "Terms of payment"), ("incoterm", "Terms of delivery")])]
-    rt = [f"{a}: {b}" for a, b in _present(r, [("shipping_method", "Mode of dispatch"),
-                                               ("requested_delivery_date", "Delivery date required"),
-                                               ("cost_center", "Cost centre")])]
+    lt = [
+        f"{a}: {b}" for a, b in _present(r, [("payment_terms", "Terms of payment"), ("incoterm", "Terms of delivery")])
+    ]
+    rt = [
+        f"{a}: {b}"
+        for a, b in _present(
+            r,
+            [
+                ("shipping_method", "Mode of dispatch"),
+                ("requested_delivery_date", "Delivery date required"),
+                ("cost_center", "Cost centre"),
+            ],
+        )
+    ]
     rt += [f"{a}: {b}" for a, b in _known([("G/L", ctx["gl"]), ("Project", ctx["project"])])]
     if lt or rt:
         out += [""] + two_columns(lt, rt, gap=rng.randint(5, 12))
     out += [""] + ([f"Currency: {c.currency}"] if ctx["plain"] else [])
     out += table(rng, ["Pos.", "Article", "Description", "Quantity", "Unit", "Price", "Net"], _rows(r), style="ragged")
-    tot = _totals(r, rng, pick(rng, "Net value", "Goods value"), pick(rng, "Carriage", "Freight costs"),
-                  pick(rng, "Total order value", "Total amount"), "at ")
+    tot = _totals(
+        r,
+        rng,
+        pick(rng, "Net value", "Goods value"),
+        pick(rng, "Carriage", "Freight costs"),
+        pick(rng, "Total order value", "Total amount"),
+        "at ",
+    )
     indent = " " * rng.randint(24, 40)
     out += [""] + [f"{indent}{upper_unmarked(a)} {b}" for a, b in tot] + [""]
     if r.has("approver_name"):
@@ -614,18 +893,28 @@ def edi_export(r: Record, rng: random.Random) -> str:
             return [f"ADR|{tag}|BEGIN", r.m(key), f"ADR|{tag}|END"]
         return [f"ADR|{tag}|{r.m(key)}"]
 
-    s = [f"UNB|SENDER={V.ident(rng, 'AAA99999')}|RECEIVER={V.ident(rng, 'AAA99999')}|CREATED={ctx['printed']}",
-         f"UNH|{rng.randint(1, 9999):04d}|ORDERS:D:96A",
-         f"BGM|ORDER_NO|{r.m('po_number')}|{'CHANGE' if ctx['revision'] else 'ORIGINAL'}",
-         f"DTM|ORDER_DATE|{r.m('po_date')}"]
+    s = [
+        f"UNB|SENDER={V.ident(rng, 'AAA99999')}|RECEIVER={V.ident(rng, 'AAA99999')}|CREATED={ctx['printed']}",
+        f"UNH|{rng.randint(1, 9999):04d}|ORDERS:D:96A",
+        f"BGM|ORDER_NO|{r.m('po_number')}|{'CHANGE' if ctx['revision'] else 'ORIGINAL'}",
+        f"DTM|ORDER_DATE|{r.m('po_date')}",
+    ]
     s += [f"DTM|DELIVERY_REQUESTED|{r.m('requested_delivery_date')}"] if r.has("requested_delivery_date") else []
     if r.has("quote_reference"):
         q = f"RFF|SUPPLIER_QUOTE|{r.m('quote_reference')}"
         s.append(q + (f"|QUOTE_DATE={ctx['quote_date']}" if ctx["quote_date"] else ""))
     s += [f"RFF|COST_CENTRE|{r.m('cost_center')}"] if r.has("cost_center") else []
-    s += [f"RFF|{a}|{b}" for a, b in _known([("REQUISITION", ctx["requisition"]), ("GL_ACCOUNT", ctx["gl"]),
-                                             ("PROJECT", ctx["project"]),
-                                             ("BUYER_ACCOUNT_AT_SUPPLIER", ctx["customer_no"])])]
+    s += [
+        f"RFF|{a}|{b}"
+        for a, b in _known(
+            [
+                ("REQUISITION", ctx["requisition"]),
+                ("GL_ACCOUNT", ctx["gl"]),
+                ("PROJECT", ctx["project"]),
+                ("BUYER_ACCOUNT_AT_SUPPLIER", ctx["customer_no"]),
+            ]
+        )
+    ]
     s.append(f"NAD|BUYER|{r.m('buyer_company')}|{', '.join(ctx['hq'])}")
     if r.has("buyer_contact"):
         cta = f"CTA|PURCHASING_CONTACT|{r.m('buyer_contact')}"
@@ -639,8 +928,15 @@ def edi_export(r: Record, rng: random.Random) -> str:
         s += adr("DELIVERY_POINT", "ship_to_address")
     s.append(f"NAD|INVOICEE|ACCOUNTS PAYABLE|{', '.join(ctx['bill'])}")
     s += [f"COM|INVOICEE_EMAIL|{ctx['ap_email']}"] if ctx["ap_email"] else []
-    s += [f"{seg}|{r.m(key)}" for key, seg in [("payment_terms", "PAT|PAYMENT_TERMS"), ("incoterm", "TOD|INCOTERMS"),
-                                                ("shipping_method", "TDT|TRANSPORT_MODE")] if r.has(key)]
+    s += [
+        f"{seg}|{r.m(key)}"
+        for key, seg in [
+            ("payment_terms", "PAT|PAYMENT_TERMS"),
+            ("incoterm", "TOD|INCOTERMS"),
+            ("shipping_method", "TDT|TRANSPORT_MODE"),
+        ]
+        if r.has(key)
+    ]
     s.append(f"CUX|CURRENCY|{c.currency}")
     s += [f"LIN|{x[0]}|{x[1]}|{x[2]}|QTY={x[3]} {x[4]}|PRICE={x[5]}|LINE_AMOUNT={x[6]}" for x in _rows(r)]
     s.append(f"MOA|LINES_TOTAL|{r.m('subtotal')}")
@@ -661,5 +957,10 @@ def edi_export(r: Record, rng: random.Random) -> str:
     return "\n".join(s)
 
 
-FAMILY = Family("purchase_order", FIELDS, sample, train_skins=(po_form, portal_email, erp_printout),
-                eval_skins=(two_column_scan, edi_export))
+FAMILY = Family(
+    "purchase_order",
+    FIELDS,
+    sample,
+    train_skins=(po_form, portal_email, erp_printout),
+    eval_skins=(two_column_scan, edi_export),
+)

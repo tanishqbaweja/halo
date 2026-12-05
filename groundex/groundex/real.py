@@ -20,6 +20,7 @@ FIRECRAWL_API_KEY; every rebuilt text is checked against its hash):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -33,13 +34,21 @@ from .core import evidence_for
 
 def scrape(url: str, key: str) -> dict[str, Any]:
     body = json.dumps({"url": url, "formats": ["markdown"], "onlyMainContent": True}).encode()
-    req = urllib.request.Request("https://api.firecrawl.dev/v1/scrape", data=body, method="POST",
-                                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+    req = urllib.request.Request(
+        "https://api.firecrawl.dev/v1/scrape",
+        data=body,
+        method="POST",
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+    )
     with urllib.request.urlopen(req, timeout=120) as r:
         data = json.loads(r.read().decode("utf-8"))
     d = data.get("data") or {}
-    return {"source_url": url, "markdown": d.get("markdown", ""), "title": (d.get("metadata") or {}).get("title", ""),
-            "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    return {
+        "source_url": url,
+        "markdown": d.get("markdown", ""),
+        "title": (d.get("metadata") or {}).get("title", ""),
+        "fetched_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
 
 
 def fetch(urls_path: str, out_path: str, env_file: str, per_minute: int = 9) -> None:
@@ -49,8 +58,10 @@ def fetch(urls_path: str, out_path: str, env_file: str, per_minute: int = 9) -> 
         raise SystemExit("FIRECRAWL_API_KEY is not set")
     done = set()
     if os.path.exists(out_path):
-        done = {json.loads(x)["source_url"] for x in open(out_path, encoding="utf-8") if x.strip()}
-    urls = [u.strip() for u in open(urls_path, encoding="utf-8") if u.strip() and not u.startswith("#")]
+        with open(out_path, encoding="utf-8") as fh:
+            done = {json.loads(x)["source_url"] for x in fh if x.strip()}
+    with open(urls_path, encoding="utf-8") as fh:
+        urls = [u.strip() for u in fh if u.strip() and not u.startswith("#")]
     with open(out_path, "a", encoding="utf-8") as fh:
         for url in urls:
             if url in done:
@@ -76,13 +87,16 @@ def crop_text(doc: str, crop: dict[str, str] | None) -> str | None:
     j = doc.find(end, i + 1 if i >= 0 else 0)
     if i == -1 or j == -1 or doc.count(start) != 1:
         return None
-    return doc[i:j + len(end)]
+    return doc[i : j + len(end)]
 
 
 def build(raw_path: str, labels_path: str, out_path: str) -> None:
-    raw = {json.loads(x)["source_url"]: json.loads(x) for x in open(raw_path, encoding="utf-8") if x.strip()}
+    with open(raw_path, encoding="utf-8") as fh:
+        raw = {json.loads(x)["source_url"]: json.loads(x) for x in fh if x.strip()}
+    with open(labels_path, encoding="utf-8") as fh:
+        label_lines = [x for x in fh if x.strip()]
     items, problems = [], []
-    for n, line in enumerate(x for x in open(labels_path, encoding="utf-8") if x.strip()):
+    for n, line in enumerate(label_lines):
         lab = json.loads(line)
         doc = crop_text(lab.get("document") or raw[lab["source_url"]]["markdown"], lab.get("crop"))
         if doc is None:
@@ -107,27 +121,46 @@ def build(raw_path: str, labels_path: str, out_path: str) -> None:
                 problems.append(f"{lab['source_url']} / {f['name']}: evidence occurs more than once; quote more")
                 continue
             span = [ev_at + sf_at, ev_at + sf_at + len(f["surface"])]
-            gold[f["name"]] = {"value": f["value"], "surface": f["surface"], "anchors": [span],
-                               "evidence": evidence_for(doc, span)}
+            gold[f["name"]] = {
+                "value": f["value"],
+                "surface": f["surface"],
+                "anchors": [span],
+                "evidence": evidence_for(doc, span),
+            }
             # other places the document states the same field (a name repeated in page headers, net pay in the header
             # and on the deposit line), chosen by hand: positions in the (cropped) document where the surface starts
             alts = []
             for p in f.get("alt_positions", []):
-                if doc[p:p + len(f["surface"])] != f["surface"]:
+                if doc[p : p + len(f["surface"])] != f["surface"]:
                     problems.append(f"{lab['source_url']} / {f['name']}: alt position {p} does not hold the surface")
                     continue
                 if [p, p + len(f["surface"])] != span:
                     alts.append([p, p + len(f["surface"])])
-            for s, e in f.get("alt_spans", []):  # a restatement written differently ("JENNIFER WASHINGTON", "1,392.71")
+            for s, e in f.get(
+                "alt_spans", []
+            ):  # a restatement written differently ("JENNIFER WASHINGTON", "1,392.71")
                 if not (0 <= s < e <= len(doc)):
                     problems.append(f"{lab['source_url']} / {f['name']}: alt span {s}-{e} outside the document")
                     continue
                 alts.append([s, e])
             if alts:
                 gold[f["name"]]["alt_anchors"] = alts
-        items.append({"id": f"real-{n:04d}", "split": "eval", "seed": None, "index": n, "generator": "real",
-                      "family": lab.get("family", "real"), "skin": "real", "noise": {}, "source_url": lab["source_url"],
-                      "fields": fields, "document": doc, "gold": gold})
+        items.append(
+            {
+                "id": f"real-{n:04d}",
+                "split": "eval",
+                "seed": None,
+                "index": n,
+                "generator": "real",
+                "family": lab.get("family", "real"),
+                "skin": "real",
+                "noise": {},
+                "source_url": lab["source_url"],
+                "fields": fields,
+                "document": doc,
+                "gold": gold,
+            }
+        )
     if problems:
         raise SystemExit("label problems:\n" + "\n".join(problems))
     with open(out_path, "w", encoding="utf-8") as fh:
@@ -141,9 +174,8 @@ def rebuild(items_path: str, out_path: str, env_file: str) -> None:
     licence could not be confirmed. Each is scraped again from `source_url`, cropped with `pointer.crop` exactly as
     `build` did, and must match `pointer.sha256`; every other row is copied as it is. A row marked
     `pointer.rebuildable: false` (its source no longer scrapes to the same text) is left out of the output."""
-    import hashlib
-
-    items = [json.loads(x) for x in open(items_path, encoding="utf-8") if x.strip()]
+    with open(items_path, encoding="utf-8") as fh:
+        items = [json.loads(x) for x in fh if x.strip()]
     skipped = [it["id"] for it in items if it.get("document") is None and not it["pointer"].get("rebuildable", True)]
     items = [it for it in items if it["id"] not in skipped]
     if skipped:

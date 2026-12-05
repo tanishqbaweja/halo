@@ -14,6 +14,8 @@ import os
 import sys
 from pathlib import Path
 
+from huggingface_hub import HfApi
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from groundex.client import load_env  # noqa: E402
 
@@ -27,14 +29,21 @@ def main() -> int:
     ap.add_argument("--public", action="store_true")
     args = ap.parse_args()
     load_env(args.env)
-    from huggingface_hub import HfApi
-
     api = HfApi(token=os.environ["HF_TOKEN"])
     api.create_repo(args.repo_id, repo_type="dataset", private=not args.public, exist_ok=True)
-    api.upload_folder(folder_path=args.folder, repo_id=args.repo_id, repo_type="dataset",
-                      commit_message="Grounded-extraction data: SFT rows, eval sets, real documents, study rows")
-    api.upload_file(path_or_fileobj=Path(args.card).read_bytes(), path_in_repo="README.md", repo_id=args.repo_id,
-                    repo_type="dataset", commit_message="Dataset card")
+    api.upload_folder(
+        folder_path=args.folder,
+        repo_id=args.repo_id,
+        repo_type="dataset",
+        commit_message="Grounded-extraction data: SFT rows, eval sets, real documents, study rows",
+    )
+    api.upload_file(
+        path_or_fileobj=Path(args.card).read_bytes(),
+        path_in_repo="README.md",
+        repo_id=args.repo_id,
+        repo_type="dataset",
+        commit_message="Dataset card",
+    )
     if args.public:
         api.update_repo_settings(args.repo_id, private=False, repo_type="dataset")
     info = api.dataset_info(args.repo_id)

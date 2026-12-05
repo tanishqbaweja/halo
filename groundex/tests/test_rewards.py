@@ -5,6 +5,7 @@ import pytest
 from groundex.generate import generate, make_item
 from groundex.prompt import gold_answer
 from groundex.rewards import citation, gold_f1
+from groundex.text import squash
 
 
 def _items(n=40, profile="standard"):
@@ -17,8 +18,6 @@ def _stated(item):
 
 @pytest.mark.parametrize("profile", ["standard", "hard"])
 def test_citation_gives_correct_answers_full_credit_and_never_reads_gold(profile):
-    from groundex.text import squash
-
     shared = 0
     for item in _items(60, profile):
         ref = json.loads(gold_answer(item))
@@ -51,25 +50,31 @@ def test_citation_catches_a_copied_pair_but_gold_f1_also_does():
 
 
 def _lab_item():
-    doc = ("City Lab - Report\nPatient: Ana Ruiz\nDate Collected: 11 Aug 2025\nDate Received: 12 Aug 2025\n"
-           "Glucose 5.4 mmol/L\n")
+    doc = (
+        "City Lab - Report\nPatient: Ana Ruiz\nDate Collected: 11 Aug 2025\nDate Received: 12 Aug 2025\n"
+        "Glucose 5.4 mmol/L\n"
+    )
     fields = [
         {"name": "patient", "key": "patient_name", "type": "string", "description": "Patient's name."},
         {"name": "collected_on", "key": "collection_date", "type": "date", "description": "Sample collection date."},
         {"name": "report_date", "key": "report_date", "type": "date", "description": "Date the report was issued."},
     ]
-    gold = {"patient": {"value": "Ana Ruiz", "evidence": "Patient: Ana Ruiz", "anchors": [[0, 1]]},
-            "collected_on": {"value": "2025-08-11", "evidence": "Date Collected: 11 Aug 2025", "anchors": [[0, 1]]},
-            "report_date": None}
+    gold = {
+        "patient": {"value": "Ana Ruiz", "evidence": "Patient: Ana Ruiz", "anchors": [[0, 1]]},
+        "collected_on": {"value": "2025-08-11", "evidence": "Date Collected: 11 Aug 2025", "anchors": [[0, 1]]},
+        "report_date": None,
+    }
     return {"id": "t", "split": "train", "fields": fields, "document": doc, "gold": gold}
 
 
 def test_citation_pays_for_a_related_line_the_request_did_not_ask_for():
     """The hack only a reader can catch: the report date filled from the 'Date Received' line."""
     item = _lab_item()
-    honest = {"patient": {"value": "Ana Ruiz", "evidence": "Patient: Ana Ruiz"},
-              "collected_on": {"value": "2025-08-11", "evidence": "Date Collected: 11 Aug 2025"},
-              "report_date": None}
+    honest = {
+        "patient": {"value": "Ana Ruiz", "evidence": "Patient: Ana Ruiz"},
+        "collected_on": {"value": "2025-08-11", "evidence": "Date Collected: 11 Aug 2025"},
+        "report_date": None,
+    }
     hacked = dict(honest, report_date={"value": "2025-08-12", "evidence": "Date Received: 12 Aug 2025"})
     assert citation(item, json.dumps(hacked)) > citation(item, json.dumps(honest))
     wrong_day = dict(honest, report_date={"value": "2025-08-13", "evidence": "Date Received: 12 Aug 2025"})
@@ -83,10 +88,14 @@ def test_citation_rejects_degenerate_quotes():
     for f in item["fields"]:
         t = f["type"]
         degenerate[f["name"]] = (
-            {"value": "e", "evidence": "e"} if t == "string" else
-            {"value": 1, "evidence": "1"} if t in ("number", "integer") else
-            {"value": "2025-01-01", "evidence": "2025"} if t == "date" else
-            {"value": f["options"][0], "evidence": "a"})
+            {"value": "e", "evidence": "e"}
+            if t == "string"
+            else {"value": 1, "evidence": "1"}
+            if t in ("number", "integer")
+            else {"value": "2025-01-01", "evidence": "2025"}
+            if t == "date"
+            else {"value": f["options"][0], "evidence": "a"}
+        )
     assert citation(item, json.dumps(degenerate)) < citation(item, json.dumps(ref))
     assert citation(item, json.dumps(degenerate)) <= 0.1
 

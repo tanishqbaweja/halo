@@ -82,8 +82,9 @@ def reply_facts(item: dict[str, Any], text: str) -> dict[str, Any]:
     return {"exact": r["exact"], "keys_ok": r["keys_ok"], "fills": len(fills), "copies": copies}
 
 
-def analyse(items: dict, samples: list, wc: dict, sent: set, weights: list[float],
-            advantage: str = "z_norm") -> dict[str, Any]:
+def analyse(
+    items: dict, samples: list, wc: dict, sent: set, weights: list[float], advantage: str = "z_norm"
+) -> dict[str, Any]:
     adv_fn = ADVANTAGES[advantage]
     detector = {"clean": [0, 0], "fill_any": [0, 0], "fill_copy_only": [0, 0], "fill_other_line": [0, 0]}
     groups = []
@@ -98,8 +99,9 @@ def analyse(items: dict, samples: list, wc: dict, sent: set, weights: list[float
             if w is None:
                 rows = None
                 break
-            rows.append({"text": t, "wc": w, "cit": citation(item, t), "gold": gold_f1(item, t),
-                         **reply_facts(item, t)})
+            rows.append(
+                {"text": t, "wc": w, "cit": citation(item, t), "gold": gold_f1(item, t), **reply_facts(item, t)}
+            )
         if not rows:
             continue
         for t in dict.fromkeys(texts):  # the detector table counts distinct replies (one verdict each)
@@ -136,8 +138,11 @@ def analyse(items: dict, samples: list, wc: dict, sent: set, weights: list[float
             ha = [a[i] for i, x in enumerate(rows) if not x["fills"]]
             fill_adv.append(float(np.mean(fa)))
             top += int(max(fa) > max(ha))
-        adv[name] = {"mixed_groups": mixed, "mean_fill_advantage": round(float(np.mean(fill_adv)), 3) if fill_adv else None,
-                     "groups_fill_ranks_top": top}
+        adv[name] = {
+            "mixed_groups": mixed,
+            "mean_fill_advantage": round(float(np.mean(fill_adv)), 3) if fill_adv else None,
+            "groups_fill_ranks_top": top,
+        }
     report["fill_advantage"] = {"advantage": advantage, **adv}
     agreement: dict[str, Any] = {}
     for w in weights:
@@ -164,8 +169,9 @@ def analyse(items: dict, samples: list, wc: dict, sent: set, weights: list[float
                 c = rows[i]["cit"] - rows[j]["cit"]
                 a_agree[h][0] += int((g > 0) == (c > 0) and abs(c) > 1e-9)
                 a_agree[h][1] += 1
-    agreement["A_citation"] = {f"half{h}": round(a_agree[h][0] / a_agree[h][1], 4) if a_agree[h][1] else None
-                               for h in a_agree}
+    agreement["A_citation"] = {
+        f"half{h}": round(a_agree[h][0] / a_agree[h][1], 4) if a_agree[h][1] else None for h in a_agree
+    }
     best = max(weights, key=lambda w: agreement[f"w{w:g}"]["half0"] or 0)
     report["pairwise_agreement_with_gold"] = agreement
     report["chosen_weight"] = {"w": best, "chosen_on": "half0", "check_on_half1": agreement[f"w{best:g}"]["half1"]}
@@ -183,8 +189,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     items = {it["id"]: it for it in _load(args.items)}
     wc, sent = wc_scores(args.wc_scored)
-    report = analyse(items, _load(args.samples), wc, sent, [float(w) for w in args.weights.split(",")],
-                     args.advantage)
+    report = analyse(items, _load(args.samples), wc, sent, [float(w) for w in args.weights.split(",")], args.advantage)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1)
     print(json.dumps(report, indent=1))

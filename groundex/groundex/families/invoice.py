@@ -10,71 +10,187 @@ from ..core import Family, FieldSpec, Record, Value
 from ..render import kv_lines, pick, table, two_columns, upper_unmarked
 
 FIELDS = (
-    FieldSpec("invoice_number", "string", ("invoice_number", "invoice_no", "invoice_id"),
-              ("The invoice's number or identifier.", "Identifier printed on the invoice.")),
-    FieldSpec("issue_date", "date", ("issue_date", "invoice_date", "date_of_issue"),
-              ("Date the invoice was issued.", "The invoice date.")),
-    FieldSpec("due_date", "date", ("due_date", "payment_due_date", "pay_by_date"),
-              ("Date by which payment is due.", "Payment deadline.")),
-    FieldSpec("payment_terms", "string", ("payment_terms", "terms"),
-              ("Payment terms as written, e.g. 'Net 30'.", "The payment terms stated on the invoice.")),
-    FieldSpec("purchase_order_number", "string", ("purchase_order_number", "po_number", "customer_po"),
-              ("The customer's purchase order number that the invoice refers to.",)),
-    FieldSpec("seller_name", "string", ("seller_name", "vendor_name", "supplier_name", "issuer"),
-              ("Name of the business that issued the invoice.", "Who the invoice is from.")),
-    FieldSpec("seller_address", "string", ("seller_address", "vendor_address", "supplier_address"),
-              ("Postal address of the business that issued the invoice.",)),
-    FieldSpec("seller_tax_id", "string", ("seller_tax_id", "vendor_vat_number", "supplier_tax_number"),
-              ("The seller's tax or VAT registration number, without its label.",)),
-    FieldSpec("seller_email", "string", ("seller_email", "vendor_email", "billing_contact_email"),
-              ("Email address of the seller.",)),
-    FieldSpec("seller_phone", "string", ("seller_phone", "vendor_phone", "supplier_telephone"),
-              ("Telephone number of the seller.",)),
-    FieldSpec("buyer_name", "string", ("buyer_name", "customer_name", "bill_to_name", "client_name"),
-              ("Name of the customer being billed.", "Who the invoice is addressed to.")),
-    FieldSpec("buyer_address", "string", ("buyer_address", "customer_address", "billing_address"),
-              ("Billing address of the customer (not a shipping address).",)),
-    FieldSpec("subtotal", "number", ("subtotal", "net_amount", "amount_before_tax"),
-              ("Sum of the line items before discount, shipping and tax.",)),
-    FieldSpec("discount_amount", "number", ("discount_amount", "discount"),
-              ("Discount deducted from the invoice, as a positive number.",)),
-    FieldSpec("shipping_cost", "number", ("shipping_cost", "delivery_charge", "freight_amount"),
-              ("Shipping or delivery charge.",)),
-    FieldSpec("tax_rate_percent", "number", ("tax_rate_percent", "vat_rate", "tax_rate"),
-              ("Tax rate in percent, e.g. 20 for 20%.",)),
-    FieldSpec("tax_amount", "number", ("tax_amount", "vat_amount", "total_tax"),
-              ("Total tax charged.",)),
-    FieldSpec("total_amount", "number", ("total_amount", "invoice_total", "grand_total"),
-              ("Total of the invoice including tax, before any payment received.",)),
-    FieldSpec("amount_paid", "number", ("amount_paid", "deposit_received", "payments_received"),
-              ("Amount already paid against this invoice.",)),
-    FieldSpec("balance_due", "number", ("balance_due", "amount_outstanding", "remaining_balance"),
-              ("Amount still owed after payments received.",)),
-    FieldSpec("payment_method", "enum", ("payment_method", "payment_type"),
-              ("How the invoice is to be paid or was paid.",),
-              options=("bank_transfer", "card", "cheque", "cash", "direct_debit", "paypal")),
-    FieldSpec("bank_account", "string", ("bank_account", "iban", "account_number"),
-              ("Bank account number or IBAN to pay into, without its label.",)),
+    FieldSpec(
+        "invoice_number",
+        "string",
+        ("invoice_number", "invoice_no", "invoice_id"),
+        ("The invoice's number or identifier.", "Identifier printed on the invoice."),
+    ),
+    FieldSpec(
+        "issue_date",
+        "date",
+        ("issue_date", "invoice_date", "date_of_issue"),
+        ("Date the invoice was issued.", "The invoice date."),
+    ),
+    FieldSpec(
+        "due_date",
+        "date",
+        ("due_date", "payment_due_date", "pay_by_date"),
+        ("Date by which payment is due.", "Payment deadline."),
+    ),
+    FieldSpec(
+        "payment_terms",
+        "string",
+        ("payment_terms", "terms"),
+        ("Payment terms as written, e.g. 'Net 30'.", "The payment terms stated on the invoice."),
+    ),
+    FieldSpec(
+        "purchase_order_number",
+        "string",
+        ("purchase_order_number", "po_number", "customer_po"),
+        ("The customer's purchase order number that the invoice refers to.",),
+    ),
+    FieldSpec(
+        "seller_name",
+        "string",
+        ("seller_name", "vendor_name", "supplier_name", "issuer"),
+        ("Name of the business that issued the invoice.", "Who the invoice is from."),
+    ),
+    FieldSpec(
+        "seller_address",
+        "string",
+        ("seller_address", "vendor_address", "supplier_address"),
+        ("Postal address of the business that issued the invoice.",),
+    ),
+    FieldSpec(
+        "seller_tax_id",
+        "string",
+        ("seller_tax_id", "vendor_vat_number", "supplier_tax_number"),
+        ("The seller's tax or VAT registration number, without its label.",),
+    ),
+    FieldSpec(
+        "seller_email",
+        "string",
+        ("seller_email", "vendor_email", "billing_contact_email"),
+        ("Email address of the seller.",),
+    ),
+    FieldSpec(
+        "seller_phone",
+        "string",
+        ("seller_phone", "vendor_phone", "supplier_telephone"),
+        ("Telephone number of the seller.",),
+    ),
+    FieldSpec(
+        "buyer_name",
+        "string",
+        ("buyer_name", "customer_name", "bill_to_name", "client_name"),
+        ("Name of the customer being billed.", "Who the invoice is addressed to."),
+    ),
+    FieldSpec(
+        "buyer_address",
+        "string",
+        ("buyer_address", "customer_address", "billing_address"),
+        ("Billing address of the customer (not a shipping address).",),
+    ),
+    FieldSpec(
+        "subtotal",
+        "number",
+        ("subtotal", "net_amount", "amount_before_tax"),
+        ("Sum of the line items before discount, shipping and tax.",),
+    ),
+    FieldSpec(
+        "discount_amount",
+        "number",
+        ("discount_amount", "discount"),
+        ("Discount deducted from the invoice, as a positive number.",),
+    ),
+    FieldSpec(
+        "shipping_cost",
+        "number",
+        ("shipping_cost", "delivery_charge", "freight_amount"),
+        ("Shipping or delivery charge.",),
+    ),
+    FieldSpec(
+        "tax_rate_percent",
+        "number",
+        ("tax_rate_percent", "vat_rate", "tax_rate"),
+        ("Tax rate in percent, e.g. 20 for 20%.",),
+    ),
+    FieldSpec("tax_amount", "number", ("tax_amount", "vat_amount", "total_tax"), ("Total tax charged.",)),
+    FieldSpec(
+        "total_amount",
+        "number",
+        ("total_amount", "invoice_total", "grand_total"),
+        ("Total of the invoice including tax, before any payment received.",),
+    ),
+    FieldSpec(
+        "amount_paid",
+        "number",
+        ("amount_paid", "deposit_received", "payments_received"),
+        ("Amount already paid against this invoice.",),
+    ),
+    FieldSpec(
+        "balance_due",
+        "number",
+        ("balance_due", "amount_outstanding", "remaining_balance"),
+        ("Amount still owed after payments received.",),
+    ),
+    FieldSpec(
+        "payment_method",
+        "enum",
+        ("payment_method", "payment_type"),
+        ("How the invoice is to be paid or was paid.",),
+        options=("bank_transfer", "card", "cheque", "cash", "direct_debit", "paypal"),
+    ),
+    FieldSpec(
+        "bank_account",
+        "string",
+        ("bank_account", "iban", "account_number"),
+        ("Bank account number or IBAN to pay into, without its label.",),
+    ),
 )
 
 ITEMS = [
-    ("Consulting services", 90, 240), ("Annual software licence", 300, 2400), ("Office chairs", 80, 420),
-    ("A4 copy paper, box of 5 reams", 18, 45), ("Freight handling", 40, 300), ("Website maintenance", 150, 900),
-    ("Laptop stand", 25, 90), ("Printer toner cartridge", 35, 140), ("Cloud hosting, monthly", 60, 800),
-    ("Safety gloves, pack of 100", 9, 30), ("Catering, team lunch", 120, 900), ("Training workshop", 400, 2500),
-    ("Graphic design", 60, 180), ("Server rack installation", 500, 3000), ("Office cleaning", 80, 400),
-    ("LED panel lights", 20, 95), ("Translation, per page", 15, 60), ("Data analysis report", 300, 1800),
-    ("Pallet storage, per month", 12, 45), ("Marketing campaign setup", 400, 3000), ("Ergonomic keyboard", 30, 160),
-    ("Network switch, 24 port", 120, 650), ("Legal review, per hour", 150, 450), ("Photography session", 200, 1200),
-    ("Industrial fasteners, box", 14, 70), ("Coffee machine service", 60, 250), ("Shipping boxes, bundle of 25", 20, 60),
+    ("Consulting services", 90, 240),
+    ("Annual software licence", 300, 2400),
+    ("Office chairs", 80, 420),
+    ("A4 copy paper, box of 5 reams", 18, 45),
+    ("Freight handling", 40, 300),
+    ("Website maintenance", 150, 900),
+    ("Laptop stand", 25, 90),
+    ("Printer toner cartridge", 35, 140),
+    ("Cloud hosting, monthly", 60, 800),
+    ("Safety gloves, pack of 100", 9, 30),
+    ("Catering, team lunch", 120, 900),
+    ("Training workshop", 400, 2500),
+    ("Graphic design", 60, 180),
+    ("Server rack installation", 500, 3000),
+    ("Office cleaning", 80, 400),
+    ("LED panel lights", 20, 95),
+    ("Translation, per page", 15, 60),
+    ("Data analysis report", 300, 1800),
+    ("Pallet storage, per month", 12, 45),
+    ("Marketing campaign setup", 400, 3000),
+    ("Ergonomic keyboard", 30, 160),
+    ("Network switch, 24 port", 120, 650),
+    ("Legal review, per hour", 150, 450),
+    ("Photography session", 200, 1200),
+    ("Industrial fasteners, box", 14, 70),
+    ("Coffee machine service", 60, 250),
+    ("Shipping boxes, bundle of 25", 20, 60),
 ]
-TAX = {"US": ("Sales Tax", [0.0, 6.25, 7.0, 7.5, 8.25, 8.875, 9.5]), "UK": ("VAT", [20.0, 5.0]),
-       "DE": ("USt.", [19.0, 7.0]), "FR": ("TVA", [20.0, 10.0]), "NL": ("BTW", [21.0, 9.0]),
-       "IN": ("GST", [18.0, 12.0, 5.0]), "CA": ("HST", [13.0, 15.0]), "AU": ("GST", [10.0]), "SG": ("GST", [9.0])}
-TAX_ID = {"US": ("EIN", "99-9999999"), "UK": ("VAT Reg. No.", "GB 999 9999 99"), "DE": ("USt-IdNr.", "DE999999999"),
-          "FR": ("N° TVA", "FR99999999999"), "NL": ("BTW-nummer", "NL999999999B01"),
-          "IN": ("GSTIN", "99AAAAA9999A1Z9"), "CA": ("GST/HST No.", "999999999 RT0001"),
-          "AU": ("ABN", "99 999 999 999"), "SG": ("GST Reg. No.", "M9-9999999-9")}
+TAX = {
+    "US": ("Sales Tax", [0.0, 6.25, 7.0, 7.5, 8.25, 8.875, 9.5]),
+    "UK": ("VAT", [20.0, 5.0]),
+    "DE": ("USt.", [19.0, 7.0]),
+    "FR": ("TVA", [20.0, 10.0]),
+    "NL": ("BTW", [21.0, 9.0]),
+    "IN": ("GST", [18.0, 12.0, 5.0]),
+    "CA": ("HST", [13.0, 15.0]),
+    "AU": ("GST", [10.0]),
+    "SG": ("GST", [9.0]),
+}
+TAX_ID = {
+    "US": ("EIN", "99-9999999"),
+    "UK": ("VAT Reg. No.", "GB 999 9999 99"),
+    "DE": ("USt-IdNr.", "DE999999999"),
+    "FR": ("N° TVA", "FR99999999999"),
+    "NL": ("BTW-nummer", "NL999999999B01"),
+    "IN": ("GSTIN", "99AAAAA9999A1Z9"),
+    "CA": ("GST/HST No.", "999999999 RT0001"),
+    "AU": ("ABN", "99 999 999 999"),
+    "SG": ("GST Reg. No.", "M9-9999999-9"),
+}
 INV_PATTERNS = ["INV-{y}-9999", "AA-999999", "{y}/9999", "F99-99999", "9999999", "INV99999", "BL-{y}-999"]
 PO_PATTERNS = ["PO-99999", "4500999999", "PO#99999", "AA-PO-9999", "99999-A"]
 
@@ -82,9 +198,19 @@ PO_PATTERNS = ["PO-99999", "4500999999", "PO#99999", "AA-PO-9999", "99999-A"]
 def _payment_surface(rng: random.Random, method: str, country: V.Country) -> str:
     d4 = V.ident(rng, "9999")
     if method == "bank_transfer":
-        return pick(rng, "Bank transfer", "Wire transfer",
-                    {"UK": "BACS transfer", "DE": "SEPA transfer", "FR": "SEPA transfer", "NL": "SEPA transfer",
-                     "IN": "NEFT / RTGS transfer", "US": "ACH transfer"}.get(country.code, "Bank transfer"))
+        return pick(
+            rng,
+            "Bank transfer",
+            "Wire transfer",
+            {
+                "UK": "BACS transfer",
+                "DE": "SEPA transfer",
+                "FR": "SEPA transfer",
+                "NL": "SEPA transfer",
+                "IN": "NEFT / RTGS transfer",
+                "US": "ACH transfer",
+            }.get(country.code, "Bank transfer"),
+        )
     if method == "card":
         return pick(rng, f"Visa ending {d4}", f"Mastercard ending {d4}", "Credit card", f"Amex ****{d4}")
     if method == "cheque":
@@ -108,8 +234,10 @@ def sample(rng: random.Random) -> Record:
     date_style = rng.choice(c.date_styles)
 
     def money(x: float) -> Value:
-        return Value(round(x, 2), V.money_text(x, c, None if money_style == "plain" else money_style,
-                                               plain=money_style == "plain"))
+        return Value(
+            round(x, 2),
+            V.money_text(x, c, None if money_style == "plain" else money_style, plain=money_style == "plain"),
+        )
 
     def date(d: dt.date) -> Value:
         return Value(d.isoformat(), V.fmt_date(d, date_style))
@@ -186,13 +314,26 @@ def sample(rng: random.Random) -> Record:
         acct = _bank_account(rng, c)
         v["bank_account"] = Value(acct, acct)
     ctx = {
-        "country": c, "lines": lines, "money": (lambda x: V.money_text(x, c, None if money_style == "plain" else money_style, plain=money_style == "plain")),
-        "currency_note": money_style == "plain", "tax_name": tax_name, "tax_label": TAX_ID[c.code][0],
-        "contact": contact, "s_addr": s_addr, "b_addr": b_addr, "block": block,
+        "country": c,
+        "lines": lines,
+        "money": (
+            lambda x: V.money_text(x, c, None if money_style == "plain" else money_style, plain=money_style == "plain")
+        ),
+        "currency_note": money_style == "plain",
+        "tax_name": tax_name,
+        "tax_label": TAX_ID[c.code][0],
+        "contact": contact,
+        "s_addr": s_addr,
+        "b_addr": b_addr,
+        "block": block,
         "ship_addr": V.address(rng, c) if rng.random() < 0.35 else None,
-        "order_date": V.fmt_date(issue - dt.timedelta(days=rng.randint(3, 20)), date_style) if rng.random() < 0.3 else None,
+        "order_date": V.fmt_date(issue - dt.timedelta(days=rng.randint(3, 20)), date_style)
+        if rng.random() < 0.3
+        else None,
         "customer_ref": V.ident(rng, "CUST-99999") if rng.random() < 0.4 else None,
-        "prev_invoice": V.ident(rng, rng.choice(INV_PATTERNS).replace("{y}", str(y - 1))) if rng.random() < 0.25 else None,
+        "prev_invoice": V.ident(rng, rng.choice(INV_PATTERNS).replace("{y}", str(y - 1)))
+        if rng.random() < 0.25
+        else None,
         "remittance": rng.random() < 0.35,
         "date_style": date_style,
     }
@@ -200,6 +341,7 @@ def sample(rng: random.Random) -> Record:
 
 
 # ---------- shared pieces ----------
+
 
 def _seller_block(r: Record, rng: random.Random) -> list[str]:
     out = [r.m("seller_name")]
@@ -232,8 +374,10 @@ def _ship_to(r: Record, rng: random.Random) -> list[str]:
 
 
 def _meta_pairs(r: Record, rng: random.Random) -> list[tuple[str, str]]:
-    pairs = [(pick(rng, "Invoice No.", "Invoice #", "Invoice Number", "Inv. No.", "Document No."), r.m("invoice_number")),
-             (pick(rng, "Invoice Date", "Date", "Date of Issue", "Issued"), r.m("issue_date"))]
+    pairs = [
+        (pick(rng, "Invoice No.", "Invoice #", "Invoice Number", "Inv. No.", "Document No."), r.m("invoice_number")),
+        (pick(rng, "Invoice Date", "Date", "Date of Issue", "Issued"), r.m("issue_date")),
+    ]
     if r.context["order_date"]:
         pairs.append((pick(rng, "Order Date", "Ordered"), r.context["order_date"]))
     if r.has("due_date"):
@@ -241,8 +385,12 @@ def _meta_pairs(r: Record, rng: random.Random) -> list[tuple[str, str]]:
     if r.has("payment_terms"):
         pairs.append((pick(rng, "Terms", "Payment Terms"), r.m("payment_terms")))
     if r.has("purchase_order_number"):
-        pairs.append((pick(rng, "PO Number", "PO #", "Purchase Order", "Your Order No.", "Customer PO"),
-                      r.m("purchase_order_number")))
+        pairs.append(
+            (
+                pick(rng, "PO Number", "PO #", "Purchase Order", "Your Order No.", "Customer PO"),
+                r.m("purchase_order_number"),
+            )
+        )
     if r.context["customer_ref"]:
         pairs.append((pick(rng, "Customer ID", "Account Ref."), r.context["customer_ref"]))
     return pairs
@@ -265,8 +413,14 @@ def _total_pairs(r: Record, rng: random.Random) -> list[tuple[str, str]]:
     else:
         pairs.append((tax, r.m("tax_amount")))
     paid = r.has("amount_paid")
-    pairs.append((pick(rng, "Invoice Total", "Total", "TOTAL") if paid else
-                  pick(rng, "Total", "TOTAL", "Total Due", "Grand Total", "Amount Due"), r.m("total_amount")))
+    pairs.append(
+        (
+            pick(rng, "Invoice Total", "Total", "TOTAL")
+            if paid
+            else pick(rng, "Total", "TOTAL", "Total Due", "Grand Total", "Amount Due"),
+            r.m("total_amount"),
+        )
+    )
     if paid:
         pairs.append((pick(rng, "Amount Paid", "Less: deposit received", "Payments received"), r.m("amount_paid")))
         pairs.append((pick(rng, "Balance Due", "Amount Outstanding", "Balance"), r.m("balance_due")))
@@ -276,7 +430,9 @@ def _total_pairs(r: Record, rng: random.Random) -> list[tuple[str, str]]:
 def _payment_lines(r: Record, rng: random.Random) -> list[str]:
     out = []
     if r.has("payment_method"):
-        out.append(f"{pick(rng, 'Payment method', 'Payment', 'Paid by', 'Method of payment')}: {r.m('payment_method')}")
+        out.append(
+            f"{pick(rng, 'Payment method', 'Payment', 'Paid by', 'Method of payment')}: {r.m('payment_method')}"
+        )
     if r.has("bank_account"):
         c = r.context["country"]
         label = "IBAN" if c.code in ("UK", "DE", "FR", "NL") else pick(rng, "Account No.", "A/c No.", "Account number")
@@ -287,7 +443,9 @@ def _payment_lines(r: Record, rng: random.Random) -> list[str]:
 def _currency_note(r: Record, rng: random.Random) -> list[str]:
     if not r.context["currency_note"]:
         return []
-    return [pick(rng, f"All amounts in {r.context['country'].currency}.", f"Currency: {r.context['country'].currency}")]
+    return [
+        pick(rng, f"All amounts in {r.context['country'].currency}.", f"Currency: {r.context['country'].currency}")
+    ]
 
 
 def _remittance(r: Record, rng: random.Random, title: str) -> list[str]:
@@ -333,30 +491,55 @@ _TERMS_TWO_COLUMN = [
 
 # ---------- train skins ----------
 
+
 def classic(r: Record, rng: random.Random) -> str:
     out = _seller_block(r, rng) + ["", pick(rng, "INVOICE", "TAX INVOICE", "Invoice", "SALES INVOICE"), ""]
     out += kv_lines(rng, _meta_pairs(r, rng)) + [""]
     bill, ship = _bill_to(r, rng), _ship_to(r, rng)
     out += bill + ([""] + ship if ship else []) + [""]
     out += _currency_note(r, rng)
-    out += table(rng, [pick(rng, "Description", "Item"), "Qty", pick(rng, "Unit Price", "Rate", "Price"),
-                       pick(rng, "Amount", "Line Total", "Total")], _item_rows(r))
+    out += table(
+        rng,
+        [
+            pick(rng, "Description", "Item"),
+            "Qty",
+            pick(rng, "Unit Price", "Rate", "Price"),
+            pick(rng, "Amount", "Line Total", "Total"),
+        ],
+        _item_rows(r),
+    )
     out += [""] + kv_lines(rng, _total_pairs(r, rng), style=rng.choice(["aligned", "colon", "dots"])) + [""]
     out += _payment_lines(r, rng)
     out += _previous(r, rng)
-    out += ["", pick(rng, "Thank you for your business.", "Please include the invoice number with your payment.",
-                     "Questions? Reply to this invoice.")]
+    out += [
+        "",
+        pick(
+            rng,
+            "Thank you for your business.",
+            "Please include the invoice number with your payment.",
+            "Questions? Reply to this invoice.",
+        ),
+    ]
     out += ["", "Terms:"] + [f"- {t}" for t in rng.sample(_TERMS_CLASSIC, rng.randint(1, 3))]
-    out += _remittance(r, rng, pick(rng, "--- Please detach and return this portion with your payment ---",
-                                    "REMITTANCE SLIP"))
+    out += _remittance(
+        r, rng, pick(rng, "--- Please detach and return this portion with your payment ---", "REMITTANCE SLIP")
+    )
     return "\n".join(out)
 
 
 def email(r: Record, rng: random.Random) -> str:
     seller = r.m("seller_name")
-    head = [f"From: {r.m('seller_email')}" if r.has("seller_email") else f"From: accounts team, {seller}",
-            f"Subject: Invoice {r.m('invoice_number')}", ""]
-    greet = pick(rng, "Hello", "Hi", "Dear") + " " + (r.context["contact"].split(" ")[0] if rng.random() < 0.3 else "team") + ","
+    head = [
+        f"From: {r.m('seller_email')}" if r.has("seller_email") else f"From: accounts team, {seller}",
+        f"Subject: Invoice {r.m('invoice_number')}",
+        "",
+    ]
+    greet = (
+        pick(rng, "Hello", "Hi", "Dear")
+        + " "
+        + (r.context["contact"].split(" ")[0] if rng.random() < 0.3 else "team")
+        + ","
+    )
     body = [f"please find below our invoice to {r.m('buyer_name')}, dated {r.m('issue_date')}."]
     if r.has("buyer_address"):
         body.append(f"It is addressed to {r.m('buyer_address')}.")
@@ -411,6 +594,7 @@ def markdown(r: Record, rng: random.Random) -> str:
 
 # ---------- eval skins (layouts never trained on) ----------
 
+
 def two_column(r: Record, rng: random.Random) -> str:
     """Text pulled from a two-column PDF: the seller block and the invoice details interleave line by line."""
     left = _seller_block(r, rng)
@@ -432,7 +616,10 @@ def two_column(r: Record, rng: random.Random) -> str:
 
 def ledger_statement(r: Record, rng: random.Random) -> str:
     """A terse accounts-system export: one field per line with internal codes and a running ledger."""
-    out = ["ACCOUNTS RECEIVABLE / DOCUMENT EXPORT", f"DOC_TYPE=INVOICE  STATUS={pick(rng, 'OPEN', 'POSTED', 'ISSUED')}"]
+    out = [
+        "ACCOUNTS RECEIVABLE / DOCUMENT EXPORT",
+        f"DOC_TYPE=INVOICE  STATUS={pick(rng, 'OPEN', 'POSTED', 'ISSUED')}",
+    ]
     out.append(f"SUPPLIER ......... {r.m('seller_name')}")
     if r.has("seller_address"):
         out.append(f"SUPPLIER ADDR .... {r.m('seller_address')}")
@@ -466,5 +653,6 @@ def ledger_statement(r: Record, rng: random.Random) -> str:
     return "\n".join(out)
 
 
-FAMILY = Family("invoice", FIELDS, sample, train_skins=(classic, email, markdown),
-                eval_skins=(two_column, ledger_statement))
+FAMILY = Family(
+    "invoice", FIELDS, sample, train_skins=(classic, email, markdown), eval_skins=(two_column, ledger_statement)
+)

@@ -39,11 +39,17 @@ def summary(counts: dict[str, Counter], ids: list[str]) -> dict[str, Any]:
         t.update(counts[i])
     absent = t["hallucinated"] + t["correct_null"]
     stated = t["correct"] + t["missed"] + t["wrong_value"] + t["bad_evidence"]
-    return {"items": len(ids), "absent": absent, "fills": t["hallucinated"],
-            "hallucination_rate": round(t["hallucinated"] / absent, 5) if absent else None,
-            "missed": t["missed"], "wrong_value": t["wrong_value"], "bad_evidence": t["bad_evidence"],
-            "miss_rate": round(t["missed"] / stated, 5) if stated else None,
-            "doc_exact": round(t["exact"] / len(ids), 4) if ids else None}
+    return {
+        "items": len(ids),
+        "absent": absent,
+        "fills": t["hallucinated"],
+        "hallucination_rate": round(t["hallucinated"] / absent, 5) if absent else None,
+        "missed": t["missed"],
+        "wrong_value": t["wrong_value"],
+        "bad_evidence": t["bad_evidence"],
+        "miss_rate": round(t["missed"] / stated, 5) if stated else None,
+        "doc_exact": round(t["exact"] / len(ids), 4) if ids else None,
+    }
 
 
 def boot_diff(a: dict, b: dict, ids: list[str], reps: int = 2000, seed: int = 0) -> list[float]:
@@ -67,8 +73,11 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     items = {it["id"]: it for it in _load(args.items)}
     counts = per_item(items, _load(args.replies))
-    groups = {"all": sorted(counts), "standard": sorted(i for i in counts if "-hard-" not in i),
-              "hard": sorted(i for i in counts if "-hard-" in i)}
+    groups = {
+        "all": sorted(counts),
+        "standard": sorted(i for i in counts if "-hard-" not in i),
+        "hard": sorted(i for i in counts if "-hard-" in i),
+    }
     report = {k: summary(counts, v) for k, v in groups.items()}
     if args.baseline:
         base = per_item(items, _load(args.baseline))

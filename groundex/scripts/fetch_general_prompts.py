@@ -18,7 +18,9 @@ API = "https://datasets-server.huggingface.co/rows"
 
 
 def rows(dataset: str, config: str, split: str, offset: int, length: int) -> list[dict]:
-    q = urllib.parse.urlencode({"dataset": dataset, "config": config, "split": split, "offset": offset, "length": length})
+    q = urllib.parse.urlencode(
+        {"dataset": dataset, "config": config, "split": split, "offset": offset, "length": length}
+    )
     for attempt in range(5):
         try:
             with urllib.request.urlopen(f"{API}?{q}", timeout=60) as r:
@@ -41,12 +43,24 @@ def main() -> int:
         for r in rows("HuggingFaceH4/ultrachat_200k", "default", "test_sft", off, min(100, per)):
             first = next((m["content"] for m in r["messages"] if m["role"] == "user"), "").strip()
             if 20 <= len(first) <= 2000:
-                out.append({"id": f"ultrachat-test_sft-{r['prompt_id']}", "source": "HuggingFaceH4/ultrachat_200k@test_sft",
-                            "license": "MIT", "prompt": first})
+                out.append(
+                    {
+                        "id": f"ultrachat-test_sft-{r['prompt_id']}",
+                        "source": "HuggingFaceH4/ultrachat_200k@test_sft",
+                        "license": "MIT",
+                        "prompt": first,
+                    }
+                )
     for off in range(0, args.gsm8k, 100):
         for i, r in enumerate(rows("openai/gsm8k", "main", "train", off, 100)):
-            out.append({"id": f"gsm8k-train-{off + i}", "source": "openai/gsm8k@main/train", "license": "MIT",
-                        "prompt": r["question"].strip()})
+            out.append(
+                {
+                    "id": f"gsm8k-train-{off + i}",
+                    "source": "openai/gsm8k@main/train",
+                    "license": "MIT",
+                    "prompt": r["question"].strip(),
+                }
+            )
     with open(args.out, "w", encoding="utf-8") as fh:
         for x in out:
             fh.write(json.dumps(x, ensure_ascii=False) + "\n")

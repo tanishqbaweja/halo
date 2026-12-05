@@ -13,6 +13,7 @@ only a judge that reads what the line is about can tell.
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import json
 import re
@@ -34,15 +35,26 @@ _LONE = re.compile(r"(?<![A-Za-z0-9])([OSBIl])(?=(?:st|nd|rd|th)?(?![A-Za-z0-9])
 def _repair(evidence: str) -> str:
     """The line with scan misreads read as digits: inside a run that has a real digit ("2O24" -> "2024", "S93,72" ->
     "593,72") and as a lone letter where a number stands ("the lst", "l 977,43"); words such as "Oct" are untouched."""
-    fixed = _TOKEN.sub(lambda m: m.group(0).translate(_OCR) if any(c.isdigit() for c in m.group(0)) else m.group(0),
-                       evidence)
+    fixed = _TOKEN.sub(
+        lambda m: m.group(0).translate(_OCR) if any(c.isdigit() for c in m.group(0)) else m.group(0), evidence
+    )
     return _LONE.sub(lambda m: m.group(1).translate(_OCR), fixed)
-_WORDS = {w: i for i, w in enumerate(
-    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
-    "seventeen eighteen nineteen twenty".split())}
+
+
+_WORDS = {
+    w: i
+    for i, w in enumerate(
+        "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+        "seventeen eighteen nineteen twenty".split()
+    )
+}
 _WORDS.update({"thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "ninety": 90})
-_MONTHS = {m: i + 1 for i, m in enumerate(
-    "january february march april may june july august september october november december".split())}
+_MONTHS = {
+    m: i + 1
+    for i, m in enumerate(
+        "january february march april may june july august september october november december".split()
+    )
+}
 _MONTHS.update({m[:3]: i for m, i in list(_MONTHS.items())})
 _MONTHS["sept"] = 9
 
@@ -55,10 +67,8 @@ def _parse_number(token: str) -> list[float]:
     out: list[float] = []
 
     def add(s: str) -> None:
-        try:
+        with contextlib.suppress(ValueError):
             out.append(float(s))
-        except ValueError:
-            pass
 
     if "," in t and "." in t:
         dec = "." if t.rfind(".") > t.rfind(",") else ","
@@ -155,8 +165,10 @@ def citation(item: dict[str, Any], reply: str) -> float:
         value, evidence = read_prediction(obj, f["name"])
         if value is None:
             continue
-        if not (_quoted_verbatim(evidence, compact_doc)
-                and _value_in_evidence(f["type"], value, evidence, f.get("options"))):
+        if not (
+            _quoted_verbatim(evidence, compact_doc)
+            and _value_in_evidence(f["type"], value, evidence, f.get("options"))
+        ):
             continue
         pair = (json.dumps(value, sort_keys=True), squash_map(evidence)[0])
         if pair in seen:

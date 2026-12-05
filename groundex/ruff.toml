@@ -1,0 +1,10 @@
+# groundex: command-line tools and Modal jobs beside Halo. Halo's lint and format settings apply, with two exceptions.
+extend = "../pyproject.toml"
+
+[lint.extend-per-file-ignores]
+# Every module is a command-line tool: printing is its interface (Halo exempts its scripts/ the same way).
+"**/*.py" = ["T201"]
+# A Modal function imports what only its container image holds, inside the function body.
+"modal_jobs/*.py" = ["PLC0415"]
+# Tests: the exemptions Halo's tests/ get.
+"tests/*.py" = ["E402", "E741", "B007", "B023", "SIM117"]

@@ -23,11 +23,18 @@ image = (
     modal.Image.from_registry(HALO_IMAGE)
     .entrypoint([])
     .run_commands("pip install --upgrade 'typing_extensions>=4.14' 'aiohttp>=3.12' 'whitehalo==1.3.0'")
-    .env({
-        "PYTHONPATH": "/workspace", "CUDA_DEVICE_MAX_CONNECTIONS": "1",
-        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HALO_IN_CONTAINER": "1",
-        "HF_HOME": "/vol/hf", "HF_DATASETS_CACHE": "/vol/hf/datasets", "TMPDIR": "/vol/tmp", "HALO_DATA_ROOT": "/vol/halo",
-    })
+    .env(
+        {
+            "PYTHONPATH": "/workspace",
+            "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+            "HALO_IN_CONTAINER": "1",
+            "HF_HOME": "/vol/hf",
+            "HF_DATASETS_CACHE": "/vol/hf/datasets",
+            "TMPDIR": "/vol/tmp",
+            "HALO_DATA_ROOT": "/vol/halo",
+        }
+    )
     .add_local_dir(STAGING / "configs", "/root/configs")
 )
 
@@ -80,8 +87,7 @@ def train(config: str, run: str, max_steps: int = -1, merge: bool = True, extra:
     run_dir.mkdir(parents=True, exist_ok=True)
     out = run_dir / "model"  # Halo refuses a non-empty output_dir, so the log lives beside it, not in it
     log = run_dir / "train.log"
-    cmd = ["halo", "launch", "sft", f"/root/configs/{config}", "-n", "1",
-           f"--output_dir={out}", "--report_to=none"]
+    cmd = ["halo", "launch", "sft", f"/root/configs/{config}", "-n", "1", f"--output_dir={out}", "--report_to=none"]
     if max_steps > 0:
         cmd += [f"--max_steps={max_steps}", "--save_strategy=no", "--eval_strategy=no"]
     cmd += [x for x in extra.split() if x]
@@ -90,8 +96,13 @@ def train(config: str, run: str, max_steps: int = -1, merge: bool = True, extra:
         _run(cmd, log)
         train_s = time.time() - t0
         merged = _merge(run_dir, log) if merge and max_steps <= 0 else None
-        return {"run": run, "train_s": round(train_s), "total_s": round(time.time() - t0),
-                "merged": str(merged) if merged else None, "log": str(log)}
+        return {
+            "run": run,
+            "train_s": round(train_s),
+            "total_s": round(time.time() - t0),
+            "merged": str(merged) if merged else None,
+            "log": str(log),
+        }
     finally:
         volume.commit()
 

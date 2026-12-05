@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 
 import pytest
 
+from groundex import figures, report
 from groundex.core import MAX_EVIDENCE_CHARS
+from groundex.dedup import check
 from groundex.families import FAMILIES
 from groundex.generate import generate, make_item
 from groundex.prompt import gold_answer, messages
@@ -69,19 +72,30 @@ def test_messages_have_fixed_system_prompt(items):
 
 def test_parse_reply_tolerates_fences():
     assert parse_reply('```json\n{"a": 1}\n```') == {"a": 1}
-    assert parse_reply("Here you go: {\"a\": null} hope it helps") == {"a": None}
+    assert parse_reply('Here you go: {"a": null} hope it helps') == {"a": None}
     assert parse_reply("no json") is None
     assert parse_reply("[1, 2]") is None
 
 
-@pytest.mark.parametrize("ftype,pred,gold,ok", [
-    ("number", "1,234.50", 1234.5, True), ("number", 1234.5, 1234.5, True), ("number", 1234.4, 1234.5, False),
-    ("integer", 12.0, 12, True), ("integer", "12", 12, True), ("date", "2025-03-04", "2025-03-04", True),
-    ("date", "March 4, 2025", "2025-03-04", False), ("string", "Sharma, Priya", "Priya Sharma", True),
-    ("string", "Dr. Priya Raman", "Priya Raman", True), ("string", "Priya Raman, MD", "Priya Raman", True),
-    ("string", "Northwind Logistics", "Northwind Logistics GmbH", False), ("enum", "Card", "card", True),
-    ("string", "", "", False), ("number", True, 1.0, False),
-])
+@pytest.mark.parametrize(
+    "ftype,pred,gold,ok",
+    [
+        ("number", "1,234.50", 1234.5, True),
+        ("number", 1234.5, 1234.5, True),
+        ("number", 1234.4, 1234.5, False),
+        ("integer", 12.0, 12, True),
+        ("integer", "12", 12, True),
+        ("date", "2025-03-04", "2025-03-04", True),
+        ("date", "March 4, 2025", "2025-03-04", False),
+        ("string", "Sharma, Priya", "Priya Sharma", True),
+        ("string", "Dr. Priya Raman", "Priya Raman", True),
+        ("string", "Priya Raman, MD", "Priya Raman", True),
+        ("string", "Northwind Logistics", "Northwind Logistics GmbH", False),
+        ("enum", "Card", "card", True),
+        ("string", "", "", False),
+        ("number", True, 1.0, False),
+    ],
+)
 def test_value_matches(ftype, pred, gold, ok):
     assert value_matches(ftype, pred, gold) is ok
 
@@ -121,8 +135,6 @@ def test_whitespace_never_decides():
 
 
 def test_alternate_statement_is_valid_evidence():
-    from groundex.families import FAMILIES
-
     fam = next(f for f in FAMILIES if f.name == "insurance_claim")
     for it in generate("eval", 31, 120, families=(fam,)):
         for name, g in it["gold"].items():
@@ -136,10 +148,6 @@ def test_alternate_statement_is_valid_evidence():
 
 def test_replies_load_from_gzip_copies(tmp_path):
     """The repository keeps the 4,000-item replies gzip-compressed: report reads .gz files, figures falls back to them."""
-    import gzip
-
-    from groundex import figures, report
-
     rows = [{"id": "a", "text": "{}"}, {"id": "b", "text": "null"}]
     (tmp_path / "r.jsonl.gz").write_bytes(gzip.compress("".join(json.dumps(r) + "\n" for r in rows).encode()))
     assert report._load(str(tmp_path / "r.jsonl.gz")) == rows
@@ -148,8 +156,6 @@ def test_replies_load_from_gzip_copies(tmp_path):
 
 def test_dedup_finds_copies_and_reports_rows_without_text():
     """An eval document copied from training is an exact and a near duplicate; a pointer row (no text) is reported."""
-    from groundex.dedup import check
-
     doc = " ".join(f"word{i}" for i in range(40))
     sets = {"eval": [{"document": doc}, {"document": "a different document " * 5}, {"document": None}]}
     e = check([{"document": doc}], sets, 0.8)["eval"]["eval"]

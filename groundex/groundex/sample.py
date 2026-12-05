@@ -20,17 +20,36 @@ from .client import ChatClient
 from .prompt import messages
 
 
-def sample_items(client: ChatClient, items: list[dict[str, Any]], model: str, k: int, temperature: float,
-                 top_p: float, max_tokens: int, seed: int, workers: int = 32) -> list[dict[str, Any]]:
+def sample_items(
+    client: ChatClient,
+    items: list[dict[str, Any]],
+    model: str,
+    k: int,
+    temperature: float,
+    top_p: float,
+    max_tokens: int,
+    seed: int,
+    workers: int = 32,
+) -> list[dict[str, Any]]:
     def one(i: int, item: dict[str, Any]) -> dict[str, Any]:
         # vLLM seeds the k children of one request seed, seed+1, ...: space items k apart, keyed by the item itself
         # (not its position in this call), so no two items share a stream and a split run seeds an item the same way
-        choices = client.complete_n(messages(item), model, n=k, temperature=temperature, top_p=top_p,
-                                    max_tokens=max_tokens, seed=seed * 1_000_003 + item.get("index", i) * k)
-        return {"id": item["id"],
-                "completions": [c["text"] if c["finish_reason"] == "stop" and c["text"].strip() else None
-                                for c in choices],
-                "finish": [c["finish_reason"] for c in choices]}
+        choices = client.complete_n(
+            messages(item),
+            model,
+            n=k,
+            temperature=temperature,
+            top_p=top_p,
+            max_tokens=max_tokens,
+            seed=seed * 1_000_003 + item.get("index", i) * k,
+        )
+        return {
+            "id": item["id"],
+            "completions": [
+                c["text"] if c["finish_reason"] == "stop" and c["text"].strip() else None for c in choices
+            ],
+            "finish": [c["finish_reason"] for c in choices],
+        }
 
     out: list[dict[str, Any] | None] = [None] * len(items)
     with cf.ThreadPoolExecutor(workers) as pool:
@@ -56,8 +75,9 @@ def main(argv: list[str] | None = None) -> int:
     with open(args.items, encoding="utf-8") as fh:
         items = [json.loads(line) for line in fh if line.strip()]
     client = ChatClient(args.base_url, None, timeout=900.0)
-    samples = sample_items(client, items, args.model, args.k, args.temperature, args.top_p, args.max_tokens,
-                           args.seed, args.workers)
+    samples = sample_items(
+        client, items, args.model, args.k, args.temperature, args.top_p, args.max_tokens, args.seed, args.workers
+    )
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.writelines(json.dumps(s, ensure_ascii=False) + "\n" for s in samples)
     return 0

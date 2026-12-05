@@ -7,8 +7,24 @@ import random
 from .core import END, START
 
 _SWAPS = {
-    "l": "1", "1": "l", "O": "0", "0": "O", "e": "c", "c": "e", "S": "5", "5": "S", "B": "8", "I": "l",
-    "i": "í", "a": "á", ":": ";", ",": ".", "g": "q", "h": "b", "u": "v", "n": "ri",
+    "l": "1",
+    "1": "l",
+    "O": "0",
+    "0": "O",
+    "e": "c",
+    "c": "e",
+    "S": "5",
+    "5": "S",
+    "B": "8",
+    "I": "l",
+    "i": "í",
+    "a": "á",
+    ":": ";",
+    ",": ".",
+    "g": "q",
+    "h": "b",
+    "u": "v",
+    "n": "ri",
 }
 
 
@@ -35,7 +51,7 @@ def scan_noise(marked: str, rng: random.Random, rate: float = 0.015) -> str:
     """Character confusions and stray double spaces at `rate`, outside stated values."""
     free = _free(marked)
     out = []
-    for ch, ok in zip(marked, free):
+    for ch, ok in zip(marked, free, strict=True):
         if not ok or ch == "\n":
             out.append(ch)
             continue

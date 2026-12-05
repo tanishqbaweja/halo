@@ -57,8 +57,10 @@ def table(rng: random.Random, headers: list[str], rows: list[list[str]], style: 
     style = style or rng.choice(["pipe", "spaces", "ragged"])
     widths = [max([len(h)] + [vlen(r[i]) for r in rows]) for i, h in enumerate(headers)]
     if style == "pipe":
-        out = ["| " + " | ".join(pad(h, widths[i]) for i, h in enumerate(headers)) + " |",
-               "|" + "|".join("-" * (w + 2) for w in widths) + "|"]
+        out = [
+            "| " + " | ".join(pad(h, widths[i]) for i, h in enumerate(headers)) + " |",
+            "|" + "|".join("-" * (w + 2) for w in widths) + "|",
+        ]
         out += ["| " + " | ".join(pad(c, widths[i]) for i, c in enumerate(r)) + " |" for r in rows]
         return out
     if style == "spaces":
@@ -77,4 +79,4 @@ def two_columns(left: list[str], right: list[str], gap: int = 6) -> list[str]:
     n = max(len(left), len(right))
     left = left + [""] * (n - len(left))
     right = right + [""] * (n - len(right))
-    return [(pad(a, width) + b).rstrip() for a, b in zip(left, right)]
+    return [(pad(a, width) + b).rstrip() for a, b in zip(left, right, strict=True)]

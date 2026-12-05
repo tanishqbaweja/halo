@@ -34,8 +34,11 @@ class ChatClient:
         """One chat completion. Returns {"text", "usage", "finish_reason"}; retries rate limits and 5xx."""
         data = self._post(messages, model, **params)
         choice = data["choices"][0]
-        return {"text": choice["message"].get("content") or "", "usage": data.get("usage", {}),
-                "finish_reason": choice.get("finish_reason")}
+        return {
+            "text": choice["message"].get("content") or "",
+            "usage": data.get("usage", {}),
+            "finish_reason": choice.get("finish_reason"),
+        }
 
     def complete_n(self, messages: list[dict[str, str]], model: str, n: int, **params: Any) -> list[dict[str, Any]]:
         """`n` completions of one prompt in one request (the server shares the prompt's cache): [{"text",
@@ -68,8 +71,10 @@ class ChatClient:
         raise RuntimeError("unreachable")
 
     def models(self) -> list[str]:
-        req = urllib.request.Request(self.url.rsplit("/chat/completions", 1)[0] + "/models",
-                                     headers={"Authorization": f"Bearer {self.api_key}"} if self.api_key else {})
+        req = urllib.request.Request(
+            self.url.rsplit("/chat/completions", 1)[0] + "/models",
+            headers={"Authorization": f"Bearer {self.api_key}"} if self.api_key else {},
+        )
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         return sorted(m["id"] for m in data.get("data", []))

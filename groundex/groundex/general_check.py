@@ -14,8 +14,10 @@ import argparse
 import concurrent.futures as cf
 import json
 import re
+import urllib.request
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .client import ChatClient
 from .general import default_system_prompt
@@ -36,9 +38,14 @@ def _to_float(s: str) -> float | None:
 
 # ---------- math ----------
 
+
 def gsm8k_request(x: dict) -> dict:
-    return {"messages": _msgs(x["question"] + "\n\nSolve it step by step, then give the final answer on the last "
-                              "line as: Answer: <number>")}
+    return {
+        "messages": _msgs(
+            x["question"] + "\n\nSolve it step by step, then give the final answer on the last "
+            "line as: Answer: <number>"
+        )
+    }
 
 
 def gsm8k_score(x: dict, reply: dict) -> float:
@@ -51,8 +58,9 @@ def gsm8k_score(x: dict, reply: dict) -> float:
 
 # ---------- knowledge ----------
 
+
 def mmlu_request(x: dict) -> dict:
-    opts = "\n".join(f"{L}. {c}" for L, c in zip("ABCD", x["choices"]))
+    opts = "\n".join(f"{L}. {c}" for L, c in zip("ABCD", x["choices"], strict=True))
     return {"messages": _msgs(f"{x['question']}\n\n{opts}\n\nReply with the letter of the correct option only.")}
 
 
@@ -63,12 +71,14 @@ def mmlu_score(x: dict, reply: dict) -> float:
 
 # ---------- instruction following ----------
 
+
 def ifeval_request(x: dict) -> dict:
     return {"messages": _msgs(x["prompt"])}
 
 
 def ifeval_score(x: dict, reply: dict) -> float:
-    from lm_eval.tasks.ifeval.utils import process_results  # type: ignore
+    # lm-eval is optional (installed only where IFEval is scored); the caller catches the ImportError
+    from lm_eval.tasks.ifeval.utils import process_results  # type: ignore  # noqa: PLC0415
 
     return float(process_results(x, [reply["text"]])["prompt_level_strict_acc"])
 
@@ -94,8 +104,17 @@ def _tool_name(name: str) -> str:
 
 
 def tools_request(x: dict) -> dict:
-    tools = [{"type": "function", "function": {"name": _tool_name(f["name"]), "description": f.get("description", ""),
-                                               "parameters": _schema(f["parameters"])}} for f in x["function"]]
+    tools = [
+        {
+            "type": "function",
+            "function": {
+                "name": _tool_name(f["name"]),
+                "description": f.get("description", ""),
+                "parameters": _schema(f["parameters"]),
+            },
+        }
+        for f in x["function"]
+    ]
     user = x["question"][0][-1]["content"]
     return {"messages": _msgs(user), "tools": tools, "tool_choice": "auto"}
 
@@ -123,7 +142,7 @@ def tools_score(x: dict, reply: dict) -> float:
     if len(calls) != 1:
         return 0.0
     fn = calls[0].get("function", {})
-    (gt_name, gt_args), = x["ground_truth"][0].items()
+    ((gt_name, gt_args),) = x["ground_truth"][0].items()
     if fn.get("name") != _tool_name(gt_name):
         return 0.0
     try:
@@ -145,16 +164,18 @@ SUITES: dict[str, tuple[Callable[[dict], dict], Callable[[dict, dict], float]]] 
 
 def _complete(client: ChatClient, model: str, req: dict, max_tokens: int) -> dict:
     """Like ChatClient.complete, but keeps tool calls."""
-    import urllib.request
-
     body = {"model": model, "temperature": 0.0, "max_tokens": max_tokens, "seed": 0, **req}
-    r = urllib.request.Request(client.url, data=json.dumps(body).encode("utf-8"),
-                               headers={"Content-Type": "application/json"}, method="POST")
+    r = urllib.request.Request(
+        client.url, data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST"
+    )
     with urllib.request.urlopen(r, timeout=client.timeout) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     msg = data["choices"][0]["message"]
-    return {"text": msg.get("content") or "", "tool_calls": msg.get("tool_calls") or [],
-            "finish_reason": data["choices"][0].get("finish_reason")}
+    return {
+        "text": msg.get("content") or "",
+        "tool_calls": msg.get("tool_calls") or [],
+        "finish_reason": data["choices"][0].get("finish_reason"),
+    }
 
 
 def run(base_url: str, model: str, data_dir: str, suites: list[str], out_dir: str, workers: int = 32) -> dict:
@@ -164,27 +185,43 @@ def run(base_url: str, model: str, data_dir: str, suites: list[str], out_dir: st
     report: dict[str, Any] = {}
     for name in suites:
         make, score = SUITES[name]
-        xs = [json.loads(line) for line in (Path(data_dir) / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
-              if line.strip()]
+        xs = [
+            json.loads(line)
+            for line in (Path(data_dir) / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
         max_tokens = 1024 if name in ("gsm8k", "ifeval") else 256
         with cf.ThreadPoolExecutor(workers) as pool:
-            replies = list(pool.map(lambda x: _complete(client, model, make(x), max_tokens), xs))
+            replies = list(
+                pool.map(lambda x, make=make, max_tokens=max_tokens: _complete(client, model, make(x), max_tokens), xs)
+            )
         try:
-            scores: list[float | None] = [score(x, r) for x, r in zip(xs, replies)]
+            scores: list[float | None] = [score(x, r) for x, r in zip(xs, replies, strict=True)]
         except ImportError:  # IFEval's checker lives in lm-eval; score_saved() scores the replies elsewhere
             scores = [None] * len(xs)
-        (out / f"{name}.jsonl").write_text("".join(json.dumps({"id": x["id"], "score": s, **r}) + "\n"
-                                                   for x, s, r in zip(xs, scores, replies)), encoding="utf-8")
-        report[name] = ({"n": len(xs), "accuracy": round(sum(scores) / len(scores), 4)}  # type: ignore[arg-type]
-                        if scores and scores[0] is not None else {"n": len(xs), "accuracy": None, "unscored": True})
+        (out / f"{name}.jsonl").write_text(
+            "".join(
+                json.dumps({"id": x["id"], "score": s, **r}) + "\n"
+                for x, s, r in zip(xs, scores, replies, strict=True)
+            ),
+            encoding="utf-8",
+        )
+        report[name] = (
+            {"n": len(xs), "accuracy": round(sum(scores) / len(scores), 4)}  # type: ignore[arg-type]
+            if scores and scores[0] is not None
+            else {"n": len(xs), "accuracy": None, "unscored": True}
+        )
     (out / "general_check.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
 
 
 def score_saved(data_dir: str, replies_path: str) -> dict:
     """Score saved IFEval replies (where lm-eval is installed): prompt-level strict accuracy."""
-    xs = {json.loads(x)["id"]: json.loads(x) for x in Path(data_dir, "ifeval.jsonl").read_text(encoding="utf-8").splitlines()
-          if x.strip()}
+    xs = {
+        json.loads(x)["id"]: json.loads(x)
+        for x in Path(data_dir, "ifeval.jsonl").read_text(encoding="utf-8").splitlines()
+        if x.strip()
+    }
     rows = [json.loads(x) for x in Path(replies_path).read_text(encoding="utf-8").splitlines() if x.strip()]
     scores = [ifeval_score(xs[r["id"]], r) for r in rows]
     return {"n": len(scores), "accuracy": round(sum(scores) / len(scores), 4)}

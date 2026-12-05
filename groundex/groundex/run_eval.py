@@ -73,12 +73,19 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     scored = [score_item(it, done[it["id"]]["text"]) for it in items if it["id"] in done]
     metrics = aggregate(scored)
     usage = [done[it["id"]].get("usage", {}) for it in items if it["id"] in done]
-    metrics.update({
-        "model": args.model, "seed": args.seed, "settings": settings, "missing_replies": len(items) - len(scored),
-        "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
-        "completion_tokens": sum(u.get("completion_tokens", 0) for u in usage),
-        "truncated": sum(1 for it in items if it["id"] in done and done[it["id"]].get("finish_reason") == "length"),
-    })
+    metrics.update(
+        {
+            "model": args.model,
+            "seed": args.seed,
+            "settings": settings,
+            "missing_replies": len(items) - len(scored),
+            "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
+            "completion_tokens": sum(u.get("completion_tokens", 0) for u in usage),
+            "truncated": sum(
+                1 for it in items if it["id"] in done and done[it["id"]].get("finish_reason") == "length"
+            ),
+        }
+    )
     (out_dir / f"scored-{tag}.jsonl").write_text("".join(json.dumps(s) + "\n" for s in scored), encoding="utf-8")
     (out_dir / f"metrics-{tag}.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     return metrics
@@ -95,8 +102,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--base-url", default="", help="OpenAI-compatible base URL; default $VLLM_SERVER_URL")
     ap.add_argument("--api-key-env", default="", help="environment variable holding the API key, if any")
     ap.add_argument("--env-file", default="", help="optional KEY=VALUE file to load keys from")
-    ap.add_argument("--seed-param", default="seed", choices=["seed", "random_seed", "none"],
-                    help="name of the seed parameter the endpoint takes (Mistral's API: random_seed)")
+    ap.add_argument(
+        "--seed-param",
+        default="seed",
+        choices=["seed", "random_seed", "none"],
+        help="name of the seed parameter the endpoint takes (Mistral's API: random_seed)",
+    )
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--top-p", type=float, default=1.0)
     ap.add_argument("--max-tokens", type=int, default=2048)

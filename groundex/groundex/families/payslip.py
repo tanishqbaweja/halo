@@ -10,90 +10,206 @@ from ..core import Family, FieldSpec, Record, Value
 from ..render import kv_lines, pick, table, two_columns, upper_unmarked
 
 FIELDS = (
-    FieldSpec("employer_name", "string", ("employer_name", "employer", "paying_company"),
-              ("Name of the employer that issued the payslip.", "The company paying the employee.")),
-    FieldSpec("employee_name", "string", ("employee_name", "employee", "worker_name"),
-              ("Name of the employee the payslip is for.",)),
-    FieldSpec("employee_id", "string", ("employee_id", "employee_number", "payroll_number"),
-              ("The employer's identifier for the employee (employee, staff or payroll number), without its label; "
-               "not the payslip or advice number.",)),
-    FieldSpec("job_title", "string", ("job_title", "position", "job_role"),
-              ("The employee's job title or position as printed.",)),
-    FieldSpec("department", "string", ("department", "dept", "business_unit"),
-              ("Name of the department the employee works in; not a cost-centre code.",)),
-    FieldSpec("pay_period_start", "date", ("pay_period_start", "period_start_date", "period_from"),
-              ("First day of the pay period the payslip covers.",)),
-    FieldSpec("pay_period_end", "date", ("pay_period_end", "period_end_date", "period_to"),
-              ("Last day of the pay period the payslip covers.",)),
-    FieldSpec("pay_date", "date", ("pay_date", "payment_date", "date_paid"),
-              ("Date the net pay is paid to the employee; not a day of the pay period range.",)),
-    FieldSpec("gross_pay", "number", ("gross_pay", "gross_earnings", "total_gross"),
-              ("Total gross pay for this pay period, before deductions; not the year-to-date figure.",)),
-    FieldSpec("net_pay", "number", ("net_pay", "take_home_pay", "net_amount_paid"),
-              ("Net pay for this period after all deductions: the amount paid to the employee.",)),
-    FieldSpec("income_tax", "number", ("income_tax", "tax_withheld", "income_tax_deducted"),
-              ("Income tax withheld from this period's pay (federal income tax, PAYE, Lohnsteuer, TDS, PAYG or "
-               "prélèvement à la source); not state or church tax, not social contributions, not year to date.",)),
-    FieldSpec("social_security", "number", ("social_security", "social_contributions", "social_insurance_deduction"),
-              ("The employee's social contribution deducted this period: US Social Security (not Medicare), UK "
-               "National Insurance, German or French employee social insurance total, Indian Provident Fund or "
-               "Singapore CPF employee share; not employer contributions, not year to date.",)),
-    FieldSpec("pension_contribution", "number", ("pension_contribution", "employee_pension", "retirement_contribution"),
-              ("The employee's own contribution to a workplace or private pension plan deducted this period "
-               "(401(k), workplace pension, bAV, PER, NPS, salary-sacrifice super); not employer contributions, "
-               "not provident fund or social insurance.",)),
-    FieldSpec("hours_worked", "number", ("hours_worked", "total_hours", "hours_this_period"),
-              ("Total hours worked in this pay period, regular plus any overtime.",)),
-    FieldSpec("hourly_rate", "number", ("hourly_rate", "rate_per_hour", "base_hourly_rate"),
-              ("The employee's basic (regular) hourly pay rate; not the overtime rate.",)),
-    FieldSpec("ytd_gross", "number", ("ytd_gross", "gross_pay_ytd", "year_to_date_gross"),
-              ("Gross pay for the tax year to date, including this period.",)),
-    FieldSpec("ytd_tax", "number", ("ytd_tax", "income_tax_ytd", "tax_paid_to_date"),
-              ("Income tax withheld in the tax year to date, including this period.",)),
-    FieldSpec("tax_code", "string", ("tax_code", "paye_tax_code", "tax_code_printed"),
-              ("The UK PAYE tax code as printed, e.g. 1257L or BR; not a filing status.",)),
+    FieldSpec(
+        "employer_name",
+        "string",
+        ("employer_name", "employer", "paying_company"),
+        ("Name of the employer that issued the payslip.", "The company paying the employee."),
+    ),
+    FieldSpec(
+        "employee_name",
+        "string",
+        ("employee_name", "employee", "worker_name"),
+        ("Name of the employee the payslip is for.",),
+    ),
+    FieldSpec(
+        "employee_id",
+        "string",
+        ("employee_id", "employee_number", "payroll_number"),
+        (
+            "The employer's identifier for the employee (employee, staff or payroll number), without its label; "
+            "not the payslip or advice number.",
+        ),
+    ),
+    FieldSpec(
+        "job_title",
+        "string",
+        ("job_title", "position", "job_role"),
+        ("The employee's job title or position as printed.",),
+    ),
+    FieldSpec(
+        "department",
+        "string",
+        ("department", "dept", "business_unit"),
+        ("Name of the department the employee works in; not a cost-centre code.",),
+    ),
+    FieldSpec(
+        "pay_period_start",
+        "date",
+        ("pay_period_start", "period_start_date", "period_from"),
+        ("First day of the pay period the payslip covers.",),
+    ),
+    FieldSpec(
+        "pay_period_end",
+        "date",
+        ("pay_period_end", "period_end_date", "period_to"),
+        ("Last day of the pay period the payslip covers.",),
+    ),
+    FieldSpec(
+        "pay_date",
+        "date",
+        ("pay_date", "payment_date", "date_paid"),
+        ("Date the net pay is paid to the employee; not a day of the pay period range.",),
+    ),
+    FieldSpec(
+        "gross_pay",
+        "number",
+        ("gross_pay", "gross_earnings", "total_gross"),
+        ("Total gross pay for this pay period, before deductions; not the year-to-date figure.",),
+    ),
+    FieldSpec(
+        "net_pay",
+        "number",
+        ("net_pay", "take_home_pay", "net_amount_paid"),
+        ("Net pay for this period after all deductions: the amount paid to the employee.",),
+    ),
+    FieldSpec(
+        "income_tax",
+        "number",
+        ("income_tax", "tax_withheld", "income_tax_deducted"),
+        (
+            "Income tax withheld from this period's pay (federal income tax, PAYE, Lohnsteuer, TDS, PAYG or "
+            "prélèvement à la source); not state or church tax, not social contributions, not year to date.",
+        ),
+    ),
+    FieldSpec(
+        "social_security",
+        "number",
+        ("social_security", "social_contributions", "social_insurance_deduction"),
+        (
+            "The employee's social contribution deducted this period: US Social Security (not Medicare), UK "
+            "National Insurance, German or French employee social insurance total, Indian Provident Fund or "
+            "Singapore CPF employee share; not employer contributions, not year to date.",
+        ),
+    ),
+    FieldSpec(
+        "pension_contribution",
+        "number",
+        ("pension_contribution", "employee_pension", "retirement_contribution"),
+        (
+            "The employee's own contribution to a workplace or private pension plan deducted this period "
+            "(401(k), workplace pension, bAV, PER, NPS, salary-sacrifice super); not employer contributions, "
+            "not provident fund or social insurance.",
+        ),
+    ),
+    FieldSpec(
+        "hours_worked",
+        "number",
+        ("hours_worked", "total_hours", "hours_this_period"),
+        ("Total hours worked in this pay period, regular plus any overtime.",),
+    ),
+    FieldSpec(
+        "hourly_rate",
+        "number",
+        ("hourly_rate", "rate_per_hour", "base_hourly_rate"),
+        ("The employee's basic (regular) hourly pay rate; not the overtime rate.",),
+    ),
+    FieldSpec(
+        "ytd_gross",
+        "number",
+        ("ytd_gross", "gross_pay_ytd", "year_to_date_gross"),
+        ("Gross pay for the tax year to date, including this period.",),
+    ),
+    FieldSpec(
+        "ytd_tax",
+        "number",
+        ("ytd_tax", "income_tax_ytd", "tax_paid_to_date"),
+        ("Income tax withheld in the tax year to date, including this period.",),
+    ),
+    FieldSpec(
+        "tax_code",
+        "string",
+        ("tax_code", "paye_tax_code", "tax_code_printed"),
+        ("The UK PAYE tax code as printed, e.g. 1257L or BR; not a filing status.",),
+    ),
 )
 
 _WEIGHTS = {"US": 5, "UK": 4, "DE": 2, "FR": 1, "IN": 3, "AU": 2, "SG": 1}
 _TY_START = {"US": (1, 1), "UK": (4, 6), "DE": (1, 1), "FR": (1, 1), "IN": (4, 1), "AU": (7, 1), "SG": (1, 1)}
-_FREQ = {"US": ("weekly", "biweekly", "biweekly", "semimonthly"), "UK": ("monthly", "monthly", "monthly", "weekly"),
-         "DE": ("monthly",), "FR": ("monthly",), "IN": ("monthly",), "SG": ("monthly",),
-         "AU": ("fortnightly", "fortnightly", "weekly", "monthly")}
+_FREQ = {
+    "US": ("weekly", "biweekly", "biweekly", "semimonthly"),
+    "UK": ("monthly", "monthly", "monthly", "weekly"),
+    "DE": ("monthly",),
+    "FR": ("monthly",),
+    "IN": ("monthly",),
+    "SG": ("monthly",),
+    "AU": ("fortnightly", "fortnightly", "weekly", "monthly"),
+}
 _PER_YEAR = {"weekly": 52, "biweekly": 26, "fortnightly": 26, "semimonthly": 24, "monthly": 12}
-_FREQ_TEXT = {"weekly": "Weekly", "biweekly": "Bi-weekly", "fortnightly": "Fortnightly", "semimonthly": "Semi-monthly",
-              "monthly": "Monthly"}
-_STD_HOURS = {"weekly": (40.0, 38.0, 37.5, 32.0, 24.0), "biweekly": (80.0, 76.0, 72.5, 64.0),
-              "fortnightly": (76.0, 72.0, 60.5), "semimonthly": (86.67, 80.0), "monthly": (162.5, 173.33, 151.67, 120.0)}
+_FREQ_TEXT = {
+    "weekly": "Weekly",
+    "biweekly": "Bi-weekly",
+    "fortnightly": "Fortnightly",
+    "semimonthly": "Semi-monthly",
+    "monthly": "Monthly",
+}
+_STD_HOURS = {
+    "weekly": (40.0, 38.0, 37.5, 32.0, 24.0),
+    "biweekly": (80.0, 76.0, 72.5, 64.0),
+    "fortnightly": (76.0, 72.0, 60.5),
+    "semimonthly": (86.67, 80.0),
+    "monthly": (162.5, 173.33, 151.67, 120.0),
+}
 _HOURLY = {"US": (16, 48), "UK": (12, 32), "AU": (25, 58)}  # hourly-paid staff exist in these countries
 _ANNUAL = {"US": (42000, 165000), "UK": (24000, 95000), "AU": (62000, 165000)}
 _MONTHLY = {"DE": (2800, 8800), "FR": (2100, 7200), "IN": (32000, 320000), "SG": (3200, 15000)}
-_TAX = {"US": ("Federal Income Tax", "Federal Withholding", "Fed Income Tax"), "UK": ("PAYE Tax", "Income Tax", "Tax"),
-        "DE": ("Lohnsteuer (income tax)", "Lohnsteuer"),
-        "FR": ("Impôt sur le revenu prélevé à la source", "Prélèvement à la source (income tax)"),
-        "IN": ("Income Tax (TDS)", "TDS"), "AU": ("PAYG Withholding", "PAYG Tax")}
-_SOCIAL = {"US": ("Social Security", "OASDI", "Soc Sec Tax"), "UK": ("National Insurance", "NI Contributions", "Employee NIC"),
-           "DE": ("Sozialversicherung AN-Anteil (social insurance)", "SV-Beiträge Arbeitnehmer"),
-           "FR": ("Total cotisations salariales (employee contributions)", "Cotisations et contributions salariales"),
-           "IN": ("Provident Fund (EPF)", "PF Contribution", "EPF - Employee"), "SG": ("CPF (Employee)", "Employee CPF")}
-_PENSION = {"US": ("401(k)", "401(k) Pre-Tax", "Roth 401(k)"), "UK": ("Pension (Employee)", "Workplace Pension EE"),
-            "DE": ("bAV Entgeltumwandlung (company pension)",), "FR": ("PER collectif - versement salarié",),
-            "IN": ("NPS - Employee Contribution",), "AU": ("Salary Sacrifice Super", "Voluntary Super (pre-tax)")}
+_TAX = {
+    "US": ("Federal Income Tax", "Federal Withholding", "Fed Income Tax"),
+    "UK": ("PAYE Tax", "Income Tax", "Tax"),
+    "DE": ("Lohnsteuer (income tax)", "Lohnsteuer"),
+    "FR": ("Impôt sur le revenu prélevé à la source", "Prélèvement à la source (income tax)"),
+    "IN": ("Income Tax (TDS)", "TDS"),
+    "AU": ("PAYG Withholding", "PAYG Tax"),
+}
+_SOCIAL = {
+    "US": ("Social Security", "OASDI", "Soc Sec Tax"),
+    "UK": ("National Insurance", "NI Contributions", "Employee NIC"),
+    "DE": ("Sozialversicherung AN-Anteil (social insurance)", "SV-Beiträge Arbeitnehmer"),
+    "FR": ("Total cotisations salariales (employee contributions)", "Cotisations et contributions salariales"),
+    "IN": ("Provident Fund (EPF)", "PF Contribution", "EPF - Employee"),
+    "SG": ("CPF (Employee)", "Employee CPF"),
+}
+_PENSION = {
+    "US": ("401(k)", "401(k) Pre-Tax", "Roth 401(k)"),
+    "UK": ("Pension (Employee)", "Workplace Pension EE"),
+    "DE": ("bAV Entgeltumwandlung (company pension)",),
+    "FR": ("PER collectif - versement salarié",),
+    "IN": ("NPS - Employee Contribution",),
+    "AU": ("Salary Sacrifice Super", "Voluntary Super (pre-tax)"),
+}
 _P_PENSION = {"US": 0.5, "UK": 0.85, "DE": 0.3, "FR": 0.15, "IN": 0.25, "AU": 0.3, "SG": 0.0}
 _US_STATES = {"TX": 0.0, "FL": 0.0, "WA": 0.0, "CO": 0.044, "OH": 0.035, "NC": 0.045, "IL": 0.0495, "AZ": 0.025}
 _JOBS = {  # title: (paid by the hour, departments the job sits in)
-    "Warehouse Operative": (True, ("Logistics", "Operations")), "Machine Operator": (True, ("Production",)),
-    "Store Associate": (True, ("Retail",)), "Delivery Driver": (True, ("Logistics",)),
-    "Contact Centre Advisor": (True, ("Customer Support",)), "Electrician": (True, ("Facilities",)),
+    "Warehouse Operative": (True, ("Logistics", "Operations")),
+    "Machine Operator": (True, ("Production",)),
+    "Store Associate": (True, ("Retail",)),
+    "Delivery Driver": (True, ("Logistics",)),
+    "Contact Centre Advisor": (True, ("Customer Support",)),
+    "Electrician": (True, ("Facilities",)),
     "Maintenance Technician": (True, ("Facilities", "Production")),
     "Shift Supervisor": (True, ("Production", "Operations", "Retail")),
     "Lab Technician": (True, ("Quality Assurance", "Research & Development")),
-    "Senior Analyst": (False, ("Finance", "Operations", "Marketing")), "Account Executive": (False, ("Sales",)),
+    "Senior Analyst": (False, ("Finance", "Operations", "Marketing")),
+    "Account Executive": (False, ("Sales",)),
     "Software Developer": (False, ("Information Technology", "Research & Development")),
     "Project Coordinator": (False, ("Operations", "Marketing", "Facilities")),
     "Office Administrator": (False, ("Human Resources", "Facilities", "Operations")),
-    "Data Engineer": (False, ("Information Technology",)), "Recruiter": (False, ("Human Resources",)),
-    "Team Leader": (False, ("Customer Support", "Operations", "Sales")), "Graphic Designer": (False, ("Marketing",)),
-    "Accounts Assistant": (False, ("Finance",)), "Buyer": (False, ("Procurement",)),
+    "Data Engineer": (False, ("Information Technology",)),
+    "Recruiter": (False, ("Human Resources",)),
+    "Team Leader": (False, ("Customer Support", "Operations", "Sales")),
+    "Graphic Designer": (False, ("Marketing",)),
+    "Accounts Assistant": (False, ("Finance",)),
+    "Buyer": (False, ("Procurement",)),
     "Business Analyst": (False, ("Finance", "Information Technology", "Procurement")),
     "Product Manager": (False, ("Research & Development", "Marketing")),
 }
@@ -153,26 +269,49 @@ def _earnings(rng: random.Random, c: V.Country, freq: str) -> tuple[list[dict], 
         lo, hi = _HOURLY[code]
         rate = rng.randint(lo * 2, hi * 2) / 2
         reg = rng.choice(_STD_HOURS[freq])
-        label = pick(rng, *{"US": ("Regular", "Regular Pay", "Hourly"), "UK": ("Basic Pay", "Basic Hours"),
-                            "AU": ("Ordinary Hours", "Ordinary Time")}[code])
+        label = pick(
+            rng,
+            *{
+                "US": ("Regular", "Regular Pay", "Hourly"),
+                "UK": ("Basic Pay", "Basic Hours"),
+                "AU": ("Ordinary Hours", "Ordinary Time"),
+            }[code],
+        )
         earn.append({"kind": "regular", "label": label, "hours": reg, "rate": rate, "amt": round(reg * rate, 2)})
         hours = reg
         if rng.random() < 0.35:
             ot = rng.choice([2.0, 3.5, 4.0, 6.0, 7.5, 8.0, 10.0])
-            earn.append({"kind": "ot", "label": pick(rng, "Overtime 1.5x", "Overtime", "Overtime (time and a half)"),
-                         "hours": ot, "rate": rate * 1.5, "amt": round(ot * rate * 1.5, 2)})
+            earn.append(
+                {
+                    "kind": "ot",
+                    "label": pick(rng, "Overtime 1.5x", "Overtime", "Overtime (time and a half)"),
+                    "hours": ot,
+                    "rate": rate * 1.5,
+                    "amt": round(ot * rate * 1.5, 2),
+                }
+            )
             hours += ot
         return earn, rate, hours
     if code in _ANNUAL:
         basic = round(rng.randint(*_ANNUAL[code]) // 500 * 500 / _PER_YEAR[freq], 2)
-        label = pick(rng, *{"US": ("Salary", "Regular Salary"), "UK": ("Basic Salary", "Salary"),
-                            "AU": ("Salary", "Base Salary")}[code])
+        label = pick(
+            rng,
+            *{"US": ("Salary", "Regular Salary"), "UK": ("Basic Salary", "Salary"), "AU": ("Salary", "Base Salary")}[
+                code
+            ],
+        )
     else:
         lo, hi = _MONTHLY[code]
         basic = float(rng.randint(lo, hi) // 10 * 10) if code != "IN" else float(rng.randint(40000, hi) // 100 * 100)
-        label = pick(rng, *{"DE": ("Grundgehalt (base salary)", "Gehalt (salary)"),
-                            "FR": ("Salaire de base (base salary)",), "IN": ("Basic", "Basic Salary"),
-                            "SG": ("Basic Salary", "Basic Pay")}[code])
+        label = pick(
+            rng,
+            *{
+                "DE": ("Grundgehalt (base salary)", "Gehalt (salary)"),
+                "FR": ("Salaire de base (base salary)",),
+                "IN": ("Basic", "Basic Salary"),
+                "SG": ("Basic Salary", "Basic Pay"),
+            }[code],
+        )
     if code == "IN":  # Indian salaries split the package into basic pay and allowances
         total = basic
         basic = round(total * rng.choice([0.4, 0.45, 0.5]))
@@ -186,18 +325,24 @@ def _earnings(rng: random.Random, c: V.Country, freq: str) -> tuple[list[dict], 
         return earn, None, None
     earn.append({"kind": "salary", "label": label, "amt": basic})
     if rng.random() < 0.45:
-        extra = rng.choice({"US": ["Bonus", "Commission", "Shift Differential"],
-                            "UK": ["Bonus", "Commission", "Shift Allowance"], "AU": ["Tool Allowance", "Bonus"],
-                            "DE": ["Zulage (allowance)", "Prämie (bonus)"],
-                            "FR": ["Prime d’ancienneté (seniority bonus)", "Prime exceptionnelle (bonus)"],
-                            "SG": ["Transport Allowance", "Performance Bonus"]}[code])
+        extra = rng.choice(
+            {
+                "US": ["Bonus", "Commission", "Shift Differential"],
+                "UK": ["Bonus", "Commission", "Shift Allowance"],
+                "AU": ["Tool Allowance", "Bonus"],
+                "DE": ["Zulage (allowance)", "Prämie (bonus)"],
+                "FR": ["Prime d’ancienneté (seniority bonus)", "Prime exceptionnelle (bonus)"],
+                "SG": ["Transport Allowance", "Performance Bonus"],
+            }[code]
+        )
         share = rng.uniform(0.02, 0.06) if ("llowance" in extra or "Zulage" in extra) else rng.uniform(0.04, 0.2)
         earn.append({"kind": "extra", "label": extra, "amt": round(basic * share, 2)})
     return earn, None, None
 
 
-def _deductions(rng: random.Random, c: V.Country, freq: str, earn: list[dict], tax_code: str | None
-                ) -> tuple[list[dict], list[tuple[str, float]]]:
+def _deductions(
+    rng: random.Random, c: V.Country, freq: str, earn: list[dict], tax_code: str | None
+) -> tuple[list[dict], list[tuple[str, float]]]:
     """Deduction lines (key = the field a line states, or None) and the employer's contributions (decoys)."""
     code = c.code
     gross = sum(e["amt"] for e in earn)
@@ -283,8 +428,12 @@ def _deductions(rng: random.Random, c: V.Country, freq: str, earn: list[dict], t
         add("social_security", pick(rng, *_SOCIAL[code]), float(int(0.2 * min(gross, 7400))))
         er.append(("CPF (Employer)", float(round(0.17 * min(gross, 7400)))))
         if rng.random() < 0.6:
-            add(None, rng.choice(["CDAC Fund", "SINDA Fund", "MBMF", "ECF"]), float(rng.choice([1, 2, 3, 5, 7])),
-                fixed=True)
+            add(
+                None,
+                rng.choice(["CDAC Fund", "SINDA Fund", "MBMF", "ECF"]),
+                float(rng.choice([1, 2, 3, 5, 7])),
+                fixed=True,
+            )
     return ded, er
 
 
@@ -348,29 +497,43 @@ def sample(rng: random.Random) -> Record:
     net = gross - total_ded
     leave = None
     if c.code in ("US", "AU") and rng.random() < 0.4:
-        leave = (pick(rng, "PTO balance", "Vacation balance") if c.code == "US" else "Annual leave balance",
-                 f"{rng.randint(8, 140)}.{rng.choice(['00', '25', '50', '75'])} hrs")
+        leave = (
+            pick(rng, "PTO balance", "Vacation balance") if c.code == "US" else "Annual leave balance",
+            f"{rng.randint(8, 140)}.{rng.choice(['00', '25', '50', '75'])} hrs",
+        )
     elif c.code == "UK" and rng.random() < 0.4:
         leave = ("Holiday remaining", f"{rng.randint(2, 25)}.{rng.choice(['0', '5'])} days")
     ctx = {
-        "country": c, "fmt": fmt, "plain": plain, "freq": freq, "earn": earn, "ded": ded, "er": er,
+        "country": c,
+        "fmt": fmt,
+        "plain": plain,
+        "freq": freq,
+        "earn": earn,
+        "ded": ded,
+        "er": er,
         "ot": next((e["hours"] for e in earn if e["kind"] == "ot"), None),
-        "total_ded": total_ded, "ded_ytd": ded_ytd, "net_ytd": net_ytd,
-        "er_addr": V.address(rng, c), "ee_addr": V.address(rng, c) if rng.random() < 0.45 else None,
+        "total_ded": total_ded,
+        "ded_ytd": ded_ytd,
+        "net_ytd": net_ytd,
+        "er_addr": V.address(rng, c),
+        "ee_addr": V.address(rng, c) if rng.random() < 0.45 else None,
         "advice": V.ident(rng, rng.choice(_ADVICE)),
         "cost_centre": V.ident(rng, "CC-9999") if rng.random() < 0.35 else None,
         "bank": V.ident(rng, "9999") if rng.random() < 0.6 else None,
         "prev_net": round(net * rng.choice([rng.uniform(0.93, 0.98), rng.uniform(1.02, 1.07)]), 2)
-        if rng.random() < 0.3 else None,
+        if rng.random() < 0.3
+        else None,
         "leave": leave,
         "filing": rng.choice(["Single", "Married", "Married filing jointly", "Head of household"])
-        if c.code == "US" and rng.random() < 0.5 else None,
+        if c.code == "US" and rng.random() < 0.5
+        else None,
         "tax_period": (f"M{k}" if freq == "monthly" else f"Wk {k}") if c.code == "UK" else None,
     }
     return Record(v, ctx)
 
 
 # ---------- shared pieces ----------
+
 
 def _fmt(r: Record, x: float) -> str:
     return r.context["fmt"](x)
@@ -402,8 +565,12 @@ def _who(r: Record, rng: random.Random) -> list[tuple[str, str]]:
     if r.has("employee_id"):
         pairs.append((pick(rng, "Employee ID", "Employee No.", "Payroll No.", "Staff No."), r.m("employee_id")))
     if r.has("job_title"):
-        pairs.append((pick(rng, "Job Title", "Position", "Designation" if c["country"].code == "IN" else "Role"),
-                      r.m("job_title")))
+        pairs.append(
+            (
+                pick(rng, "Job Title", "Position", "Designation" if c["country"].code == "IN" else "Role"),
+                r.m("job_title"),
+            )
+        )
     if r.has("department"):
         pairs.append((pick(rng, "Department", "Dept."), r.m("department")))
     if c["cost_centre"]:
@@ -418,11 +585,17 @@ def _who(r: Record, rng: random.Random) -> list[tuple[str, str]]:
 def _when(r: Record, rng: random.Random) -> list[tuple[str, str]]:
     c = r.context
     if rng.random() < 0.5:
-        pairs = [(pick(rng, "Pay Period", "Period", "Period Covered"),
-                  f"{r.m('pay_period_start')} {pick(rng, 'to', '-', '–')} {r.m('pay_period_end')}")]
+        pairs = [
+            (
+                pick(rng, "Pay Period", "Period", "Period Covered"),
+                f"{r.m('pay_period_start')} {pick(rng, 'to', '-', '–')} {r.m('pay_period_end')}",
+            )
+        ]
     else:
-        pairs = [(pick(rng, "Period Start", "Period Beginning", "From"), r.m("pay_period_start")),
-                 (pick(rng, "Period End", "Period Ending", "To"), r.m("pay_period_end"))]
+        pairs = [
+            (pick(rng, "Period Start", "Period Beginning", "From"), r.m("pay_period_start")),
+            (pick(rng, "Period End", "Period Ending", "To"), r.m("pay_period_end")),
+        ]
     if r.has("pay_date"):
         pairs.append((pick(rng, "Pay Date", "Payment Date", "Date Paid"), r.m("pay_date")))
     pairs.append((pick(rng, "Pay Frequency", "Pay Cycle"), _FREQ_TEXT[c["freq"]]))
@@ -444,29 +617,39 @@ def _earn_line(r: Record, e: dict, sep: str) -> str:
 
 # ---------- train skins ----------
 
+
 def earnings_statement(r: Record, rng: random.Random) -> str:
     """A pay stub: earnings and deductions tables with current and year-to-date columns."""
     c = r.context
-    out = [r.m("employer_name"), *c["er_addr"], "",
-           pick(rng, "EARNINGS STATEMENT", "Pay Stub", "Statement of Earnings and Deductions"), ""]
+    out = [
+        r.m("employer_name"),
+        *c["er_addr"],
+        "",
+        pick(rng, "EARNINGS STATEMENT", "Pay Stub", "Statement of Earnings and Deductions"),
+        "",
+    ]
     pairs = _who(r, rng) + _when(r, rng) + [(pick(rng, "Advice No.", "Stub No."), c["advice"])]
     out += kv_lines(rng, pairs) + [""]
     if c["ee_addr"]:
         out += [r.m("employee_name"), *c["ee_addr"], ""]
     out += _currency_note(r, rng)
     hourly = r.has("hourly_rate")
-    rows = [[e["label"], _hours(r, e), _rate(r, e), _fmt(r, e["amt"])] if hourly else [e["label"], _fmt(r, e["amt"])]
-            for e in c["earn"]]
+    rows = [
+        [e["label"], _hours(r, e), _rate(r, e), _fmt(r, e["amt"])] if hourly else [e["label"], _fmt(r, e["amt"])]
+        for e in c["earn"]
+    ]
     out += table(rng, ["Earnings", "Hours", "Rate", "Current"] if hourly else ["Earnings", "Current"], rows)
     if c["ot"]:
         out.append(f"{pick(rng, 'Total hours', 'Total hours worked')}: {r.m('hours_worked')}")
     ytd = r.has("ytd_gross")
     rows = [[d["label"], _amt(r, d)] + ([_ytd(r, d)] if ytd else []) for d in c["ded"]]
     out += [""] + table(rng, ["Deductions", "Current"] + (["YTD"] if ytd else []), rows) + [""]
-    summary = [[pick(rng, "Gross Pay", "Total Gross", "Gross Earnings"), r.m("gross_pay")]
-               + ([r.m("ytd_gross")] if ytd else []),
-               ["Total Deductions", _fmt(r, c["total_ded"])] + ([_fmt(r, c["ded_ytd"])] if ytd else []),
-               [pick(rng, "Net Pay", "NET PAY"), r.m("net_pay")] + ([_fmt(r, c["net_ytd"])] if ytd else [])]
+    summary = [
+        [pick(rng, "Gross Pay", "Total Gross", "Gross Earnings"), r.m("gross_pay")]
+        + ([r.m("ytd_gross")] if ytd else []),
+        ["Total Deductions", _fmt(r, c["total_ded"])] + ([_fmt(r, c["ded_ytd"])] if ytd else []),
+        [pick(rng, "Net Pay", "NET PAY"), r.m("net_pay")] + ([_fmt(r, c["net_ytd"])] if ytd else []),
+    ]
     out += table(rng, ["", "This Period"] + (["Year to Date"] if ytd else []), summary) + [""]
     if c["er"]:
         out += [pick(rng, "Employer contributions (not deducted from pay):", "Company-paid benefits:")]
@@ -477,9 +660,15 @@ def earnings_statement(r: Record, rng: random.Random) -> str:
         out.append(f"{c['leave'][0]}: {c['leave'][1]}")
     if c["prev_net"] is not None:
         out.append(f"{pick(rng, 'Previous net pay', 'Last period net pay')}: {_fmt(r, c['prev_net'])}")
-    out += ["", pick(rng, "Keep this statement for your records.", "This statement is not negotiable."),
-            pick(rng, "Questions about your pay? Contact the payroll department.",
-                 "Report any discrepancy to payroll within 30 days.")]
+    out += [
+        "",
+        pick(rng, "Keep this statement for your records.", "This statement is not negotiable."),
+        pick(
+            rng,
+            "Questions about your pay? Contact the payroll department.",
+            "Report any discrepancy to payroll within 30 days.",
+        ),
+    ]
     return "\n".join(out)
 
 
@@ -493,11 +682,19 @@ def payslip_blocks(r: Record, rng: random.Random) -> str:
     out += [pick(rng, "PAYMENTS", "Payments")] + [_earn_line(r, e, ": ") for e in c["earn"]]
     if c["ot"]:
         out.append(f"Hours worked this period: {r.m('hours_worked')}")
-    out += ["", pick(rng, "DEDUCTIONS", "Deductions")] + ([f"{d['label']}: {_amt(r, d)}" for d in c["ded"]] or ["None"])
+    out += ["", pick(rng, "DEDUCTIONS", "Deductions")] + (
+        [f"{d['label']}: {_amt(r, d)}" for d in c["ded"]] or ["None"]
+    )
     out += ["", pick(rng, "THIS PERIOD", "Totals this period")]
-    out += kv_lines(rng, [(pick(rng, "Gross pay", "Total payments"), r.m("gross_pay")),
-                          ("Total deductions", _fmt(r, c["total_ded"])),
-                          (pick(rng, "Net pay", "NET PAY", "Take-home pay"), r.m("net_pay"))], style="dots")
+    out += kv_lines(
+        rng,
+        [
+            (pick(rng, "Gross pay", "Total payments"), r.m("gross_pay")),
+            ("Total deductions", _fmt(r, c["total_ded"])),
+            (pick(rng, "Net pay", "NET PAY", "Take-home pay"), r.m("net_pay")),
+        ],
+        style="dots",
+    )
     if r.has("ytd_gross"):
         pairs = [(pick(rng, "Gross pay to date", "Total gross YTD"), r.m("ytd_gross"))]
         pairs += [(f"{d['label']} to date", _ytd(r, d)) for d in c["ded"]]
@@ -513,17 +710,28 @@ def payslip_blocks(r: Record, rng: random.Random) -> str:
         out.append(f"{c['leave'][0]}: {c['leave'][1]}")
     if c["prev_net"] is not None:
         out.append(f"Net pay last period: {_fmt(r, c['prev_net'])}")
-    out += [f"Payslip reference: {c['advice']}", "",
-            pick(rng, "Please retain this payslip; it may be needed as proof of income.",
-                 "This payslip is confidential and intended only for the named employee.")]
+    out += [
+        f"Payslip reference: {c['advice']}",
+        "",
+        pick(
+            rng,
+            "Please retain this payslip; it may be needed as proof of income.",
+            "This payslip is confidential and intended only for the named employee.",
+        ),
+    ]
     return "\n".join(out)
 
 
 def payroll_email(r: Record, rng: random.Random) -> str:
     """A payroll notification email that states the payslip in prose and short lists."""
     c = r.context
-    out = ["From: Payroll Team", f"Subject: {pick(rng, 'Your payslip is ready', 'Payslip notification')}", "",
-           pick(rng, "Hello,", "Dear colleague,", "Hi there,"), ""]
+    out = [
+        "From: Payroll Team",
+        f"Subject: {pick(rng, 'Your payslip is ready', 'Payslip notification')}",
+        "",
+        pick(rng, "Hello,", "Dear colleague,", "Hi there,"),
+        "",
+    ]
     para = [f"Your pay for the period {r.m('pay_period_start')} to {r.m('pay_period_end')} has been processed."]
     if r.has("pay_date"):
         acct = f"your account ending {c['bank']}" if c["bank"] else "your bank account"
@@ -532,7 +740,9 @@ def payroll_email(r: Record, rng: random.Random) -> str:
     who += f", employee number {r.m('employee_id')}." if r.has("employee_id") else "."
     para.append(who)
     if r.has("job_title"):
-        para.append(f"Your role on file is {r.m('job_title')}" + (f" in {r.m('department')}." if r.has("department") else "."))
+        para.append(
+            f"Your role on file is {r.m('job_title')}" + (f" in {r.m('department')}." if r.has("department") else ".")
+        )
     elif r.has("department"):
         para.append(f"You are recorded under the {r.m('department')} department.")
     if r.has("tax_code"):
@@ -541,7 +751,9 @@ def payroll_email(r: Record, rng: random.Random) -> str:
     para = []
     if r.has("hourly_rate"):
         extra = f", including {c['ot']:.2f} hours of overtime," if c["ot"] else ""
-        para.append(f"You were paid for {r.m('hours_worked')} hours{extra} at a basic rate of {r.m('hourly_rate')} per hour.")
+        para.append(
+            f"You were paid for {r.m('hours_worked')} hours{extra} at a basic rate of {r.m('hourly_rate')} per hour."
+        )
     gross = f"Gross pay for the period was {r.m('gross_pay')}"
     if len(c["earn"]) > 1:
         gross += " (" + ", ".join(f"{e['label']} {_fmt(r, e['amt'])}" for e in c["earn"]) + ")"
@@ -554,7 +766,9 @@ def payroll_email(r: Record, rng: random.Random) -> str:
         tax = f" and income tax of {r.m('ytd_tax')} has been withheld" if r.has("ytd_tax") else ""
         para.append(f"So far this tax year you have earned {r.m('ytd_gross')} gross{tax}.")
     for label, x in c["er"]:
-        para.append(f"In addition, {r.m('employer_name')} paid {label} of {_fmt(r, x)}, which is not deducted from your pay.")
+        para.append(
+            f"In addition, {r.m('employer_name')} paid {label} of {_fmt(r, x)}, which is not deducted from your pay."
+        )
     if c["prev_net"] is not None:
         para.append(f"For comparison, your previous net pay was {_fmt(r, c['prev_net'])}.")
     if c["leave"]:
@@ -562,38 +776,56 @@ def payroll_email(r: Record, rng: random.Random) -> str:
     out += _currency_note(r, rng)
     if para:
         out += ["", " ".join(para)]
-    out += ["", pick(rng, "The full payslip is available in the employee self-service portal.",
-                     "Reply to this email if anything looks wrong."),
-            "", pick(rng, "Kind regards,", "Best wishes,"), "Payroll Team", r.m("employer_name")]
+    out += [
+        "",
+        pick(
+            rng,
+            "The full payslip is available in the employee self-service portal.",
+            "Reply to this email if anything looks wrong.",
+        ),
+        "",
+        pick(rng, "Kind regards,", "Best wishes,"),
+        "Payroll Team",
+        r.m("employer_name"),
+    ]
     return "\n".join(out)
 
 
 # ---------- eval skins (layouts never trained on) ----------
 
+
 def scanned_two_column(r: Record, rng: random.Random) -> str:
     """Text extracted from a two-column printed slip: the blocks interleave line by line."""
     c = r.context
     gap = " " * rng.randint(4, 8)
-    out = two_columns([r.m("employer_name"), *c["er_addr"]],
-                      [pick(rng, "SALARY SLIP", "PAY ADVICE", "REMUNERATION STATEMENT"), f"SLIP NO {c['advice']}"],
-                      gap=rng.randint(6, 14)) + [""]
-    out += two_columns([f"{upper_unmarked(label)}: {x}" for label, x in _who(r, rng)],
-                       [f"{upper_unmarked(label)}: {x}" for label, x in _when(r, rng)], gap=rng.randint(5, 10))
+    out = two_columns(
+        [r.m("employer_name"), *c["er_addr"]],
+        [pick(rng, "SALARY SLIP", "PAY ADVICE", "REMUNERATION STATEMENT"), f"SLIP NO {c['advice']}"],
+        gap=rng.randint(6, 14),
+    ) + [""]
+    out += two_columns(
+        [f"{upper_unmarked(label)}: {x}" for label, x in _who(r, rng)],
+        [f"{upper_unmarked(label)}: {x}" for label, x in _when(r, rng)],
+        gap=rng.randint(5, 10),
+    )
     out += [""] + _currency_note(r, rng)
     left = ["EARNINGS"] + [upper_unmarked(_earn_line(r, e, " ")) for e in c["earn"]]
     right = ["DEDUCTIONS"] + [f"{upper_unmarked(d['label'])} {_amt(r, d)}" for d in c["ded"]]
     out += two_columns(left, right, gap=rng.randint(5, 10)) + [""]
     if c["ot"]:
         out.append(f"TOTAL HOURS {r.m('hours_worked')}")
-    out.append(f"GROSS PAY {r.m('gross_pay')}{gap}TOTAL DEDUCTIONS {_fmt(r, c['total_ded'])}{gap}"
-               f"NET PAY {r.m('net_pay')}")
+    out.append(
+        f"GROSS PAY {r.m('gross_pay')}{gap}TOTAL DEDUCTIONS {_fmt(r, c['total_ded'])}{gap}NET PAY {r.m('net_pay')}"
+    )
     if r.has("ytd_gross"):
         line = f"YTD GROSS {r.m('ytd_gross')}"
         if r.has("ytd_tax"):
             line += f"{gap}YTD TAX {r.m('ytd_tax')}"
         out.append(f"{line}{gap}YTD NET {_fmt(r, c['net_ytd'])}")
     if c["er"]:
-        out.append("EMPLOYER CONTRIBUTIONS: " + "; ".join(f"{upper_unmarked(l)} {_fmt(r, x)}" for l, x in c["er"]))
+        out.append(
+            "EMPLOYER CONTRIBUTIONS: " + "; ".join(f"{upper_unmarked(label)} {_fmt(r, x)}" for label, x in c["er"])
+        )
     if c["prev_net"] is not None:
         out.append(f"PRIOR PERIOD NET {_fmt(r, c['prev_net'])}")
     if c["leave"]:
@@ -606,8 +838,11 @@ def register_export(r: Record, rng: random.Random) -> str:
     """A semicolon-separated payroll register export: one record per line with type codes."""
     c = r.context
     ytd = r.has("ytd_gross")
-    out = [f"#PAYROLL_REGISTER;RUN {c['advice']};{_FREQ_TEXT[c['freq']].upper()};CUR {c['country'].currency}",
-           f"CO;{r.m('employer_name')}", f"EE;{r.m('employee_name')}"]
+    out = [
+        f"#PAYROLL_REGISTER;RUN {c['advice']};{_FREQ_TEXT[c['freq']].upper()};CUR {c['country'].currency}",
+        f"CO;{r.m('employer_name')}",
+        f"EE;{r.m('employee_name')}",
+    ]
     for key, code in (("employee_id", "EE_NO"), ("job_title", "JOB"), ("department", "DEPT"), ("tax_code", "TAXCODE")):
         if r.has(key):
             out.append(f"{code};{r.m(key)}")
@@ -637,5 +872,10 @@ def register_export(r: Record, rng: random.Random) -> str:
     return "\n".join(out)
 
 
-FAMILY = Family("payslip", FIELDS, sample, train_skins=(earnings_statement, payslip_blocks, payroll_email),
-                eval_skins=(scanned_two_column, register_export))
+FAMILY = Family(
+    "payslip",
+    FIELDS,
+    sample,
+    train_skins=(earnings_statement, payslip_blocks, payroll_email),
+    eval_skins=(scanned_two_column, register_export),
+)

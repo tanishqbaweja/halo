@@ -33,7 +33,9 @@ def get(url: str) -> bytes:
 
 
 def rows(dataset: str, config: str, split: str, offset: int, length: int) -> list[dict]:
-    q = urllib.parse.urlencode({"dataset": dataset, "config": config, "split": split, "offset": offset, "length": length})
+    q = urllib.parse.urlencode(
+        {"dataset": dataset, "config": config, "split": split, "offset": offset, "length": length}
+    )
     return [x["row"] for x in json.loads(get(f"{API}/rows?{q}"))["rows"]]
 
 
@@ -55,8 +57,11 @@ def main() -> int:
             gsm.append({"id": f"gsm8k-test-{off + i}", "question": r["question"], "answer": gold})
     (out / "gsm8k.jsonl").write_text("".join(json.dumps(x) + "\n" for x in gsm), encoding="utf-8")
 
-    subjects = [s["config"] for s in json.loads(get(f"{API}/splits?dataset=cais%2Fmmlu"))["splits"]
-                if s["split"] == "test" and s["config"] not in ("all", "auxiliary_train")]
+    subjects = [
+        s["config"]
+        for s in json.loads(get(f"{API}/splits?dataset=cais%2Fmmlu"))["splits"]
+        if s["split"] == "test" and s["config"] not in ("all", "auxiliary_train")
+    ]
     mmlu, skipped = [], []
     for subj in sorted(set(subjects)):
         time.sleep(0.5)
@@ -66,8 +71,15 @@ def main() -> int:
             skipped.append(subj)
             continue
         for i, r in enumerate(got):
-            mmlu.append({"id": f"mmlu-{subj}-{i}", "subject": subj, "question": r["question"],
-                         "choices": r["choices"], "answer": "ABCD"[r["answer"]]})
+            mmlu.append(
+                {
+                    "id": f"mmlu-{subj}-{i}",
+                    "subject": subj,
+                    "question": r["question"],
+                    "choices": r["choices"],
+                    "answer": "ABCD"[r["answer"]],
+                }
+            )
     if skipped:
         print("MMLU subjects skipped (fetch failed):", skipped)
     (out / "mmlu.jsonl").write_text("".join(json.dumps(x) + "\n" for x in mmlu), encoding="utf-8")
@@ -75,16 +87,28 @@ def main() -> int:
     ife = []
     for off in range(0, 541, 100):
         for r in rows("google/IFEval", "default", "train", off, 100):
-            ife.append({"id": f"ifeval-{r['key']}", "key": r["key"], "prompt": r["prompt"],
-                        "instruction_id_list": r["instruction_id_list"], "kwargs": r["kwargs"]})
+            ife.append(
+                {
+                    "id": f"ifeval-{r['key']}",
+                    "key": r["key"],
+                    "prompt": r["prompt"],
+                    "instruction_id_list": r["instruction_id_list"],
+                    "kwargs": r["kwargs"],
+                }
+            )
     (out / "ifeval.jsonl").write_text("".join(json.dumps(x) + "\n" for x in ife), encoding="utf-8")
 
     qs = jsonl_lines(get(f"{BFCL}/BFCL_v4_simple_python.json"))
     ans = {a["id"]: a["ground_truth"] for a in jsonl_lines(get(f"{BFCL}/possible_answer/BFCL_v4_simple_python.json"))}
-    tools = [{"id": q["id"], "question": q["question"], "function": q["function"], "ground_truth": ans[q["id"]]}
-             for q in qs[:200] if q["id"] in ans]
+    tools = [
+        {"id": q["id"], "question": q["question"], "function": q["function"], "ground_truth": ans[q["id"]]}
+        for q in qs[:200]
+        if q["id"] in ans
+    ]
     (out / "tools.jsonl").write_text("".join(json.dumps(x) + "\n" for x in tools), encoding="utf-8")
-    print({"gsm8k": len(gsm), "mmlu": len(mmlu), "subjects": len(set(subjects)), "ifeval": len(ife), "tools": len(tools)})
+    print(
+        {"gsm8k": len(gsm), "mmlu": len(mmlu), "subjects": len(set(subjects)), "ifeval": len(ife), "tools": len(tools)}
+    )
     return 0
 
 

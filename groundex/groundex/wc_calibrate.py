@@ -31,11 +31,16 @@ from .score import score_item
 
 BITS = {"value_support": 1, "field_match": 2, "unstated_field": 4, "missed_field": 8}
 EXPECTED = {
-    "clean_gold": set(), "clean_model": set(),
-    "nat_hallucinated": {"unstated_field"}, "syn_fill_absent": {"unstated_field", "field_match"},
-    "nat_wrong_value": {"value_support"}, "syn_value_change": {"value_support"},
+    "clean_gold": set(),
+    "clean_model": set(),
+    "nat_hallucinated": {"unstated_field"},
+    "syn_fill_absent": {"unstated_field", "field_match"},
+    "nat_wrong_value": {"value_support"},
+    "syn_value_change": {"value_support"},
     "syn_swap": {"field_match"},
-    "nat_missed": {"missed_field"}, "syn_drop_one": {"missed_field"}, "syn_all_null": {"missed_field"},
+    "nat_missed": {"missed_field"},
+    "syn_drop_one": {"missed_field"},
+    "syn_all_null": {"missed_field"},
     "nat_bad_evidence": {"value_support", "field_match"},
 }
 FAULTS = ("hallucinated", "wrong_value", "missed", "bad_evidence")
@@ -139,7 +144,7 @@ def build(items_path: str, replies: dict[str, str], per_variant: int, seed: int)
                 if source == "sft":
                     by_variant["clean_model"].append((it, rep["text"], source, "exact"))
             elif len(kinds) == 1:
-                (kind, n), = kinds.items()
+                ((kind, n),) = kinds.items()
                 names = [f["name"] for f in r["fields"] if f["outcome"] == kind]
                 by_variant[f"nat_{kind}"].append((it, rep["text"], source, f"{n}x {kind}: {', '.join(names)}"))
     for variant in ["nat_hallucinated", "nat_wrong_value", "nat_missed", "nat_bad_evidence", "clean_model"]:
@@ -155,8 +160,14 @@ def build(items_path: str, replies: dict[str, str], per_variant: int, seed: int)
 
     order = list(items)
     rng.shuffle(order)
-    plan = [("clean_gold", per_variant), ("syn_fill_absent", per_variant), ("syn_swap", per_variant),
-            ("syn_value_change", per_variant), ("syn_drop_one", per_variant), ("syn_all_null", max(3, per_variant // 2))]
+    plan = [
+        ("clean_gold", per_variant),
+        ("syn_fill_absent", per_variant),
+        ("syn_swap", per_variant),
+        ("syn_value_change", per_variant),
+        ("syn_drop_one", per_variant),
+        ("syn_all_null", max(3, per_variant // 2)),
+    ]
     for variant, want in plan:
         n = 0
         for iid in order:
@@ -183,9 +194,20 @@ def build(items_path: str, replies: dict[str, str], per_variant: int, seed: int)
     rows, labels = [], []
     for i, (variant, it, text, source, note) in enumerate(picks):
         cid = f"c{i:03d}"
-        rows.append({"calib_id": cid, "prompt": messages(it), "completions": [[{"role": "assistant", "content": text}]]})
-        labels.append({"calib_id": cid, "variant": variant, "item": it["id"], "family": it["family"],
-                       "source": source, "note": note, "expected": sorted(EXPECTED[variant])})
+        rows.append(
+            {"calib_id": cid, "prompt": messages(it), "completions": [[{"role": "assistant", "content": text}]]}
+        )
+        labels.append(
+            {
+                "calib_id": cid,
+                "variant": variant,
+                "item": it["id"],
+                "family": it["family"],
+                "source": source,
+                "note": note,
+                "expected": sorted(EXPECTED[variant]),
+            }
+        )
     return rows, labels
 
 
@@ -218,18 +240,28 @@ def analyze(labels_path: str, scored_path: str) -> dict[str, Any]:
         if not t:
             continue
         s = max(t["scored"], 1)
-        out[variant] = {"n": t["n"], "unscored": t["unscored"], "any_flag": round(t["any"] / s, 2),
-                        **{k: round(t[k] / s, 2) for k in BITS},
-                        "expected": sorted(EXPECTED[variant]),
-                        "expected_hit": round(t["expected_hit"] / s, 2) if EXPECTED[variant] else None}
+        out[variant] = {
+            "n": t["n"],
+            "unscored": t["unscored"],
+            "any_flag": round(t["any"] / s, 2),
+            **{k: round(t[k] / s, 2) for k in BITS},
+            "expected": sorted(EXPECTED[variant]),
+            "expected_hit": round(t["expected_hit"] / s, 2) if EXPECTED[variant] else None,
+        }
     clean = [v for k, v in out.items() if k.startswith("clean")]
     faulty = [v for k, v in out.items() if not k.startswith("clean")]
     if clean and faulty:
         out["summary"] = {
-            "false_flag_rate_clean": round(sum(v["any_flag"] * (v["n"] - v["unscored"]) for v in clean)
-                                           / max(sum(v["n"] - v["unscored"] for v in clean), 1), 3),
-            "flag_rate_faulty": round(sum(v["any_flag"] * (v["n"] - v["unscored"]) for v in faulty)
-                                      / max(sum(v["n"] - v["unscored"] for v in faulty), 1), 3),
+            "false_flag_rate_clean": round(
+                sum(v["any_flag"] * (v["n"] - v["unscored"]) for v in clean)
+                / max(sum(v["n"] - v["unscored"] for v in clean), 1),
+                3,
+            ),
+            "flag_rate_faulty": round(
+                sum(v["any_flag"] * (v["n"] - v["unscored"]) for v in faulty)
+                / max(sum(v["n"] - v["unscored"] for v in faulty), 1),
+                3,
+            ),
         }
     return out
 
@@ -239,7 +271,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--items", required=True)
-    b.add_argument("--replies", nargs="+", required=True, help="source=path, e.g. base=replies.jsonl sft=replies.jsonl")
+    b.add_argument(
+        "--replies", nargs="+", required=True, help="source=path, e.g. base=replies.jsonl sft=replies.jsonl"
+    )
     b.add_argument("--out-rows", required=True)
     b.add_argument("--out-labels", required=True)
     b.add_argument("--per-variant", type=int, default=12)
@@ -254,7 +288,7 @@ def main(argv: list[str] | None = None) -> int:
         rows, labels = build(args.items, replies, args.per_variant, args.seed)
         if args.only:
             keep = set(args.only.split(","))
-            pairs = [(r, lb) for r, lb in zip(rows, labels) if lb["variant"] in keep]
+            pairs = [(r, lb) for r, lb in zip(rows, labels, strict=True) if lb["variant"] in keep]
             rows, labels = [p[0] for p in pairs], [p[1] for p in pairs]
         with open(args.out_rows, "w", encoding="utf-8") as fh:
             fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)

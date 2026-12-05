@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import random
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 FIELD_TYPES = ("string", "date", "number", "integer", "enum")
 MAX_EVIDENCE_CHARS = 200
@@ -102,7 +103,7 @@ def strip_marks(marked: str) -> tuple[str, dict[str, list[list[int]]]]:
         if ch == START:
             sep = marked.index(SEP, i)
             end = marked.index(END, sep)
-            key, text = marked[i + 1:sep], marked[sep + 1:end]
+            key, text = marked[i + 1 : sep], marked[sep + 1 : end]
             if START in text:
                 raise ValueError("nested value markup")
             spans.setdefault(key, []).append([pos, pos + len(text)])
@@ -116,9 +117,50 @@ def strip_marks(marked: str) -> tuple[str, dict[str, list[list[int]]]]:
     return "".join(out), spans
 
 
-_ABBREV = {"dr", "mr", "mrs", "ms", "no", "st", "inc", "ltd", "co", "corp", "eg", "ie", "vs", "approx", "pty",
-           "pte", "pvt", "jr", "sr", "prof", "dept", "ref", "tel", "nos", "vol", "art", "sec", "ave", "rd", "blvd",
-           "inv", "acc", "accn", "reg", "ust", "nr", "attn", "fig", "est", "max", "min", "dob"}
+_ABBREV = {
+    "dr",
+    "mr",
+    "mrs",
+    "ms",
+    "no",
+    "st",
+    "inc",
+    "ltd",
+    "co",
+    "corp",
+    "eg",
+    "ie",
+    "vs",
+    "approx",
+    "pty",
+    "pte",
+    "pvt",
+    "jr",
+    "sr",
+    "prof",
+    "dept",
+    "ref",
+    "tel",
+    "nos",
+    "vol",
+    "art",
+    "sec",
+    "ave",
+    "rd",
+    "blvd",
+    "inv",
+    "acc",
+    "accn",
+    "reg",
+    "ust",
+    "nr",
+    "attn",
+    "fig",
+    "est",
+    "max",
+    "min",
+    "dob",
+}
 
 
 def _sentence_bounds(doc: str, lo: int, hi: int) -> list[tuple[int, int]]:

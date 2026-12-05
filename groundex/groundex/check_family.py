@@ -47,8 +47,10 @@ def check(module_name: str, n: int, show: bool) -> int:
         nulls = sum(v is None for it in items for v in it["gold"].values())
         total = sum(len(it["gold"]) for it in items)
         asked = collections.Counter(f["key"] for it in items for f in it["fields"])
-        print(f"{split}: {len(items)} items, layouts {sorted(layouts[split])}, chars median {lens[len(lens) // 2]} "
-              f"max {lens[-1]}, null share {nulls / total:.2f}")
+        print(
+            f"{split}: {len(items)} items, layouts {sorted(layouts[split])}, chars median {lens[len(lens) // 2]} "
+            f"max {lens[-1]}, null share {nulls / total:.2f}"
+        )
         never = [f.key for f in fam.fields if f.key not in asked]
         if never:
             print(f"  WARNING: never requested: {never}")

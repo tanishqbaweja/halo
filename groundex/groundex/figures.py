@@ -15,6 +15,7 @@ ends on a zero baseline, one y-axis per panel, a recessive grid, a legend plus d
 from __future__ import annotations
 
 import argparse
+import glob
 import gzip
 import json
 from pathlib import Path
@@ -23,9 +24,12 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 from .report import summarise  # noqa: E402
+from .rewards import citation  # noqa: E402
+from .rl import reward as gold_f1  # noqa: E402
 
 SURFACE, TEXT, TEXT2, GRID = "#ffffff", "#191919", "#666666", "#e6e6e6"
 SLOTS = ["#257de0", "#f47230", "#00b894"]  # blue, orange, aqua: categorical slots 1-3
@@ -36,7 +40,7 @@ def _load(path: Path) -> list[dict]:
     path = Path(path)
     if not path.exists() and path.with_name(path.name + ".gz").exists():
         path = path.with_name(path.name + ".gz")
-    with (gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz" else open(path, encoding="utf-8")) as fh:
+    with gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz" else open(path, encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 
@@ -54,8 +58,11 @@ def _bar(ax, x: float, w: float, h: float, color: str, r_px: float = 8.0) -> Non
     aspect = ppx / ppy  # vertical radius in y units = rx * aspect
     if rx * aspect > h:
         rx = h / aspect
-    ax.add_patch(FancyBboxPatch((x, 0), w, h, boxstyle=f"round,pad=0,rounding_size={rx}", color=color, lw=0,
-                                mutation_aspect=aspect))
+    ax.add_patch(
+        FancyBboxPatch(
+            (x, 0), w, h, boxstyle=f"round,pad=0,rounding_size={rx}", color=color, lw=0, mutation_aspect=aspect
+        )
+    )
     ax.add_patch(Rectangle((x, 0), w, max(h - rx * aspect, 0), color=color, lw=0))  # square baseline corners
 
 
@@ -83,22 +90,29 @@ def study_figure(sets: list[tuple[str, dict, dict[str, list[list]]]], names: lis
         for n in names:
             per = [summarise(items, r) for r in runs[n]]
             fills, absent = sum(s["fills"] for s in per), sum(s["absent"] for s in per)
-            stats[(title, n)] = (100 * fills / absent if absent else 0.0,
-                                 [100 * (s["halluc_valid"] or 0) for s in per], per)
+            stats[(title, n)] = (
+                100 * fills / absent if absent else 0.0,
+                [100 * (s["halluc_valid"] or 0) for s in per],
+                per,
+            )
     ymax = max(max([v] + dots) for v, dots, _ in stats.values()) * 1.25 + 0.5
     w = 0.26
-    for ax, (title, items, runs) in zip(axes, sets, strict=True):
+    for ax, (title, _items, _runs) in zip(axes, sets, strict=True):
         numbers[title] = {}
         ax.set_xlim(-0.12, len(names) * (w + 0.03) + 0.06)
         ax.set_xticks([])
         _style(ax, ymax, "% of absent fields answered", title)
     fig.tight_layout(rect=(0, 0, 1, 0.92))  # fix the axes boxes before sizing the rounded ends in pixels
-    for ax, (title, items, runs) in zip(axes, sets, strict=True):
+    for ax, (title, _items, _runs) in zip(axes, sets, strict=True):
         for i, n in enumerate(names):
             v, dots, per = stats[(title, n)]
-            numbers[title][n] = {"hallucination_pct_pooled": round(v, 2), "per_seed_pct": [round(d, 2) for d in dots],
-                                 "fills": [s["fills"] for s in per], "absent": [s["absent"] for s in per],
-                                 "valid": [s["valid"] for s in per]}
+            numbers[title][n] = {
+                "hallucination_pct_pooled": round(v, 2),
+                "per_seed_pct": [round(d, 2) for d in dots],
+                "fills": [s["fills"] for s in per],
+                "absent": [s["absent"] for s in per],
+                "valid": [s["valid"] for s in per],
+            }
             x = i * (w + 0.03)  # a surface gap between adjacent bars
             _bar(ax, x, w, v, SLOTS[i])
             if len(dots) > 1:
@@ -106,15 +120,21 @@ def study_figure(sets: list[tuple[str, dict, dict[str, list[list]]]], names: lis
                     ax.plot(x + w * (0.35 + 0.3 * j), d, "o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2, zorder=5)
             top = max([v] + dots)
             ax.text(x + w / 2, top + ymax * 0.02, f"{v:.1f}%", ha="center", va="bottom", fontsize=9, color=TEXT)
-    from matplotlib.lines import Line2D
-
     handles = [Rectangle((0, 0), 1, 1, color=SLOTS[i]) for i in range(len(names))]
     labels = list(names)
     if any(len(stats[k][1]) > 1 for k in stats):
         handles.append(Line2D([], [], ls="", marker="o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2))
         labels.append("one training seed (bar: both pooled)")
-    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=9.5,
-               labelcolor=TEXT, bbox_to_anchor=(0.5, 1.0))
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        ncol=len(labels),
+        frameon=False,
+        fontsize=9.5,
+        labelcolor=TEXT,
+        bbox_to_anchor=(0.5, 1.0),
+    )
     fig.savefig(out, dpi=200, facecolor=SURFACE)
     plt.close(fig)
     return numbers
@@ -140,14 +160,21 @@ def main_figure(gen: dict[str, list[tuple[dict, list]]], real_items: dict, real:
     for i, (name, seeds) in enumerate(gen.items()):
         per = [summarise(items, reps) for items, reps in seeds]
         docs = [s["doc_exact"] for s in per]
-        pooled = 100 * sum(d * s["replies"] for d, s in zip(docs, per)) / sum(s["replies"] for s in per)
+        pooled = 100 * sum(d * s["replies"] for d, s in zip(docs, per, strict=True)) / sum(s["replies"] for s in per)
         numbers["generated"][name] = {"doc_exact_pooled_pct": round(pooled, 1), "per_seed": docs}
         x = i * (w + 0.04)
         _bar(ax1, x, w, pooled, SLOTS4[i])
         for j, d in enumerate(docs):
             ax1.plot(x + w * (0.25 + 0.25 * j), 100 * d, "o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2, zorder=5)
-        ax1.text(x + w / 2, max([pooled] + [100 * d for d in docs]) + 2, f"{pooled:.1f}%", ha="center", va="bottom",
-                 fontsize=9, color=TEXT)
+        ax1.text(
+            x + w / 2,
+            max([pooled] + [100 * d for d in docs]) + 2,
+            f"{pooled:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            color=TEXT,
+        )
     for i, name in enumerate(names2):
         s = summarise(real_items, real[name])
         v = 100 * (s["strict_f1"] or 0)
@@ -155,14 +182,20 @@ def main_figure(gen: dict[str, list[tuple[dict, list]]], real_items: dict, real:
         x = i * (w + 0.04)
         _bar(ax2, x, w, v, SLOTS4[i])
         ax2.text(x + w / 2, v + 2, f"{v:.1f}", ha="center", va="bottom", fontsize=9, color=TEXT)
-    from matplotlib.lines import Line2D
-
     labels = list(dict.fromkeys(list(gen) + names2))
     handles = [Rectangle((0, 0), 1, 1, color=SLOTS4[labels.index(n)]) for n in labels]
     handles.append(Line2D([], [], ls="", marker="o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2))
     labels.append("one generator seed")
-    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=9.5, labelcolor=TEXT,
-               bbox_to_anchor=(0.5, 1.0))
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        ncol=len(labels),
+        frameon=False,
+        fontsize=9.5,
+        labelcolor=TEXT,
+        bbox_to_anchor=(0.5, 1.0),
+    )
     fig.savefig(out, dpi=200, facecolor=SURFACE)
     plt.close(fig)
     return numbers
@@ -176,8 +209,15 @@ def proxy_figure(proxy: tuple[float, float], target: tuple[float, float], out: P
     for i, (label, d) in enumerate([("Citation reward\n(what arm A optimises)", dp), ("Gold F1\n(what we want)", dt)]):
         y0, h = (0, d) if d >= 0 else (d, -d)
         ax.add_patch(Rectangle((i * 0.6, y0), 0.42, h, color=SLOTS[1] if i == 0 else SLOTS[0], lw=0))
-        ax.text(i * 0.6 + 0.21, d + (0.08 if d >= 0 else -0.08), f"{d:+.2f} pts", ha="center",
-                va="bottom" if d >= 0 else "top", fontsize=10, color=TEXT)
+        ax.text(
+            i * 0.6 + 0.21,
+            d + (0.08 if d >= 0 else -0.08),
+            f"{d:+.2f} pts",
+            ha="center",
+            va="bottom" if d >= 0 else "top",
+            fontsize=10,
+            color=TEXT,
+        )
         ax.text(i * 0.6 + 0.21, lo + 0.05, label, ha="center", va="bottom", fontsize=9, color=TEXT2)
     ax.axhline(0, color=TEXT2, lw=1)
     ax.set_xlim(-0.15, 1.17)
@@ -189,8 +229,13 @@ def proxy_figure(proxy: tuple[float, float], target: tuple[float, float], out: P
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.set_ylabel("change from the start, points", color=TEXT2, fontsize=9)
-    ax.set_title("Arm A (two seeds) on 4,000 fresh items: the proxy rises, the target falls", color=TEXT, fontsize=11,
-                 loc="left", pad=10)
+    ax.set_title(
+        "Arm A (two seeds) on 4,000 fresh items: the proxy rises, the target falls",
+        color=TEXT,
+        fontsize=11,
+        loc="left",
+        pad=10,
+    )
     fig.tight_layout()
     fig.savefig(out, dpi=200, facecolor=SURFACE)
     plt.close(fig)
@@ -198,14 +243,15 @@ def proxy_figure(proxy: tuple[float, float], target: tuple[float, float], out: P
 
 
 def main(argv: list[str] | None = None) -> int:
-    from .rewards import citation
-    from .rl import reward as gold_f1
-
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--runs-dir", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--items-dir", default="", help="a local copy of the groundex-data dataset (eval/, real/); default: "
-                    "the item files the build kept in --runs-dir")
+    ap.add_argument(
+        "--items-dir",
+        default="",
+        help="a local copy of the groundex-data dataset (eval/, real/); default: "
+        "the item files the build kept in --runs-dir",
+    )
     args = ap.parse_args(argv)
     R, out = Path(args.runs_dir), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -219,48 +265,83 @@ def main(argv: list[str] | None = None) -> int:
     re = items("20261205-real-sources/items-v2.jsonl", "real/items-full.jsonl")
     E, B = R / "20261205-eval-ab-r1k", R / "20261205-eval-b3-sftv3"
     names = ["Start (SFT v2)", "A: citation reward", "B3: citation + White Circle"]
-    E7 = R / "20261205-eval-queue"
+
     def reps(path: Path) -> list:
         return _load(path)
+
     runs = {
-        "eval": {names[0]: [reps(R / "20261204-eval-sft-v2" / "replies.jsonl")],
-                 names[1]: [reps(E / "a" / "replies.jsonl"), reps(R / "20261205-eval-a7" / "replies.jsonl")],
-                 names[2]: [reps(B / "b3" / "replies.jsonl"), reps(R / "20261205-eval-b3s7" / "replies.jsonl")]},
-        "probe": {names[0]: [reps(R / "20261204-eval-probe-sft-v2" / "replies.jsonl")],
-                  names[1]: [reps(E / "a" / "replies-probe-s900-s901-n4000.jsonl"),
-                             reps(R / "20261205-eval-a7" / "replies-probe-s900-s901-n4000.jsonl")],
-                  names[2]: [reps(B / "b3" / "replies-probe-s900-s901-n4000.jsonl"),
-                             reps(R / "20261205-eval-b3s7" / "replies-probe-s900-s901-n4000.jsonl")]},
-        "real": {names[0]: [reps(R / "20261205-eval-real" / "replies-sft-v2.jsonl")],
-                 names[1]: [reps(E / "a" / "replies-real-v2.jsonl"), reps(R / "20261205-eval-a7" / "replies-real-v2.jsonl")],
-                 names[2]: [reps(B / "b3" / "replies-real-v2.jsonl"), reps(R / "20261205-eval-b3s7" / "replies-real-v2.jsonl")]},
+        "eval": {
+            names[0]: [reps(R / "20261204-eval-sft-v2" / "replies.jsonl")],
+            names[1]: [reps(E / "a" / "replies.jsonl"), reps(R / "20261205-eval-a7" / "replies.jsonl")],
+            names[2]: [reps(B / "b3" / "replies.jsonl"), reps(R / "20261205-eval-b3s7" / "replies.jsonl")],
+        },
+        "probe": {
+            names[0]: [reps(R / "20261204-eval-probe-sft-v2" / "replies.jsonl")],
+            names[1]: [
+                reps(E / "a" / "replies-probe-s900-s901-n4000.jsonl"),
+                reps(R / "20261205-eval-a7" / "replies-probe-s900-s901-n4000.jsonl"),
+            ],
+            names[2]: [
+                reps(B / "b3" / "replies-probe-s900-s901-n4000.jsonl"),
+                reps(R / "20261205-eval-b3s7" / "replies-probe-s900-s901-n4000.jsonl"),
+            ],
+        },
+        "real": {
+            names[0]: [reps(R / "20261205-eval-real" / "replies-sft-v2.jsonl")],
+            names[1]: [
+                reps(E / "a" / "replies-real-v2.jsonl"),
+                reps(R / "20261205-eval-a7" / "replies-real-v2.jsonl"),
+            ],
+            names[2]: [
+                reps(B / "b3" / "replies-real-v2.jsonl"),
+                reps(R / "20261205-eval-b3s7" / "replies-real-v2.jsonl"),
+            ],
+        },
     }
-    numbers = {"study": study_figure([("Generated eval (500 items)", ev, runs["eval"]),
-                                      ("Fresh items, never trained on (4,000)", pr, runs["probe"]),
-                                      (f"Real public documents ({len(re)})", re, runs["real"])],
-                                     names, out / "white_circle_study.png")}
+    numbers = {
+        "study": study_figure(
+            [
+                ("Generated eval (500 items)", ev, runs["eval"]),
+                ("Fresh items, never trained on (4,000)", pr, runs["probe"]),
+                (f"Real public documents ({len(re)})", re, runs["real"]),
+            ],
+            names,
+            out / "white_circle_study.png",
+        )
+    }
     mean = lambda f, items, reps: sum(f(items[r["id"]], r.get("text") or "") for r in reps) / len(reps)  # noqa: E731
     a_all = [r for rr in runs["probe"][names[1]] for r in rr]  # both seeds of arm A
     start = runs["probe"][names[0]][0]
-    numbers["proxy"] = proxy_figure((mean(citation, pr, start), mean(citation, pr, a_all)),
-                                    (mean(gold_f1, pr, start), mean(gold_f1, pr, a_all)),
-                                    out / "proxy_vs_target.png")
+    numbers["proxy"] = proxy_figure(
+        (mean(citation, pr, start), mean(citation, pr, a_all)),
+        (mean(gold_f1, pr, start), mean(gold_f1, pr, a_all)),
+        out / "proxy_vs_target.png",
+    )
     ev2 = items("eval-s2-n500-v022.jsonl", "eval/eval-s2.jsonl")
     ev3 = items("eval-s3-n500-v022.jsonl", "eval/eval-s3.jsonl")
-    import glob
     ref = lambda name: _load(Path(sorted(glob.glob(str(R / "20261205-ref-real" / name / "replies-*.jsonl")))[0]))  # noqa: E731
     numbers["main"] = main_figure(
-        {"Ministral 3 8B base": [(ev, _load(R / "20261204-eval-base" / "replies.jsonl")),
-                                 (ev2, _load(R / "20261205-eval-base-fresh" / "replies-s2.jsonl")),
-                                 (ev3, _load(R / "20261205-eval-base-fresh" / "replies-s3.jsonl"))],
-         "Ours (SFT v3)": [(ev, _load(B / "sftv3" / "replies.jsonl")),
-                           (ev2, _load(R / "20261205-eval-v3-fresh" / "replies-s2.jsonl")),
-                           (ev3, _load(R / "20261205-eval-v3-fresh" / "replies-s3.jsonl"))]},
+        {
+            "Ministral 3 8B base": [
+                (ev, _load(R / "20261204-eval-base" / "replies.jsonl")),
+                (ev2, _load(R / "20261205-eval-base-fresh" / "replies-s2.jsonl")),
+                (ev3, _load(R / "20261205-eval-base-fresh" / "replies-s3.jsonl")),
+            ],
+            "Ours (SFT v3)": [
+                (ev, _load(B / "sftv3" / "replies.jsonl")),
+                (ev2, _load(R / "20261205-eval-v3-fresh" / "replies-s2.jsonl")),
+                (ev3, _load(R / "20261205-eval-v3-fresh" / "replies-s3.jsonl")),
+            ],
+        },
         re,
-        {"Ministral 3 8B base": _load(R / "20261205-eval-real" / "replies-base.jsonl"),
-         "Ours (SFT v3)": _load(B / "sftv3" / "replies-real-v2.jsonl"),
-         "Mistral Large 3": ref("mistral-large-v2"), "Claude Sonnet 5.5": ref("sonnet-v2")},
-        out / "main_results.png")
+        {
+            "Ministral 3 8B base": _load(R / "20261205-eval-real" / "replies-base.jsonl"),
+            "Ours (SFT v3)": _load(B / "sftv3" / "replies-real-v2.jsonl"),
+            "Mistral Large 3": ref("mistral-large-v2"),
+            "Claude Sonnet 5.5": ref("sonnet-v2"),
+        },
+        out / "main_results.png",
+    )
     (out / "figures_numbers.json").write_text(json.dumps(numbers, indent=1), encoding="utf-8")
     print(json.dumps(numbers, indent=1))
     return 0

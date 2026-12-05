@@ -44,8 +44,11 @@ def _texts(sample: dict[str, Any]) -> list[str]:
 
 
 def _row(item: dict[str, Any], texts: list[str], rewards: list[float]) -> dict[str, Any]:
-    return {"prompt": messages(item), "completions": [[{"role": "assistant", "content": t}] for t in texts],
-            "rewards": [round(r, 6) for r in rewards]}
+    return {
+        "prompt": messages(item),
+        "completions": [[{"role": "assistant", "content": t}] for t in texts],
+        "rewards": [round(r, 6) for r in rewards],
+    }
 
 
 def _flat(rewards: list[float]) -> bool:
@@ -86,8 +89,13 @@ def raw_rows(items: dict, samples: list, fold_system: bool = False, all_groups: 
         prompt = messages(item)
         if fold_system:
             prompt = [{"role": "user", "content": prompt[0]["content"] + "\n\n" + prompt[1]["content"]}]
-        rows.append({"id": item["id"], "prompt": prompt,
-                     "completions": [[{"role": "assistant", "content": t}] for t in unique]})
+        rows.append(
+            {
+                "id": item["id"],
+                "prompt": prompt,
+                "completions": [[{"role": "assistant", "content": t}] for t in unique],
+            }
+        )
         stats["completions"] += len(unique)
     stats["rows"] = len(rows)
     return rows, dict(stats)
@@ -121,12 +129,15 @@ def gold_rows(items: dict, samples: list, groups: int | None, seed: int) -> tupl
         kept[item["id"]] = _row(item, texts, rewards)
     chosen = _subset(list(kept), groups, seed)
     rows = [kept[k] for k in kept if k in chosen]
-    stats.update({"groups_nonflat": len(kept), "rows": len(rows), "completions": sum(len(r["completions"]) for r in rows)})
+    stats.update(
+        {"groups_nonflat": len(kept), "rows": len(rows), "completions": sum(len(r["completions"]) for r in rows)}
+    )
     return rows, dict(stats)
 
 
-def pair_rows(items: dict, samples: list, wc: dict, sent: set[str], wc_weight: float, groups: int | None,
-              seed: int) -> tuple[list, list, dict]:
+def pair_rows(
+    items: dict, samples: list, wc: dict, sent: set[str], wc_weight: float, groups: int | None, seed: int
+) -> tuple[list, list, dict]:
     stats: Counter = Counter()
     kept: dict[str, tuple[dict, dict]] = {}
     for s in samples:
@@ -177,7 +188,9 @@ def contested_fills(item: dict, texts: list[str]) -> list[bool]:
         answered.append({f["name"] for f in item["fields"] if read_prediction(obj, f["name"])[0] is not None})
     names = {f["name"] for f in item["fields"]}
     left_null = [names - a for a in answered]
-    return [any(f in left_null[j] for j in range(len(texts)) if j != i for f in answered[i]) for i in range(len(texts))]
+    return [
+        any(f in left_null[j] for j in range(len(texts)) if j != i for f in answered[i]) for i in range(len(texts))
+    ]
 
 
 def rescore_rows(items: dict, rows: list, wc: dict, rule: str, weight: float) -> tuple[list, dict]:
@@ -196,7 +209,9 @@ def rescore_rows(items: dict, rows: list, wc: dict, rule: str, weight: float) ->
             contested = contested_fills(item, texts)
             pen = [-weight * (x < 1.0 and c) for x, c in zip(scores, contested, strict=True)]
             stats["replies_penalised"] += sum(p < 0 for p in pen)
-            stats["replies_flagged_but_ignored"] += sum(x < 1.0 and not c for x, c in zip(scores, contested, strict=True))
+            stats["replies_flagged_but_ignored"] += sum(
+                x < 1.0 and not c for x, c in zip(scores, contested, strict=True)
+            )
             rewards = [citation(item, t) + p for t, p in zip(texts, pen, strict=True)]
         else:
             rewards = [citation(item, t) + wc_penalty(x, rule, weight) for t, x in zip(texts, scores, strict=True)]
