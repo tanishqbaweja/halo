@@ -35,7 +35,7 @@ for White Circle's Halo Competition. Code that generates and checks all of it: `
   specimen, labels drafted with model help and every one reviewed by hand; restatements of a field are accepted as
   alternative evidence.
 - Overlap: 0 exact and 0 near duplicates (MinHash on word 5-grams, Jaccard 0.8) between training documents and any
-  eval set.
+  eval set (report: `groundex/results/contamination.json` in the code repository).
 
 ## Licence
 
