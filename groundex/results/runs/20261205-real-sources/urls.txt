@@ -1,0 +1,48 @@
+# insurance_claim | Centers for Medicare & Medicaid Services (CMS, HHS)
+https://www.cms.gov/medicare/medicare-general-information/msn/downloads/sample-part-b-medicare-summary-notice.pdf
+# insurance_claim | Centers for Medicare & Medicaid Services (CMS, HHS)
+https://www.cms.gov/medicare/medicare-general-information/msn/downloads/sample-part-a-medicare-summary-notice.pdf
+# insurance_claim | Centers for Medicare & Medicaid Services (CMS, HHS)
+https://www.cms.gov/medicare/medicare-general-information/msn/downloads/sample-dme-medicare-summary-notice.pdf
+# insurance_claim | Medicare.gov / CMS (archived by UNT End of Term web archive)
+https://webarchive.library.unt.edu/web/20130217071843id_/https://medicare.gov/pubs/pdf/SummaryNoticeB.pdf
+# insurance_claim | CMS Medicare Learning Network
+https://www.cms.gov/Outreach-and-Education/Medicare-Learning-Network-MLN/MLNGenInfo/Downloads/VMS-SPR-Example.pdf
+# lease | Federal Trade Commission (consumer.gov teacher resources, developed for the FTC 
+https://www.consumer.gov/sites/www.consumer.gov/files/articles/pdf/pdf-1050g-sample_rental_agreement_basic_beginning_renting_an_apartment_or_house.pdf
+# lease | Board of Governors of the Federal Reserve System (Keys to Vehicle Leasing, sampl
+https://www.federalreserve.gov/pubs/leasing/formce/description.htm
+# purchase_order | US Navy, Naval Service Training Command (NROTC Supply Binder, Appendix A-6)
+https://www.netc.navy.mil/Portals/46/NSTC/NROTC/01.%20Supply%20Binder/04.%20Section%204/A-06_DD1155_Instructions_CFMS_17Mar23.pdf
+# lab_report | US Department of Veterans Affairs, My HealtheVet Blue Button sample (archived by
+https://webarchive.library.unt.edu/web/20121025232100id_/http://www.va.gov/BLUEBUTTON/docs/VA_My_HealtheVet_Blue_Button_Sample_Version_12_2_All_Data_Final.pdf
+# lab_report | ONC (HHS Office of the National Coordinator for Health IT), HITRC training cours
+https://web.archive.org/web/20250205010446id_/https://www.healthit.gov/public-course/interoperability-lab-exchange/HITRC_lsn1086/docs/Mock_Test_Report_Example.pdf
+# lab_report | National Library of Medicine (NIH), Lister Hill Center, NLM-Scrubber de-identifi
+https://lhncbc.nlm.nih.gov/scrubber/annotation/pdf.reports/wbc_count.vtt.pdf
+# payslip | Consumer Financial Protection Bureau (CFPB)
+https://files.consumerfinance.gov/f/documents/cfpb_parents_pay-stub-activity.pdf
+# payslip | FDIC (Money Smart for Adults, Module 3: Your Income and Expenses, participant gu
+https://catalog.fdic.gov/catalog/sfc/servlet.shepherd/document/download/069t000000Bcgy8AAB
+# payslip | Bureau of Indian Affairs (US Department of the Interior)
+https://www.bia.gov/sites/default/files/dup/assets/bia/ots/nyrp/Leave%20and%20Earnings%20Statement%20Example.pdf
+# payslip | US General Services Administration (HR Links LES explainer)
+https://www.gsa.gov/system/files/HR%20Links%20Leave%20and%20Earnings%20Statement_0.pdf
+# payslip | US EPA (hosting a DOI Interior Business Center Employee Express LES explainer)
+https://19january2021snapshot.epa.gov/sites/static/files/2019-02/documents/les_sample.pdf
+# bank_statement | Consumer Financial Protection Bureau (Building Blocks student handout)
+https://files.consumerfinance.gov/f/documents/cfpb_building_block_activities_sample-credit-card-statement_handout.pdf
+# bank_statement | FDIC (Money Smart for Adults, Module 9: Using Credit Cards, participant guide)
+https://catalog.fdic.gov/catalog/sfc/servlet.shepherd/document/download/069t000000BcgzGAAR
+# bank_statement | Making Home Affordable program (US Treasury/HUD), via the UNT End of Term web ar
+https://webarchive.library.unt.edu/web/20120915095010id_/http://www.makinghomeaffordable.gov/learn-more/mortgage-statement/Documents/example_mortgage_statement.pdf
+# utility_bill | US Department of Energy, Better Plants program (webinar deck 'Understanding Your
+https://www.energy.gov/sites/default/files/2021-11/Presentation%20-%20Understanding%20Your%20Electricity%20Bills.pdf
+# receipt | CFPB (Regulation E Model Form A-31, receipt for remittance transfers)
+https://files.consumerfinance.gov/f/documents/201408_cfpb_model-form_remittance-rule-a-31.pdf
+# receipt | CFPB (Regulation E Model Form A-34, receipt for dollar-to-dollar remittance tran
+https://files.consumerfinance.gov/f/documents/201304_cfpb_model-form_remittance-rule-a-34.pdf
+# invoice | National Institutes of Health (NIAID), NIH(RC)-1 invoice instructions with sampl
+https://webarchive.library.unt.edu/eot2008/20090113180341id_/http://www.niaid.nih.gov/contract/forms/NIH-RC-1.pdf
+# invoice | US Treasury Bureau of the Fiscal Service, Centralized Receivables Service (sampl
+https://web.archive.org/web/20210324111648id_/https://fiscal.treasury.gov/files/crs/sample-letters.pdf

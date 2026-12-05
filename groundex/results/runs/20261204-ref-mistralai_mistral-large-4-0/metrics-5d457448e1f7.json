@@ -1,0 +1,45 @@
+{
+  "items": 100,
+  "strict_f1": 0.0344,
+  "value_f1": 0.0344,
+  "hallucination_rate": 0.0,
+  "miss_rate": 0.9825,
+  "evidence_ok_rate": 1.0,
+  "json_ok_rate": 0.02,
+  "keys_ok_rate": 0.02,
+  "doc_exact_rate": 0.02,
+  "outcomes": {
+    "bad_evidence": 0,
+    "correct": 19,
+    "correct_null": 189,
+    "hallucinated": 0,
+    "missed": 1067,
+    "wrong_value": 0
+  },
+  "by_family": {
+    "bank_statement": 0.0,
+    "employment_offer": 0.0,
+    "insurance_claim": 0.0,
+    "invoice": 0.0,
+    "lab_report": 0.0,
+    "lease": 0.0,
+    "payslip": 0.1538,
+    "purchase_order": 0.192,
+    "receipt": 0.0,
+    "utility_bill": 0.0
+  },
+  "model": "mistralai/mistral-large-4-0",
+  "seed": 0,
+  "settings": {
+    "model": "mistralai/mistral-large-4-0",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 3000
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 92864,
+  "completion_tokens": 299345,
+  "truncated": 98
+}

@@ -1,0 +1,55 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-WkyjrOfjeBsmEiF4DElQ06
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_grpo.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+└── ✓ Created Function train.
+Stopping app - user stopped from CLI.
+Runner terminated.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ groundex\modal_jobs/train_grpo.py:102 in │
+│ main                                                                        │
+│                                                                             │
+│   101 │   │    extra: str = "") -> None:                                    │
+│ > 102 │   print(train.remote(config=config, run=run, model=model, dataset=d │
+│   103 │   │   │   │   │      extra=extra))                                  │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_obje │
+│ ct.py:49 in wrapped                                                         │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2106 in remote                                                     │
+│                                                                             │
+│   2105 │   │                                                                │
+│ > 2106 │   │   return await self._call_function(args, kwargs)               │
+│   2107                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2041 in _call_function                                             │
+│                                                                             │
+│   2040 │   │                                                                │
+│ > 2041 │   │   return await invocation.run_function()                       │
+│   2042                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:434 in run_function                                                │
+│                                                                             │
+│    433 │   │   │   if await_response.output.result.status in TERMINAL_STATU │
+│ >  434 │   │   │   │   return await _process_result(                        │
+│    435 │   │   │   │   │   await_response.output.result, await_response.out │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_util │
+│ s\function_utils.py:597 in _process_result                                  │
+│                                                                             │
+│   596 │   │                                                                 │
+│ > 597 │   │   raise RemoteError(result.exception)                           │
+│   598                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+RemoteError

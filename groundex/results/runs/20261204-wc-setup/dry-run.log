@@ -1,0 +1,58 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-gjlaXvNc9UwbzgTNViBXri
+Building image im-DdkMeqU67qzuu76qUHXN8p
+
+=> Step 0: FROM base
+
+=> Step 1: RUN pip install 'whitecircle==0.1.0'
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Requirement already satisfied: whitecircle==0.1.0 in /usr/local/lib/python3.12/dist-packages (0.1.0)
+Requirement already satisfied: httpx2<3,>=2.16 in /usr/local/lib/python3.12/dist-packages (from httpx2[ws]<3,>=2.16->whitecircle==0.1.0) (2.16.2)
+Requirement already satisfied: pydantic<3,>=2.10 in /usr/local/lib/python3.12/dist-packages (from whitecircle==0.1.0) (2.12.3)
+Requirement already satisfied: wsproto<2,>=1.2 in /usr/local/lib/python3.12/dist-packages (from whitecircle==0.1.0) (1.3.2)
+Requirement already satisfied: anyio>=4.10 in /usr/local/lib/python3.12/dist-packages (from httpx2<3,>=2.16->httpx2[ws]<3,>=2.16->whitecircle==0.1.0) (4.15.1)
+Requirement already satisfied: httpcore2==2.16.2 in /usr/local/lib/python3.12/dist-packages (from httpx2<3,>=2.16->httpx2[ws]<3,>=2.16->whitecircle==0.1.0) (2.16.2)
+Requirement already satisfied: idna>=3.18 in /usr/local/lib/python3.12/dist-packages (from httpx2<3,>=2.16->httpx2[ws]<3,>=2.16->whitecircle==0.1.0) (3.18)
+Requirement already satisfied: truststore>=0.10 in /usr/local/lib/python3.12/dist-packages (from httpx2<3,>=2.16->httpx2[ws]<3,>=2.16->whitecircle==0.1.0) (0.10.5)
+Requirement already satisfied: typing-extensions>=4.5.0 in /usr/local/lib/python3.12/dist-packages (from httpx2<3,>=2.16->httpx2[ws]<3,>=2.16->whitecircle==0.1.0) (4.16.0)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/dist-packages (from httpcore2==2.16.2->httpx2<3,>=2.16->httpx2[ws]<3,>=2.16->whitecircle==0.1.0) (0.16.0)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.12/dist-packages (from pydantic<3,>=2.10->whitecircle==0.1.0) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.4 in /usr/local/lib/python3.12/dist-packages (from pydantic<3,>=2.10->whitecircle==0.1.0) (2.41.4)
+Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.12/dist-packages (from pydantic<3,>=2.10->whitecircle==0.1.0) (0.4.2)
+Saving image...
+Image saved, took 3.32s
+
+Built image im-DdkMeqU67qzuu76qUHXN8p in 8.14s
+
+
+Building image im-HOJXBZl2fqfzWQgA5AMDfO
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/workspace
+
+=> Step 2: ENV HALO_IN_CONTAINER=1
+
+=> Step 3: ENV HF_HOME=/vol/hf
+
+=> Step 4: ENV TMPDIR=/tmp
+Saving image...
+Image saved, took 4.86s
+
+Built image im-HOJXBZl2fqfzWQgA5AMDfO in 7.53s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Created Function create_policies.
+└── ✓ Created Function score.
+{
+ "whitecircle": "0.1.0",
+ "dry_run": true,
+ "plan": "reuse (0):\nreplace (0):\ncreate (4):\n  Extracted value not stated by its quoted evidence\n  Quoted evidence belongs to a different field\n  Value given for a field the document does not state\n  Null given for a field the document states"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-gjlaXvNc9UwbzgTNViBXri

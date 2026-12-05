@@ -1,0 +1,13 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-R2Acge0ZDai1gclVMriSkM
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_grpo.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+└── ✓ Created Function train.
+{'run': 'grpo-b2-r1k-s42', 'train_s': 2791, 'total_s': 2874, 'merged': '/vol/ckpt/grpo-b2-r1k-s42/merged', 'log': '/vol/ckpt/grpo-b2-r1k-s42/train.log'}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-R2Acge0ZDai1gclVMriSkM

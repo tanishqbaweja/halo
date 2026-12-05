@@ -1,6 +1,11 @@
 """Figures for the writeup, computed from saved replies (every number comes from a logged run).
 
-    python -m groundex.figures --runs-dir ../../work/runs --out ../../work/figures
+    python -m groundex.figures --runs-dir ../../work/runs --out ../../work/figures                 (the build's folders)
+    python -m groundex.figures --runs-dir results/runs --items-dir <dataset copy> --out <dir>      (from this repository)
+
+`--items-dir` is a local copy of the groundex-data dataset: the eval items come from its `eval/` files, the real
+documents from `real/items-full.jsonl` (`python -m groundex.real rebuild`: 21 of the 22 documents can be rebuilt, so
+the real-document numbers are then over 21).
 
 Style: the dataviz reference palette (categorical slots 1-3, validated with scripts/validate_palette.js: all checks
 pass, orange and aqua below 3:1 on white, so every bar carries a visible value label), thin bars with rounded data
@@ -10,6 +15,7 @@ ends on a zero baseline, one y-axis per panel, a recessive grid, a legend plus d
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -26,7 +32,11 @@ SLOTS = ["#257de0", "#f47230", "#00b894"]  # blue, orange, aqua: categorical slo
 
 
 def _load(path: Path) -> list[dict]:
-    with open(path, encoding="utf-8") as fh:
+    """A JSONL file, or its gzip-compressed copy `<name>.gz` (the repository keeps the 4,000-item replies compressed)."""
+    path = Path(path)
+    if not path.exists() and path.with_name(path.name + ".gz").exists():
+        path = path.with_name(path.name + ".gz")
+    with (gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz" else open(path, encoding="utf-8")) as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 
@@ -123,7 +133,7 @@ def main_figure(gen: dict[str, list[tuple[dict, list]]], real_items: dict, real:
     ax1.set_xlim(-0.15, 2 * (w + 0.04) + 0.05)
     ax1.set_xticks([])
     names2 = list(real)
-    _style(ax2, 100, "strict field F1, %", "22 real public documents")
+    _style(ax2, 100, "strict field F1, %", f"{len(real_items)} real public documents")
     ax2.set_xlim(-0.15, len(names2) * (w + 0.04) + 0.05)
     ax2.set_xticks([])
     fig.tight_layout(rect=(0, 0, 1, 0.9))
@@ -194,12 +204,19 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--runs-dir", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--items-dir", default="", help="a local copy of the groundex-data dataset (eval/, real/); default: "
+                    "the item files the build kept in --runs-dir")
     args = ap.parse_args(argv)
     R, out = Path(args.runs_dir), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    ev = {it["id"]: it for it in _load(R / "eval-s1-n500-v020.jsonl")}
-    pr = {it["id"]: it for it in _load(R / "probe-s900-s901-n4000.jsonl")}
-    re = {it["id"]: it for it in _load(R / "20261205-real-sources" / "items-v2.jsonl")}
+    D = Path(args.items_dir) if args.items_dir else None
+
+    def items(build_file: str, dataset_file: str) -> dict:
+        return {it["id"]: it for it in _load(D / dataset_file if D else R / build_file)}
+
+    ev = items("eval-s1-n500-v020.jsonl", "eval/eval-s1.jsonl")
+    pr = items("probe-s900-s901-n4000.jsonl", "eval/probe-s900-s901.jsonl")
+    re = items("20261205-real-sources/items-v2.jsonl", "real/items-full.jsonl")
     E, B = R / "20261205-eval-ab-r1k", R / "20261205-eval-b3-sftv3"
     names = ["Start (SFT v2)", "A: citation reward", "B3: citation + White Circle"]
     E7 = R / "20261205-eval-queue"
@@ -220,7 +237,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     numbers = {"study": study_figure([("Generated eval (500 items)", ev, runs["eval"]),
                                       ("Fresh items, never trained on (4,000)", pr, runs["probe"]),
-                                      ("Real public documents (22)", re, runs["real"])],
+                                      (f"Real public documents ({len(re)})", re, runs["real"])],
                                      names, out / "white_circle_study.png")}
     mean = lambda f, items, reps: sum(f(items[r["id"]], r.get("text") or "") for r in reps) / len(reps)  # noqa: E731
     a_all = [r for rr in runs["probe"][names[1]] for r in rr]  # both seeds of arm A
@@ -228,8 +245,8 @@ def main(argv: list[str] | None = None) -> int:
     numbers["proxy"] = proxy_figure((mean(citation, pr, start), mean(citation, pr, a_all)),
                                     (mean(gold_f1, pr, start), mean(gold_f1, pr, a_all)),
                                     out / "proxy_vs_target.png")
-    ev2 = {it["id"]: it for it in _load(R / "eval-s2-n500-v022.jsonl")}
-    ev3 = {it["id"]: it for it in _load(R / "eval-s3-n500-v022.jsonl")}
+    ev2 = items("eval-s2-n500-v022.jsonl", "eval/eval-s2.jsonl")
+    ev3 = items("eval-s3-n500-v022.jsonl", "eval/eval-s3.jsonl")
     import glob
     ref = lambda name: _load(Path(sorted(glob.glob(str(R / "20261205-ref-real" / name / "replies-*.jsonl")))[0]))  # noqa: E731
     numbers["main"] = main_figure(

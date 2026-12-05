@@ -1,0 +1,111 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-oBaGnuF1l1ecbPs6TBQjP3
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+└── ✓ Created Function evaluate.
+[20/500] 6s
+[40/500] 9s
+[60/500] 12s
+[80/500] 15s
+[100/500] 17s
+[120/500] 20s
+[140/500] 23s
+[160/500] 25s
+[180/500] 28s
+[200/500] 31s
+[220/500] 33s
+[240/500] 36s
+[260/500] 39s
+[280/500] 42s
+[300/500] 44s
+[320/500] 47s
+[340/500] 50s
+[360/500] 52s
+[380/500] 55s
+[400/500] 58s
+[420/500] 61s
+[440/500] 63s
+[460/500] 66s
+[480/500] 69s
+[500/500] 72s
+/usr/local/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.3. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+{
+  "served_model": "/vol/ckpt/sft-v1/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-v1/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 190,
+  "items": 500,
+  "strict_f1": 0.9857,
+  "value_f1": 0.9885,
+  "hallucination_rate": 0.0147,
+  "miss_rate": 0.017,
+  "evidence_ok_rate": 0.9972,
+  "json_ok_rate": 0.984,
+  "keys_ok_rate": 0.984,
+  "doc_exact_rate": 0.914,
+  "outcomes": {
+    "bad_evidence": 15,
+    "correct": 5306,
+    "correct_null": 937,
+    "hallucinated": 14,
+    "missed": 92,
+    "wrong_value": 9
+  },
+  "by_family": {
+    "bank_statement": 0.9009,
+    "employment_offer": 0.9951,
+    "insurance_claim": 0.9781,
+    "invoice": 0.9991,
+    "lab_report": 0.999,
+    "lease": 1.0,
+    "payslip": 0.9866,
+    "purchase_order": 0.9991,
+    "receipt": 0.9992,
+    "utility_bill": 0.9848
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 512720,
+  "completion_tokens": 220689,
+  "truncated": 0,
+  "eval_s": 72,
+  "general_check": {
+    "gsm8k": {
+      "n": 200,
+      "accuracy": 0.92
+    },
+    "mmlu": {
+      "n": 275,
+      "accuracy": 0.7164
+    },
+    "ifeval": {
+      "n": 541,
+      "accuracy": 0.6081
+    },
+    "tools": {
+      "n": 200,
+      "accuracy": 0.915
+    }
+  },
+  "general_check_s": 130
+}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-oBaGnuF1l1ecbPs6TBQjP3

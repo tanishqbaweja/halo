@@ -1,0 +1,21 @@
+
+2026-12-04 16:10:41,659 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:42,284 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:42,509 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:42,625 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:42,626 WARNING whitecircle reward term 'unstated_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:10:42,741 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:42,742 WARNING whitecircle reward term 'unstated_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:10:42,855 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:42,855 WARNING whitecircle reward term 'unstated_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:10:42,970 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:42,970 WARNING whitecircle reward term 'unstated_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:10:43,293 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:43,611 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:43,728 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:43,729 WARNING whitecircle reward term 'unstated_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:10:43,842 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:43,843 WARNING whitecircle reward term 'unstated_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:10:43,955 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:10:43,955 WARNING whitecircle reward term 'unstated_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:10:43,958 INFO Wrote 4 of 11 rows to /vol/wc/calib/scored-pilot.unstated_field.jsonl; 7 unscored completion(s) dropped

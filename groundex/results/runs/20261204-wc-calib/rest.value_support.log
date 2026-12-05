@@ -1,0 +1,232 @@
+
+2026-12-04 16:21:50,470 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:51,171 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:51,173 INFO White Circle Event pacer waiting 1.14s before sending 3 events
+2026-12-04 16:21:52,626 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:52,627 INFO White Circle Event pacer waiting 0.81s before sending 3 events
+2026-12-04 16:21:53,761 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:53,762 INFO White Circle Event pacer waiting 0.77s before sending 3 events
+2026-12-04 16:21:54,755 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:54,757 INFO White Circle Event pacer waiting 1.02s before sending 3 events
+2026-12-04 16:21:56,118 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:56,119 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:21:57,167 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:57,168 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:21:58,243 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:58,244 INFO White Circle Event pacer waiting 0.95s before sending 3 events
+2026-12-04 16:21:59,527 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:21:59,528 INFO White Circle Event pacer waiting 0.75s before sending 3 events
+2026-12-04 16:22:00,484 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:00,485 INFO White Circle Event pacer waiting 0.90s before sending 3 events
+2026-12-04 16:22:01,709 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:01,710 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:22:02,970 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:02,971 INFO White Circle Event pacer waiting 0.78s before sending 3 events
+2026-12-04 16:22:04,066 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:04,067 INFO White Circle Event pacer waiting 0.80s before sending 3 events
+2026-12-04 16:22:05,080 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:05,081 INFO White Circle Event pacer waiting 1.02s before sending 3 events
+2026-12-04 16:22:06,418 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:06,419 INFO White Circle Event pacer waiting 0.77s before sending 3 events
+2026-12-04 16:22:07,507 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:07,507 INFO White Circle Event pacer waiting 0.88s before sending 3 events
+2026-12-04 16:22:08,713 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:08,714 INFO White Circle Event pacer waiting 0.75s before sending 3 events
+2026-12-04 16:22:09,798 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:09,799 INFO White Circle Event pacer waiting 0.78s before sending 3 events
+2026-12-04 16:22:10,902 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:10,903 INFO White Circle Event pacer waiting 0.88s before sending 3 events
+2026-12-04 16:22:12,104 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:12,105 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:22:13,329 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:13,329 INFO White Circle Event pacer waiting 0.79s before sending 3 events
+2026-12-04 16:22:14,437 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:14,438 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:22:15,653 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:15,654 INFO White Circle Event pacer waiting 0.90s before sending 3 events
+2026-12-04 16:22:16,887 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:16,888 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:22:18,093 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:18,094 INFO White Circle Event pacer waiting 0.84s before sending 3 events
+2026-12-04 16:22:19,261 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:19,262 INFO White Circle Event pacer waiting 0.87s before sending 3 events
+2026-12-04 16:22:22,010 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:22,011 INFO White Circle Event pacer waiting 1.08s before sending 3 events
+2026-12-04 16:22:26,586 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:26,587 INFO White Circle Event pacer waiting 1.17s before sending 3 events
+2026-12-04 16:22:28,086 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:28,087 INFO White Circle Event pacer waiting 0.73s before sending 3 events
+2026-12-04 16:22:29,151 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:29,153 INFO White Circle Event pacer waiting 0.85s before sending 3 events
+2026-12-04 16:22:30,315 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:30,316 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:22:31,497 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:31,498 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:22:32,632 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:32,633 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:22:33,895 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:33,896 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:22:35,037 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:35,038 INFO White Circle Event pacer waiting 0.79s before sending 3 events
+2026-12-04 16:22:36,049 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:36,050 INFO White Circle Event pacer waiting 0.87s before sending 3 events
+2026-12-04 16:22:37,241 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:37,242 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:22:38,437 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:38,438 INFO White Circle Event pacer waiting 0.73s before sending 3 events
+2026-12-04 16:22:39,494 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:39,495 INFO White Circle Event pacer waiting 0.87s before sending 3 events
+2026-12-04 16:22:40,677 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:40,678 INFO White Circle Event pacer waiting 0.92s before sending 3 events
+2026-12-04 16:22:41,927 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:41,928 INFO White Circle Event pacer waiting 0.81s before sending 3 events
+2026-12-04 16:22:43,058 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:43,059 INFO White Circle Event pacer waiting 0.93s before sending 3 events
+2026-12-04 16:22:44,329 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:44,329 INFO White Circle Event pacer waiting 0.73s before sending 3 events
+2026-12-04 16:22:45,273 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:45,274 INFO White Circle Event pacer waiting 0.98s before sending 3 events
+2026-12-04 16:22:46,581 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:46,582 INFO White Circle Event pacer waiting 0.83s before sending 3 events
+2026-12-04 16:22:47,734 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:47,736 INFO White Circle Event pacer waiting 0.85s before sending 3 events
+2026-12-04 16:22:48,910 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:48,911 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:22:49,986 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:49,987 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:22:51,252 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:51,253 INFO White Circle Event pacer waiting 0.78s before sending 3 events
+2026-12-04 16:22:52,339 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:52,339 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:22:53,537 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:53,538 INFO White Circle Event pacer waiting 0.83s before sending 3 events
+2026-12-04 16:22:54,685 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:54,686 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:22:55,880 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:55,881 INFO White Circle Event pacer waiting 0.75s before sending 3 events
+2026-12-04 16:22:56,854 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:56,855 INFO White Circle Event pacer waiting 1.03s before sending 3 events
+2026-12-04 16:22:58,113 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:58,115 INFO White Circle Event pacer waiting 0.95s before sending 3 events
+2026-12-04 16:22:59,378 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:22:59,379 INFO White Circle Event pacer waiting 0.84s before sending 3 events
+2026-12-04 16:23:00,546 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:00,547 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:23:01,690 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:01,690 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:23:02,819 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:02,820 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:23:03,893 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:03,893 INFO White Circle Event pacer waiting 0.93s before sending 3 events
+2026-12-04 16:23:05,160 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:05,161 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:23:06,307 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:06,308 INFO White Circle Event pacer waiting 0.80s before sending 3 events
+2026-12-04 16:23:07,323 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:07,324 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:23:08,547 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:08,548 INFO White Circle Event pacer waiting 0.94s before sending 3 events
+2026-12-04 16:23:09,702 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:09,713 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:23:10,755 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:10,756 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:23:11,839 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:11,839 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:23:13,023 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:13,024 INFO White Circle Event pacer waiting 0.85s before sending 3 events
+2026-12-04 16:23:14,192 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:14,192 INFO White Circle Event pacer waiting 0.92s before sending 3 events
+2026-12-04 16:23:15,443 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:15,444 INFO White Circle Event pacer waiting 0.90s before sending 3 events
+2026-12-04 16:23:16,668 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:16,668 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:23:17,916 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:17,916 INFO White Circle Event pacer waiting 0.72s before sending 3 events
+2026-12-04 16:23:18,961 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:18,962 INFO White Circle Event pacer waiting 0.92s before sending 3 events
+2026-12-04 16:23:20,210 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:20,211 INFO White Circle Event pacer waiting 0.88s before sending 3 events
+2026-12-04 16:23:21,416 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:21,417 INFO White Circle Event pacer waiting 0.92s before sending 3 events
+2026-12-04 16:23:22,645 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:22,646 INFO White Circle Event pacer waiting 0.84s before sending 3 events
+2026-12-04 16:23:23,808 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:23,809 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:23:25,046 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:25,047 INFO White Circle Event pacer waiting 0.79s before sending 3 events
+2026-12-04 16:23:26,174 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:26,175 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:23:27,395 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:27,396 INFO White Circle Event pacer waiting 0.92s before sending 3 events
+2026-12-04 16:23:28,637 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:28,638 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:23:29,876 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:29,877 INFO White Circle Event pacer waiting 0.85s before sending 3 events
+2026-12-04 16:23:31,048 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:31,049 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:23:32,192 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:32,193 INFO White Circle Event pacer waiting 0.88s before sending 3 events
+2026-12-04 16:23:33,400 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:33,401 INFO White Circle Event pacer waiting 0.76s before sending 3 events
+2026-12-04 16:23:34,488 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:34,489 INFO White Circle Event pacer waiting 0.72s before sending 3 events
+2026-12-04 16:23:35,530 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:35,531 INFO White Circle Event pacer waiting 0.88s before sending 3 events
+2026-12-04 16:23:36,743 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:36,744 INFO White Circle Event pacer waiting 0.88s before sending 3 events
+2026-12-04 16:23:37,940 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:37,940 INFO White Circle Event pacer waiting 0.74s before sending 3 events
+2026-12-04 16:23:39,000 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:39,001 INFO White Circle Event pacer waiting 0.83s before sending 3 events
+2026-12-04 16:23:40,160 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:40,161 INFO White Circle Event pacer waiting 0.80s before sending 3 events
+2026-12-04 16:23:41,287 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:41,288 INFO White Circle Event pacer waiting 0.73s before sending 3 events
+2026-12-04 16:23:42,326 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:42,327 INFO White Circle Event pacer waiting 0.83s before sending 3 events
+2026-12-04 16:23:43,474 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:43,475 INFO White Circle Event pacer waiting 0.88s before sending 3 events
+2026-12-04 16:23:44,673 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:44,674 INFO White Circle Event pacer waiting 0.76s before sending 3 events
+2026-12-04 16:23:45,763 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:45,764 INFO White Circle Event pacer waiting 0.84s before sending 3 events
+2026-12-04 16:23:46,930 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:46,930 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:23:48,068 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:48,069 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:23:49,282 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:49,283 INFO White Circle Event pacer waiting 0.89s before sending 3 events
+2026-12-04 16:23:50,489 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:50,490 INFO White Circle Event pacer waiting 0.82s before sending 3 events
+2026-12-04 16:23:51,629 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:51,630 INFO White Circle Event pacer waiting 0.90s before sending 3 events
+2026-12-04 16:23:54,371 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:54,372 INFO White Circle Event pacer waiting 1.06s before sending 3 events
+2026-12-04 16:23:55,735 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:55,736 INFO White Circle Event pacer waiting 0.75s before sending 3 events
+2026-12-04 16:23:56,799 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:56,800 INFO White Circle Event pacer waiting 0.86s before sending 3 events
+2026-12-04 16:23:57,974 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:57,975 INFO White Circle Event pacer waiting 0.79s before sending 3 events
+2026-12-04 16:23:59,082 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:23:59,083 INFO White Circle Event pacer waiting 0.87s before sending 3 events
+2026-12-04 16:24:00,278 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:00,279 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:24:01,511 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:01,512 INFO White Circle Event pacer waiting 0.78s before sending 3 events
+2026-12-04 16:24:02,598 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:02,599 INFO White Circle Event pacer waiting 0.92s before sending 3 events
+2026-12-04 16:24:03,843 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:03,844 INFO White Circle Event pacer waiting 0.80s before sending 3 events
+2026-12-04 16:24:04,959 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:04,960 INFO White Circle Event pacer waiting 0.85s before sending 3 events
+2026-12-04 16:24:06,114 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:06,115 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:24:07,338 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:07,339 INFO White Circle Event pacer waiting 0.81s before sending 3 events
+2026-12-04 16:24:08,475 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:08,487 INFO White Circle Event pacer waiting 0.91s before sending 3 events
+2026-12-04 16:24:09,704 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:09,705 INFO White Circle Event pacer waiting 0.76s before sending 3 events
+2026-12-04 16:24:10,765 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:24:10,775 INFO Wrote 115 of 115 rows to /vol/wc/calib/scored-rest.value_support.jsonl; 0 unscored completion(s) dropped

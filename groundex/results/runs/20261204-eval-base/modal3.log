@@ -1,0 +1,570 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-MHqMFqz2YZ1TYCV0aSxd7b
+Building image im-TJ6bEu6o9hhnOpnL9zRHy6
+
+=> Step 0: FROM nvidia/cuda:13.0.2-devel-ubuntu24.04
+Getting image source signatures
+Copying blob sha256:745af416e3a99ad467c0ea32d30e7a79fed18e0b1cd6286f6fd4b05788becadf
+Copying blob sha256:526d5438c009ab7178af1646fed10ff6f47a73f5a1ae7b9f49e63e4ade7e3ae6
+Copying blob sha256:aead5daed6c7318ad6cb916cc2ac9338f31bbce34b36868d6175ccaca552e5e5
+Copying blob sha256:271a891396ce7b0bf9643364eac9a31a1635b978780c5bffb060dc79a610cfed
+Copying blob sha256:70f87b6ed43e1cbbe67ce74c7877fb771bf352b25d602a82ee4f840f2e265155
+Copying blob sha256:b04c4b3cf9a5fb095cb81ca94ef4a3051739069c1edb0f9c4018a2e683705979
+Copying blob sha256:0b3b5bd928240da4156c41fcfb400c1f4f8674acd2faee0413ab5a032dfb5f76
+Copying blob sha256:e987ca3078c362c923f1069eb0292c844e3d73320bf103b0ea0c62d93897d2ac
+Copying blob sha256:c567a87f21d2f8e46feb4f6c427eb5559d45a1a222f73d601352403d13af1ada
+Copying blob sha256:4b3ffd8ccb5201a0fc03585952effb4ed2d1ea5e704d2e7330212fb8b16c86a3
+Copying blob sha256:e90f006789bd0a58169918e92fbf2821eef8ca8e13ba7b172adb0a160cbf6617
+Copying config sha256:c2fc46d1e4881dc4736a13bee3cc1dfc058bee9f36c282d4bde3750198448428
+Writing manifest to image destination
+Unpacking OCI image
+   • unpacking rootfs ...     
+   • ... done                 
+   • unpacked image rootfs: /tmp/task-data/ta-01M90QBV7AYPAS6N549WKZ15HB/registry-unpackBbHmgQ
+Copied image in 3.01s
+
+=> Step 1: COPY /python/. /usr/local
+
+=> Step 2: RUN ln -s /usr/local/bin/python3 /usr/local/bin/python
+
+=> Step 3: ENV TERMINFO_DIRS=/etc/terminfo:/lib/terminfo:/usr/share/terminfo:/usr/lib/terminfo
+Saving image...
+Image saved, took 6.05s
+
+Built image im-TJ6bEu6o9hhnOpnL9zRHy6 in 64.12s
+
+
+Building image im-jmgqDh8o7uS2QU3SzT1Va3
+
+=> Step 0: FROM base
+
+=> Step 1: ENTRYPOINT []
+Saving image...
+Image saved, took 996.37ms
+
+Built image im-jmgqDh8o7uS2QU3SzT1Va3 in 2.97s
+
+
+Building image im-cALv4UPknIjxWfp3eDvnCx
+
+=> Step 0: FROM base
+
+=> Step 1: COPY --from=ghcr.io/astral-sh/uv:latest /uv /.uv/uv
+Getting image source signatures
+Copying blob sha256:f65cd05d0a35ee554ec518eba9054587690e4e5820891f702e184e599e8ae3fd
+Copying blob sha256:1787dcbf7cdfdb7cc27a3f5bc6d26f5c52f1785388b9f721aaba4d596e011fb3
+Copying config sha256:a0a68b7ac20b7f172d663d614710a59edc5e576b1ff197dc562ac5d730add428
+Writing manifest to image destination
+Unpacking OCI image
+   • unpacking rootfs ...     
+   • ... done                 
+   • unpacked image rootfs: /tmp/task-data/ta-01M90QE0J2MJEKZAHG585E86XB/registry-unpackUC6kKg
+
+=> Step 2: RUN /.uv/uv pip install --python $(command -v python) --compile-bytecode vllm==0.32.0
+Using Python 3.12.1 environment at: /usr/local
+Resolved 198 packages in 1.08s
+Downloading nvidia-nccl-cu13 (196.4MiB)
+Downloading torch (502.2MiB)
+Downloading triton (188.6MiB)
+Downloading nvidia-cudnn-cu13 (349.2MiB)
+Downloading nvidia-cufft (204.2MiB)
+Downloading nvidia-cublas (403.5MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading opencv-python-headless (60.8MiB)
+Downloading nvidia-cutlass-dsl-libs-cu12 (87.5MiB)
+Downloading nvidia-curand (56.8MiB)
+Downloading nvidia-cusolver (191.6MiB)
+Downloading nvidia-cuda-nvrtc (86.0MiB)
+Downloading nvidia-nvshmem-cu13 (57.6MiB)
+Downloading tokenspeed-triton (90.5MiB)
+Downloading nvidia-cutlass-dsl-libs-cu13 (87.7MiB)
+Downloading nvidia-cusparse (139.2MiB)
+Downloading nvidia-nvvm (71.7MiB)
+Downloading llvmlite (53.7MiB)
+Downloading nvidia-cuda-nvcc (44.8MiB)
+Downloading llguidance (2.9MiB)
+Downloading cryptography (4.7MiB)
+Downloading grpcio (7.0MiB)
+Downloading sympy (6.0MiB)
+Downloading cuda-core (6.3MiB)
+Downloading pycountry (7.7MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading uvloop (4.3MiB)
+Downloading instanttensor (7.0MiB)
+Downloading hf-xet (4.1MiB)
+Downloading tokenizers (3.2MiB)
+Downloading nvidia-cuda-cupti (10.2MiB)
+Downloading nccl-extensions (24.0MiB)
+Downloading z3-solver (27.9MiB)
+Downloading mistral-common (6.3MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading numba (3.6MiB)
+Downloading pillow (6.8MiB)
+Downloading numpy (15.8MiB)
+Downloading nccl4py (3.5MiB)
+Downloading torchcodec (9.5MiB)
+Downloading pynvvideocodec (41.2MiB)
+Downloading nvidia-nvjitlink (44.5MiB)
+Downloading tilelang (48.2MiB)
+Downloading torchvision (7.3MiB)
+Downloading flashinfer-python (32.1MiB)
+Downloading transformers (12.0MiB)
+Downloading nvidia-cudnn-frontend (28.3MiB)
+Downloading nvidia-cutlass-dsl-libs-base (2.9MiB)
+Downloading oss-harmony (3.4MiB)
+Downloading vllm (311.4MiB)
+ Downloaded oss-harmony
+ Downloaded nvidia-nvjitlink
+ Downloaded tokenizers
+ Downloaded instanttensor
+ Downloaded nvidia-curand
+ Downloaded hf-xet
+ Downloaded llguidance
+ Downloaded llvmlite
+Downloading anthropic (2.8MiB)
+Downloading outlines-core (2.2MiB)
+Downloading fastsafetensors (2.6MiB)
+Downloading openai (2.4MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading apache-tvm-ffi (2.6MiB)
+ Downloaded nccl4py
+Downloading nvidia-cuda-runtime (2.1MiB)
+ Downloaded mistral-common
+ Downloaded grpcio
+ Downloaded nvidia-cutlass-dsl-libs-base
+ Downloaded uvloop
+ Downloaded cryptography
+Downloading torchaudio (1.7MiB)
+Downloading networkx (2.0MiB)
+Downloading sentencepiece (1.6MiB)
+Downloading aiohttp (1.8MiB)
+Downloading nvidia-cutlass-dsl-libs-core (1.6MiB)
+Downloading xgrammar (1.3MiB)
+Downloading pygments (1.2MiB)
+ Downloaded cuda-bindings
+ Downloaded cuda-core
+Downloading nvidia-cufile (1.2MiB)
+Downloading tiktoken (1.1MiB)
+ Downloaded numba
+Downloading setuptools (1.0MiB)
+ Downloaded pillow
+ Downloaded pydantic-core
+ Downloaded sympy
+ Downloaded nvidia-cuda-runtime
+ Downloaded outlines-core
+ Downloaded nvidia-cuda-cupti
+ Downloaded sentencepiece
+ Downloaded tiktoken
+ Downloaded torchaudio
+ Downloaded torchcodec
+ Downloaded apache-tvm-ffi
+ Downloaded fastsafetensors
+ Downloaded setuptools
+ Downloaded pycountry
+ Downloaded nvidia-cufile
+ Downloaded pygments
+ Downloaded torchvision
+ Downloaded aiohttp
+ Downloaded xgrammar
+ Downloaded networkx
+ Downloaded nvidia-cutlass-dsl-libs-core
+ Downloaded numpy
+ Downloaded nvidia-cuda-cccl
+ Downloaded z3-solver
+ Downloaded openai
+ Downloaded nccl-extensions
+ Downloaded opencv-python-headless
+ Downloaded pynvvideocodec
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cutlass-dsl-libs-cu13
+ Downloaded nvidia-nvvm
+ Downloaded nvidia-cutlass-dsl-libs-cu12
+ Downloaded nvidia-cuda-nvcc
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded transformers
+ Downloaded anthropic
+ Downloaded tokenspeed-triton
+ Downloaded nvidia-cufft
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cusolver
+ Downloaded nvidia-cudnn-frontend
+ Downloaded nvidia-cudnn-cu13
+ Downloaded triton
+ Downloaded nvidia-cublas
+ Downloaded tilelang
+ Downloaded flashinfer-python
+ Downloaded vllm
+ Downloaded torch
+Prepared 198 packages in 16.44s
+Uninstalled 1 package in 117ms
+Installed 198 packages in 7.39s
+Bytecode compiled 27154 files in 15.14s
+ + agent-detector==2.0.0
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anthropic==2.17.0
+ + anyio==4.16.0
+ + apache-tvm-ffi==0.1.11
+ + astor==0.8.1
+ + attrs==26.1.0
+ + blake3==1.0.11
+ + cachetools==8.0.5
+ + cbor2==6.3.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + compressed-tensors==0.17.0
+ + cryptography==51.0.1
+ + cuda-bindings==13.5.0
+ + cuda-core==1.2.2
+ + cuda-pathfinder==1.9.1
+ + cuda-python==13.5.0
+ + cuda-tile==1.8.1
+ + cuda-toolkit==13.0.3.0
+ + depyf==0.20.0
+ + detect-installer==0.2.1
+ + dill==0.4.1
+ + dnspython==2.9.2
+ + docstring-parser==0.18.0
+ + einops==0.8.2
+ + email-validator==2.4.0
+ + fastapi==0.136.3
+ + fastapi-cli==0.0.34
+ + fastapi-cloud-cli==0.28.1
+ + fastar==0.12.0
+ + fastsafetensors==0.5.0
+ + filelock==4.3.2
+ + flashinfer-python==0.7.0.post1
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + googleapis-common-protos==1.76.0
+ + grpcio==1.86.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpcore2==2.18.0
+ + httptools==0.9.0
+ + httpx==0.29.0
+ + httpx2==2.18.0
+ + huggingface-hub==2.6.0
+ + humming-kernels==0.1.17
+ + idna==3.21
+ + ijson==3.6.0
+ + instanttensor==0.2.3
+ + interegular==0.3.3
+ + jinja2==3.1.6
+ + jiter==0.19.0
+ + jmespath==1.1.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + lark==1.2.2
+ + llguidance==1.7.6
+ + llvmlite==0.47.0
+ + lm-format-enforcer==0.11.3
+ + loguru==0.8.0
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mcp==2.3.0
+ + mcp-types==2.3.0
+ + mdurl==0.1.2
+ + mistral-common==1.13.1
+ + ml-dtypes==0.7.0
+ + model-hosting-container-standards==0.1.16
+ + mpmath==1.3.0
+ + msgspec==0.23.0
+ + multidict==7.2.1
+ + nccl-extensions==0.2.0
+ + nccl4py==0.7.0
+ + networkx==3.7
+ + ninja==1.13.2
+ + numba==0.65.0
+ + numpy==2.3.5
+ + nvidia-cublas==13.1.1.3
+ + nvidia-cuda-cccl==13.3.5.0.6
+ + nvidia-cuda-crt==13.5.37
+ + nvidia-cuda-cupti==13.0.85
+ + nvidia-cuda-nvcc==13.5.37
+ + nvidia-cuda-nvrtc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-cudnn-cu13==9.20.0.48
+ + nvidia-cudnn-frontend==1.34.0
+ + nvidia-cufft==12.0.0.61
+ + nvidia-cufile==1.15.1.6
+ + nvidia-curand==10.4.0.35
+ + nvidia-cusolver==12.0.4.66
+ + nvidia-cusparse==12.6.3.3
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-cutlass-dsl==4.8.0
+ + nvidia-cutlass-dsl-libs-base==4.8.0
+ + nvidia-cutlass-dsl-libs-core==4.8.0
+ + nvidia-cutlass-dsl-libs-cu12==4.8.0
+ + nvidia-cutlass-dsl-libs-cu13==4.8.0
+ + nvidia-ml-py==13.615.71
+ + nvidia-nccl-cu13==2.29.7
+ + nvidia-nvjitlink==13.5.37
+ + nvidia-nvshmem-cu13==3.4.5
+ + nvidia-nvtx==13.0.
+ + nvidia-nvvm==13.5.37
+ + nvtx==0.215 +openai==.630
+ + ==5.1.0.95+ opentelemetry-api==1.45.3  opentelemetry-exporter-http-transport==0.b3 + opentelemetry-exporter-otlp==.45.3
+ + opentelemetry-exporter-otlp-common==0.66b3
+ + opentelemetry-exporter-otlp-proto-common==1.45.3
+ opentelemetry-exporter-otlp-proto-grpc==1.45.3
+ + opentelemetry-exporter-otlp-proto-http==1.45.3
+ + opentelemetry-proto==1.3 + opentelemetry-sdk==145.3
++ opentelemetry-semantic-conventions==.66b
+  opentelemetry-semantic-conventions-ai==0
+ + oss-harmony==0.12
++ outlines-core==0214
+ + packaging==.4 +partial-json-parser==0.2.1.post7
+ + pillow==13.0.0
+ + prometheus-client==0.26.
+ + prometheus-fastapi-instrumentator8.1.
+ + ==05.
+ + protobuf==72
++ psutil==.2
+ + ==90.0
++ pybase64==1.52
++ pycountry==262.
+ + pycparser==3.12
+ + pydantic==.14
+  pydantic-core==.50.5
+ + pydantic-extra-types==211.1+ pydantic-settings==2.4
+ + pygments==.210
++ pyjwt==2.15.
++ pynvvideocodec==2..4
+ + python-dotenv==1.
++ python-json-logger==.20
+ + python-multipart==0.034
+ + pyyaml6..4 + pyzmq==273.0
+  quack-kernels==0.65
+ referencing==0..0
++ regex==2026.12.2
+ + requests==2.342
+ + rich==15.0
++ rich-toolkit==.20
+ + rignore==0.8.1
+ + rpds-py==2026.91
++ safetensors==0.8.0
++ sentencepiece==0.23
++ sentry-sdk==..2
+ + setproctitle==.3.8
+ - setuptools==69.0.3 (from file:/build/setuptools-69.0.3-py3-none-any.whl#)
+ + setuptools==80.10.2
++ ==1.5.4
+ + six==1.17.0
+ + sniffio==1.3.
++ sse-starlette==37.1
+ + starlette==1.10.0 +supervisor==4.3.
+  sympy==1.14.0
++ tabulate==0.10
+ + tiktoken==0..0 + tilelang==01.
+  tokenizers==0.233
+ +tokenspeed-mla==0..15 + tokenspeed-triton==9.1020261028
+  torch==2.13
+ + torch-c-dlpack-ext==0.1.5
++ torchaudio==2.0
+ + torchcodec==10.
+  torchvision==028.0
+ + ==4.70.1
++ transformers==.19.0 + triton==3.7.
+ + truststore==5
+ + typer==0.29.3 + typing-extensions==4.0
++ typing-inspection==0..
+ + ==2.80
++ uvicorn==0..0
++ uvloop==0230
+ + vllm==.320
+ + watchfiles==1.0 +websockets==17.4 xgrammar==02.8 + yarl==1..1
+ + z3-solver==4.150
+Saving image...
+Image saved, took 37.37s
+
+Built image im-cALv4UPknIjxWfp3eDvnCx in 97.09s
+
+
+Building image im-hbCDFHF9ri6DMH5G1krV4v
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/vol/hf
+
+=> Step 2: ENV PYTHONPATH=/root/src
+
+=> Step 3: ENV VLLM_LOGGING_LEVEL=WARNING
+
+=> Step 4: ENV CUDA_HOME=/usr/local/cuda
+Saving image...
+Image saved, took 3.71s
+
+Built image im-hbCDFHF9ri6DMH5G1krV4v in 5.74s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+└── ✓ Created Function evaluate.
+[20/500] 6s
+[40/500] 9s
+[60/500] 12s
+[80/500] 14s
+[100/500] 17s
+[120/500] 19s
+[140/500] 22s
+[160/500] 25s
+[180/500] 28s
+[200/500] 30s
+[220/500] 33s
+[240/500] 35s
+[260/500] 38s
+[280/500] 41s
+[300/500] 43s
+[320/500] 46s
+[340/500] 49s
+[360/500] 52s
+[380/500] 55s
+[400/500] 57s
+[420/500] 61s
+[440/500] 63s
+[460/500] 66s
+[480/500] 68s
+[500/500] 71s
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eval_vllm.py", line 149, in score_ifeval
+    res = score_saved("/root/data/general_check", str(gdir / "ifeval.jsonl"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/src/groundex/general_check.py", line 189, in score_saved
+    scores = [ifeval_score(xs[r["id"]], r) for r in rows]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/src/groundex/general_check.py", line 71, in ifeval_score
+    from lm_eval.tasks.ifeval.utils import process_results  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/lm_eval/__init__.py", line 4, in <module>
+    from .evaluator import evaluate, simple_evaluate
+  File "/usr/local/lib/python3.12/site-packages/lm_eval/evaluator.py", line 15, in <module>
+    import lm_eval.models
+  File "/usr/local/lib/python3.12/site-packages/lm_eval/models/__init__.py", line 1, in <module>
+    from . import (
+  File "/usr/local/lib/python3.12/site-packages/lm_eval/models/hf_vlms.py", line 32, in <module>
+    class HFMultimodalLM(HFLM):
+  File "/usr/local/lib/python3.12/site-packages/lm_eval/models/hf_vlms.py", line 37, in HFMultimodalLM
+    AUTO_MODEL_CLASS = transformers.AutoModelForVision2Seq
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/transformers/utils/import_utils.py", line 2944, in __getattr__
+    raise AttributeError(f"module {self.__name__} has no attribute {name}")
+AttributeError: module transformers has no attribute AutoModelForVision2Seq
+Stopping app - uncaught exception raised locally: AttributeError('module transformers has no attribute AutoModelForVision2Seq').
+Runner terminated.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ groundex\modal_jobs/eval_vllm.py:164 in  │
+│ main                                                                        │
+│                                                                             │
+│   163 │   if general_check:                                                 │
+│ > 164 │   │   metrics["general_check"] = score_ifeval.remote(tag)           │
+│   165 │   print(json.dumps(metrics, indent=2))                              │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_obje │
+│ ct.py:49 in wrapped                                                         │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2106 in remote                                                     │
+│                                                                             │
+│   2105 │   │                                                                │
+│ > 2106 │   │   return await self._call_function(args, kwargs)               │
+│   2107                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2041 in _call_function                                             │
+│                                                                             │
+│   2040 │   │                                                                │
+│ > 2041 │   │   return await invocation.run_function()                       │
+│   2042                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:456 in run_function                                                │
+│                                                                             │
+│    455 │   │   │   # No more retries left.                                  │
+│ >  456 │   │   │   return await _process_result(                            │
+│    457 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_util │
+│ s\function_utils.py:588 in _process_result                                  │
+│                                                                             │
+│   587 │   │   │                                                             │
+│ > 588 │   │   │   raise exc_with_hints(exc)                                 │
+│   589                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (ta-01M90QY22NW78CBZ7V1F4FR30R)...     │
+│                                                                             │
+│ /root/eval_vllm.py:149 in score_ifeval                                      │
+│                                                                             │
+│ > 149 res = score_saved("/root/data/general_check", str(gdir / "ifeval.json │
+│                                                                             │
+│                                                                             │
+│ /root/src/groundex/general_check.py:189 in score_saved                      │
+│                                                                             │
+│ > 189 scores = [ifeval_score(xs[r["id"]], r) for r in rows]                 │
+│                                                                             │
+│                                                                             │
+│ /root/src/groundex/general_check.py:71 in ifeval_score                      │
+│                                                                             │
+│ > 71 from lm_eval.tasks.ifeval.utils import process_results  # type: ignore │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.12/site-packages/lm_eval/__init__.py:4 in <module>   │
+│                                                                             │
+│ > 4 from .evaluator import evaluate, simple_evaluate                        │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.12/site-packages/lm_eval/evaluator.py:15 in <module> │
+│                                                                             │
+│ > 15 import lm_eval.models                                                  │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.12/site-packages/lm_eval/models/__init__.py:1 in     │
+│ <module>                                                                    │
+│                                                                             │
+│ > 1 from . import (                                                         │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.12/site-packages/lm_eval/models/hf_vlms.py:32 in     │
+│ <module>                                                                    │
+│                                                                             │
+│ > 32 class HFMultimodalLM(HFLM):                                            │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.12/site-packages/lm_eval/models/hf_vlms.py:37 in     │
+│ HFMultimodalLM                                                              │
+│                                                                             │
+│ > 37 AUTO_MODEL_CLASS = transformers.AutoModelForVision2Seq                 │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.12/site-packages/transformers/utils/import_utils.py: │
+│ 2944 in __getattr__                                                         │
+│                                                                             │
+│ > 2944 raise AttributeError(f"module {self.__name__} has no attribute {name │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+AttributeError: module transformers has no attribute AutoModelForVision2Seq

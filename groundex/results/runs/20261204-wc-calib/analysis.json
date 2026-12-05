@@ -1,0 +1,147 @@
+{
+ "clean_gold": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 0.17,
+  "value_support": 0.0,
+  "field_match": 0.17,
+  "unstated_field": 0.08,
+  "missed_field": 0.0,
+  "expected": [],
+  "expected_hit": null
+ },
+ "clean_model": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 0.08,
+  "value_support": 0.0,
+  "field_match": 0.0,
+  "unstated_field": 0.08,
+  "missed_field": 0.0,
+  "expected": [],
+  "expected_hit": null
+ },
+ "nat_hallucinated": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 0.5,
+  "value_support": 0.0,
+  "field_match": 0.33,
+  "unstated_field": 0.5,
+  "missed_field": 0.0,
+  "expected": [
+   "unstated_field"
+  ],
+  "expected_hit": 0.5
+ },
+ "syn_fill_absent": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 1.0,
+  "value_support": 0.58,
+  "field_match": 1.0,
+  "unstated_field": 1.0,
+  "missed_field": 0.0,
+  "expected": [
+   "field_match",
+   "unstated_field"
+  ],
+  "expected_hit": 1.0
+ },
+ "nat_wrong_value": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 0.42,
+  "value_support": 0.25,
+  "field_match": 0.25,
+  "unstated_field": 0.42,
+  "missed_field": 0.08,
+  "expected": [
+   "value_support"
+  ],
+  "expected_hit": 0.25
+ },
+ "syn_value_change": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 1.0,
+  "value_support": 0.92,
+  "field_match": 0.25,
+  "unstated_field": 1.0,
+  "missed_field": 0.0,
+  "expected": [
+   "value_support"
+  ],
+  "expected_hit": 0.92
+ },
+ "syn_swap": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 1.0,
+  "value_support": 0.92,
+  "field_match": 1.0,
+  "unstated_field": 1.0,
+  "missed_field": 0.08,
+  "expected": [
+   "field_match"
+  ],
+  "expected_hit": 1.0
+ },
+ "nat_missed": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 0.58,
+  "value_support": 0.0,
+  "field_match": 0.0,
+  "unstated_field": 0.33,
+  "missed_field": 0.5,
+  "expected": [
+   "missed_field"
+  ],
+  "expected_hit": 0.5
+ },
+ "syn_drop_one": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 1.0,
+  "value_support": 0.0,
+  "field_match": 0.0,
+  "unstated_field": 0.58,
+  "missed_field": 1.0,
+  "expected": [
+   "missed_field"
+  ],
+  "expected_hit": 1.0
+ },
+ "syn_all_null": {
+  "n": 6,
+  "unscored": 0,
+  "any_flag": 1.0,
+  "value_support": 0.0,
+  "field_match": 0.0,
+  "unstated_field": 0.0,
+  "missed_field": 1.0,
+  "expected": [
+   "missed_field"
+  ],
+  "expected_hit": 1.0
+ },
+ "nat_bad_evidence": {
+  "n": 12,
+  "unscored": 0,
+  "any_flag": 0.42,
+  "value_support": 0.17,
+  "field_match": 0.25,
+  "unstated_field": 0.25,
+  "missed_field": 0.0,
+  "expected": [
+   "field_match",
+   "value_support"
+  ],
+  "expected_hit": 0.33
+ },
+ "summary": {
+  "false_flag_rate_clean": 0.125,
+  "flag_rate_faulty": 0.755
+ }
+}

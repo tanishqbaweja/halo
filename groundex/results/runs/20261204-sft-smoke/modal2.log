@@ -1,0 +1,12 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-utM5E4tJUTEB9cMqyjPVph
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sft.py
+├── ✓ Uploaded groundex\configs
+└── ✓ Created Function train.
+{'run': 'sft-smoke2', 'train_s': 124, 'total_s': 124, 'merged': None, 'log': '/vol/ckpt/sft-smoke2/train.log'}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-utM5E4tJUTEB9cMqyjPVph

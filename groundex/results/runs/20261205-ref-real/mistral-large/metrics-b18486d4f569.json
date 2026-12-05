@@ -1,0 +1,45 @@
+{
+  "items": 22,
+  "strict_f1": 0.8544,
+  "value_f1": 0.9644,
+  "hallucination_rate": 0.0405,
+  "miss_rate": 0.0258,
+  "evidence_ok_rate": 0.8859,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.3636,
+  "outcomes": {
+    "bad_evidence": 17,
+    "correct": 132,
+    "correct_null": 71,
+    "hallucinated": 3,
+    "missed": 4,
+    "wrong_value": 2
+  },
+  "by_family": {
+    "bank_statement": 0.9091,
+    "insurance_claim": 0.6923,
+    "invoice": 0.7692,
+    "lab_report": 1.0,
+    "lease": 0.9412,
+    "payslip": 0.844,
+    "purchase_order": 0.8,
+    "receipt": 0.8333,
+    "utility_bill": 0.625
+  },
+  "model": "mistral-large-2512",
+  "seed": 0,
+  "settings": {
+    "model": "mistral-large-2512",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 3000,
+      "random_seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 39970,
+  "completion_tokens": 7305,
+  "truncated": 0
+}

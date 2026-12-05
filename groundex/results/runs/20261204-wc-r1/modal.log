@@ -1,0 +1,31 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-bKBkNYdzExmt1T4xUnir6r
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+├── ✓ Created Function create_policies.
+└── ✓ Created Function score.
+{
+ "rows_in": 366,
+ "completions_in": 1519,
+ "rows_out": 366,
+ "completions_out": 1519,
+ "seconds": 1054,
+ "logs": [
+  "/vol/wc/r1/raw-scored.part000.log",
+  "/vol/wc/r1/raw-scored.part001.log",
+  "/vol/wc/r1/raw-scored.part002.log",
+  "/vol/wc/r1/raw-scored.part003.log",
+  "/vol/wc/r1/raw-scored.part004.log",
+  "/vol/wc/r1/raw-scored.part005.log",
+  "/vol/wc/r1/raw-scored.part006.log"
+ ],
+ "log_tail": "INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:26:24,441 INFO White Circle Event pacer waiting 0.94s before sending 2 events\n2026-12-04 17:26:24,445 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:26:25,600 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:26:25,602 INFO White Circle Event pacer waiting 0.83s before sending 2 events\n2026-12-04 17:26:25,679 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:26:26,715 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:26:26,728 INFO Wrote 6 of 6 rows to /vol/wc/r1/raw-scored.part006.jsonl; 0 unscored completion(s) dropped\n"
+}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-bKBkNYdzExmt1T4xUnir6r

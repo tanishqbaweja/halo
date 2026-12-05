@@ -1,0 +1,12 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-n4kmhjcIiv2Hpi7YW0Zbq1
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sft.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Created Function merge.
+└── ✓ Created Function train.
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-n4kmhjcIiv2Hpi7YW0Zbq1

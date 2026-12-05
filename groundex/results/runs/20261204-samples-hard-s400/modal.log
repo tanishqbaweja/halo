@@ -1,0 +1,40 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-QXSpcbuoBPGqCYUNZSuYRB
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+├── ✓ Created Function evaluate.
+└── ✓ Created Function sample.
+{
+  "model": "/vol/ckpt/sft-v2/merged",
+  "split": "train",
+  "profile": "hard",
+  "gen_seed": 400,
+  "n": 800,
+  "start": 0,
+  "k": 16,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "seed": 0,
+  "vllm": "0.32.0",
+  "runs": {
+    "samples-t1.jsonl": {
+      "temperature": 1.0,
+      "seconds": 990,
+      "completions": 12800,
+      "truncated": 10,
+      "mean_reward": 0.9808,
+      "perfect_share": 0.8739,
+      "groups_with_spread": 405,
+      "groups": 800
+    }
+  },
+  "vllm_startup_s": 230
+}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-QXSpcbuoBPGqCYUNZSuYRB

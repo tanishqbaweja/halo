@@ -1,0 +1,45 @@
+{
+  "items": 100,
+  "strict_f1": 0.9837,
+  "value_f1": 0.9884,
+  "hallucination_rate": 0.0053,
+  "miss_rate": 0.0221,
+  "evidence_ok_rate": 0.9953,
+  "json_ok_rate": 0.98,
+  "keys_ok_rate": 0.98,
+  "doc_exact_rate": 0.93,
+  "outcomes": {
+    "bad_evidence": 5,
+    "correct": 1057,
+    "correct_null": 188,
+    "hallucinated": 1,
+    "missed": 24,
+    "wrong_value": 0
+  },
+  "by_family": {
+    "bank_statement": 1.0,
+    "employment_offer": 1.0,
+    "insurance_claim": 0.9333,
+    "invoice": 0.9597,
+    "lab_report": 1.0,
+    "lease": 0.9325,
+    "payslip": 1.0,
+    "purchase_order": 1.0,
+    "receipt": 1.0,
+    "utility_bill": 1.0
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "seed": 0,
+  "settings": {
+    "model": "anthropic/claude-sonnet-5.5",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 3000
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 133528,
+  "completion_tokens": 80022,
+  "truncated": 0
+}

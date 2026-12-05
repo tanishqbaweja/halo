@@ -1,0 +1,27 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-EiZLuHB4AfcSIoZEnrGL9z
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+├── ✓ Created Function create_policies.
+└── ✓ Created Function score.
+{
+ "rows_in": 115,
+ "completions_in": 115,
+ "rows_out": 115,
+ "completions_out": 115,
+ "seconds": 650,
+ "logs": [
+  "/vol/wc/calib/scored-rest.field_match.log",
+  "/vol/wc/calib/scored-rest.missed_field.log",
+  "/vol/wc/calib/scored-rest.unstated_field.log",
+  "/vol/wc/calib/scored-rest.value_support.log"
+ ],
+ "log_tail": "FO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 16:24:07,339 INFO White Circle Event pacer waiting 0.81s before sending 3 events\n2026-12-04 16:24:08,475 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 16:24:08,487 INFO White Circle Event pacer waiting 0.91s before sending 3 events\n2026-12-04 16:24:09,704 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 16:24:09,705 INFO White Circle Event pacer waiting 0.76s before sending 3 events\n2026-12-04 16:24:10,765 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 16:24:10,775 INFO Wrote 115 of 115 rows to /vol/wc/calib/scored-rest.value_support.jsonl; 0 unscored completion(s) dropped\n"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-EiZLuHB4AfcSIoZEnrGL9z

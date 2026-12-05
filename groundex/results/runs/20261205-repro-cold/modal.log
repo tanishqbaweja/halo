@@ -1,0 +1,18 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-onUfY3WvtRzgL3zTEJYmmv
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+├── ✓ Uploaded <tmp>
+└── ✓ Created Function repro.
+{
+ "command": "bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1 --n 500 --out /tmp/out",
+ "cold_cache": true,
+ "exit": 0,
+ "minutes": 4.2,
+ "stdout_tail": "{\n  \"items\": 500,\n  \"strict_f1\": 0.9197,\n  \"value_f1\": 0.978,\n  \"hallucination_rate\": 0.04,\n  \"miss_rate\": 0.0168,\n  \"evidence_ok_rate\": 0.9403,\n  \"json_ok_rate\": 0.994,\n  \"keys_ok_rate\": 0.99,\n  \"doc_exact_rate\": 0.51,\n  \"outcomes\": {\n    \"bad_evidence\": 315,\n    \"correct\": 4962,\n    \"correct_null\": 913,\n    \"hallucinated\": 38,\n    \"missed\": 91,\n    \"wrong_value\": 54\n  },\n  \"by_family\": {\n    \"bank_statement\": 0.9616,\n    \"employment_offer\": 0.8577,\n    \"insurance_claim\": 0.9172,\n    \"invoice\": 0.9385,\n    \"lab_report\": 0.9658,\n    \"lease\": 0.8903,\n    \"payslip\": 0.9283,\n    \"purchase_order\": 0.9088,\n    \"receipt\": 0.9605,\n    \"utility_bill\": 0.8733\n  },\n  \"model\": \"model\",\n  \"seed\": 1,\n  \"settings\": {\n    \"model\": \"model\",\n    \"params\": {\n      \"temperature\": 0.0,\n      \"top_p\": 1.0,\n      \"max_tokens\": 2048,\n      \"seed\": 1\n    }\n  },\n  \"missing_replies\": 0,\n  \"prompt_tokens\": 512720,\n  \"completion_tokens\": 216495,\n  \"truncated\": 0\n}\n",
+ "stderr_tail": ""
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-onUfY3WvtRzgL3zTEJYmmv

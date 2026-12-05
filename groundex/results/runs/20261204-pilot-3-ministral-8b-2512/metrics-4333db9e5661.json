@@ -1,0 +1,46 @@
+{
+  "items": 100,
+  "strict_f1": 0.9141,
+  "value_f1": 0.9689,
+  "hallucination_rate": 0.0529,
+  "miss_rate": 0.0267,
+  "evidence_ok_rate": 0.9434,
+  "json_ok_rate": 0.99,
+  "keys_ok_rate": 0.98,
+  "doc_exact_rate": 0.5,
+  "outcomes": {
+    "bad_evidence": 59,
+    "correct": 984,
+    "correct_null": 179,
+    "hallucinated": 10,
+    "missed": 29,
+    "wrong_value": 14
+  },
+  "by_family": {
+    "bank_statement": 0.9783,
+    "employment_offer": 0.9043,
+    "insurance_claim": 0.7263,
+    "invoice": 0.9298,
+    "lab_report": 0.974,
+    "lease": 0.948,
+    "payslip": 0.9581,
+    "purchase_order": 0.8947,
+    "receipt": 0.9541,
+    "utility_bill": 0.8325
+  },
+  "model": "ministral-8b-2512",
+  "seed": 0,
+  "settings": {
+    "model": "ministral-8b-2512",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 3000,
+      "random_seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 101587,
+  "completion_tokens": 43726,
+  "truncated": 0
+}

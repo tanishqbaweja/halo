@@ -1,0 +1,59 @@
+# Run logs and replies
+
+The logs of the runs in [`../EXPERIMENTS.md`](../EXPERIMENTS.md), one folder per run id (the rewrite pilots and the
+failed Modal setup attempts left none here), and the model replies behind every reported number. They are copies of
+the build's run folders. In the logs, local paths, the Modal workspace name and one e-mail address in a generated
+document were replaced by placeholders; nothing else was changed. Replies are unchanged apart from line endings. The
+4,000-item probe replies are gzip-compressed (`.jsonl.gz`).
+
+## Where each reported number comes from
+
+| Number (`results/*.json`) | Run | Files |
+|---|---|---|
+| Base model, generated eval seed 1; general check of the base model | `20261204-eval-base` | `summary.json`, `general_check.json`, `replies.jsonl`, `scored.jsonl`, `modal*.log`, `vllm.log`, `ifeval.log` |
+| Base model, generated eval seeds 2 and 3 | `20261205-eval-base-fresh` | `modal.log`, `replies-s2.jsonl`, `replies-s3.jsonl` |
+| SFT v3 (the released model), generated eval seed 1, probe, 22 real documents; general check of SFT v3 | `20261205-eval-b3-sftv3` | `modal-sftv3.log`, `sftv3/` |
+| SFT v3, generated eval seeds 2 and 3 | `20261205-eval-queue`, `20261205-eval-v3-fresh` | `v3.log`; `replies-s2.jsonl`, `replies-s3.jsonl` |
+| Base model and SFT v3, generated eval seed 4 (run after the model was chosen) | `20261205-eval-fresh-s4` | `modal-base.log`, `modal-sftv3.log`, `base/`, `sftv3/` |
+| Base model, 22 real documents | `20261205-eval-real` | `modal-base.log`, `replies-base.jsonl` |
+| Mistral Large 3 and Claude Sonnet 5.5, 22 real documents | `20261205-ref-real` | `mistral-large-v2/`, `sonnet-v2/` (the folders without `-v2` were scored on the first labels, since superseded) |
+| SFT v3 training: 6,613 training rows (6,748 in the file, 2% held out), 828 steps, 3,066 s | `20261205-sft-v3` | `log/train.log`, `modal.log` |
+| Contamination check (`contamination.json`) | `20261205-dedup-final` (all 22 real texts), `20261205-dedup-published` (the published files) | `report.json` |
+| Real documents: the 24 scraped URLs; the rebuild of the pointer rows | `20261205-real-sources`, `20261205-real-rebuild` | `urls.txt`; `rebuild.log` |
+| Reproduce checks of the eval command | `20261205-repro`, `20261205-repro-cold` | `base.log`, `modal.log` |
+| Probe, SFT v2 | `20261204-eval-probe-sft-v2` | `modal.log`, `replies.jsonl.gz` |
+| White Circle study: start (SFT v2) | `20261204-eval-sft-v2`, `20261204-eval-probe-sft-v2`, `20261205-eval-real` | `replies.jsonl`, `replies.jsonl.gz`, `replies-sft-v2.jsonl` |
+| Study, arm A (citation reward), training seed 42 | `20261205-grpo-ab-r1k` (training), `20261205-eval-ab-r1k` (eval) | `a/train.log`; `a/` |
+| Study, arm B3 (citation + White Circle), seed 42 | `20261205-grpo-b3-r1k`, `20261205-eval-b3-sftv3` | `b3/train.log`; `b3/` |
+| Study, arm A, seed 7 | `20261205-grpo-c-a7`, `20261205-eval-queue`, `20261205-eval-a7` | `a7/train.log`; `a7.log`; replies |
+| Study, arm B3, seed 7 | `20261205-grpo-b3s7`, `20261205-eval-b3s7` | `b3/train.log`, `eval.log`; replies |
+| Study rows: sampling and White Circle checks | `20261204-samples-hard-s400`, `20261204-wc-r1` | logs and summaries (the rows, rewards and White Circle verdicts are in the dataset's `study_*` configs) |
+
+The other folders hold the logs of the remaining runs in `EXPERIMENTS.md`: pilots, smoke tests, SFT v1 and v2, the
+White Circle calibration, and the GRPO arms that drifted or collapsed. Durations in `EXPERIMENTS.md` are the training
+command's wall time from the job log (`train_s`); the trainer's own `train_runtime` in `train.log` leaves out model
+loading (SFT v3: 2,999 s).
+
+## Recomputing the numbers
+
+With a local copy of the groundex-data dataset (its `eval/` files are the exact item files of these runs), run from
+`groundex/`:
+
+```bash
+python -m groundex.report --items <dataset>/eval/eval-s1.jsonl \
+    --runs base=results/runs/20261204-eval-base/replies.jsonl sft-v3=results/runs/20261205-eval-b3-sftv3/sftv3/replies.jsonl
+python -m groundex.figures --runs-dir results/runs --items-dir <dataset> --out <dir>
+```
+
+Seed 4's items are `eval/eval-s4.jsonl` of the dataset (`python -m groundex.generate --split eval --seed 4 --n 500`
+makes the same items).
+
+`report` prints strict F1, document exact and the error counts. Its `halluc_valid` counts answered absent fields over
+valid replies only (one JSON object with exactly the requested keys). `final.json`'s `hallucination` is the eval job's
+rate over all absent fields, where an invalid reply answers none. The two differ only where replies are invalid:
+0.4-1.2% of the base model's replies on the generated eval sets; none of SFT v3's there (1 of its 4,000 probe replies).
+
+`figures` rebuilds the three figures and `figures_numbers.json`. With the dataset's eval files and all 22 real
+documents they come out byte-identical to the published ones. Two of the 22 real documents are published as pointers
+(see the dataset card). `python -m groundex.real rebuild` restores one of them, so recomputed real-document numbers are
+over 21 documents.

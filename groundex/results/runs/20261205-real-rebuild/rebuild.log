@@ -1,0 +1,7 @@
+start 2026-12-05 21:57:59 IST
+$ python -m groundex.real rebuild --items real/items.jsonl --out real/items-full.jsonl --env-file .env
+left out (no exact rebuild possible): real-0010
+[ok] real-0004: rebuilt and verified (757 chars)
+21 real items -> <tmp>
+exit 0
+end 21:58:00

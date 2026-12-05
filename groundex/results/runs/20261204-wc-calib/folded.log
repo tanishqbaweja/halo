@@ -1,0 +1,24 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-J4dt2fS5LMmWQqJlr01BNM
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+├── ✓ Created Function create_policies.
+└── ✓ Created Function score.
+{
+ "rows_in": 126,
+ "completions_in": 126,
+ "rows_out": 126,
+ "completions_out": 126,
+ "seconds": 107,
+ "logs": [
+  "/vol/wc/calib/scored-folded.log"
+ ],
+ "log_tail": "FO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:07:51,402 INFO White Circle Event pacer waiting 0.98s before sending 2 events\n2026-12-04 17:07:51,477 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:07:52,609 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:07:52,611 INFO White Circle Event pacer waiting 0.92s before sending 2 events\n2026-12-04 17:07:52,672 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:07:53,773 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 17:07:53,781 INFO Wrote 126 of 126 rows to /vol/wc/calib/scored-folded.jsonl; 0 unscored completion(s) dropped\n"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-J4dt2fS5LMmWQqJlr01BNM

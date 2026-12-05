@@ -1,0 +1,22 @@
+
+2026-12-04 16:09:54,200 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:54,870 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:54,982 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:54,983 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:55,296 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:55,424 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:55,425 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:55,535 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:55,536 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:55,649 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:55,650 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:55,762 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:55,762 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:55,874 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:55,875 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:55,985 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:55,985 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:56,302 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:56,427 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:09:56,428 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:09:56,429 INFO Wrote 3 of 11 rows to /vol/wc/calib/scored-pilot.value_support.jsonl; 8 unscored completion(s) dropped

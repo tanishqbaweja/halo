@@ -1,0 +1,164 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-UVJADEVUtdZat6bxYq4sXb
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+├── ✓ Created Function evaluate.
+└── ✓ Created Function sample.
+[20/500] 6s
+[40/500] 8s
+[60/500] 11s
+[80/500] 14s
+[100/500] 16s
+[120/500] 19s
+[140/500] 22s
+[160/500] 24s
+[180/500] 26s
+[200/500] 29s
+[220/500] 31s
+[240/500] 34s
+[260/500] 37s
+[280/500] 39s
+[300/500] 42s
+[320/500] 44s
+[340/500] 47s
+[360/500] 50s
+[380/500] 52s
+[400/500] 55s
+[420/500] 57s
+[440/500] 60s
+[460/500] 62s
+[480/500] 64s
+[500/500] 67s
+[20/500] 5s
+[40/500] 9s
+[60/500] 11s
+[80/500] 14s
+[100/500] 17s
+[120/500] 19s
+[140/500] 22s
+[160/500] 24s
+[180/500] 26s
+[200/500] 29s
+[220/500] 32s
+[240/500] 35s
+[260/500] 37s
+[280/500] 40s
+[300/500] 43s
+[320/500] 46s
+[340/500] 48s
+[360/500] 51s
+[380/500] 54s
+[400/500] 56s
+[420/500] 59s
+[440/500] 62s
+[460/500] 64s
+[480/500] 66s
+[500/500] 69s
+{
+  "served_model": "/vol/ckpt/sft-v3/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-v3/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 210,
+  "items": 500,
+  "strict_f1": 0.9939,
+  "value_f1": 0.9977,
+  "hallucination_rate": 0.0031,
+  "miss_rate": 0.0017,
+  "evidence_ok_rate": 0.9962,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.934,
+  "outcomes": {
+    "bad_evidence": 20,
+    "correct": 5210,
+    "correct_null": 970,
+    "hallucinated": 3,
+    "missed": 9,
+    "wrong_value": 6
+  },
+  "by_family": {
+    "bank_statement": 1.0,
+    "employment_offer": 0.9948,
+    "insurance_claim": 0.9918,
+    "invoice": 0.9974,
+    "lab_report": 0.9886,
+    "lease": 1.0,
+    "payslip": 0.9759,
+    "purchase_order": 1.0,
+    "receipt": 0.9989,
+    "utility_bill": 0.9897
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 502615,
+  "completion_tokens": 206131,
+  "truncated": 0,
+  "eval_s": 67,
+  "also": {
+    "eval-s3-n500": {
+      "items": 500,
+      "strict_f1": 0.9938,
+      "value_f1": 0.9977,
+      "hallucination_rate": 0.0104,
+      "miss_rate": 0.0006,
+      "evidence_ok_rate": 0.9961,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.926,
+      "outcomes": {
+        "bad_evidence": 21,
+        "correct": 5341,
+        "correct_null": 951,
+        "hallucinated": 10,
+        "missed": 3,
+        "wrong_value": 6
+      },
+      "by_family": {
+        "bank_statement": 0.998,
+        "employment_offer": 0.9968,
+        "insurance_claim": 0.9864,
+        "invoice": 1.0,
+        "lab_report": 1.0,
+        "lease": 0.9964,
+        "payslip": 0.9728,
+        "purchase_order": 1.0,
+        "receipt": 1.0,
+        "utility_bill": 0.9868
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        }
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 508587,
+      "completion_tokens": 213212,
+      "truncated": 0,
+      "eval_s": 69
+    }
+  }
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-UVJADEVUtdZat6bxYq4sXb

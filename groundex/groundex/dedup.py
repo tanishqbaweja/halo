@@ -74,8 +74,9 @@ def check(train_rows: Iterable[dict], eval_sets: dict[str, list[dict]], threshol
     report = {"train_documents": len(train_docs), "threshold": threshold, "eval": {}}
     for name, rows in eval_sets.items():
         best_all, n_exact, n_near = 0.0, 0, 0
-        for r in rows:
-            d = document_of(r)
+        # a published pointer row carries no text (groundex.real rebuild restores it): counted and reported, not checked
+        texts = [d for d in map(document_of, rows) if d is not None]
+        for d in texts:
             if hashlib.sha256(" ".join(d.split()).encode()).hexdigest() in exact:
                 n_exact += 1
             sh = shingles(d)
@@ -86,9 +87,11 @@ def check(train_rows: Iterable[dict], eval_sets: dict[str, list[dict]], threshol
             best = max((jaccard(sh, train_sh[i]) for i in cands), default=0.0)
             best_all = max(best_all, best)
             n_near += best >= threshold
-        report["eval"][name] = {"documents": len(rows), "exact_duplicates": n_exact,
+        report["eval"][name] = {"documents": len(texts), "exact_duplicates": n_exact,
                                 f"near_duplicates_at_{threshold}": n_near,
                                 "max_jaccard_among_lsh_candidates": round(best_all, 4)}
+        if len(texts) < len(rows):
+            report["eval"][name]["rows_without_text"] = len(rows) - len(texts)
     return report
 
 

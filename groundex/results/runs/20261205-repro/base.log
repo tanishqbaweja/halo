@@ -1,0 +1,32 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-L8hUK5McFqQHlxtPsA2OKp
+Building image im-QPmSaIDk5UL4HxT1ppD9ce
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/vol/hf
+
+=> Step 2: ENV CUDA_HOME=/usr/local/cuda
+
+=> Step 3: ENV VLLM_LOGGING_LEVEL=WARNING
+Saving image...
+Image saved, took 2.66s
+
+Built image im-QPmSaIDk5UL4HxT1ppD9ce in 6.03s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+├── ✓ Uploaded <local path>
+└── ✓ Created Function repro.
+{
+ "command": "bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 0 --n 50 --out /tmp/out",
+ "exit": 0,
+ "minutes": 3.1,
+ "stdout_tail": "{\n  \"items\": 50,\n  \"strict_f1\": 0.9111,\n  \"value_f1\": 0.9753,\n  \"hallucination_rate\": 0.086,\n  \"miss_rate\": 0.0092,\n  \"evidence_ok_rate\": 0.9342,\n  \"json_ok_rate\": 1.0,\n  \"keys_ok_rate\": 1.0,\n  \"doc_exact_rate\": 0.4,\n  \"outcomes\": {\n    \"bad_evidence\": 35,\n    \"correct\": 497,\n    \"correct_null\": 85,\n    \"hallucinated\": 8,\n    \"missed\": 5,\n    \"wrong_value\": 7\n  },\n  \"by_family\": {\n    \"bank_statement\": 0.9655,\n    \"employment_offer\": 0.875,\n    \"insurance_claim\": 0.8909,\n    \"invoice\": 0.9394,\n    \"lab_report\": 1.0,\n    \"lease\": 0.9245,\n    \"payslip\": 0.898,\n    \"purchase_order\": 0.8319,\n    \"receipt\": 0.9048,\n    \"utility_bill\": 0.8547\n  },\n  \"model\": \"model\",\n  \"seed\": 0,\n  \"settings\": {\n    \"model\": \"model\",\n    \"params\": {\n      \"temperature\": 0.0,\n      \"top_p\": 1.0,\n      \"max_tokens\": 2048,\n      \"seed\": 0\n    }\n  },\n  \"missing_replies\": 0,\n  \"prompt_tokens\": 50611,\n  \"completion_tokens\": 22090,\n  \"truncated\": 0\n}\n",
+ "stderr_tail": ""
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-L8hUK5McFqQHlxtPsA2OKp

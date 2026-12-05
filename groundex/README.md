@@ -18,18 +18,19 @@ payslips, statements...) never leave the machine, and every extracted value can 
 | `groundex/dedup.py` | exact and near-duplicate check between training and eval documents |
 | `groundex/general_check.py` | our stand-in for the general check (math, knowledge, IFEval, tool use) |
 | `configs/` | Halo training configs |
-| `modal_jobs/` | the Modal jobs every reported number came from |
+| `modal_jobs/` | the Modal jobs behind the GPU runs (training, sampling, vLLM evals) |
 
 ## The task and the metric
 
-Each item is a document plus 5-15 requested fields (name, type, description). The reply is one JSON object with exactly
-those keys; each value is `{"value": ..., "evidence": "..."}` or `null`. A field counts as correct only if the value is
-right after type normalisation (dates as ISO, numbers as numbers) **and** the evidence is copied verbatim from the
-document and covers a place where the document states that field (quoting the right number from the wrong line does
-not count). A `null` is correct only for a field the document does not state.
+Each item is a document plus 7-19 requested fields (name, type, description), up to four of which the document does
+not state. The reply is one JSON object with exactly those keys; each value is `{"value": ..., "evidence": "..."}` or
+`null`. A field counts as correct only if the value is right after type normalisation (dates as ISO, numbers as
+numbers) **and** the evidence is copied verbatim from the document and covers a place where the document states that
+field (quoting the right number from the wrong line does not count). A `null` is correct only for a field the document
+does not state.
 
-Reported: strict field F1 (headline), value F1, hallucination rate (non-null answers for absent fields), miss rate,
-evidence validity, JSON validity, document exact match; per family.
+Reported: document exact match (the headline: every requested field of a document right), strict field F1, value F1,
+hallucination rate (non-null answers for absent fields), miss rate, evidence validity, JSON validity; per family.
 
 ## Run the eval
 
@@ -40,7 +41,8 @@ bash scripts/eval.sh --model <hub id> --seed 1 --data items.jsonl  # items from 
 ```
 
 Decoding is greedy, so `--seed` chooses the eval items: it is also the generator seed unless `--gen-seed` is given.
-Seeds 1, 2 and 3 are the reported runs; any other seed generates fresh items from the eval-only layouts.
+Seeds 1, 2 and 3 are the reported runs: seed 1 was the development eval set, and seeds 2 and 3 were first used for the
+final comparison (base, SFT v2, SFT v3). Any other seed generates fresh items from the eval-only layouts.
 
 ## Results
 
@@ -51,12 +53,15 @@ dataset from the Hub is `configs/sft-ministral3-8b-lora-final.yaml`). Every numb
 | Eval set | Metric | Base | SFT v3 |
 |---|---|---|---|
 | Generated eval, generator seeds 1 / 2 / 3, 500 items each | document exact | 0.506 / 0.614 / 0.508 (mean 0.543) | 0.920 / 0.934 / 0.926 (mean 0.927) |
-| same | strict field F1 | 0.919 / 0.932 / 0.925 (mean 0.926) | 0.994 / 0.994 / 0.994 |
+| same | strict field F1 | 0.9193 / 0.9318 / 0.9254 (mean 0.9255) | 0.9935 / 0.9939 / 0.9938 (mean 0.9937) |
+| Generated eval, seed 4, 500 items: run after the model was chosen, never used for a decision | document exact / strict field F1 | 0.510 / 0.9229 | 0.932 / 0.9932 |
 | 22 real public documents (US federal specimens) | strict field F1 / document exact | 0.639 / 0.18 | 0.882 / 0.45 |
 | General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
 
 On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68. The training data has
-no exact or near duplicate of any eval document (`results/contamination.json`).
+no exact or near duplicate of any eval document (`results/contamination.json`). Every run's logs, and the replies behind
+these numbers, are in `results/runs/`: `results/runs/README.md` maps each number to its files and shows how to recompute
+it, and `results/EXPERIMENTS.md` describes every run of the build, failed ones included.
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 

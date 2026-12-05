@@ -8,6 +8,7 @@
   "seed_3": {"base": {"strict_f1": 0.9254, "doc_exact": 0.508, "hallucination": 0.0510}, "sft_v3": {"strict_f1": 0.9938, "doc_exact": 0.926, "hallucination": 0.0104}},
   "mean": {"base": {"strict_f1": 0.9255, "doc_exact": 0.5427}, "sft_v3": {"strict_f1": 0.9937, "doc_exact": 0.9267}}
  },
+ "fresh_eval_seed_4": {"note": "500 generated eval items of seed 4, run after the model was chosen: never used for any decision", "base": {"strict_f1": 0.9229, "doc_exact": 0.510, "hallucination": 0.0401}, "sft_v3": {"strict_f1": 0.9932, "doc_exact": 0.932, "hallucination": 0.0062}},
  "probe_4000_fresh_train_split": {"sft_v2": {"doc_exact": 0.9705, "hallucination": 0.0056}, "sft_v3": {"doc_exact": 0.9842, "hallucination": 0.0016}},
  "real_documents_22": {
   "base": {"strict_f1": 0.6392, "doc_exact": 0.1818}, "sft_v3": {"strict_f1": 0.8822, "doc_exact": 0.4545},
@@ -17,5 +18,6 @@
   "base": {"gsm8k": 0.930, "mmlu": 0.713, "ifeval": 0.573, "bfcl_simple": 0.920},
   "sft_v3": {"gsm8k": 0.910, "mmlu": 0.702, "ifeval": 0.593, "bfcl_simple": 0.915}
  },
- "source": "work/EXPERIMENTS.md run ids 20261204-eval-base, 20261205-eval-base-fresh, 20261205-eval-b3-sftv3, 20261205-eval-queue, 20261205-eval-real, 20261205-ref-real"
+ "hallucination": "absent fields answered / all absent fields of the set, as the eval job reports it (an unparseable reply answers none); groundex.report's halluc_valid counts valid replies only",
+ "source": "groundex/results/EXPERIMENTS.md, runs 20261204-eval-base, 20261205-eval-base-fresh, 20261205-eval-b3-sftv3, 20261205-eval-queue, 20261205-eval-v3-fresh, 20261204-eval-probe-sft-v2, 20261205-eval-real, 20261205-ref-real, 20261205-eval-fresh-s4; logs and replies in groundex/results/runs/<run id>/ (runs/README.md maps each number to its files)"
 }

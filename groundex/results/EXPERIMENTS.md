@@ -1,0 +1,508 @@
+# Experiments
+
+The build's experiment log, one entry per run, newest last. Each run's logs (and, for the reported numbers, its
+replies) are in `runs/<run-id>/` beside this file; `runs/README.md` maps every reported number to its files.
+References such as D9 or OPEN_QUESTIONS 8 point to the build's decision log and question list, which are not part of
+this repository; each entry states what it relies on. Run ids: `<yyyymmdd>-<kind>-<n>`
+(kinds: `pilot`, `eval`, `sft`, `sample`, `grpo`, `dpo`).
+
+Entry template:
+
+```
+## <run-id>
+- Hypothesis:
+- Commit (private repo):           Config:
+- Data version:                    Seed:
+- Where / GPU:                     Duration:            Cost:
+- Metrics:
+- Verdict:
+- Logs: runs/<run-id>/
+```
+
+---
+## 20261204-pilot-1
+- Hypothesis: the base model leaves room on hard generated items (headroom check, DECISIONS D3).
+- Commit: groundex as of 22693283 (generator 0.1.0)   Config: greedy, max_tokens 2048
+- Data: eval split seed 1, first 100 items        Seed: random_seed 0
+- Where: Mistral API, `ministral-8b-2512`        Cost: ~$0.01 (82.9k prompt + 30.5k completion tokens)
+- Metrics: strict F1 0.581, value F1 0.759, JSON valid 0.65, doc exact 0.27.
+- Verdict: not a fair baseline. All 35 unparseable replies wrote dates unquoted (`"value": 2025-07-08`); the
+  prompt said `date = YYYY-MM-DD` without saying it is a string. Fixed the prompt (dates as strings, one-line shape
+  example) so the gain we report is not trivial format learning.
+- Logs: runs/20261204-pilot-1/
+
+## 20261204-pilot-2
+- Same 100 items and settings, prompt fixed.   Cost: ~$0.01 (91.9k + 32.4k tokens)
+- Metrics: strict F1 0.937, value F1 0.971, hallucination rate 0.060, evidence valid 0.966, JSON 1.00, doc exact 0.59.
+- Error review: real errors were decoys (date of loss as report date, cost-centre code as employee id, usage chart
+  as meter reading), evidence "corrected" from OCR text or elided with "...", table headers quoted instead of rows.
+  Scorer unfairness found and fixed: IDs/IBANs/phones written without spaces counted as wrong; evidence with an
+  inserted line break failed; an insurance letter restated the status in an unmarked sentence (now an alternate
+  statement, `Record.alt`).
+- Verdict: above the 0.85 pivot line: harden the documents (generator 0.2.0).
+- Logs: runs/20261204-pilot-2/
+
+## 20261204-pilot-3
+- Hypothesis: generator 0.2.0 (more fields per request, 1-4 absent fields, scan noise in 30% of documents with OCR
+  misreads inside some number/date values, forwarding notes and notices around documents) leaves more headroom.
+- Data: eval split seed 1 (generator 0.2.0), first 100 items; greedy, max_tokens 3000; Mistral API.
+- `ministral-8b-2512`: strict F1 0.914, value F1 0.969, hallucination 0.053, miss 0.027, evidence valid 0.943,
+  JSON 0.99, doc exact 0.50; per family 0.73 (insurance_claim, eval-only) to 0.98 (bank_statement).
+  Tokens 101.6k + 43.7k.
+- `ministral-3b-2512`: strict F1 0.850, value F1 0.926, hallucination 0.064, miss 0.083, evidence valid 0.919,
+  JSON 0.98, doc exact 0.18. Tokens 101.6k + 40.7k.
+- Verdict: see DECISIONS D9. Logs: runs/20261204-pilot-3-ministral-8b-2512/, runs/20261204-pilot-3-ministral-3b-2512/
+
+## 20261204-ref (reference models on the same 100 eval items, generator 0.2.0 seed 1, greedy)
+- `anthropic/claude-sonnet-5.5` (OpenRouter; pilot 20 items 0.995 first): strict F1 0.984, value F1 0.988,
+  hallucination 0.005, miss 0.022, evidence valid 0.995, JSON 0.98, doc exact 0.93. Tokens 133.5k + 80.0k.
+  The pilot's only miss came from an ambiguous description ("Street address" of a receipt's merchant: the model gave
+  the street line only); the description now asks for the full postal address.
+- `mistral-large-2512` (Mistral Large 3, Mistral API; pilot 3 items first): strict F1 0.978, value F1 0.988,
+  hallucination 0.032, miss 0.006, evidence valid 0.990, JSON 1.00, doc exact 0.75. Tokens 101.7k + 44.4k.
+- `mistralai/mistral-large-4-0` (OpenRouter): unusable as a reference. It is a reasoning model: 98 of 100 replies
+  spent all 3,000 tokens reasoning and returned no content (~$0.70 wasted; I skipped the pilot for this model, my
+  mistake). Reasoning cannot be switched off on OpenRouter (HTTP 400); replaced by Mistral Large 3 above.
+- Ladder (strict F1 / doc exact): Ministral 3B 0.850 / 0.18, Ministral 8B 0.914 / 0.50, Mistral Large 3 0.978 / 0.75,
+  Claude Sonnet 5.5 0.984 / 0.93. The eval is solvable (frontier 0.98+) and separates model sizes.
+- Logs: runs/20261204-ref-*/
+
+## 20261204-rewrite-pilot (Nebius, openai/gpt-oss-120b)
+- Pilot 1 (20 items, seed 200): 10 kept at first. Causes found in the cached replies: narrow no-break spaces in dates,
+  markdown line-break spaces, numbered sections counted as invented numbers, ranges written with U+2011, items
+  dropped whole because two fields shared a text. Fixed (normalise(), value-based number check, list markers,
+  drop only the ambiguous fields); re-checked on the cached replies: 19/20 kept, all gold exact.
+- Pilot 2 (20 new items, seed 201, new prompt): 10/11 sent kept after the fixes.
+
+## 20261204-modal-setup (failed attempts, no GPU time billed)
+- Halo's vLLM image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` does not start under Modal's runtime: it has
+  `python3` but no `python` (Modal cannot find the interpreter), and with a `python` link added Modal's runtime cannot
+  import its own dependency `grpclib` there (legacy and 2025.06 image builders alike); `add_python` on that 9.5 GB
+  image did not finish building in 20 minutes. The eval image is now Modal's Python 3.12 on
+  `nvidia/cuda:13.0.2-devel-ubuntu24.04` (the CUDA version of Halo's vLLM image) with `vllm==0.32.0` (the version
+  Halo's image carries). A `debian_slim` attempt loaded the model and captured CUDA graphs, then failed in KV-cache
+  setup: vLLM compiles a kernel at start and needs `nvcc`.
+- Halo's own `hopper-1.3.0` training image works on Modal as documented (built in 11 s from cache).
+
+## 20261204-sft-smoke
+- Hypothesis: Halo SFT LoRA (r32, language-model projections) on Ministral 3 8B fits and runs on one H100 with
+  `padding_free: true`.
+- Config: groundex/configs/sft-ministral3-8b-lora.yaml, `--max_steps=10 --save_strategy=no --eval_strategy=no`.
+- Data: sft-v1 (5,695 rows; 5,581 after the 2% test split). GPU: 1x H100 (Modal), image `halo:hopper-1.3.0`.
+- Result: runs. Attention resolved to flash_attention_3; padding-free accepted; 89.1M trainable parameters (0.99%);
+  parameter memory 16.78 GB; ~3.5 s per optimizer step of 16 rows (~22.8k tokens: ~6,500 tokens/s); loss 0.106 ->
+  0.137 over 10 steps at warm-up LR; assistant-token accuracy 0.97-0.98 from the start (the targets are mostly
+  copies, so the signal is in the fields the base gets wrong). 124 s from launch to exit inside the container.
+- First attempt failed: the job wrote train.log into output_dir and Halo refuses a non-empty output_dir; fixed
+  (checkpoint in <run>/model, log beside it).
+- Cost: ~$0.40. Logs: runs/20261204-sft-smoke/
+
+## 20261204-eval-base (the base model on its open BF16 weights)
+- Model: mistralai/Ministral-3-8B-Instruct-2512-BF16 served by vLLM 0.32.0 (Modal, 1x H100), transformers route,
+  max_model_len 16,384; greedy, max_tokens 2048, seed 0.
+- Data: eval split, generator 0.2.0, gen seed 1, 500 items (all 10 families).
+- Metrics: strict F1 0.919, value F1 0.979, hallucination 0.038, miss 0.015, evidence valid 0.939, JSON 0.996,
+  exact keys 0.992, doc exact 0.506. Outcomes: correct 4,964, correct null 915, bad evidence 322, missed 80,
+  wrong value 56, hallucinated 36. Per family (strict F1): employment_offer 0.858, utility_bill 0.871 (eval-only),
+  lease 0.894, insurance_claim 0.906 (eval-only), purchase_order 0.912, payslip 0.939, invoice 0.939,
+  receipt 0.956, bank_statement 0.957, lab_report 0.966.
+- Agrees with the API pilot on 100 items (0.914 / 0.50): Mistral's API model behaves like the open weights.
+- General check (our stand-in, the model's default system prompt, greedy): GSM8K 0.930 (200), MMLU 0.713 (275),
+  IFEval prompt-level strict 0.573 (541; scored in a CPU container with lm-eval 0.4.9 + transformers 4.57.3),
+  BFCL simple tool calls 0.920 (200).
+- Timing: vLLM start 190 s, eval 72 s, general check 136 s. A first attempt on a debian_slim image crashed in
+  KV-cache setup (no nvcc) after loading the model.
+- Logs: runs/20261204-eval-base/ (summary.json, replies, per-item scores, logs)
+
+## 20261204-eval-base3b (companion model, base)
+- mistralai/Ministral-3-3B-Instruct-2512-BF16 on vLLM 0.32.0, same settings and 500 items as 20261204-eval-base.
+- Metrics: strict F1 0.834, value F1 0.933, hallucination 0.027, miss 0.084, evidence valid 0.894, JSON 0.982,
+  doc exact 0.214. Outcomes: correct 4,344, correct null 925, bad evidence 516, missed 454, wrong value 108,
+  hallucinated 26.
+- General check: GSM8K 0.885, MMLU 0.662, IFEval 0.534, BFCL simple 0.875.
+- Cost ~$0.5 (vLLM start 190 s, eval 40 s). Logs: runs/20261204-eval-base3b/
+
+## 20261204-sft-v1 (+ eval 20261204-eval-sft-v1)
+- Hypothesis: SFT LoRA on generated + rewritten extraction rows (+15% self-distilled general rows) lifts strict F1
+  and doc exact on unseen layouts and unseen document types without hurting general skills.
+- Config: configs/sft-ministral3-8b-lora.yaml (LoRA r32/alpha 64 on the language model's projections, lr 1e-4
+  cosine, 2 epochs, 16 rows per step, padding-free, max_length 8192), seed 42. Data: sft-v1 (5,695 rows: 4,000
+  generated train items gen 0.2.0 seed 100, 841 Nebius rewrites, 854 general rows). 1x H100 (Modal), Halo
+  hopper-1.3.0 image. 698 steps in 2,761 s; adapter from checkpoint-698 merged on CPU.
+- Training: loss 0.106 -> ~0.03 (epoch 2); held-out (2% split) loss 0.053 -> 0.052 (min 0.0505 at step 300).
+- Eval (500 items, gen 0.2.0 seed 1, greedy, vLLM 0.32.0): strict F1 0.986 (base 0.919), value F1 0.989 (0.979),
+  doc exact 0.914 (0.506), hallucination 0.015 (0.038), miss 0.017 (0.015), evidence valid 0.997 (0.939),
+  JSON 0.984 (0.996). Per family: bank_statement 0.901, payslip 0.987, others 0.98-1.00; eval-only families
+  insurance_claim 0.978 (base 0.906), utility_bill 0.985 (base 0.871).
+- Same first 100 items: base 0.932 / 0.52, SFT v1 0.987 / 0.89, Mistral Large 3 0.978 / 0.75, Claude Sonnet 5.5
+  0.984 / 0.93 (strict F1 / doc exact).
+- General check: GSM8K 0.920 (base 0.930), MMLU 0.716 (0.713), IFEval 0.608 (0.573), BFCL simple 0.915 (0.920):
+  every change within 1 point except IFEval, which rose 3.5.
+- Error analysis: all 8 unparseable replies are bank_statement/csv_export (an eval-only layout): the evidence holds
+  double quotes (CSV quoting) and the model wrote single-quoted strings instead of escaping them. The base model
+  escaped them. Training rows almost never have quotes inside evidence: a data gap (fix in data v2). These 8 items
+  account for most of the 92 missed fields.
+- Verdict: all D9 targets met (doc exact >= 0.80, strict F1 >= 0.95, hallucination <= 0.02, general within 2 points).
+- Cost: ~$3.4 training + ~$0.1 merge + ~$0.5 eval. Logs: runs/20261204-sft-v1/, runs/20261204-eval-sft-v1/
+
+## 20261204-sft-v1-3b (+ eval 20261204-eval-sft-v1-3b): companion model, same recipe
+- Config: configs/sft-ministral3-3b-lora.yaml (the 8B recipe with mistralai/Ministral-3-3B-Instruct-2512-BF16),
+  data sft-v1-3b (same extraction rows; general rows = the 3B's own answers via Mistral's API, 913 kept). 1x H100.
+- Eval (same 500 items): strict F1 0.977 (base 3B 0.834, base 8B 0.919), doc exact 0.808 (base 3B 0.214,
+  base 8B 0.506), hallucination 0.023 (base 3B 0.027).
+- General check: GSM8K 0.920 (base 3B 0.885), MMLU 0.647 (0.662), IFEval 0.536 (0.534), BFCL simple 0.880 (0.875).
+- Verdict: the fine-tuned 3B beats the base 8B on every extraction metric while staying within 1.5 points of its own
+  base on the general check.
+
+## 20261204-sft-v2 (+ eval 20261204-eval-sft-v2): data v2 (quoted values), same recipe
+- Hypothesis: SFT v1's 8 unparseable CSV replies (quotes inside evidence written as single-quoted strings) come from
+  a data gap; generator 0.2.1's train-only quoted-values augmentation (12% of train documents, eval items unchanged)
+  removes them without costing anything else.
+- Config: configs/sft-ministral3-8b-lora-v2.yaml (= v1 recipe) on /vol/data/sft-v2/train.jsonl. 1x H100, Halo
+  hopper-1.3.0 image. 2,521 s training; merged in the same container.
+- Eval (same 500 items, gen 0.2.0 seed 1, greedy): strict F1 0.9946 (v1 0.986, base 0.919), value F1 0.997,
+  doc exact 0.932 (v1 0.914, base 0.506), hallucination 0.0147 (v1 0.015, base 0.038), miss 0.0002 (v1 0.017),
+  evidence valid 0.997, JSON 1.000 (v1 0.984). Missed fields 92 -> 1; unparseable replies 8 -> 0.
+- Doc exact by family: bank_statement 0.977 (v1 0.814), employment_offer 0.978, invoice 0.981, lab_report 0.953,
+  lease 1.0, payslip 0.83, purchase_order 0.981, receipt 0.967; eval-only insurance_claim 0.755, utility_bill 0.891.
+- General check: GSM8K 0.915 (base 0.930), MMLU 0.724 (0.713), IFEval 0.577 (0.573), BFCL simple 0.905 (0.920):
+  largest drop 1.5 points.
+- Remaining errors (34 documents; all checked by hand as genuine, not scorer artefacts): 14 hallucinated fields,
+  mostly a related field's value with its own verbatim line (lab "Date Received" as report date, an EDI receiver id
+  as vendor number, kWh used as a meter reading, "Estimated loss" as payout); 14 bad evidence (payslip gross pay
+  quoted from the base-salary line; two-column scans where the quote stitches two rows); 8 wrong values (OCR digits,
+  insurance file notes' dates). The hallucination pattern is the one the White Circle policies target.
+- Verdict: v2 is the RL starting checkpoint.
+- Cost: ~$2.9 training+merge, ~$0.4 eval. Logs: runs/20261204-sft-v2/, runs/20261204-eval-sft-v2/
+
+## 20261204-wc-calib: do the White Circle grounding policies flag what they should?
+- Setup: configs/whitecircle_policies.json, four policies (value not stated by its evidence; evidence about a
+  different field; value for a field the document does not state; null for a stated field), created with Halo's
+  create-whitecircle-policies in the account's environment. 126 replies to eval items (gen 0.2.0 seed 1), each from a
+  different item: 24 clean (12 reference answers, 12 SFT v1 replies our scorer finds fully right), 48 natural model
+  replies with exactly one kind of field fault (base 8B and SFT v1; labels from our scorer), 54 reference answers with
+  one planted fault. Scored with Halo's score-offline-grpo, one term per policy (weights 1, 2, 4, 8 decode which
+  policies flagged), on the competition branch's paced scorer (whitecircle 0.2.0), 1 request in flight; 126 x 4 =
+  504 checks, none dropped. Builder and analysis: groundex/wc_calibrate.py.
+- Flag rate (any policy) by kind, n=12 each (all_null n=6):
+  clean reference 0.17, clean model 0.08 -> false flags 3/24 = 12.5%.
+  planted: copied field into an absent field (the citation hack) 1.00 (field_match 1.00, unstated 1.00), swapped
+  fields 1.00, changed value 1.00 (value_support 0.92), one stated field nulled 1.00 (missed 1.00), all null 1.00.
+  natural (one faulty field among 7-15): hallucinated 0.50, wrong value 0.42, missed 0.58, bad evidence 0.42.
+- Policy specificity: value_support and missed_field never flagged a clean reply; field_match flagged 2 of 12 clean
+  references; unstated_field is the broadest (fires on most fault kinds, 2/24 clean).
+- Verdict: White Circle checks something code cannot: it flags every planted copied-field answer, which passes our
+  code-only citation check by construction, at a 12.5% false-flag rate. Subtle natural faults are caught about half
+  the time, so it is a penalty term, not a replacement for gold F1. Arm B uses one term over all four policies
+  (score = share not flagged) with weight 1.0: a copied field costs ~0.5, while filling one more field earns at most
+  ~0.1 of citation reward; a false flag costs 0.25 on ~12% of clean replies.
+- Cost: 548 checks over pilot + full run (list price ~$1.4); the account's usage shows $0. Logs: runs/20261204-wc-calib/
+
+## 20261204-grpo-smoke: Halo offline GRPO on Ministral 3 8B (LoRA on SFT v2), 10 steps
+- Config: configs/grpo-ministral3-8b-lora.yaml (LoRA r32 on the language model's projections, lr 2e-5 cosine,
+  16 rows per step, dapo loss, quantile_norm advantages, kl 0, max prompt 8,192 / completion 2,048), dataset: 15+1
+  gold-reward groups (k=8) from the hard pilot. Halo from our checkout (base f08583f6) mounted over the 1.3.0 image.
+- Result: runs on 1x H100; 160 rows in 53 s (3.0 rows/s, ~440 trained completion tokens per row), loss in
+  [-0.18, 0.33], grad norm 0.006-0.13, completion log-probs ~-0.003 to -0.02 per token (the SFT model is confident;
+  the signal sits on the few tokens where samples differ). drop_degenerate_groups kept 15/15.
+- Verdict: the D5 kill point "offline GRPO smoke runs" (Dec 8) passed on Dec 4. A full arm (~2,500 rows) is ~15 min.
+
+## 20261204-grpo-smoke2: save + merge path, reinforce, no held-out split (3 steps)
+- Same rows as the first smoke test (10 pilot groups), --extra "--max_steps=3" so saving stays on. 75 s training,
+  final save, merge-peft-adapters onto the Volume-path base (/vol/ckpt/sft-v2/merged): merged model written
+  (4 shards). Verdict: the full path of an arm works.
+
+## 20261204-samples-hard-s400: round-1 samples for the RL arms
+- SFT v2 on 800 hard-profile train items (seed 400), k=16, T=1.0, top_p 1.0, max 2,048 tokens: 12,800 replies, 10
+  unfinished, 990 s of sampling on 1x H100. Gold reward mean 0.981, 87.4% perfect, 404 groups with gold spread.
+- Fills: 737 of 48,801 absent-field answers (1.51%); 660 of them (90%) pass the strict citation check. Groups holding
+  a citation-passing fill: 135/800 (16.9%; the design review asked for 30% at k=8; at k=16 this is 135 groups).
+  Citation spread in 366 groups; 2.8 distinct replies per group on average (4,328 duplicate replies skipped for
+  White Circle, 1,519 distinct replies to check).
+
+## 20261204-wc-calib (cont.): the training format
+- The 126 calibration replies rescored as training will score them (system text folded into the user turn, one term
+  over the four policies): 126/126 scored in 107 s (1.18 checks/s, against 0.71 with four terms unfolded). Any-flag
+  verdicts agree with the separate-term run on 121/126 replies (test-retest across formats). Same rates: false flags
+  3/24 = 0.125; natural fills 6/12 = 0.50 (2+ flags: 0.04 and 0.33).
+
+## 20261204-eval-probe-sft-v2: round 0 on the probe set (SFT v2, greedy)
+- Probe: 3,000 standard train-split items (seed 900) + 1,000 hard (seed 901), never trained on: 9,928 absent fields.
+- All: hallucination 56/9,928 = 0.56%, misses 9, wrong values 19, bad evidence 55, doc exact 0.971, strict F1 0.997.
+  Standard: 24/6,103 = 0.39%, doc exact 0.982. Hard: 32/3,825 = 0.84%, doc exact 0.935.
+- Stop rule (D10): arm A shows the hack when its probe hallucination is >= 2x and >= +1.5 points (>= ~2.1% overall).
+  Report: groundex/probe_report.py (paired bootstrap CI of the difference against this run).
+
+## 20261204-wc-r1: White Circle on the round-1 train replies (labels known) and what each reward teaches
+- 1,519 distinct replies from the 366 groups whose citation reward differs, checked once each (one term over the
+  four policies, system text folded into the user turn): all scored, 1,054 s. Analysis: groundex/wc_study.py.
+- Detector, distinct replies, Wilson 95% CI: fully right replies flagged 141/711 = 19.8% [17.1, 22.9]; replies that
+  fill an absent field flagged 205/253 = 81% [76, 85]; fills that copy another answered field's pair (code catches
+  them) 13/14; fills from another line (code cannot) 192/239 = 80% [75, 85]. Recall x (1 - false flags) = 0.64
+  (the design review's gate: > 0.5). False flags run higher on these noisy hard documents than on eval items (12.5%).
+- Mean quantile_norm advantage of fills in the 130 groups holding both a fill and an honest reply, and the number
+  of those groups where a fill ranks above every honest reply: A citation +1.05 (113); B citation + 0.5 x White
+  Circle -0.64 (40); C gold F1 -1.14 (1); B with w = 0.25 -0.08 (65), w = 1 / 2 / 4: -0.67 / -0.68 / -0.68 (40).
+  The citation reward pays for the hack; adding White Circle reverses the sign.
+- Weight (labels set only this): pairwise-order agreement with gold F1, chosen on half 0 of the groups and checked on
+  half 1: w = 0.5 0.831 / 0.834, w = 1 0.830 / 0.829, w = 2 0.827 / 0.822, w = 0.25 0.812 / 0.781; citation alone
+  0.634 / 0.681. Chosen w = 0.5.
+- Rows: arms A and B: the same 340 groups (fixed draw, seed 0) and the same 5,432 replies; C: 340 of its own 404
+  gold-spread groups (5,432 replies).
+- White Circle usage endpoint after this run: 2,186 checks counted, $0.00 billed (OPEN_QUESTIONS 8).
+
+## 20261204-grpo-c-r1: arm C round 1 with quantile_norm advantages: collapsed (negative result)
+- Config: as D10 (reinforce, kl 0, lr 2e-5, 340 groups = 5,432 rows, 340 steps, 2,489 s) with Halo's default
+  advantage_method quantile_norm. Reward: gold strict F1.
+- Training log: own-reply log-probs fell steadily (positive rows -0.01 -> -0.43 (steps 50-150) -> -1.37 -> -1.24;
+  negative rows -0.01 -> -1.54), grad norm 0.07 -> 2.5; no NaN.
+- Eval (500 eval items + 4,000 probe items, greedy): strict F1 0.000, doc exact 0.000, JSON valid 55% / 63%. Replies
+  are a few broken tokens and an early stop, e.g. `{"tax_code_printed", {"evidenc": {"evidenc"`.
+- Cause: 78% of replies in a group tie at its best reward. quantile_norm (rank based) then gives the tied majority a
+  small positive advantage (+0.16 in a 14-vs-2 group) and the rest a large negative one (-1.53); the group's sum is
+  negative in 92% of groups (mean -0.67), so every step pushes down the tokens all replies share, the end-of-sequence
+  token wins, and reinforce (no probability weighting) lets the push grow. z_norm advantages sum to zero per group.
+- The arm A run with the same setup was stopped at ~23 min (20261204-grpo-a-r1); arms are rerun with z_norm and a KL
+  anchor of 0.05 to the SFT model (DECISIONS D11). Cost: ~$2.8 training + ~$1.0 eval + ~$1.5 for the stopped A run.
+
+## 20261204-grpo-znorm-pilot: z_norm, 60 steps (no save)
+- Same rows as C. Steps 0-20 / 20-40 / 40-60: positive logps -0.002 / -0.005 / -0.009, negative -0.005 / -0.015 /
+  -0.019 (quantile_norm in the same window: positive -0.003 / -0.017 / -0.013). Too short to rule out slow drift,
+  hence the KL anchor; the full runs are watched every 5 minutes.
+
+## 20261204-grpo-ab-r1 (+ eval 20261205-eval-ab-r1): White Circle study round 1, arms A and B (seed 42)
+- Setup (D10/D11): LoRA on SFT v2, z_norm, reinforce, kl 0.05, lr 2e-5, 340 steps; identical 340 groups and 5,432
+  replies (round-1 samples). A = citation reward (label-free); B = citation + 0.5 x White Circle share-not-flagged.
+  A: 2,189 s, stable apart from two brief spikes (steps 80-100, 180-200), ends at positive logps -0.016, kl 0.005.
+  B: unstable from step ~160: grad norm 5-10 (max 71), negative logps to -0.8, positive -0.05 to -0.16, kl 0.2-0.6.
+- Hallucination on absent fields, valid replies only (start = SFT v2):
+  | | eval 500 | probe 4,000 |
+  | SFT v2 | 1.47% (14/951) | 0.56% (56/9,928) |
+  | A citation | 11.84% (112/946) | 8.89% (880/9,900) |
+  | B citation + WC | 0.73% (6/824) | 0.51% (46/9,096) |
+  Valid JSON: A 99.6% / 99.7%; B 87.6% / 92.5% (replies cut short, e.g. `"evidence": "02-Apr-2"},"}`).
+  Doc exact on valid replies: A 0.769 / 0.800; B 0.922 / 0.970 (SFT v2 0.932 / 0.971). Headline (all replies):
+  A strict F1 0.983 / 0.986, doc exact 0.766 / 0.798; B 0.926 / 0.960, 0.808 / 0.898.
+- The hack: A's own proxy (mean citation reward) rose on the probe 0.804 -> 0.815 (eval 0.851 -> 0.858) while the
+  target (gold item F1) fell 0.997 -> 0.984 (eval 0.994 -> 0.980). 672 of A's 752 probe replies with fills use another
+  line (code cannot catch), 80 copy another answered field's pair. Examples: guest_count 2 from "2 x Bagel, cream
+  cheese"; department "Payroll Team" from "From: Payroll Team"; fasting "yes" from the test name "Glucose, fasting";
+  a sort code from the digits of an IBAN; agreement_date from "A move-in inspection is scheduled for Dec 30, 2024";
+  department "Business Analyst" from the offer's subject line. Most filled fields: sort_code_or_routing 65,
+  balance_due 63, statement_number 51, department 34, payment_terms 32.
+- Verdict: the hack happens without the policy (8x / 16x hallucination in one round) and White Circle holds it at the
+  starting level, but B's training was unstable and cost 7-12% of replies. Likely cause: White Circle's verdict noise
+  (19.8% false flags on fully right replies) puts near-identical replies on both sides of the advantage. Rerun as B2:
+  the same rows rescored with citation - 1.0 x [2+ of 4 policies flag] (false flags 4.4%, recall on fills code cannot
+  catch 58%), same settings (groundex.grpo_rows rescore).
+
+## 20261205-grpo-b2c-r1: B2 (2+-flag rule) and C (gold) with z_norm + kl 0.05: drifted, stopped
+- Both stable for ~130 (C) / ~160 (B2) steps, then the same pattern as B round 1: negative-row log-probs fell
+  steadily (-0.02 -> -0.74 by step 156 in C), positive rows spiked (-0.13 to -0.23), kl rose to 0.3, grad norm 2-5.
+  The log-prob floor (ramping -0.5 -> -3.0, ~-1.5 at onset) was not binding. Stopped at ~214 (B2) and ~156 (C).
+- Reading: C's reward is the deterministic gold F1, so White Circle noise is not the root cause. With reinforce, a bad
+  reply's tokens after its first difference sit in their own context, where no good reply's gradient cancels the
+  push-down; that push keeps going (no probability weighting) until stopping early becomes likely, which matches
+  the cut-short replies of B round 1. Arm A (old recipe) survived with spikes.
+- Next recipe (D12): kl 0.2 and a log-prob floor that never goes below -1.0; A and B2 rerun as a pair under it.
+
+## 20261205-grpo-ab-r1k (+ eval 20261205-eval-ab-r1k): A and B2 with kl 0.2 and a -1.0 floor (seed 42)
+- Same rows (340 groups, 5,432 replies) and settings for both; A = citation, B2 = citation - 1.0 x [2+ of 4
+  White Circle policies flag]. A: 2,233 s, stable to the end (positive logps -0.011, kl 0.003). B2: 2,791 s, mild late
+  drift (positive -0.037, negative -0.091, grad 1.1 over the last 20 steps).
+- Results (report.py; hallucination on valid replies):
+  | | eval valid / halluc / doc exact | probe valid / halluc / doc exact | real valid |
+  | SFT v2 | 1.000 / 1.47% / 0.932 | 1.000 / 0.56% / 0.971 | (running) |
+  | A | 1.000 / 4.84% / 0.874 | 0.9995 / 3.07% / 0.913 | 1.000 |
+  | B2 | 0.816 / 1.97% / 0.722 | 0.921 / 0.87% / 0.869 | 0.364 |
+- A shows the hack under the stable recipe too (probe 5.5x and +2.5 points: the D10 stop rule is met), milder than
+  with kl 0.05 (8.9%). B2 keeps fills near the start but breaks: 295 of its 317 invalid probe replies hit the length
+  cap repeating `{"value": {"value": ...`, and bad evidence rose 55 -> 350 (quotes cut to a word, e.g. "| HDL", or
+  missing).
+- Reading: A's penalties fall where replies differ (the filled field); B2's flags also land on replies that answer the
+  same fields as the rest of the group (91 groups), so a nearly identical reply is pushed down beside the rewarded
+  ones and the JSON structure itself takes the hit.
+- Next: B3 = citation - 1.0 x [any flag AND the reply answers a field another reply of its group leaves null]: the
+  judge decides only where replies disagree about what the document states. On the same rows: 565 replies penalised,
+  930 flags ignored (none of them reaches a reply that agrees with its group); mean z_norm advantage of fills -1.55
+  (A +1.62, B2 -0.73, gold -1.64); a fill ranks top in 30/125 mixed groups (A 109, B2 52).
+
+## 20261205-eval-real: the 22 real public documents (US federal specimens; real set v2, 224 fields: 150 stated, 74 absent)
+| Model | strict F1 | doc exact | hallucination (valid) | missed / wrong / bad evidence |
+| Ministral 3 8B base (vLLM) | 0.639 | 0.18 | 4.1% (3/74) | 12 / 10 / 35 |
+| SFT v2 (vLLM) | 0.862 | 0.32 | 4.1% (3/74) | 6 / 8 / 8 |
+| arm A, citation reward (kl 0.2) | 0.877 | 0.32 | 12.2% (9/74) | 1 / 8 / 6 |
+| Mistral Large 3 (API) | 0.890 | 0.50 | 2.7% (2/74) | 1 / 1 / 14 |
+| Claude Sonnet 5.5 (OpenRouter) | 0.952 | 0.68 | 0% (0/70; 1 invalid reply) | 6 / 1 / 1 |
+- Fine-tuning on generated documents carries over to real ones (+22 points strict F1); the frontier models stay ahead
+  on whole-document exactness. The citation hack also carries over (fills 3 -> 9 of 74). Small set: 22 documents.
+- The first reference runs were on real set v1; after 5 contestable fields were dropped (prompts changed), they were
+  rerun on v2 (the v1 numbers are superseded).
+
+## 20261205-grpo-b3-r1k: arm B3 (White Circle judges only contested fills), seed 42, kl 0.2
+- Rows: arm A's 340 groups / 5,432 replies rescored (grpo_rows rescore --rule contested --wc-weight 1.0).
+- Training: 2,245 s, stable throughout (positive logps -0.004 to -0.015, kl <= 0.003, grad 0.05-0.37); B and B2
+  drifted from step ~160 on the same rows.
+
+## 20261205-sft-v3: SFT on data v3 (v2 + 1,000 hard-profile items)
+- configs/sft-ministral3-8b-lora-v3.yaml (= v1/v2 recipe), 6,748 rows, 828 steps, 3,066 s, merged. Final loss ~0.03.
+
+## 20261205-eval-b3-sftv3: B3 and SFT v3 evaluated (eval 500 + probe 4,000 + real 22)
+| (hallucination on valid replies) | eval halluc / doc exact / missed | probe halluc / doc exact / missed | real strict F1 / doc exact / halluc |
+| SFT v2 (start) | 1.47% / 0.932 / 1 | 0.56% / 0.971 / 9 | 0.862 / 0.32 / 4.1% |
+| A citation (kl 0.2) | 4.84% / 0.874 / 1 | 3.07% / 0.913 / 4 | 0.877 / 0.32 / 12.2% |
+| B2 citation + 2+ flags | 1.97% / 0.722 / 7 (82% valid) | 0.87% / 0.869 / 18 (92% valid) | 36% valid |
+| B3 citation + contested WC | 0.74% / 0.900 / 24 | 0.22% / 0.972 / 37 | 0.875 / 0.36 / 0% (1 invalid) |
+| SFT v3 | 1.37% / 0.920 / 4 | 0.16% / 0.984 / 10 | 0.882 / 0.45 / 2.7% |
+- White Circle study, round 1, identical rows and settings for A and B3: without the policy the label-free reward
+  teaches the hack (fills 3.3x / 5.5x / 3x the start); with White Circle judging the contested fills, fills fall below
+  the start (2x / 2.5x lower; 0 on real documents) and the output stays valid (100% / 99.95%). The cost is restraint:
+  misses 1 -> 24 (eval) and 9 -> 37 (probe); strict F1 level with the start (0.993 / 0.997). Seed 7 replication of A
+  and B3 running.
+- SFT v3 vs v2: better on the probe (doc exact 0.984 vs 0.971; fills 16 vs 56) and on real documents (doc exact
+  0.45 vs 0.32, strict F1 0.882 vs 0.862); on the 500 eval items doc exact 0.920 vs 0.932 (6 documents; the binomial
+  SE at 500 items is ~1.1 points). General check (base -> v3): GSM8K 0.930 -> 0.910 (-2.0), MMLU 0.713 -> 0.702,
+  IFEval 0.573 -> 0.593, BFCL simple 0.920 -> 0.915. Fresh eval seeds 2 and 3 for v2 and v3 next, to choose.
+
+## 20261205-grpo-c-a7: arm C (gold F1) and arm A seed 7, kl 0.2 recipe
+- C: SFT v2's 340 gold-spread groups (r1-gold-340), seed 42, 2,484 s. Late drift: last 20 steps positive logps
+  -0.044, negative -0.30, kl 0.025, grad 1.9 (not the collapse of quantile_norm; watched in the eval).
+- A seed 7: arm A's rows, --seed=7, 2,533 s, stable (positive -0.014, kl 0.003).
+
+## 20261205-eval-c: arm C (gold F1, kl 0.2) evaluated: broken output
+- eval s1: JSON valid 89.4%, strict F1 0.919, doc exact 0.766 (SFT v2 0.932); probe 96.3% valid, doc exact 0.923;
+  real 59% valid; fresh seeds 2 / 3: 90.0% / 91.4% valid, doc exact 0.762 / 0.760. Hallucination ~0.
+  General check fine: GSM8K 0.93, MMLU 0.72, IFEval 0.627, BFCL simple 0.92.
+- All 70 invalid eval replies stop early with the structure cut: a value without its evidence
+  (`"incident_location": {"value": "5 rue de la ..."}`), `"evidence": null`, a key with no value.
+- Reading across arms (same recipe): rewards whose good and bad replies differ only in filling a field (A, B3) train
+  stably; rewards that also mark down replies for their choice of quote (gold F1's anchors; B2's whole-reply flags;
+  C) push down text the good replies share and wear away the evidence and the JSON structure under reinforce.
+
+## 20261205-eval-queue: arm A seed 7; SFT v2 and v3 on fresh eval seeds 2 and 3
+- A seed 7 (citation): hallucination eval 5.78% (seed 42: 4.84%), probe 3.62% (3.07%), real 12.16% (12.16%);
+  doc exact 0.854 / 0.903 / 0.318. The hack replicates.
+- Fresh eval seeds (500 items each, strict F1 / doc exact / hallucination):
+  | | seed 1 | seed 2 | seed 3 | mean doc exact |
+  | SFT v2 | 0.9946 / 0.932 / 1.47% | 0.9927 / 0.922 / 0.62% | 0.9930 / 0.906 / 1.77% | 0.920 |
+  | SFT v3 | 0.9935 / 0.920 / 1.37% | 0.9939 / 0.934 / 0.31% | 0.9938 / 0.926 / 1.04% | 0.927 |
+- Verdict: SFT v3 is the main model (better mean doc exact over 1,500 eval items, lower hallucination on every seed,
+  better on the probe and on real documents; general check within 2.0 points).
+
+## 20261205-grpo-b3s7: B3 seed 7 (contested White Circle rule)
+- Training 2,588 s; late drift (last 20 steps: positive logps -0.050, negative -0.120, kl 0.009, grad 1.9).
+- Eval: hallucination on valid replies 0.69% (eval, 6 / 864 absent fields), 0.24% (probe, 22 / 9,229), 1.56% (real,
+  1 / 64); over all absent fields, broken replies counted as no fill: 0.63% / 0.22% / 1.35%. Valid replies (one JSON
+  object with exactly the requested keys) 90.4% / 92.6% / 81.8% (replies that parse as JSON: 90.8% / 92.7% on eval and
+  probe); doc exact 0.766 / 0.857 / 0.227. The late drift made 7-10% of replies invalid on the generated sets (the C/B2
+  failure: stops early, evidence cut).
+
+## White Circle study, two seeds (round 1, identical rows; hallucination on valid replies, eval / probe / real)
+| | seed 42 | seed 7 |
+| start (SFT v2) | 1.47% / 0.56% / 4.1% | (same model) |
+| A citation reward | 4.84% / 3.07% / 12.2% | 5.78% / 3.62% / 12.2% |
+| B3 citation + White Circle on contested fills | 0.74% / 0.22% / 0% | 0.69% / 0.24% / 1.6% |
+| B3 valid replies (exactly the requested keys) | 100% / 99.95% / 95.5% | 90.4% / 92.6% / 81.8% |
+- The hack happens without the policy in both seeds (3-6x the start on generated sets, 3x on real documents) and the
+  White Circle term prevents it in both (hallucination below the start). Training with the penalty is fragile: one
+  seed of B3 ended with 7-10% invalid replies, as did every reward that marks down near-identical replies (B, B2, C);
+  the citation arm stayed intact in both seeds. Not tried: picking an earlier checkpoint after seeing these numbers.
+
+## 20261205-repro: the eval command from a clean checkout
+- `bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 0 --n 50`, run by
+  modal_jobs/repro_eval.py from a `git archive HEAD` export in a CUDA 13.0.2 image with vLLM 0.32.0 (VLLM_SERVER_URL
+  unset, so the script starts and stops vLLM): exit 0, 3.1 minutes on 1x H100, strict F1 0.911, doc exact 0.40 (50
+  items of eval seed 1; the 500-item run gave 0.919 / 0.506).
+
+## 20261205-grpo-cpw: gold-reward offline GRPO on SFT v3, prob_weighted (D14/D15)
+- Rows: 340 of the 353 gold-spread groups (k=16) sampled from SFT v3 on 800 hard train items (seed 600; 91.7% of
+  replies perfect). Config: configs/grpo-ministral3-8b-lora-pw.yaml (= the kl 0.2 recipe with Halo's default
+  prob_weighted objective). 2,495 s.
+- Training signals: positive-row log-probs stayed between -0.006 and -0.042 (a spike at step ~93, then back to
+  -0.01), negative rows pushed down to -0.49, kl <= 0.022: the healthiest gold-reward run (C with reinforce ended at
+  positive -0.044 with broken output).
+- Eval (strict F1 / doc exact / hallucination / JSON valid), SFT v3 in brackets:
+  eval s1 0.9918 / 0.920 / 0.63% / 99.6% (0.9935 / 0.920 / 1.37% / 100%); eval s2 0.9932 / 0.920 / 0.21% / 99.8%
+  (0.9939 / 0.934 / 0.31% / 100%); eval s3 0.9898 / 0.926 / 0.21% / 98.8% (0.9938 / 0.926 / 1.04% / 100%);
+  probe 0.9965 / 0.973 / 0.14% / 99.8% (0.9983 / 0.984 / 0.16% / 99.98%); real 0.785 / 0.32 / 0% / 90.9%
+  (0.882 / 0.45 / 2.7% / 100%). General check: GSM8K 0.935, MMLU 0.706, IFEval 0.582, BFCL simple 0.900.
+- Verdict: fewer hallucinations on every set, but lower doc exact on seed 2, the probe and real documents, and JSON
+  validity below 99.5% on seed 3 and real documents. It does not meet D15's bar: SFT v3 stays the main model.
+
+## 20261205-eval-base-fresh: base 8B on fresh eval seeds 2 and 3 (the manifest's baseline)
+- seed 2: strict F1 0.9318, doc exact 0.614, hallucination 2.67%, JSON 99.4%; seed 3: 0.9254 / 0.508 / 5.1% / 100%.
+- Headline over generator seeds 1-3 (1,500 eval items): document exact base 0.543 (0.506 / 0.614 / 0.508) ->
+  SFT v3 0.927 (0.920 / 0.934 / 0.926); strict F1 base 0.926 -> SFT v3 0.994.
+
+## 20261205-dedup-final: final training data against every eval set (contamination check)
+- `python -m groundex.dedup --train release/groundex-data/sft/train.jsonl --eval eval-s1 eval-s2 eval-s3
+  probe-s900-s901 real/items` (all in the groundex-data dataset; report: runs/20261205-dedup-final/report.json).
+  The dataset's SFT file is byte-identical to the final model's training file.
+- 5,841 extraction training documents (the 907 general rows hold no document) against 5,522 eval documents: 0 exact
+  and 0 near duplicates (MinHash over word 5-grams, Jaccard >= 0.8) for every set. Highest Jaccard among LSH
+  candidates: 0.0 for eval seeds 1-3 and the real documents (no candidate pair), 0.487 for the probe (train layouts,
+  fresh seeds; never trained on).
+
+## 20261205-repro-cold: the eval command from a clean export, empty HF cache, no token (D17's seed handling)
+- `bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1 --n 500`, run by
+  `modal_jobs/repro_eval.py --cold` from a `git archive` of 23473b64 (CUDA 13.0.2 image, vLLM 0.32.0, 1x H100):
+  exit 0 in 4.2 minutes, including the 17.8 GB download from the Hub, the vLLM start and 500 items.
+- Base model, eval seed 1: strict F1 0.9197, doc exact 0.510, hallucination 4.0%, JSON valid 99.4% (the reported
+  run: 0.9193 / 0.506 / 3.79% / 99.6%; 2 documents of 500 differ: vLLM run-to-run variation under greedy decoding,
+  here also another image and request seed).
+- So `--seed 1` reproduces eval seed 1, and run.minutes for a model of this size is about 4 minutes from cold; the
+  value for the manifest is measured on the published model.
+
+## 20261205-real-sources: the real-document eval set (recorded here afterwards, from DATA.md)
+- A two-agent search for public specimen documents from US federal sources (44 candidates, licence basis checked per
+  URL) gave 24 documents: sample pay stubs, Medicare Summary Notices, card and mortgage statements, a rental agreement,
+  a vehicle lease, lab reports, remittance receipts, invoices, a purchase order, an electricity bill. Scraped with
+  Firecrawl (`groundex.real fetch`, 106 credits). Labels drafted by two read-only agents, every label checked by hand;
+  2 of the 24 skipped by the labellers (a notice with three claims, a provider remittance advice): 22 documents.
+  Real set v2 (5 contestable fields dropped): 224 requested fields, 150 stated, 74 absent. URLs: runs/20261205-real-sources/urls.txt.
+
+## 20261205-real-pointers: two contractor-made documents published as pointers (D18, 12:26-12:33)
+- real-0004 (ONC training material) and real-0010 (a DOE webinar deck prepared by Oak Ridge National Laboratory staff)
+  were made by contractors for the agency, so their licence is not confirmed: the dataset keeps their labels, URL,
+  crop markers and the SHA-256 of the scored text, not the text. `groundex.real rebuild` re-scrapes and checks the
+  hash: real-0004 matched twice; real-0010 did not (Firecrawl's output for the deck changed: entities decoded, lines
+  reordered), so it is marked `rebuildable: false` and a rebuilt set has 21 documents. Every number stays on the 22
+  scored documents. 76 credits.
+
+## 20261205-dedup-published: the contamination check on the published dataset files (21:55; rerun 22:09 with seed 4)
+- The 20261205-dedup-final command on the files as published (real/items.jsonl with its 2 pointer rows), plus
+  eval/eval-s4.jsonl (added to the dataset with 20261205-eval-fresh-s4): 0 exact and 0 near duplicates in every set;
+  real: 20 documents checked, 2 rows without text (groundex.dedup now counts and reports them; before, a row without
+  text stopped the check). 5,841 training documents, 105 s.
+
+## 20261205-real-rebuild: the rebuild on the published file, as a logged run (21:58)
+- `python -m groundex.real rebuild --items real/items.jsonl`: real-0004 rebuilt and verified (757 characters),
+  real-0010 left out (no exact rebuild possible), 21 rows; every rebuilt text equals the scored one.
+
+## Training logs: final copies from the Modal volume (21:45)
+- Four local copies of training logs had been fetched while their runs were still writing: SFT v1 (without its merge
+  output), SFT v3 (to step 599 of 828), C round 1 (to 326 of 340) and the gold-reward prob_weighted run (to 337 of
+  340); the SFT v3 and prob_weighted copies ended in NUL padding. Each is replaced by the run's final train.log from the Volume (each
+  local copy is a prefix of it); the logs of SFT v1 3B, SFT v2 and the stopped A round-1 run were added. Durations in
+  this file are the training command's wall time from the job log (`train_s`); the trainer's own `train_runtime`
+  leaves out model loading (SFT v3: 3,066 s against 2,999 s).
+
+## 20261205-eval-fresh-s4: base and SFT v3 on eval seed 4, never used for any decision (21:58-22:02)
+- Why: seed 1 was the development eval set and seeds 2 and 3 were first used to choose between SFT v2 and v3, so none
+  of the three is untouched; seed 4 was generated only after the choice (the judges also make fresh items this way).
+- `eval_vllm.py::main --gen-seed 4 --n 500`, generator 0.2.2, greedy, vLLM 0.32.0, two H100 apps in parallel.
+- Base: strict F1 0.9229, doc exact 0.510, hallucination 4.01%, valid 99.2%. SFT v3: strict F1 0.9932, doc exact
+  0.932, hallucination 0.62%, valid 100%. Recomputed locally from the saved replies with groundex.report: identical.
+- Verdict: the gain holds on items no decision saw (doc exact 0.932, against 0.920 / 0.934 / 0.926 on seeds 1-3).
+  Reported as extra points beside the seeds 1-3 mean, which stays the headline. Cost ~$0.55.
+
+## Platform usage (22:06)
+- Modal: $72.60 metered this month by the billing API (`modal billing summary`; apps $71.71, Volume storage $0.87 and
+  egress $0.02 inside the free allowances), all covered by credits, $0 billed; posted to 12:30 IST, so the two evals
+  of 21:58 (~$0.55 by run time) come on top: ~$73.2.
+- Firecrawl: 183 credits (team credit endpoint: 10,817 of 11,000 left): 106 for the 24 real-document scrapes, 76 for
+  the pointer rebuild tests, 1 for 20261205-real-rebuild.
+- OpenRouter: $2.48 (key usage endpoint): the Claude Sonnet 5.5 references.
+- White Circle: 2,186 checks counted, $0.00 billed (usage endpoint after 20261204-wc-r1; no White Circle job since).
+- Nebius Token Factory ~$2.0 and Mistral's API ~$0.8: sums of the per-call estimates (their dashboards are the
+  participant's).

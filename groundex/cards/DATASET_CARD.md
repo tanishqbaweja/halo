@@ -6,7 +6,7 @@ configs:
 - config_name: sft
   data_files: sft/train.jsonl
 - config_name: eval
-  data_files: [eval/eval-s1.jsonl, eval/eval-s2.jsonl, eval/eval-s3.jsonl]
+  data_files: [eval/eval-s1.jsonl, eval/eval-s2.jsonl, eval/eval-s3.jsonl, eval/eval-s4.jsonl]
 - config_name: real
   data_files: real/items.jsonl
 - config_name: probe
@@ -24,17 +24,18 @@ configs:
 # Grounded extraction: training and evaluation data
 
 Data for fine-tuning Ministral 3 8B to extract fields from documents with a verbatim quote for every value, made
-for White Circle's Halo Competition. Code that generates and checks all of it: `groundex/` in the code repository.
+for White Circle's Halo Competition. Code that generates and checks all of it: `groundex/` in the
+[code repository](https://github.com/tanishqbaweja/halo/tree/work/groundex).
 
 ## Splits
 
 | Config | Rows | What |
 |---|---|---|
-| `sft` | 6,748 | The full training set of the released model: Halo SFT rows (`messages`: system, user, assistant); 5,841 extraction rows and 907 general rows. Extraction rows: generated documents (generator seed 100, and 1,000 "hard" documents, seed 500) and LLM rewrites of generated documents; targets are built from the generator's records. General rows: UltraChat prompts and GSM8K questions answered by the base model (Ministral 3 8B through Mistral's API), to keep general skills. |
-| `eval` | 3 x 500 | The eval split, generator seeds 1, 2, 3: eval-only layouts of the 8 training families plus 2 families that never appear in training (insurance claims, utility bills). Each item: document, requested fields (name, type, description, options), gold value, verbatim reference evidence, anchor spans. |
+| `sft` | 6,748 | The training file of the released model: Halo SFT rows (`messages`: system, user, assistant); 5,841 extraction rows and 907 general rows. Halo's config holds out 2% as its validation split, so the model trained on 6,613 of them (135 held out). Extraction rows: generated documents (generator seed 100, and 1,000 "hard" documents, seed 500) and LLM rewrites of generated documents; targets are built from the generator's records. General rows: UltraChat prompts and GSM8K questions answered by the base model (Ministral 3 8B through Mistral's API), to keep general skills. |
+| `eval` | 4 x 500 | The eval split, generator seeds 1-4 (seed 1 was the development eval set; seeds 2 and 3 were first used for the final comparison; seed 4 was generated after the model was chosen): eval-only layouts of the 8 training families plus 2 families that never appear in training (insurance claims, utility bills). Each item: document, requested fields (name, type, description, options), gold value, verbatim reference evidence, anchor spans. |
 | `real` | 22 | Real public specimen documents from US federal sources (CFPB, FDIC, CMS, GSA, DOI, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy, DOE), with hand-checked labels; values are the documents' own fictitious sample data. Every row keeps `source_url`, `publisher` and `license` (the basis for republishing it). Two rows were made by contractors for the agency (`real-0004`, ONC training material; `real-0010`, a DOE webinar deck prepared by Oak Ridge National Laboratory staff), so their licence is not confirmed and their text is not republished: they keep their labels, the URL, the crop markers and the SHA-256 of the scored text. `python -m groundex.real rebuild` (code repository; needs a Firecrawl key) restores `real-0004` and checks its hash; `real-0010` no longer scrapes to the same text, so the rebuilt file has 21 rows. |
 | `probe` | 4,000 | Fresh train-split items (generator seeds 900 and 901, standard and "hard" profiles) never used for training: a larger check of answers for fields the document does not state. |
-| `study_rows_citation`, `study_rows_citation_whitecircle` | 340 each | The offline-GRPO rows of the White Circle study (Halo format: `prompt`, 16 `completions`, `rewards`), sampled from the SFT v2 checkpoint on hard train items. Rewards: the label-free citation reward, and the same minus 1.0 when White Circle flags a reply that answers a field another reply of its group leaves `null`. |
+| `study_rows_citation`, `study_rows_citation_whitecircle` | 340 each | The offline-GRPO rows of the White Circle study (Halo format: `prompt`, `completions`, `rewards`; 16 completions per group, 14-15 in the seven groups where a sample did not finish: 5,432 in all), sampled from the SFT v2 checkpoint on hard train items. Rewards: the label-free citation reward, and the same minus 1.0 when White Circle flags a reply that answers a field another reply of its group leaves `null`. |
 | `study_items` | 800 | The hard-profile train items (generator seed 400) the study's replies were sampled on, with gold records. |
 | `study_whitecircle_verdicts` | 366 | White Circle's verdicts on the 1,519 distinct replies of those groups: per reply, the share of the four grounding policies that did not flag it. |
 

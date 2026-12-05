@@ -1,0 +1,14 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-lOL7LYaB5xqhN8pJm1MetP
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_grpo.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+└── ✓ Created Function train.
+{'run': 'grpo-cpw-v3-s42', 'train_s': 2495, 'total_s': 2590, 'merged': '/vol/ckpt/grpo-cpw-v3-s42/merged', 'log': '/vol/ckpt/grpo-cpw-v3-s42/train.log'}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-lOL7LYaB5xqhN8pJm1MetP

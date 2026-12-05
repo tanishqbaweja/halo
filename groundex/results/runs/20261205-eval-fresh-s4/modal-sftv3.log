@@ -1,0 +1,90 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-V1M8XIaSkSJj85GKH4yCgJ
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function evaluate.
+├── ✓ Created Function sample.
+└── ✓ Created Function score_ifeval.
+[20/500] 6s
+[40/500] 8s
+[60/500] 10s
+[80/500] 14s
+[100/500] 16s
+[120/500] 19s
+[140/500] 21s
+[160/500] 24s
+[180/500] 27s
+[200/500] 29s
+[220/500] 32s
+[240/500] 35s
+[260/500] 38s
+[280/500] 40s
+[300/500] 43s
+[320/500] 45s
+[340/500] 48s
+[360/500] 51s
+[380/500] 53s
+[400/500] 56s
+[420/500] 58s
+[440/500] 61s
+[460/500] 64s
+[480/500] 67s
+[500/500] 70s
+{
+  "served_model": "/vol/ckpt/sft-v3/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-v3/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 185,
+  "items": 500,
+  "strict_f1": 0.9932,
+  "value_f1": 0.9962,
+  "hallucination_rate": 0.0062,
+  "miss_rate": 0.0015,
+  "evidence_ok_rate": 0.997,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.932,
+  "outcomes": {
+    "bad_evidence": 16,
+    "correct": 5252,
+    "correct_null": 966,
+    "hallucinated": 6,
+    "missed": 8,
+    "wrong_value": 13
+  },
+  "by_family": {
+    "bank_statement": 0.9979,
+    "employment_offer": 0.9933,
+    "insurance_claim": 0.984,
+    "invoice": 0.9978,
+    "lab_report": 0.9983,
+    "lease": 1.0,
+    "payslip": 0.9788,
+    "purchase_order": 0.9992,
+    "receipt": 1.0,
+    "utility_bill": 0.9841
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 509216,
+  "completion_tokens": 213606,
+  "truncated": 0,
+  "eval_s": 71
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-V1M8XIaSkSJj85GKH4yCgJ

@@ -132,3 +132,26 @@ def test_alternate_statement_is_valid_evidence():
                 assert not evidence_ok(it["document"][s:e], it["document"], g["anchors"])
                 return
     raise AssertionError("no item with an alternate statement found")
+
+
+def test_replies_load_from_gzip_copies(tmp_path):
+    """The repository keeps the 4,000-item replies gzip-compressed: report reads .gz files, figures falls back to them."""
+    import gzip
+
+    from groundex import figures, report
+
+    rows = [{"id": "a", "text": "{}"}, {"id": "b", "text": "null"}]
+    (tmp_path / "r.jsonl.gz").write_bytes(gzip.compress("".join(json.dumps(r) + "\n" for r in rows).encode()))
+    assert report._load(str(tmp_path / "r.jsonl.gz")) == rows
+    assert figures._load(tmp_path / "r.jsonl") == rows
+
+
+def test_dedup_finds_copies_and_reports_rows_without_text():
+    """An eval document copied from training is an exact and a near duplicate; a pointer row (no text) is reported."""
+    from groundex.dedup import check
+
+    doc = " ".join(f"word{i}" for i in range(40))
+    sets = {"eval": [{"document": doc}, {"document": "a different document " * 5}, {"document": None}]}
+    e = check([{"document": doc}], sets, 0.8)["eval"]["eval"]
+    assert (e["documents"], e["rows_without_text"]) == (2, 1)
+    assert (e["exact_duplicates"], e["near_duplicates_at_0.8"]) == (1, 1)

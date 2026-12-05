@@ -1,0 +1,491 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-JJmottOxQDrhKma8x7w88U
+Building image im-UyFHDcbABWzwo8uBJhabx1
+
+=> Step 0: FROM public.ecr.aws/whitecircle/halo:hopper-1.3.0
+Getting image source signatures
+Copying blob sha256:9c5b768a87a88f8781579d28a17aba9266fe0bf6edca1cfb2da94b834520e440
+Copying blob sha256:c52dfb296460a46e167243eff7130361f39a06b61dbb4515f0825bb9c1dd500f
+Copying blob sha256:d4f86a1b7b4825d47fae413b5d7454195b16bf7bf43bc50adbcea57a9ee0ff7f
+Copying blob sha256:633c2bbdc5a381fe0fc52c3fa9a47fe59748e3e8b875c43dc9759c026af5790d
+Copying blob sha256:351600bfb3e586b0d370ebea1838a5f01e488cfd701bd60e821eaf580c6ee30c
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:dc362704f4f5296dceb006cef99c9f5e072bb73d8f2a76e56c698d01f61b415c
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:bd7b8ba21fda66a2d28aaf0ee3551173493008ef971f7b210f8fa97217bb5ac9
+Copying blob sha256:505b3596871dc848819564871685b867b9172d390f4cf2bb20cd66287220ff0c
+Copying blob sha256:8bb7ec958af196ecfb36b5faba5cbc75c84dbf1ee7a4aa2295f1200c031ff85b
+Copying blob sha256:bf7ca59c8ae80107c9a05f8a2a7897a926283a1a0518b63eae10eb96501aae1a
+Copying blob sha256:260dfa2eefccbdb5ee4b64b3eb1bfb2df4f32d65bf6f37179746b6d502231feb
+Copying blob sha256:659b82c03647af401e46282852bd308fc5f9773d7bb8a97a1d2f72a7bee5d11f
+Copying blob sha256:76ad6bb7894ff2002c67442ad6f15eb83c2eaa587c63d428e40a46f7db6d1e42
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:424c83b320cadc484f14b0dd6fc26d1592b2b41e89cdd1a01291d727b17a9b9f
+Copying blob sha256:01356f1b0935b8b2d3cfc273ee55bb7881c425d3baabd26cb8e956f518d82f83
+Copying blob sha256:1ae6d982214873b3a74aee269f113ae7c06f931b1264427a3a2dcd3a205da0ae
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:9481e6e9388577012ea6bab8e387ef3df276a4098bbf3c5a8b099d2afbdbca3d
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:1caf6fefe197d6830e8f6163660cbcc3b10e6d192fc95dbe6b211bd0190a1904
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:78240c5b93e4d06370202bd00ba6196af66e171601e7e1ae7766df8b373d93d0
+Copying blob sha256:e695841f5d56504a5a94a6342b88e7827c0b812e91049874da5a80b4589af0d2
+Copying blob sha256:564f64065b22c22c83bb409e77ec9edc08c68db43ba4ff2a8002c6ec3cdcc5e4
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:4a1cb1e455433e76a0cdbac6c8a7e5e941f897158f110c2891dce8f2420bbf87
+Copying blob sha256:74d5005419f82d220a8ee4651aa8fe9aa560f83b6bcd820c8d612f0f69ee4748
+Copying blob sha256:e23501635768c3e88374ea6eb1a7b1b37941e02e1fcb74767a2b743a58ee1c9a
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:f81b0d4b67a16705370f0ac62def6b6e656ac7cd507a0bd174a4ca3877395ba1
+Copying blob sha256:61e88f9ef15a7970980bf2f864581f4566adb9f8802d3c50e1b4100b16ae849e
+Copying blob sha256:70409d912dcd9983374d6d3da9af7b7d12ba9cea849c3e5d39abb643b5ccee6e
+Copying blob sha256:79d1a5a8241aaf3d2977653e9ea1683c30f0ad6490b3fe766403c502de7ab38b
+Copying blob sha256:347e90e17b394358ce04bfef0c7e60b24089f02b82d2f46626d86da081208672
+Copying blob sha256:cf0172e9269912bb18676133fbadb225451ef352a302600034b9355da7f72e82
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:7cd76bcd8c2739208bf464c67f8cca28f8d468850b04008e4f700d101ebd29bf
+Copying blob sha256:1bdbe47140ae6d688db77f699770a7968e276edc59a92b0a509906de798e2a2b
+Copying blob sha256:f9d0218d63363b45bba9d562ddb3631c169401a1fa5888887d5d08c2e4256e7c
+Copying blob sha256:49b4351229816ce28587afaa7196ae1431b129bd2280991d537ce4664cf32ad1
+Copying blob sha256:9c093aa5e864a8fda5f731c8d32fcf2245d97c4bceeb35d3cf5d1894bce04899
+Copying blob sha256:2191a49150e5215d56b274a49d7ec68ed705611175872e3ef5dc0809dc768a14
+Copying blob sha256:2519ab266c9b2db49819c04207014e2da292aca5a2ea805b6e7c63336894b204
+Copying blob sha256:c4a0a6f8cebccc105e7e0fe7de5559221f16b944af6b732360d7bac150807bad
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:432ee0c32f17d559a98f650c556b54817b49812b6bd1e0c40e95720839dc0442
+Copying blob sha256:cd991fd11fbaee29f3ecffd6f64e70b88998da5352d71c20dc5536ad1cf2f8ab
+Copying blob sha256:0481c19dd14962ce7255735ff603ccfb6a649c05a97ca9ee0c93dba2e9d7e0e1
+Copying blob sha256:9c25e60458bad81a0fd8de34c8c4a6a6e80ae2e65fa472ecf0b91963f45195b0
+Copying blob sha256:a5a86b66e2086a7d99db0ddf6159edfc1d7022dfa2f39793d5263e44bca2ac64
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:383c9bfc58c8770881ec9023be766e17234ea3f0db50cbf570d9090110e55787
+Copying blob sha256:f6c963f8d9d48a22e2b56c348665d576d715eccbf1e9632fc2755fbb31a5005f
+Copying blob sha256:59dc57f32cd59ea46d2951251c20ae689574750cf512a3dcde50d08af686bb84
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:9da50f8569771ca0e3747ce912464ae4b479a228472a0608287ae7798d230ccd
+Copying blob sha256:3001b3af1eedcebfd4c682f02053b74cf376cc3da90eef3ae7548535447241b7
+Copying blob sha256:eff7b715d8d318d1a992a4d14a39d694c159bbfbb64627327a039a590c0be2a6
+Copying blob sha256:41c4470107d9483da09f4f44fee1984203e6a33c737f021ab82ad0ffe733d7fe
+Copying blob sha256:c4a5921f097bb9ea99c3f6fe0a9325ecd29787402b41beec99ee630807a013e3
+Copying blob sha256:d8c6dfc240106dd52898da1a5c54144951a1f29a527665d00e1f7308373aa0f5
+Copying blob sha256:25eaa993479feb1480313cf55ea94e79f15f11cbfb180cca260164eaf06da257
+Copying blob sha256:6e4008e7f5920525116af1746f1f7a6765ff5e00b776989eb25744282034867d
+Copying blob sha256:9796c3af50b3de4a6bd7a641713fceffde07944afa32936cff4dc5e5bc160361
+Copying blob sha256:bfa22fe3626c6b5a211be6fbee4546a21a1af862e28f7775bb71215be07ee8d6
+Copying blob sha256:678cddd904db2e0145638e36e4068e1f8d782ae868138093f8af1481ee60a1c4
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:629b83a8833295261e203923f615acd223dcf697959f577a88ecbe0ba02d1e37
+Copying blob sha256:8004412a9a1a59adb60dc4c3a617011b07b65a7ab76dbbdab371f96ce19c0e0b
+Copying blob sha256:7872d400d4da0fbe9343cf13a4980ba211bf0babe1cbf5b06afc437ee61f4e8b
+Copying blob sha256:03885eae9d285561a308ac98e162968ac14439bb0abe0893df2fdcdce803d297
+Copying blob sha256:83e7b9901a84bb741db54391087aae50e9d10722987692ae29f3cd55edf0cc29
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:580bd8ca7aa3a68f5d2f3c97ee77d0d19c7d6b3d8b5728ecaacb21fed55f11b6
+Copying blob sha256:537195f47c9c1bd1a5adea53e0e2a5c4775295eddf356b408c2694901375c5b7
+Copying blob sha256:a8cd1bfb6191aa12d41f499ff3bea20b45bbd9bcf5a47e79f9205be5f6e4646d
+Copying blob sha256:e646fe73d1b1567f68bc0c070b9d521ff12f5fcb7ceadefe7c8422538799e0ae
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:e64be3e4d9f57127775317340aab38346ae7a1b57e870d3b33b5d25af1fd6b2e
+Copying blob sha256:a8225d809d12bce095fabfa9a2191c283561b8eee5517eb89ccdc9c14bee0213
+Copying blob sha256:5d3fa8ffe32c271f7da90f6984b4def52ecacffe6a083395bcd9f502bc165ced
+Copying blob sha256:0c39aa678e7fe130c38d2e402b03ea8926f9704dd3cc8910548cc390a4f7df84
+Copying blob sha256:27b02dd5a6ffc7f7e8e7b8e3e5696e0c4d0145849a70c76500e0dc965e9bec8d
+Copying blob sha256:73437e31dcf6e0356618cee0afc6feeea671e9d8de0ce6c6dd7a1f8ec455029d
+Copying blob sha256:aae8807a51129eff024abc536627ec0ba28a99e8d53d707bff20977eb90c6548
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:a5f617e9ecd39cc27d4a8766ca42b31f030b49a6b463bd5da5999450d340de66
+Copying blob sha256:51880a349a0288c61bd9eac39c06a2a879bc5308eb94cd658cb61878d8befa7b
+Copying blob sha256:cb0b230086f1ff331a622440b91c4ab6ded16f6e080c6b3c5062af8612b8b9c6
+Copying blob sha256:a7211e0c166187b94778f950fbc756dfb9c7f55b6dc32e213b8bbd463835abeb
+Copying blob sha256:2c0e32591e83fe226f0fdfe4d73b8ba6e4b410d40a47fb03001883c4a6c214b4
+Copying blob sha256:e73f89523331b5fdda4ba804a89d79220f80a67d18abb19c0075b07a3d179ac3
+Copying blob sha256:3014d7f761276eb55f1dfa78ed006507f19567ab769ceba054f4ab8a17dfddcb
+Copying blob sha256:ad573eda0fe763a0d912b04e9cc4fcd7d9bdae4b156df3adca41949342b176ec
+Copying blob sha256:8587029dd4a8db0e0c45c0b194b1da2883160aa82e33b2d7d7b48ff7641343a2
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:2d7a671a188a76248aaaa0fd46489f970cf1c7d0f1722c21501ab2455dc63b39
+Copying blob sha256:6ab455b4bcca7e1450b32c436c8dfddfe6c233127bfa2960384004032e9200b9
+Copying blob sha256:8a2a3af3807f5b813e0ae497b70a6801fca378c6d9b34e55a6f46b1301cd60da
+Copying blob sha256:3819dd8e4b9ea006739164f1dbee5d4fe34b2b46c0a6fa23bec6a3f3980171f6
+Copying blob sha256:c43ed2d766a86a80b0387106ad3d4c07d7f0d06e64ebad60641558066186705e
+Copying blob sha256:64e89198e4710914a748670c17bc4a9f11c5f87667a393cfde87cc954467980e
+Copying blob sha256:96947db768f036a7b0272e9292238fe6ab52393b48fd26a504fe819ebfc39277
+Copying blob sha256:5784296820cf6240960a48a7ff4e15b0c6069bf81da9aded20655bde911b60df
+Copying blob sha256:e91afd0f3a2932573f2e6c6eb1941e974692c0a6ce9305e7e7d03aa14df02034
+Copying blob sha256:f8d651df4514a469164fa7ca28d0b522b4f16b8aba841439ac7050f1e18fb328
+Copying blob sha256:22e2fbb24744ef3adfec7046c916f11ff8c37042adecab425591760520dd25a8
+Copying blob sha256:3bb669404c79a342822ca5534f46fa7f91a44ef885fe030d310eff0dd5896e70
+Copying blob sha256:72bc2dd206095e20e240a1c8190ed8a79870cd90c43d3c9d4a3fbdee3cb72d92
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:95d63f379f8df33f6be62f883651da27618036ffa581f413efe76a3c7fd247cc
+Copying config sha256:9dcfd70fa943428b4a640b58946afcf1a2f4517c9f1ef219074a9ad89c4a3f94
+Writing manifest to image destination
+Unpacking OCI image
+   • unpacking rootfs ...     
+   • ... done                 
+   • unpacked image rootfs: /tmp/task-data/ta-01M90Q179GJE1TB4TC6M4N7JRB/registry-unpackmWSraf
+Copied image in 13.80s
+Saving image...
+Image saved, took 38.72s
+
+Built image im-UyFHDcbABWzwo8uBJhabx1 in 188.39s
+
+
+Building image im-EevkwAyk2TZFKK78CndQot
+
+=> Step 0: FROM base
+
+=> Step 1: ENTRYPOINT []
+Saving image...
+Image saved, took 4.03s
+
+Built image im-EevkwAyk2TZFKK78CndQot in 7.44s
+
+
+Building image im-ez6mSawi3y5jG5EaMRwcGc
+
+=> Step 0: FROM base
+
+=> Step 1: RUN pip install --upgrade 'typing_extensions>=4.14' 'aiohttp>=3.12' 'whitehalo==1.3.0'
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Requirement already satisfied: typing_extensions>=4.14 in /usr/local/lib/python3.12/dist-packages (4.16.0)
+Requirement already satisfied: aiohttp>=3.12 in /usr/local/lib/python3.12/dist-packages (3.14.5)
+Collecting whitehalo==1.3.0
+  Downloading whitehalo-1.3.0-py3-none-any.whl.metadata (5.3 kB)
+Collecting msgspec<1.0.0,>=0.20.0 (from msgspec[yaml]<1.0.0,>=0.20.0->whitehalo==1.3.0)
+  Downloading msgspec-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Requirement already satisfied: pyyaml in /usr/local/lib/python3.12/dist-packages (from msgspec[yaml]<1.0.0,>=0.20.0->whitehalo==1.3.0) (6.0.3)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.12) (2.6.2)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.12) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.12) (26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.12) (1.8.0)
+Requirement already satisfied: multidict<8.0,>=4.5 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.12) (6.9.1)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.12) (0.5.2)
+Requirement already satisfied: yarl<2.0,>=1.25.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.12) (1.25.1)
+Requirement already satisfied: idna>=2.0 in /usr/local/lib/python3.12/dist-packages (from yarl<2.0,>=1.25.1->aiohttp>=3.12) (3.18)
+Downloading whitehalo-1.3.0-py3-none-any.whl (80 kB)
+Downloading msgspec-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (236 kB)
+Installing collected packages: msgspec, whitehalo
+
+Successfully installed msgspec-0.23.0 whitehalo-1.3.0
+Saving image...
+Image saved, took 2.75s
+
+Built image im-ez6mSawi3y5jG5EaMRwcGc in 8.34s
+
+
+Building image im-GlbupP7GQtTXwm8HAxJHU4
+
+=> Step 0: FROM base
+
+=> Step 1: ENV PYTHONPATH=/workspace
+
+=> Step 2: ENV CUDA_DEVICE_MAX_CONNECTIONS=1
+
+=> Step 3: ENV PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+=> Step 4: ENV HALO_IN_CONTAINER=1
+
+=> Step 5: ENV HF_HOME=/vol/hf
+
+=> Step 6: ENV HF_DATASETS_CACHE=/vol/hf/datasets
+
+=> Step 7: ENV TMPDIR=/vol/tmp
+
+=> Step 8: ENV HALO_DATA_ROOT=/vol/halo
+Saving image...
+Image saved, took 7.46s
+
+Built image im-GlbupP7GQtTXwm8HAxJHU4 in 11.20s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sft.py
+├── ✓ Uploaded groundex\configs
+└── ✓ Created Function train.
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/train_sft.py", line 59, in train
+    _run(cmd, log)
+  File "/root/train_sft.py", line 42, in _run
+    raise RuntimeError(f"command failed ({proc.returncode}): {' '.join(cmd)}\n{tail}")
+RuntimeError: command failed (1): halo launch sft /root/configs/sft-ministral3-8b-lora.yaml -n 1 --output_dir=/vol/ckpt/sft-smoke --report_to=none --max_steps=10 --save_strategy=no --eval_strategy=no
+04 14:28:36,423 >> PyTorch: setting up devices
+12/04/2026 14:28:36 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+[INFO|configuration_utils.py:1037] 2026-12-04 14:28:37,587 >> loading configuration file config.json from cache at /vol/hf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2/config.json
+[INFO|configuration_utils.py:1109] 2026-12-04 14:28:37,607 >> Model config Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+12/04/2026 14:28:37 - INFO - halo.models.attention.selection - flash_attention_3 is this GPU's flash backend (flash_attn_3 installed); model-level checks may move a model off it.
+12/04/2026 14:28:38 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+Traceback (most recent call last):
+  File "/workspace/scripts/training/sft.py", line 537, in <module>
+    with_distributed_teardown(main)()
+  File "/workspace/halo/entrypoints/script.py", line 331, in wrapper
+    result = main_fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scripts/training/sft.py", line 360, in main
+    context = init_training_script(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/halo/entrypoints/script.py", line 167, in init_training_script
+    configure_training_run(
+  File "/workspace/halo/entrypoints/run_setup.py", line 116, in configure_training_run
+    _validate_output_dir_across_ranks(training_config.output_dir)
+  File "/workspace/halo/entrypoints/run_setup.py", line 77, in _validate_output_dir_across_ranks
+    reject_across_ranks(validation_error, "output_dir validation", exc_type=ValueError)
+  File "/workspace/halo/runtime/consensus.py", line 131, in reject_across_ranks
+    raise exc_type(local_reason)
+ValueError: Output directory '/vol/ckpt/sft-smoke' already exists and is not empty. Found 1 items: ['train.log']. Set resume_from_checkpoint to resume training, or use a new output_dir (or clear this one) to avoid overwriting previous runs.
+
+Stopping app - uncaught exception raised locally: RuntimeError('command failed (1): halo launch sft /root/configs/sft-ministral3-8b-lora.yaml -n 1 --output_dir=/vol/ckpt/sft-smoke --report_to=none --max_steps=10 --save_strategy=no --eval_strategy=no\n04 14:28:36,423 >> PyTorch: setting up devices\n12/04/2026 14:28:36 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {\'DIST_SHARED_FILESYSTEM\': \'shared\', \'DIST_INPUT_SHARED_FILESYSTEM\': \'shared\', \'DIST_OUTPUT_SHARED_FILESYSTEM\': \'shared\'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).\n[INFO|configuration_utils.py:1037] 2026-12-04 14:28:37,587 >> loading configuration file config.json from cache at /vol/hf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb3313d27dd71163eb24636a1845883489b542f2/config.json\n[INFO|configuration_utils.py:1109] 2026-12-04 14:28:37,607 >> Model config Mistral3Config {\n  "architectures": [\n    "Mistral3ForConditionalGeneration"\n  ],\n  "dtype": "bfloat16",\n  "image_token_index": 10,\n  "model_type": "mis.
+Runner terminated.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ groundex\modal_jobs/train_sft.py:73 in   │
+│ main                                                                        │
+│                                                                             │
+│   72 def main(config: str, run: str, max_steps: int = -1, merge: bool = Tru │
+│ > 73 │   print(train.remote(config=config, run=run, max_steps=max_steps, me │
+│   74                                                                        │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_obje │
+│ ct.py:49 in wrapped                                                         │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2106 in remote                                                     │
+│                                                                             │
+│   2105 │   │                                                                │
+│ > 2106 │   │   return await self._call_function(args, kwargs)               │
+│   2107                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2041 in _call_function                                             │
+│                                                                             │
+│   2040 │   │                                                                │
+│ > 2041 │   │   return await invocation.run_function()                       │
+│   2042                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:456 in run_function                                                │
+│                                                                             │
+│    455 │   │   │   # No more retries left.                                  │
+│ >  456 │   │   │   return await _process_result(                            │
+│    457 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_util │
+│ s\function_utils.py:588 in _process_result                                  │
+│                                                                             │
+│   587 │   │   │                                                             │
+│ > 588 │   │   │   raise exc_with_hints(exc)                                 │
+│   589                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (ta-01M90Q8E9ZM80CZF40E4ST54SR)...     │
+│                                                                             │
+│ /root/train_sft.py:59 in train                                              │
+│                                                                             │
+│ > 59 _run(cmd, log)                                                         │
+│                                                                             │
+│                                                                             │
+│ /root/train_sft.py:42 in _run                                               │
+│                                                                             │
+│ > 42 raise RuntimeError(f"command failed ({proc.returncode}): {' '.join(cmd │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+RuntimeError: command failed (1): halo launch sft 
+/root/configs/sft-ministral3-8b-lora.yaml -n 1 --output_dir=/vol/ckpt/sft-smoke
+--report_to=none --max_steps=10 --save_strategy=no --eval_strategy=no
+04 14:28:36,423 >> PyTorch: setting up devices
+12/04/2026 14:28:36 - INFO - halo.runtime.filesystem - Shared-filesystem scope:
+{'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 
+'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for 
+per-node local storage).
+[INFO|configuration_utils.py:1037] 2026-12-04 14:28:37,587 >> loading 
+configuration file config.json from cache at 
+/vol/hf/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/fb33
+13d27dd71163eb24636a1845883489b542f2/config.json
+[INFO|configuration_utils.py:1109] 2026-12-04 14:28:37,607 >> Model config 
+Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+12/04/2026 14:28:37 - INFO - halo.models.attention.selection - 
+flash_attention_3 is this GPU's flash backend (flash_attn_3 installed); 
+model-level checks may move a model off it.
+12/04/2026 14:28:38 - INFO - halo.distributed.parallelism_config - 
+============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+Traceback (most recent call last):
+  File "/workspace/scripts/training/sft.py", line 537, in <module>
+    with_distributed_teardown(main)()
+  File "/workspace/halo/entrypoints/script.py", line 331, in wrapper
+    result = main_fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scripts/training/sft.py", line 360, in main
+    context = init_training_script(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/halo/entrypoints/script.py", line 167, in 
+init_training_script
+    configure_training_run(
+  File "/workspace/halo/entrypoints/run_setup.py", line 116, in 
+configure_training_run
+    _validate_output_dir_across_ranks(training_config.output_dir)
+  File "/workspace/halo/entrypoints/run_setup.py", line 77, in 
+_validate_output_dir_across_ranks
+    reject_across_ranks(validation_error, "output_dir validation", 
+exc_type=ValueError)
+  File "/workspace/halo/runtime/consensus.py", line 131, in reject_across_ranks
+    raise exc_type(local_reason)
+ValueError: Output directory '/vol/ckpt/sft-smoke' already exists and is not 
+empty. Found 1 items: ['train.log']. Set resume_from_checkpoint to resume 
+training, or use a new output_dir (or clear this one) to avoid overwriting 
+previous runs.
+

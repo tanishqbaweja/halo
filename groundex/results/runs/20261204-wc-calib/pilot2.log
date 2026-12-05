@@ -1,0 +1,26 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-T9iAyzl2Jw0fMESs63YcDi
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Created Function create_policies.
+└── ✓ Created Function score.
+{
+ "rows_in": 11,
+ "completions_in": 11,
+ "rows_out": 1,
+ "completions_out": 1,
+ "seconds": 98,
+ "logs": [
+  "/vol/wc/calib/scored-pilot.field_match.log",
+  "/vol/wc/calib/scored-pilot.log",
+  "/vol/wc/calib/scored-pilot.missed_field.log",
+  "/vol/wc/calib/scored-pilot.unstated_field.log",
+  "/vol/wc/calib/scored-pilot.value_support.log"
+ ],
+ "log_tail": " 16:09:55,985 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 16:09:55,985 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.\n2026-12-04 16:09:56,302 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 16:09:56,427 INFO HTTP Request: POST https://us.whitecircle.com/api/events \"HTTP/1.1 200 OK\"\n2026-12-04 16:09:56,428 WARNING whitecircle reward term 'value_support': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.\n2026-12-04 16:09:56,429 INFO Wrote 3 of 11 rows to /vol/wc/calib/scored-pilot.value_support.jsonl; 8 unscored completion(s) dropped\n"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-T9iAyzl2Jw0fMESs63YcDi

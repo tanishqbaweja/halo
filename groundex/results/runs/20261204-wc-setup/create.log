@@ -1,0 +1,21 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-Eby9I12FtClShhaKLLnrn4
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Created Function create_policies.
+└── ✓ Created Function score.
+{
+ "whitecircle": "0.1.0",
+ "dry_run": false,
+ "terms": {
+  "value_support": 1,
+  "field_match": 1,
+  "unstated_field": 1,
+  "missed_field": 1
+ }
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-Eby9I12FtClShhaKLLnrn4

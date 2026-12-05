@@ -1,0 +1,26 @@
+{
+  "model": "/vol/ckpt/sft-v2/merged",
+  "split": "train",
+  "profile": "hard",
+  "gen_seed": 400,
+  "n": 40,
+  "start": 0,
+  "k": 8,
+  "top_p": 1.0,
+  "max_tokens": 2048,
+  "seed": 0,
+  "vllm": "0.32.0",
+  "runs": {
+    "samples-t1.jsonl": {
+      "temperature": 1.0,
+      "seconds": 19,
+      "completions": 320,
+      "truncated": 0,
+      "mean_reward": 0.9776,
+      "perfect_share": 0.8469,
+      "groups_with_spread": 16,
+      "groups": 40
+    }
+  },
+  "vllm_startup_s": 165
+}

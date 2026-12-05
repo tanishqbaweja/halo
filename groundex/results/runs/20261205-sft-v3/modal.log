@@ -1,0 +1,13 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-sg1nNYT9RlhzjJMOKyCx18
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sft.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Created Function merge.
+└── ✓ Created Function train.
+{'run': 'sft-v3', 'train_s': 3066, 'total_s': 3169, 'merged': '/vol/ckpt/sft-v3/merged', 'log': '/vol/ckpt/sft-v3/train.log'}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-sg1nNYT9RlhzjJMOKyCx18

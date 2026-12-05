@@ -1,0 +1,72 @@
+{
+  "served_model": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve mistralai/Ministral-3-3B-Instruct-2512-BF16 --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 190,
+  "items": 500,
+  "strict_f1": 0.8341,
+  "value_f1": 0.9332,
+  "hallucination_rate": 0.0273,
+  "miss_rate": 0.0837,
+  "evidence_ok_rate": 0.8938,
+  "json_ok_rate": 0.982,
+  "keys_ok_rate": 0.962,
+  "doc_exact_rate": 0.214,
+  "outcomes": {
+    "bad_evidence": 516,
+    "correct": 4344,
+    "correct_null": 925,
+    "hallucinated": 26,
+    "missed": 454,
+    "wrong_value": 108
+  },
+  "by_family": {
+    "bank_statement": 0.8439,
+    "employment_offer": 0.7618,
+    "insurance_claim": 0.8491,
+    "invoice": 0.8582,
+    "lab_report": 0.888,
+    "lease": 0.7819,
+    "payslip": 0.8399,
+    "purchase_order": 0.8646,
+    "receipt": 0.862,
+    "utility_bill": 0.7922
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 512720,
+  "completion_tokens": 197660,
+  "truncated": 0,
+  "eval_s": 40,
+  "general_check": {
+    "gsm8k": {
+      "n": 200,
+      "accuracy": 0.885
+    },
+    "mmlu": {
+      "n": 275,
+      "accuracy": 0.6618
+    },
+    "ifeval": {
+      "n": 541,
+      "accuracy": null,
+      "unscored": true
+    },
+    "tools": {
+      "n": 200,
+      "accuracy": 0.875
+    }
+  },
+  "general_check_s": 97
+}

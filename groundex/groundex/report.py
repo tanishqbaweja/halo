@@ -10,6 +10,7 @@ answered), misses, wrong values, bad evidence. The valid-only view keeps a broke
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 from collections import Counter
 from typing import Any
@@ -18,7 +19,8 @@ from .score import aggregate, score_item
 
 
 def _load(path: str) -> list[dict[str, Any]]:
-    with open(path, encoding="utf-8") as fh:
+    """A JSONL file; a `.gz` one is read compressed (the repository keeps the 4,000-item replies that way)."""
+    with (gzip.open(path, "rt", encoding="utf-8") if str(path).endswith(".gz") else open(path, encoding="utf-8")) as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 

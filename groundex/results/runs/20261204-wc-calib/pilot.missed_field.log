@@ -1,0 +1,21 @@
+
+2026-12-04 16:11:05,502 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,098 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,320 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,453 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,454 WARNING whitecircle reward term 'missed_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:11:06,569 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,570 WARNING whitecircle reward term 'missed_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:11:06,687 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,688 WARNING whitecircle reward term 'missed_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:11:06,802 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,803 WARNING whitecircle reward term 'missed_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:11:06,919 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:06,920 WARNING whitecircle reward term 'missed_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:11:07,037 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:07,038 WARNING whitecircle reward term 'missed_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:11:07,364 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:07,689 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:07,806 INFO HTTP Request: POST https://us.whitecircle.com/api/events "HTTP/1.1 200 OK"
+2026-12-04 16:11:07,807 WARNING whitecircle reward term 'missed_field': check failed: ValueError: no verdict (status 'failed'): Rate limit exceeded. Please reduce request frequency.
+2026-12-04 16:11:07,808 INFO Wrote 4 of 11 rows to /vol/wc/calib/scored-pilot.missed_field.jsonl; 7 unscored completion(s) dropped

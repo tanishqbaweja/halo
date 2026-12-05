@@ -1,0 +1,229 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-jeoTiWM0tfx2FLFDVETtsY
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sft.py
+├── ✓ Uploaded groundex\configs
+└── ✓ Created Function train.
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/train_sft.py", line 65, in train
+    _run(["halo", "run", "merge-peft-adapters", f"--adapter_dir={out}", f"--output_dir={merged}"], log)
+  File "/root/train_sft.py", line 42, in _run
+    raise RuntimeError(f"command failed ({proc.returncode}): {' '.join(cmd)}\n{tail}")
+RuntimeError: command failed (1): halo run merge-peft-adapters --adapter_dir=/vol/ckpt/sft-v1/model --output_dir=/vol/ckpt/sft-v1/merged
+                                        
+[A{'eval_loss': '0.0523', 'eval_model_preparation_time': '0.0209', 'eval_runtime': '7.454', 'eval_samples_per_second': '15.29', 'eval_steps_per_second': '7.647', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5946666, 'eval_num_attended_tokens_seen': '1.597e+07', 'eval_entropy': '0.09398', 'eval_mean_token_accuracy': '0.972', 'epoch': '2'}
+
+100%|██████████| 698/698 [45:59<00:00,  3.54s/it]
+
+100%|██████████| 57/57 [00:06<00:00,  7.30it/s][A
+
+                                               [A[INFO|tokenization_utils_base.py:3417] 2026-12-04 15:19:54,682 >> chat template saved in /vol/ckpt/sft-v1/model/checkpoint-698/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-04 15:19:54,686 >> tokenizer config file saved in /vol/ckpt/sft-v1/model/checkpoint-698/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-04 15:19:54,833 >> chat template saved in /vol/ckpt/sft-v1/model/checkpoint-698/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-04 15:19:54,837 >> processor saved in /vol/ckpt/sft-v1/model/checkpoint-698/processor_config.json
+12/04/2026 15:19:55 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /vol/ckpt/sft-v1/model/checkpoint-698
+12/04/2026 15:19:55 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /vol/ckpt/sft-v1/model/checkpoint-698
+[INFO|trainer.py:2003] 2026-12-04 15:19:55,845 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                                 
+{'train_runtime': '2761', 'train_samples_per_second': '4.043', 'train_steps_per_second': '0.253', 'train_loss': '0.05313', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5946666, 'epoch': '2'}
+
+100%|██████████| 698/698 [46:00<00:00,  3.54s/it]
+100%|██████████| 698/698 [46:00<00:00,  3.95s/it]
+12/04/2026 15:19:55 - INFO - halo.entrypoints.script - SFT training completed successfully!
+
+$ halo run merge-peft-adapters --adapter_dir=/vol/ckpt/sft-v1/model --output_dir=/vol/ckpt/sft-v1/merged
+2026-12-04 15:20:30,319 INFO Task: causal_lm, dtype: torch.bfloat16
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/peft/config.py", line 288, in from_pretrained
+    config_file = hf_hub_download(
+                  ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 85, in _inner_fn
+    validate_repo_id(arg_value)
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 133, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/vol/ckpt/sft-v1/model'. Use `repo_type` argument if needed.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scripts/after_training/merge_peft_adapters.py", line 119, in <module>
+    main()
+  File "/workspace/scripts/after_training/merge_peft_adapters.py", line 102, in main
+    merge_peft_adapter(
+  File "/workspace/halo/checkpoint/tools/adapter_merge.py", line 517, in merge_peft_adapter
+    merged_model = merge_adapter_into_base(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/halo/checkpoint/tools/adapter_merge.py", line 365, in merge_adapter_into_base
+    peft_config = adapter_input_gates(adapter_dir, output_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/halo/checkpoint/tools/adapter_merge.py", line 327, in adapter_input_gates
+    peft_config = PeftConfig.from_pretrained(adapter_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/peft/config.py", line 292, in from_pretrained
+    raise ValueError(f"Can't find '{CONFIG_NAME}' at '{pretrained_model_name_or_path}'") from exc
+ValueError: Can't find 'adapter_config.json' at '/vol/ckpt/sft-v1/model'
+
+Stopping app - uncaught exception raised locally: RuntimeError('command failed (1): halo run merge-peft-adapters --adapter_dir=/vol/ckpt/sft-v1/model --output_dir=/vol/ckpt/sft-v1/merged\n                                        \n\x1b[A{\'eval_loss\': \'0.0523\', \'eval_model_preparation_time\': \'0.0209\', \'eval_runtime\': \'7.454\', \'eval_samples_per_second\': \'15.29\', \'eval_steps_per_second\': \'7.647\', \'parallelism/dp_size\': 1, \'num_unmasked_output_tokens_seen\': 5946666, \'eval_num_attended_tokens_seen\': \'1.597e+07\', \'eval_entropy\': \'0.09398\', \'eval_mean_token_accuracy\': \'0.972\', \'epoch\': \'2\'}\n\n100%|██████████| 698/698 [45:59<00:00,  3.54s/it]\n\n100%|██████████| 57/57 [00:06<00:00,  7.30it/s]\x1b[A\n\n                                               \x1b[A[INFO|tokenization_utils_base.py:3417] 2026-12-04 15:19:54,682 >> chat template saved in /vol/ckpt/sft-v1/model/checkpoint-698/chat_template.jinja\n[INFO|tokenization_utils_base.py:2154] 2026-12-04 15:19:54,686 >> tokenizer config file saved in /vol/ckpt.
+Runner terminated.
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ groundex\modal_jobs/train_sft.py:74 in   │
+│ main                                                                        │
+│                                                                             │
+│   73 def main(config: str, run: str, max_steps: int = -1, merge: bool = Tru │
+│ > 74 │   print(train.remote(config=config, run=run, max_steps=max_steps, me │
+│   75                                                                        │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_obje │
+│ ct.py:49 in wrapped                                                         │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2106 in remote                                                     │
+│                                                                             │
+│   2105 │   │                                                                │
+│ > 2106 │   │   return await self._call_function(args, kwargs)               │
+│   2107                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:2041 in _call_function                                             │
+│                                                                             │
+│   2040 │   │                                                                │
+│ > 2041 │   │   return await invocation.run_function()                       │
+│   2042                                                                      │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_func │
+│ tions.py:456 in run_function                                                │
+│                                                                             │
+│    455 │   │   │   # No more retries left.                                  │
+│ >  456 │   │   │   return await _process_result(                            │
+│    457 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <home>\AppData\Roaming\uv\tools\modal\Lib\site-packages\modal\_util │
+│ s\function_utils.py:588 in _process_result                                  │
+│                                                                             │
+│   587 │   │   │                                                             │
+│ > 588 │   │   │   raise exc_with_hints(exc)                                 │
+│   589                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (ta-01M90QHCNNXZYJPDXCYHX97X0R)...     │
+│                                                                             │
+│ /root/train_sft.py:65 in train                                              │
+│                                                                             │
+│ > 65 _run(["halo", "run", "merge-peft-adapters", f"--adapter_dir={out}", f" │
+│                                                                             │
+│                                                                             │
+│ /root/train_sft.py:42 in _run                                               │
+│                                                                             │
+│ > 42 raise RuntimeError(f"command failed ({proc.returncode}): {' '.join(cmd │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+RuntimeError: command failed (1): halo run merge-peft-adapters 
+--adapter_dir=/vol/ckpt/sft-v1/model --output_dir=/vol/ckpt/sft-v1/merged
+                                        
+[A{'eval_loss': '0.0523', 'eval_model_preparation_time': '0.0209', 
+'eval_runtime': '7.454', 'eval_samples_per_second': '15.29', 
+'eval_steps_per_second': '7.647', 'parallelism/dp_size': 1, 
+'num_unmasked_output_tokens_seen': 5946666, 'eval_num_attended_tokens_seen': 
+'1.597e+07', 'eval_entropy': '0.09398', 'eval_mean_token_accuracy': '0.972', 
+'epoch': '2'}
+
+100%|██████████| 698/698 [45:59<00:00,  3.54s/it]
+
+100%|██████████| 57/57 [00:06<00:00,  7.30it/s][A
+
+                                               [A[INFO|tokenization_utils_base.
+py:3417] 2026-12-04 15:19:54,682 >> chat template saved in 
+/vol/ckpt/sft-v1/model/checkpoint-698/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-04 15:19:54,686 >> tokenizer 
+config file saved in 
+/vol/ckpt/sft-v1/model/checkpoint-698/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-04 15:19:54,833 >> chat template saved 
+in /vol/ckpt/sft-v1/model/checkpoint-698/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-04 15:19:54,837 >> processor saved in 
+/vol/ckpt/sft-v1/model/checkpoint-698/processor_config.json
+12/04/2026 15:19:55 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT 
+adapters to /vol/ckpt/sft-v1/model/checkpoint-698
+12/04/2026 15:19:55 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR
+scheduler to /vol/ckpt/sft-v1/model/checkpoint-698
+[INFO|trainer.py:2003] 2026-12-04 15:19:55,845 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models 
+=)
+
+
+
+                                                 
+{'train_runtime': '2761', 'train_samples_per_second': '4.043', 
+'train_steps_per_second': '0.253', 'train_loss': '0.05313', 
+'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 5946666, 'epoch': 
+'2'}
+
+100%|██████████| 698/698 [46:00<00:00,  3.54s/it]
+100%|██████████| 698/698 [46:00<00:00,  3.95s/it]
+12/04/2026 15:19:55 - INFO - halo.entrypoints.script - SFT training completed 
+successfully!
+
+$ halo run merge-peft-adapters --adapter_dir=/vol/ckpt/sft-v1/model 
+--output_dir=/vol/ckpt/sft-v1/merged
+2026-12-04 15:20:30,319 INFO Task: causal_lm, dtype: torch.bfloat16
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/peft/config.py", line 288, in 
+from_pretrained
+    config_file = hf_hub_download(
+                  ^^^^^^^^^^^^^^^^
+  File 
+"/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py",
+line 85, in _inner_fn
+    validate_repo_id(arg_value)
+  File 
+"/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py",
+line 133, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 
+'repo_name' or 'namespace/repo_name': '/vol/ckpt/sft-v1/model'. Use `repo_type`
+argument if needed.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scripts/after_training/merge_peft_adapters.py", line 119, in
+<module>
+    main()
+  File "/workspace/scripts/after_training/merge_peft_adapters.py", line 102, in
+main
+    merge_peft_adapter(
+  File "/workspace/halo/checkpoint/tools/adapter_merge.py", line 517, in 
+merge_peft_adapter
+    merged_model = merge_adapter_into_base(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/halo/checkpoint/tools/adapter_merge.py", line 365, in 
+merge_adapter_into_base
+    peft_config = adapter_input_gates(adapter_dir, output_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/halo/checkpoint/tools/adapter_merge.py", line 327, in 
+adapter_input_gates
+    peft_config = PeftConfig.from_pretrained(adapter_dir)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/peft/config.py", line 292, in 
+from_pretrained
+    raise ValueError(f"Can't find '{CONFIG_NAME}' at 
+'{pretrained_model_name_or_path}'") from exc
+ValueError: Can't find 'adapter_config.json' at '/vol/ckpt/sft-v1/model'
+

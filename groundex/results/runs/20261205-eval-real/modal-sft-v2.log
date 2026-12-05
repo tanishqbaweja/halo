@@ -1,0 +1,66 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-VELWa0WMM9qQlZzU4yXkwn
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+├── ✓ Created Function evaluate.
+└── ✓ Created Function sample.
+[20/22] 8s
+{
+  "served_model": "/vol/ckpt/sft-v2/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-v2/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 180,
+  "items": 22,
+  "strict_f1": 0.862,
+  "value_f1": 0.9158,
+  "hallucination_rate": 0.0405,
+  "miss_rate": 0.04,
+  "evidence_ok_rate": 0.9412,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.3182,
+  "outcomes": {
+    "bad_evidence": 8,
+    "correct": 128,
+    "correct_null": 71,
+    "hallucinated": 3,
+    "missed": 6,
+    "wrong_value": 8
+  },
+  "by_family": {
+    "bank_statement": 0.875,
+    "insurance_claim": 0.6,
+    "invoice": 0.7143,
+    "lab_report": 0.9091,
+    "lease": 0.8235,
+    "payslip": 0.9346,
+    "purchase_order": 0.6667,
+    "receipt": 0.7619,
+    "utility_bill": 1.0
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 39863,
+  "completion_tokens": 8442,
+  "truncated": 0,
+  "eval_s": 9
+}
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-VELWa0WMM9qQlZzU4yXkwn

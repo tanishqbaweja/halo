@@ -1,0 +1,65 @@
+✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-bCh7mOrxngm49bcV5GU1N2
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+├── ✓ Created Function evaluate.
+└── ✓ Created Function sample.
+[20/22] 5s
+{
+  "served_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve mistralai/Ministral-3-8B-Instruct-2512-BF16 --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 165,
+  "items": 22,
+  "strict_f1": 0.6392,
+  "value_f1": 0.8797,
+  "hallucination_rate": 0.0405,
+  "miss_rate": 0.08,
+  "evidence_ok_rate": 0.7266,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.1818,
+  "outcomes": {
+    "bad_evidence": 35,
+    "correct": 93,
+    "correct_null": 71,
+    "hallucinated": 3,
+    "missed": 12,
+    "wrong_value": 10
+  },
+  "by_family": {
+    "bank_statement": 0.8125,
+    "insurance_claim": 0.1176,
+    "invoice": 0.7143,
+    "lab_report": 0.6829,
+    "lease": 0.3636,
+    "payslip": 0.7091,
+    "purchase_order": 0.6667,
+    "receipt": 0.5263,
+    "utility_bill": 0.875
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 39863,
+  "completion_tokens": 6341,
+  "truncated": 0,
+  "eval_s": 6
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-bCh7mOrxngm49bcV5GU1N2

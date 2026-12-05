@@ -1,0 +1,36 @@
+{
+  "train_documents": 5841,
+  "threshold": 0.8,
+  "eval": {
+    "../../work/release/groundex-data/eval/eval-s1.jsonl": {
+      "documents": 500,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.0
+    },
+    "../../work/release/groundex-data/eval/eval-s2.jsonl": {
+      "documents": 500,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.0
+    },
+    "../../work/release/groundex-data/eval/eval-s3.jsonl": {
+      "documents": 500,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.0
+    },
+    "../../work/release/groundex-data/eval/probe-s900-s901.jsonl": {
+      "documents": 4000,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.487
+    },
+    "../../work/release/groundex-data/real/items.jsonl": {
+      "documents": 22,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.0
+    }
+  }
+}
