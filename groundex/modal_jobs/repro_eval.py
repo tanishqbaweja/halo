@@ -6,12 +6,15 @@
 The export holds only what git tracks at HEAD (no local files, no caches). The job runs
 `bash groundex/scripts/eval.sh --model <model> --seed <seed> --n <n>` in a CUDA image with vLLM 0.32.0, the version
 Halo 1.3.0's vLLM image carries, with VLLM_SERVER_URL unset so the script starts and stops vLLM itself.
+With --cold the run gets an empty Hugging Face cache, so it downloads the model from the Hub without a token, as the
+judges' rerun does: its minutes are the manifest's run.minutes (the model repository must be public by then).
 """
 
 from __future__ import annotations
 
 import os
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -30,18 +33,21 @@ image = (
 
 
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=60 * 60)
-def repro(model: str, seed: int = 0, n: int = 50) -> dict:
+def repro(model: str, seed: int = 0, n: int = 50, cold: bool = False) -> dict:
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN"))}
+    if cold:
+        env["HF_HOME"] = tempfile.mkdtemp(prefix="hf-cold-", dir="/tmp")  # empty cache: the model comes from the Hub
     t0 = time.time()
     cmd = ["bash", "groundex/scripts/eval.sh", "--model", model, "--seed", str(seed), "--n", str(n), "--out", "/tmp/out"]
-    proc = subprocess.run(cmd, cwd="/root/repo", capture_output=True, text=True, env={**os.environ})
+    proc = subprocess.run(cmd, cwd="/root/repo", capture_output=True, text=True, env=env)
     tail = (proc.stdout or "")[-3000:]
     err = (proc.stderr or "")[-2000:]
-    return {"command": " ".join(cmd), "exit": proc.returncode, "minutes": round((time.time() - t0) / 60, 1),
-            "stdout_tail": tail, "stderr_tail": err if proc.returncode else ""}
+    return {"command": " ".join(cmd), "cold_cache": cold, "exit": proc.returncode,
+            "minutes": round((time.time() - t0) / 60, 1), "stdout_tail": tail, "stderr_tail": err if proc.returncode else ""}
 
 
 @app.local_entrypoint()
-def main(model: str, seed: int = 0, n: int = 50) -> None:
+def main(model: str, seed: int = 0, n: int = 50, cold: bool = False) -> None:
     import json
 
-    print(json.dumps(repro.remote(model=model, seed=seed, n=n), indent=1))
+    print(json.dumps(repro.remote(model=model, seed=seed, n=n, cold=cold), indent=1))
