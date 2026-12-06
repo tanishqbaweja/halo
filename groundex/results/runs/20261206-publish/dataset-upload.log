@@ -1,0 +1,36 @@
+start 07:59:32
+Traceback (most recent call last):
+  File "groundex\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+  File "groundex\.venv\Lib\site-packages\httpx2\_models.py", line 842, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/repos/create'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "groundex\scripts\publish_dataset.py", line 55, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "groundex\scripts\publish_dataset.py", line 33, in main
+    api.create_repo(args.repo_id, repo_type="dataset", private=not args.public, exist_ok=True)
+  File "groundex\.venv\Lib\site-packages\huggingface_hub\utils\_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "groundex\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 4962, in create_repo
+    raise err
+  File "groundex\.venv\Lib\site-packages\huggingface_hub\hf_api.py", line 4946, in create_repo
+    hf_raise_for_status(r)
+  File "groundex\.venv\Lib\site-packages\huggingface_hub\utils\_http.py", line 1016, in hf_raise_for_status
+    raise _format(HfHubHTTPError, str(e), response) from e
+huggingface_hub.errors.HfHubHTTPError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/repos/create' (Request ID: Root=1-6b14c896-061946826daf0f9428fcb1be;7b4825a0-09c7-46b9-9319-657fb5558ceb)
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+User Access Token "General_Laptop_Environmental_Variable" is expired
+exit 1
+end 07:59:35
+retry start 07:59:54
+{'repo_id': 'trebell/groundex-data', 'private': True, 'files': 13}
+exit 0
+end 08:01:46

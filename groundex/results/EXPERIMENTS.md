@@ -511,3 +511,18 @@ Entry template:
 - `bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1 --n 50`, run by
   modal_jobs/repro_eval.py from a `git archive` of 5ea58036 (CUDA 13.0.2 image, vLLM 0.32.0, 1x H100): exit 0,
   3.8 minutes; strict F1 0.9111, doc exact 0.40, JSON valid 100%: the same as 20261205-repro before the change.
+
+## 20261206-publish: model, dataset and writeup published (07:58-08:30)
+- Model: the merged SFT v3 checkpoint uploaded from the Volume by modal_jobs/publish_hf.py to
+  trebell/ministral3-8b-groundex (14 files, 17.85 GB, card = cards/MODEL_CARD.md), created private, made public
+  08:04. Dataset: the release folder (the files of the dataset card's configs) uploaded by scripts/publish_dataset.py to trebell/groundex-data (13 files,
+  0.09 GB, card = cards/DATASET_CARD.md), private, then public 08:04. Both answer anonymous requests (HTTP 200).
+- Writeup: drafted by ChatGPT from a fact brief (work numbers only), fact-checked and corrected by hand, published as
+  the static Space trebell/groundex (index.html + the three figures). X post from @trebellstudio linking it.
+- Logs: runs/20261206-publish/ (dataset-upload.log, model-upload.log).
+
+## 20261206-repro-published: run.minutes, measured on the published model (08:05-08:16)
+- `bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500`, run by
+  modal_jobs/repro_eval.py --cold from a `git archive` of 9aa19e32 (CUDA 13.0.2 image, vLLM 0.32.0, 1x H100, empty HF
+  cache, no token): exit 0 in 6.3 minutes, the 17.85 GB download from the Hub included. SFT v3 on eval seed 1:
+  strict F1 0.9935, doc exact 0.920, hallucination 1.37%, JSON valid 100%: the reported numbers exactly.

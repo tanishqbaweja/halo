@@ -1,0 +1,403 @@
+- Initializing...✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr
+- Initializing...- Initializing...
+- Creating objects...| Creating objects.../ Creating objects...
+└── -| Creating objects...
+└── |- Creating objects...
+└── - Creating mount 
+    groundex\modal_jobs\publish_hf.py: 
+    Finalizing index of 1 files| Creating objects...
+└── | Creating mount 
+    groundex\modal_jobs\publish_hf.py: 
+    Finalizing index of 1 files- Creating objects...
+└── - Creating mount 
+    groundex\modal_jobs\publish_hf.py: 
+    Finalizing index of 1 files| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.pyBuilding image im-wzajoCH79eTpN3RzqR2fki
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal
+=> Step 0: FROM base
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal
+=> Step 1: RUN python -m pip install 'huggingface_hub>=0.34'
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.pyLooking in indexes: http://pypi-mirror.modal.local:5555/simple
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting huggingface_hub>=0.34
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl.metadata (16 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting click<9.0.0,>=8.4.2 (from huggingface_hub>=0.34)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.pyCollecting filelock>=3.10.0 (from huggingface_hub>=0.34)
+- Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+- Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting fsspec>=2023.5.0 (from huggingface_hub>=0.34)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting hf-xet<2.0.0,>=1.8.0 (from huggingface_hub>=0.34)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting httpx2<3,>=2.0.0 (from huggingface_hub>=0.34)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting packaging>=20.9 (from huggingface_hub>=0.34)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting pyyaml>=5.1 (from huggingface_hub>=0.34)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting tqdm>=4.42.1 (from huggingface_hub>=0.34)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting typing-extensions>=4.1.0 (from huggingface_hub>=0.34)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.pyCollecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.34)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting httpcore2==2.18.0 (from httpx2<3,>=2.0.0->huggingface_hub>=0.34)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface_hub>=0.34)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub>=0.34)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalCollecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.0.0->huggingface_hub>=0.34)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal  Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/huggingface-hub/huggingface_hub-2.6.0-py3-none-any.whl (867 kB)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 867.1/867.1 kB 666.1 MB/s eta 0:00:00
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/click/click-8.5.1-py3-none-any.whl (126 kB)
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/hf-xet/hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 865.4 MB/s eta 0:00:00
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/httpx2/httpx2-2.18.0-py3-none-any.whl (99 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/httpcore2/httpcore2-2.18.0-py3-none-any.whl (87 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.16.0-py3-none-any.whl (134 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/filelock/filelock-4.3.3-py3-none-any.whl (245 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/fsspec/fsspec-2026.9.0-py3-none-any.whl (221 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl (37 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.21-py3-none-any.whl (69 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/packaging/packaging-26.4-py3-none-any.whl (140 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/pyyaml/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 985.8 MB/s eta 0:00:00
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/tqdm/tqdm-4.70.1-py3-none-any.whl (80 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/truststore/truststore-0.10.5-py3-none-any.whl (19 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalDownloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalInstalling collected packages: typing-extensions, truststore, tqdm, pyyaml, packaging, idna, hf-xet, h11, fsspec, filelock, click, httpcore2, anyio, httpx2, huggingface_hub
+/ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modalSuccessfully installed anyio-4.16.0 click-8.5.1 filelock-4.3.3 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.18.0 httpx2-2.18.0 huggingface_hub-2.6.0 idna-3.21 packaging-26.4 pyyaml-6.0.4 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal
+[notice] A new release of pip is available: 25.1.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.pySaving image...
+| Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.pyImage saved, took 391.87ms
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal
+Built image im-wzajoCH79eTpN3RzqR2fki in 3.74s
+
+
+\ Creating objects...
+└── [green]✓[/green] Uploaded groundex\modal| Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── - Creating Function upload_model...| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── | Creating Function upload_model...| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── ✓ Created Function upload_model.
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── ✓ Created Function upload_model.
+- Running app...| Running app...- Running app...| Running app...- Running app...| Running app...- Running app...| Running app...- Running app...| Running (1 containers finished)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1 containers finished)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1 containers finished)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr{'repo_id': 'trebell/ministral3-8b-groundex', 'private': True, 'files': 14}
+\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-pxMP9eoXzMLd68iSEQyWBr
