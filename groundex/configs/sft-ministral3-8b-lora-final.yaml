@@ -10,7 +10,7 @@ use_liger_kernel: false               # Liger has no applier for this class
 
 # --- Dataset ---
 dataset:
-- "HF_USER/groundex-data:sft@train"   # set HF_USER to the published dataset owner
+- "trebell/groundex-data:sft@train"   # the published dataset (Hugging Face Hub)
 conversation_field: messages
 test_size: 0.02
 

@@ -23,7 +23,7 @@ The prompt format is in `groundex/prompt.py` of the code repository (a system tu
 instructions, the field list and the document). Serve with vLLM:
 
 ```bash
-vllm serve <this repo> --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf
+vllm serve trebell/ministral3-8b-groundex --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf
 ```
 
 ## Results
@@ -52,7 +52,7 @@ in `groundex/results/runs/` of the code repository, where `results/runs/README.m
   only when every stated value survives verbatim.
 - General instruction rows answered by the base model itself (UltraChat prompts, GSM8K questions) to keep general
   skills.
-- Full dataset: TBD (Hugging Face dataset repository).
+- Full dataset: [trebell/groundex-data](https://huggingface.co/datasets/trebell/groundex-data).
 
 ## Limitations
 
