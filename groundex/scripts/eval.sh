@@ -6,11 +6,12 @@
 # If VLLM_SERVER_URL is set (e.g. http://host:8000/v1) the model must already be served there under the name given
 # in --model or as "model"; otherwise this script starts vLLM itself on this machine (the Halo 1.3.0 vLLM image has
 # it) with the settings every reported number used, and stops it at the end. Prints the metrics as JSON; replies,
-# per-item scores and metrics are written under --out (default: ./eval_out/<model>-seed<seed>, outside the repo when
-# run from elsewhere). The eval items come from the generator (--n items of the eval split) or from --data.
+# per-item scores and metrics are written under --out (default: ${TMPDIR:-/tmp}/groundex-eval/<model>-seed<seed>,
+# outside the repository tree). The eval items come from the generator (--n items of the eval split) or from --data.
 # --seed also picks the generator seed unless --gen-seed is given: decoding is greedy, so the seed's job is to choose
 # the items. Seeds 1, 2 and 3 are the three reported runs; any other seed gives fresh items.
 set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1  # no __pycache__ inside the repository tree either
 
 MODEL="" SEED=0 N=500 GEN_SEED="" DATA="" OUT="" PORT="${PORT:-8123}"
 while [ $# -gt 0 ]; do
@@ -28,7 +29,7 @@ done
 [ -n "$MODEL" ] || { echo "--model is required" >&2; exit 2; }
 GEN_SEED=${GEN_SEED:-$SEED}
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-OUT=${OUT:-$PWD/eval_out/$(echo "$MODEL" | tr '/:' '__')-seed$SEED}
+OUT=${OUT:-${TMPDIR:-/tmp}/groundex-eval/$(echo "$MODEL" | tr '/:' '__')-seed$SEED}
 mkdir -p "$OUT"
 
 SERVER_PID=""
@@ -59,6 +60,6 @@ else
   SERVED=${SERVED_MODEL_NAME:-model}
 fi
 
-ARGS=(--model "$SERVED" --seed "$SEED" --base-url "$URL" --temperature 0 --max-tokens 2048 --workers 32 --out "$OUT")
+ARGS=(--model "$SERVED" --model-id "$MODEL" --seed "$SEED" --base-url "$URL" --temperature 0 --max-tokens 2048 --workers 32 --out "$OUT")
 if [ -n "$DATA" ]; then ARGS+=(--data "$DATA"); else ARGS+=(--gen-seed "$GEN_SEED" --n "$N"); fi
 PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" "$PY" -m groundex.run_eval "${ARGS[@]}"

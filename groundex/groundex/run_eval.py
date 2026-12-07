@@ -43,6 +43,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     if args.seed_param != "none":
         params[args.seed_param] = args.seed
     settings = {"model": args.model, "params": params}
+    # the model behind the served name, so one --out folder never reuses another model's replies
+    if getattr(args, "model_id", ""):
+        settings["model_id"] = args.model_id
     tag = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()[:12]
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -94,6 +97,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--model", required=True, help="model name as the endpoint serves it")
+    ap.add_argument("--model-id", default="", help="the model behind --model (hub id or path); part of the cache key")
     ap.add_argument("--seed", type=int, default=0, help="sampling seed")
     ap.add_argument("--data", help="items JSONL; default: generate the eval split")
     ap.add_argument("--gen-seed", type=int, default=1, help="generator seed when --data is not given")
