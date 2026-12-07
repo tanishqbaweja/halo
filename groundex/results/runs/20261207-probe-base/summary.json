@@ -1,0 +1,50 @@
+{
+  "served_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve mistralai/Ministral-3-8B-Instruct-2512-BF16 --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 220,
+  "items": 4000,
+  "strict_f1": 0.8887,
+  "value_f1": 0.9713,
+  "hallucination_rate": 0.0343,
+  "miss_rate": 0.0155,
+  "evidence_ok_rate": 0.9149,
+  "json_ok_rate": 0.9962,
+  "keys_ok_rate": 0.992,
+  "doc_exact_rate": 0.4703,
+  "outcomes": {
+    "bad_evidence": 3360,
+    "correct": 36123,
+    "correct_null": 9587,
+    "hallucinated": 341,
+    "missed": 632,
+    "wrong_value": 679
+  },
+  "by_family": {
+    "bank_statement": 0.9118,
+    "employment_offer": 0.8608,
+    "invoice": 0.8885,
+    "lab_report": 0.8924,
+    "lease": 0.8526,
+    "payslip": 0.8963,
+    "purchase_order": 0.875,
+    "receipt": 0.9329
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 4093413,
+  "completion_tokens": 1689352,
+  "truncated": 0,
+  "eval_s": 536
+}

@@ -1,0 +1,59 @@
+{
+  "served_model": "trebell/ministral3-8b-groundex",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 165,
+  "also": {
+    "public": {
+      "items": 14,
+      "strict_f1": 0.0,
+      "value_f1": 0.0,
+      "hallucination_rate": 0.8333,
+      "miss_rate": null,
+      "evidence_ok_rate": null,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.0,
+      "outcomes": {
+        "bad_evidence": 0,
+        "correct": 0,
+        "correct_null": 28,
+        "hallucinated": 140,
+        "missed": 0,
+        "wrong_value": 0
+      },
+      "by_family": {
+        "public-DoD_civilian_leave_and_earnings_statemen": 0.0,
+        "public-FDIC_quarterly_deposit_insurance_assessm": 0.0,
+        "public-Medicare_premium_bill_(CMS-500)": 0.0,
+        "public-Social_Security_Statement_(benefit_estim": 0.0,
+        "public-commercial_electricity_bill": 0.0,
+        "public-commercial_water_and_sewer_bill": 0.0,
+        "public-federal_student_loan_billing_statement": 0.0,
+        "public-industrial_natural_gas_utility_bill": 0.0,
+        "public-mortgage_closing_disclosure_(purchase_lo": 0.0,
+        "public-mortgage_closing_disclosure_(refinance_l": 0.0,
+        "public-mortgage_loan_estimate_(fixed-rate_purch": 0.0,
+        "public-mortgage_loan_estimate_(interest-only_ad": 0.0
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "trebell/ministral3-8b-groundex"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 39017,
+      "completion_tokens": 6820,
+      "truncated": 0,
+      "eval_s": 7
+    }
+  }
+}

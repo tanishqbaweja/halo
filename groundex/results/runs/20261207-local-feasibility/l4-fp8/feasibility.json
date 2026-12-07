@@ -1,0 +1,33 @@
+{
+  "model": "trebell/ministral3-8b-groundex",
+  "gpu": "L4 (24 GB)",
+  "quantization": "fp8",
+  "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --gpu-memory-utilization 0.92 --port 8000 --quantization fp8",
+  "startup_s": 325,
+  "gpu_mem_mib_after_load": 20604,
+  "seed4": {
+    "strict_f1": 0.9929,
+    "value_f1": 0.9963,
+    "doc_exact_rate": 0.922,
+    "hallucination_rate": 0.0082,
+    "json_ok_rate": 1.0,
+    "missing_replies": 0,
+    "eval_s": 739
+  },
+  "real": {
+    "strict_f1": 0.8792,
+    "value_f1": 0.9329,
+    "doc_exact_rate": 0.4545,
+    "hallucination_rate": 0.027,
+    "json_ok_rate": 1.0,
+    "missing_replies": 0,
+    "eval_s": 53
+  },
+  "batch1_latency_s": {
+    "median": 14.83,
+    "p90": 20.63,
+    "mean_output_tokens": 396.2
+  },
+  "throughput_8_in_flight_docs_per_min": 23.8,
+  "gpu_mem_mib_end": 20868
+}

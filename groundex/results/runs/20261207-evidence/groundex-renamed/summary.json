@@ -1,0 +1,104 @@
+{
+  "served_model": "trebell/ministral3-8b-groundex",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 175,
+  "also": {
+    "s4-renamed": {
+      "items": 500,
+      "strict_f1": 0.9912,
+      "value_f1": 0.9946,
+      "hallucination_rate": 0.0144,
+      "miss_rate": 0.0017,
+      "evidence_ok_rate": 0.9966,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 0.998,
+      "doc_exact_rate": 0.902,
+      "outcomes": {
+        "bad_evidence": 18,
+        "correct": 5245,
+        "correct_null": 958,
+        "hallucinated": 14,
+        "missed": 9,
+        "wrong_value": 17
+      },
+      "by_family": {
+        "bank_statement": 0.9979,
+        "employment_offer": 0.9933,
+        "insurance_claim": 0.9823,
+        "invoice": 0.9893,
+        "lab_report": 1.0,
+        "lease": 1.0,
+        "payslip": 0.9717,
+        "purchase_order": 0.9947,
+        "receipt": 1.0,
+        "utility_bill": 0.9841
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "trebell/ministral3-8b-groundex"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 521837,
+      "completion_tokens": 218282,
+      "truncated": 0,
+      "eval_s": 72
+    },
+    "real-renamed": {
+      "items": 22,
+      "strict_f1": 0.8428,
+      "value_f1": 0.9097,
+      "hallucination_rate": 0.0541,
+      "miss_rate": 0.0333,
+      "evidence_ok_rate": 0.9265,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.2727,
+      "outcomes": {
+        "bad_evidence": 10,
+        "correct": 126,
+        "correct_null": 70,
+        "hallucinated": 4,
+        "missed": 5,
+        "wrong_value": 9
+      },
+      "by_family": {
+        "bank_statement": 0.8485,
+        "insurance_claim": 0.7,
+        "invoice": 0.7143,
+        "lab_report": 0.9302,
+        "lease": 0.7647,
+        "payslip": 0.8807,
+        "purchase_order": 0.6667,
+        "receipt": 0.7619,
+        "utility_bill": 1.0
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "trebell/ministral3-8b-groundex"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 40392,
+      "completion_tokens": 8765,
+      "truncated": 0,
+      "eval_s": 9
+    }
+  }
+}

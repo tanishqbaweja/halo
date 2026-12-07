@@ -1,0 +1,273 @@
+{
+ "first_computed": "2026-12-07",
+ "note": "Pre-registered in results/EXPERIMENTS.md (20261207-evidence, -general-variants, -wc-control, -local-feasibility) before running; numbers as each session's scorer reported them.",
+ "sessions": {
+  "base-hf": {
+   "source": "results/runs/20261207-evidence/base-hf/",
+   "served_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "vllm_cmd": "vllm serve mistralai/Ministral-3-8B-Instruct-2512-BF16 --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+   "sets": {
+    "s5": {
+     "what": "eval seed 5 (500 generated items, never used for a decision)",
+     "strict_f1": 0.9187,
+     "value_f1": 0.9765,
+     "doc_exact_rate": 0.524,
+     "hallucination_rate": 0.04,
+     "miss_rate": 0.0163,
+     "json_ok_rate": 0.994,
+     "missing_replies": 0
+    },
+    "s6": {
+     "what": "eval seed 6 (500 generated items, never used for a decision)",
+     "strict_f1": 0.9245,
+     "value_f1": 0.9787,
+     "doc_exact_rate": 0.528,
+     "hallucination_rate": 0.0287,
+     "miss_rate": 0.0144,
+     "json_ok_rate": 0.998,
+     "missing_replies": 0
+    },
+    "s4-3shot": {
+     "what": "eval seed 4, base with 3 worked examples (train split, seed 7777)",
+     "strict_f1": 0.9366,
+     "value_f1": 0.981,
+     "doc_exact_rate": 0.624,
+     "hallucination_rate": 0.0391,
+     "miss_rate": 0.0119,
+     "json_ok_rate": 0.992,
+     "missing_replies": 0
+    },
+    "real-3shot": {
+     "what": "22 real documents, base with 3 worked examples",
+     "strict_f1": 0.6263,
+     "value_f1": 0.862,
+     "doc_exact_rate": 0.0909,
+     "hallucination_rate": 0.0811,
+     "miss_rate": 0.06,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    },
+    "s4-guided": {
+     "what": "eval seed 4, base with schema-constrained decoding",
+     "strict_f1": 0.9334,
+     "value_f1": 0.9777,
+     "doc_exact_rate": 0.55,
+     "hallucination_rate": 0.0391,
+     "miss_rate": 0.0115,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    },
+    "real-guided": {
+     "what": "22 real documents, base with schema-constrained decoding",
+     "strict_f1": 0.6529,
+     "value_f1": 0.866,
+     "doc_exact_rate": 0.2273,
+     "hallucination_rate": 0.0405,
+     "miss_rate": 0.08,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    }
+   },
+   "general_check": {
+    "default": {
+     "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9409
+     },
+     "mmlu": {
+      "n": 1100,
+      "accuracy": 0.71
+     },
+     "ifeval": {
+      "n": 541,
+      "accuracy": 0.5767
+     },
+     "tools": {
+      "n": 400,
+      "accuracy": 0.8625
+     }
+    },
+    "generic": {
+     "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9378
+     },
+     "mmlu": {
+      "n": 1100,
+      "accuracy": 0.7227
+     },
+     "ifeval": {
+      "n": 541,
+      "accuracy": 0.6137
+     },
+     "tools": {
+      "n": 400,
+      "accuracy": 0.905
+     }
+    }
+   }
+  },
+  "base-renamed": {
+   "source": "results/runs/20261207-evidence/base-renamed/",
+   "served_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "vllm_cmd": "vllm serve mistralai/Ministral-3-8B-Instruct-2512-BF16 --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+   "sets": {
+    "s4-renamed": {
+     "what": "eval seed 4 with reworded field names and descriptions",
+     "strict_f1": 0.9185,
+     "value_f1": 0.9744,
+     "doc_exact_rate": 0.526,
+     "hallucination_rate": 0.0432,
+     "miss_rate": 0.0121,
+     "json_ok_rate": 0.998,
+     "missing_replies": 0
+    },
+    "real-renamed": {
+     "what": "22 real documents with reworded field names and descriptions",
+     "strict_f1": 0.6414,
+     "value_f1": 0.8828,
+     "doc_exact_rate": 0.1818,
+     "hallucination_rate": 0.0676,
+     "miss_rate": 0.1,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    }
+   }
+  },
+  "groundex-hf": {
+   "source": "results/runs/20261207-evidence/groundex-hf/",
+   "served_model": "trebell/ministral3-8b-groundex",
+   "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+   "sets": {
+    "s5": {
+     "what": "eval seed 5 (500 generated items, never used for a decision)",
+     "strict_f1": 0.9925,
+     "value_f1": 0.9965,
+     "doc_exact_rate": 0.926,
+     "hallucination_rate": 0.0082,
+     "miss_rate": 0.0015,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    },
+    "s6": {
+     "what": "eval seed 6 (500 generated items, never used for a decision)",
+     "strict_f1": 0.9942,
+     "value_f1": 0.9973,
+     "doc_exact_rate": 0.932,
+     "hallucination_rate": 0.0031,
+     "miss_rate": 0.0019,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    }
+   },
+   "general_check": {
+    "default": {
+     "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9363
+     },
+     "mmlu": {
+      "n": 1100,
+      "accuracy": 0.71
+     },
+     "ifeval": {
+      "n": 541,
+      "accuracy": 0.597
+     },
+     "tools": {
+      "n": 400,
+      "accuracy": 0.87
+     }
+    },
+    "generic": {
+     "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9348
+     },
+     "mmlu": {
+      "n": 1100,
+      "accuracy": 0.7345
+     },
+     "ifeval": {
+      "n": 541,
+      "accuracy": 0.6081
+     },
+     "tools": {
+      "n": 400,
+      "accuracy": 0.9125
+     }
+    }
+   }
+  },
+  "groundex-renamed": {
+   "source": "results/runs/20261207-evidence/groundex-renamed/",
+   "served_model": "trebell/ministral3-8b-groundex",
+   "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+   "sets": {
+    "s4-renamed": {
+     "what": "eval seed 4 with reworded field names and descriptions",
+     "strict_f1": 0.9912,
+     "value_f1": 0.9946,
+     "doc_exact_rate": 0.902,
+     "hallucination_rate": 0.0144,
+     "miss_rate": 0.0017,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    },
+    "real-renamed": {
+     "what": "22 real documents with reworded field names and descriptions",
+     "strict_f1": 0.8428,
+     "value_f1": 0.9097,
+     "doc_exact_rate": 0.2727,
+     "hallucination_rate": 0.0541,
+     "miss_rate": 0.0333,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    }
+   }
+  },
+  "ministral-14b": {
+   "source": "results/runs/20261207-evidence/ministral-14b/",
+   "served_model": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+   "vllm_cmd": "vllm serve mistralai/Ministral-3-14B-Instruct-2512-BF16 --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+   "sets": {
+    "s4": {
+     "what": "eval seed 4",
+     "strict_f1": 0.946,
+     "value_f1": 0.9789,
+     "doc_exact_rate": 0.634,
+     "hallucination_rate": 0.0278,
+     "miss_rate": 0.0164,
+     "json_ok_rate": 0.992,
+     "missing_replies": 0
+    },
+    "real": {
+     "what": "22 real documents",
+     "strict_f1": 0.5906,
+     "value_f1": 0.9195,
+     "doc_exact_rate": 0.1364,
+     "hallucination_rate": 0.0676,
+     "miss_rate": 0.0467,
+     "json_ok_rate": 1.0,
+     "missing_replies": 0
+    }
+   }
+  },
+  "probe-base": {
+   "source": "results/runs/20261207-probe-base/",
+   "served_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "sets": {
+    "probe": {
+     "what": "4,000 fresh train-split items (training layouts)",
+     "strict_f1": 0.8887,
+     "value_f1": 0.9713,
+     "doc_exact_rate": 0.4703,
+     "hallucination_rate": 0.0343,
+     "miss_rate": 0.0155,
+     "json_ok_rate": 0.9962,
+     "missing_replies": 0
+    }
+   }
+  }
+ }
+}

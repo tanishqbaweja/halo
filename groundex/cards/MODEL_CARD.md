@@ -84,7 +84,9 @@ per-item answers were not saved (totals in the run log).
   document exact gain holds but answers for absent fields barely drop (5.16% to 4.35%).
 - More than half of the strict-F1 gain on real documents comes from quoting table markup verbatim (see the post-hoc
   row).
-- Released in BF16 (17.85 GB); not yet measured quantized or on hardware smaller than an H100.
+- Released in BF16 (17.85 GB). On one 24 GB L4 (measured 2026-12-07, vLLM 0.32.0, full 16,384-token context) it
+  scores seed 4 document exact 0.936 and 9 of 22 real documents (H100: 0.932, 10 of 22), at a median 24.2 s per
+  document; with vLLM's `--quantization fp8` on the same weights, 0.922 and 10 of 22 at a median 14.8 s.
 - Frontier models (Claude Sonnet 5.5, Mistral Large 3) are still ahead on whole-document exactness on real documents.
 - Evidence must be verbatim: a document that rewrites a value between two places is judged against the place
   labelled in the eval.

@@ -1,0 +1,145 @@
+{
+  "served_model": "trebell/ministral3-8b-groundex",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 501,
+  "also": {
+    "s5": {
+      "items": 500,
+      "strict_f1": 0.9925,
+      "value_f1": 0.9965,
+      "hallucination_rate": 0.0082,
+      "miss_rate": 0.0015,
+      "evidence_ok_rate": 0.9961,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.926,
+      "outcomes": {
+        "bad_evidence": 21,
+        "correct": 5313,
+        "correct_null": 967,
+        "hallucinated": 8,
+        "missed": 8,
+        "wrong_value": 11
+      },
+      "by_family": {
+        "bank_statement": 0.9962,
+        "employment_offer": 0.9933,
+        "insurance_claim": 0.9756,
+        "invoice": 1.0,
+        "lab_report": 0.997,
+        "lease": 1.0,
+        "payslip": 0.9823,
+        "purchase_order": 1.0,
+        "receipt": 1.0,
+        "utility_bill": 0.9875
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "trebell/ministral3-8b-groundex"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 511594,
+      "completion_tokens": 214853,
+      "truncated": 0,
+      "eval_s": 112
+    },
+    "s6": {
+      "items": 500,
+      "strict_f1": 0.9942,
+      "value_f1": 0.9973,
+      "hallucination_rate": 0.0031,
+      "miss_rate": 0.0019,
+      "evidence_ok_rate": 0.997,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.932,
+      "outcomes": {
+        "bad_evidence": 16,
+        "correct": 5249,
+        "correct_null": 971,
+        "hallucinated": 3,
+        "missed": 10,
+        "wrong_value": 8
+      },
+      "by_family": {
+        "bank_statement": 0.9983,
+        "employment_offer": 0.9945,
+        "insurance_claim": 0.9934,
+        "invoice": 0.9966,
+        "lab_report": 1.0,
+        "lease": 1.0,
+        "payslip": 0.9789,
+        "purchase_order": 0.9951,
+        "receipt": 1.0,
+        "utility_bill": 0.9846
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "trebell/ministral3-8b-groundex"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 501122,
+      "completion_tokens": 209587,
+      "truncated": 0,
+      "eval_s": 111
+    }
+  },
+  "general_check": {
+    "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9363
+    },
+    "mmlu": {
+      "n": 1100,
+      "accuracy": 0.71
+    },
+    "ifeval": {
+      "n": 541,
+      "accuracy": null,
+      "unscored": true
+    },
+    "tools": {
+      "n": 400,
+      "accuracy": 0.87
+    }
+  },
+  "general_check_s": 380,
+  "general_check_generic": {
+    "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9348
+    },
+    "mmlu": {
+      "n": 1100,
+      "accuracy": 0.7345
+    },
+    "ifeval": {
+      "n": 541,
+      "accuracy": null,
+      "unscored": true
+    },
+    "tools": {
+      "n": 400,
+      "accuracy": 0.9125
+    }
+  },
+  "general_check_generic_s": 404
+}

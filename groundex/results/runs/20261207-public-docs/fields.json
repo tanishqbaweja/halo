@@ -1,0 +1,1208 @@
+[
+ {
+  "doc": "pub-00",
+  "kind": "Social Security Statement (benefit estimates and earnings record)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "# Your Social Security Statement",
+  "crop_end": "Employer(s): $18,158",
+  "fields": [
+   {
+    "name": "worker_name",
+    "type": "string",
+    "description": "Full name of the worker the statement was prepared for.",
+    "stated": true
+   },
+   {
+    "name": "statement_date",
+    "type": "date",
+    "description": "Date the statement was issued, not the worker's date of birth.",
+    "stated": true
+   },
+   {
+    "name": "date_of_birth",
+    "type": "date",
+    "description": "Worker's date of birth as given on the statement.",
+    "stated": true
+   },
+   {
+    "name": "full_retirement_age",
+    "type": "integer",
+    "description": "Full retirement age in years stated for the worker, not the earliest or latest claiming age.",
+    "stated": true
+   },
+   {
+    "name": "monthly_benefit_at_full_retirement_age",
+    "type": "number",
+    "description": "Estimated monthly retirement benefit if benefits start at full retirement age, not the age-62 or age-70 estimate.",
+    "stated": true
+   },
+   {
+    "name": "monthly_benefit_at_age_62",
+    "type": "number",
+    "description": "Estimated monthly retirement benefit if benefits start at age 62.",
+    "stated": true
+   },
+   {
+    "name": "monthly_benefit_at_age_70",
+    "type": "number",
+    "description": "Estimated monthly retirement benefit if benefits start at age 70.",
+    "stated": true
+   },
+   {
+    "name": "disability_monthly_benefit",
+    "type": "number",
+    "description": "Estimated monthly disability benefit if the worker became disabled now, not a survivors amount.",
+    "stated": true
+   },
+   {
+    "name": "family_maximum_survivor_benefit",
+    "type": "number",
+    "description": "Maximum total monthly survivors benefits the family can receive, not one survivor's amount or the one-time death benefit.",
+    "stated": true
+   },
+   {
+    "name": "social_security_taxes_paid_by_worker",
+    "type": "number",
+    "description": "Total Social Security taxes the worker paid over their career, not the employer's share or Medicare taxes.",
+    "stated": true
+   },
+   {
+    "name": "work_credits_earned",
+    "type": "integer",
+    "description": "Number of Social Security work credits the worker has earned so far, not the number needed to qualify.",
+    "stated": false
+   },
+   {
+    "name": "mailing_address",
+    "type": "string",
+    "description": "Postal address the statement was mailed to.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://www.ssa.gov/myaccount/assets/materials/statement-redesign-online.pdf"
+ },
+ {
+  "doc": "pub-01",
+  "kind": "CBP bill form example (download page only)",
+  "usable": false,
+  "why_not": "The scraped text is only the CBP download page that links to the PDF; it contains no bill content or values.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": [],
+  "source_url": "https://www.cbp.gov/document/forms/cbp-bill-form-example"
+ },
+ {
+  "doc": "pub-02",
+  "kind": "commercial electricity bill",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "| Account Information |",
+  "crop_end": "| Amount Due: |  | $10,629.19 |",
+  "fields": [
+   {
+    "name": "account_number",
+    "type": "string",
+    "description": "Customer account number on the bill, not the invoice number.",
+    "stated": true
+   },
+   {
+    "name": "customer_name",
+    "type": "string",
+    "description": "Name of the customer billed for the electric service.",
+    "stated": true
+   },
+   {
+    "name": "service_address",
+    "type": "string",
+    "description": "Address where the electricity is delivered.",
+    "stated": true
+   },
+   {
+    "name": "billing_date",
+    "type": "date",
+    "description": "Date the bill was issued, not the due date or the end of the service period.",
+    "stated": true
+   },
+   {
+    "name": "due_date",
+    "type": "date",
+    "description": "Date by which the amount due must be paid.",
+    "stated": true
+   },
+   {
+    "name": "amount_due",
+    "type": "number",
+    "description": "Total amount due if paid by the due date, not the larger amount that applies after the due date.",
+    "stated": true
+   },
+   {
+    "name": "amount_due_after_due_date",
+    "type": "number",
+    "description": "Total amount owed if payment is made after the due date.",
+    "stated": true
+   },
+   {
+    "name": "kwh_consumption",
+    "type": "number",
+    "description": "Electricity consumed in the billing period in kWh, not a meter reading.",
+    "stated": true
+   },
+   {
+    "name": "kw_demand",
+    "type": "number",
+    "description": "Metered demand in kW printed on the bill, not a dollar charge.",
+    "stated": true
+   },
+   {
+    "name": "power_factor",
+    "type": "number",
+    "description": "Power factor reported for the billing period.",
+    "stated": true
+   },
+   {
+    "name": "meter_number",
+    "type": "string",
+    "description": "Identifier of the electric meter serving the account, not a meter reading or the meter multiplier.",
+    "stated": false
+   },
+   {
+    "name": "demand_charge",
+    "type": "number",
+    "description": "Dollar charge for kW demand listed as its own line item, not the lumped TDSP pass-through charges.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/BP%20Understanding%20your%20Utility%20Bill%20-%20Electricity_FINAL.pdf"
+ },
+ {
+  "doc": "pub-03",
+  "kind": "commercial water and sewer bill",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Water Supply Services",
+  "crop_end": "| Amount Due: |  | $7,688.26 |",
+  "fields": [
+   {
+    "name": "account_number",
+    "type": "string",
+    "description": "Customer account number on the bill, not the invoice number.",
+    "stated": true
+   },
+   {
+    "name": "customer_name",
+    "type": "string",
+    "description": "Name of the customer billed for the water service.",
+    "stated": true
+   },
+   {
+    "name": "service_address",
+    "type": "string",
+    "description": "Address where the water service is provided.",
+    "stated": true
+   },
+   {
+    "name": "billing_date",
+    "type": "date",
+    "description": "Date the bill was issued, not the due date or the meter read date.",
+    "stated": true
+   },
+   {
+    "name": "due_date",
+    "type": "date",
+    "description": "Date by which the amount due must be paid.",
+    "stated": true
+   },
+   {
+    "name": "amount_due",
+    "type": "number",
+    "description": "Total amount due if paid by the due date, not the larger amount that applies after the due date.",
+    "stated": true
+   },
+   {
+    "name": "water_usage_gallons",
+    "type": "number",
+    "description": "Water used in the billing period in gallons, not a meter reading.",
+    "stated": true
+   },
+   {
+    "name": "meter_read_date",
+    "type": "date",
+    "description": "Date the water meter was read for this bill.",
+    "stated": true
+   },
+   {
+    "name": "sewer_charge",
+    "type": "number",
+    "description": "Sewer charge for the billing period, not the water usage cost.",
+    "stated": true
+   },
+   {
+    "name": "current_meter_reading",
+    "type": "number",
+    "description": "Current water meter reading, not the previous reading or the usage.",
+    "stated": true
+   },
+   {
+    "name": "meter_number",
+    "type": "string",
+    "description": "Identifier of the water meter serving the account, not a meter reading.",
+    "stated": false
+   },
+   {
+    "name": "meter_size",
+    "type": "string",
+    "description": "Size of the water meter or service line, in inches.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/DOCX_UUBG_Water_Ver4.pdf"
+ },
+ {
+  "doc": "pub-04",
+  "kind": "industrial natural gas utility bill",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Account #: X123LG456-789",
+  "crop_end": "Taxes & Fees Subtotal: $8,623.25",
+  "fields": [
+   {
+    "name": "account_number",
+    "type": "string",
+    "description": "Customer account number on the bill, not the invoice number.",
+    "stated": true
+   },
+   {
+    "name": "service_period_start",
+    "type": "date",
+    "description": "First day of the service period billed.",
+    "stated": true
+   },
+   {
+    "name": "service_period_end",
+    "type": "date",
+    "description": "Last day of the service period billed.",
+    "stated": true
+   },
+   {
+    "name": "due_date",
+    "type": "date",
+    "description": "Date by which the total amount due must be paid.",
+    "stated": true
+   },
+   {
+    "name": "amount_due",
+    "type": "number",
+    "description": "Total amount due if paid by the due date, not the amount due after the due date or the previous balance.",
+    "stated": true
+   },
+   {
+    "name": "meter_number",
+    "type": "string",
+    "description": "Identifier of the gas meter serving the account.",
+    "stated": true
+   },
+   {
+    "name": "gas_usage_mcf",
+    "type": "number",
+    "description": "Gas used in the billing period in MCF, not the maximum daily demand.",
+    "stated": true
+   },
+   {
+    "name": "energy_factor",
+    "type": "number",
+    "description": "Energy (BTU) conversion factor applied to the billed gas volume.",
+    "stated": true
+   },
+   {
+    "name": "rate_schedule",
+    "type": "string",
+    "description": "Utility rate schedule or tariff code the account is billed under.",
+    "stated": true
+   },
+   {
+    "name": "usage_reading_type",
+    "type": "enum",
+    "options": [
+     "actual",
+     "estimated"
+    ],
+    "description": "Whether the billed gas usage comes from an actual meter read or an estimate.",
+    "stated": true
+   },
+   {
+    "name": "current_meter_reading",
+    "type": "number",
+    "description": "Current gas meter reading for the period, not the usage volume.",
+    "stated": false
+   },
+   {
+    "name": "average_temperature",
+    "type": "number",
+    "description": "Average outdoor temperature for the billing period, as printed on the bill.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/Utility%20Bill%20-%20Natural%20Gas%20PDF_UUBG-NG-V8-5.20.21.pdf"
+ },
+ {
+  "doc": "pub-05",
+  "kind": "federal student loan billing statement",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "ACCOUNT: 0000000000-1",
+  "crop_end": "Total Payment Due $98.59 $98.59 $98.59",
+  "fields": [
+   {
+    "name": "account_number",
+    "type": "string",
+    "description": "Student loan account number, not an individual loan ID.",
+    "stated": true
+   },
+   {
+    "name": "billing_cycle_start",
+    "type": "date",
+    "description": "First day of the billing cycle covered by the statement.",
+    "stated": true
+   },
+   {
+    "name": "billing_cycle_end",
+    "type": "date",
+    "description": "Last day of the billing cycle covered by the statement.",
+    "stated": true
+   },
+   {
+    "name": "unpaid_principal_balance",
+    "type": "number",
+    "description": "Total unpaid principal across all loans, not the original principal.",
+    "stated": true
+   },
+   {
+    "name": "current_amount_due",
+    "type": "number",
+    "description": "Amount due for this billing cycle, including any past-due amount.",
+    "stated": true
+   },
+   {
+    "name": "past_due_amount",
+    "type": "number",
+    "description": "Amount that is past due on the account.",
+    "stated": true
+   },
+   {
+    "name": "last_payment_amount",
+    "type": "number",
+    "description": "Amount of the last payment received, not the life-of-loan payments total.",
+    "stated": true
+   },
+   {
+    "name": "next_payment_due_date",
+    "type": "date",
+    "description": "Date the next payment is due, not the end of the billing cycle.",
+    "stated": true
+   },
+   {
+    "name": "total_original_principal",
+    "type": "number",
+    "description": "Total original principal across all loans, not the current balance.",
+    "stated": true
+   },
+   {
+    "name": "total_interest_paid",
+    "type": "number",
+    "description": "Total interest paid over the life of all loans, not the unpaid interest.",
+    "stated": true
+   },
+   {
+    "name": "borrower_name",
+    "type": "string",
+    "description": "Name of the borrower the statement is addressed to.",
+    "stated": false
+   },
+   {
+    "name": "repayment_plan",
+    "type": "string",
+    "description": "Name of the repayment plan the borrower is currently enrolled in.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://edfinancial.studentaid.gov/wp-content/uploads/Edfinancial-Billing-Statement-Example-1.pdf"
+ },
+ {
+  "doc": "pub-06",
+  "kind": "mortgage closing disclosure (purchase loan)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "**Closing Disclosure**",
+  "crop_end": "To Seller |  | $64,414.96 |",
+  "fields": [
+   {
+    "name": "closing_date",
+    "type": "date",
+    "description": "Date the loan closes, not the date issued or the disbursement date.",
+    "stated": true
+   },
+   {
+    "name": "borrower_names",
+    "type": "string",
+    "description": "Names of the borrowers, without their address.",
+    "stated": true
+   },
+   {
+    "name": "seller_names",
+    "type": "string",
+    "description": "Names of the sellers of the property, without their address.",
+    "stated": true
+   },
+   {
+    "name": "lender_name",
+    "type": "string",
+    "description": "Name of the lender making the loan, not the settlement agent.",
+    "stated": true
+   },
+   {
+    "name": "property_address",
+    "type": "string",
+    "description": "Address of the property being purchased, not the borrower's or seller's address.",
+    "stated": true
+   },
+   {
+    "name": "sale_price",
+    "type": "number",
+    "description": "Sale price of the property.",
+    "stated": true
+   },
+   {
+    "name": "loan_amount",
+    "type": "number",
+    "description": "Loan amount from the Loan Terms table.",
+    "stated": true
+   },
+   {
+    "name": "interest_rate",
+    "type": "number",
+    "description": "Note interest rate in percent, not the APR.",
+    "stated": true
+   },
+   {
+    "name": "monthly_principal_and_interest",
+    "type": "number",
+    "description": "Monthly principal and interest payment, not the estimated total monthly payment.",
+    "stated": true
+   },
+   {
+    "name": "cash_to_close",
+    "type": "number",
+    "description": "Final cash to close from the borrower, not the Loan Estimate figure.",
+    "stated": true
+   },
+   {
+    "name": "appraised_property_value",
+    "type": "number",
+    "description": "Appraised value of the property, not the sale price or the appraisal fee.",
+    "stated": false
+   },
+   {
+    "name": "mortgage_broker_name",
+    "type": "string",
+    "description": "Name of the mortgage broker that arranged the loan, not a real estate broker.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://files.consumerfinance.gov/f/201311_cfpb_kbyo_closing-disclosure.pdf"
+ },
+ {
+  "doc": "pub-07",
+  "kind": "mortgage loan estimate (fixed-rate purchase loan)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "## Loan Estimate",
+  "crop_end": "to transfer servicing of your loan.",
+  "fields": [
+   {
+    "name": "date_issued",
+    "type": "date",
+    "description": "Date the Loan Estimate was issued.",
+    "stated": true
+   },
+   {
+    "name": "applicant_names",
+    "type": "string",
+    "description": "Names of the loan applicants, without their address.",
+    "stated": true
+   },
+   {
+    "name": "property_address",
+    "type": "string",
+    "description": "Address of the property being purchased, not the applicants' address.",
+    "stated": true
+   },
+   {
+    "name": "loan_amount",
+    "type": "number",
+    "description": "Loan amount from the Loan Terms table, not the sale price.",
+    "stated": true
+   },
+   {
+    "name": "interest_rate",
+    "type": "number",
+    "description": "Note interest rate in percent, not the APR.",
+    "stated": true
+   },
+   {
+    "name": "monthly_principal_and_interest",
+    "type": "number",
+    "description": "Monthly principal and interest payment, not the estimated total monthly payment.",
+    "stated": true
+   },
+   {
+    "name": "rate_lock_expiration_date",
+    "type": "date",
+    "description": "Date the interest rate lock expires, not the date the closing cost estimates expire.",
+    "stated": true
+   },
+   {
+    "name": "estimated_cash_to_close",
+    "type": "number",
+    "description": "Estimated cash the borrower needs at closing, not the estimated closing costs.",
+    "stated": true
+   },
+   {
+    "name": "annual_percentage_rate",
+    "type": "number",
+    "description": "Annual percentage rate (APR) in percent, not the interest rate or the total interest percentage.",
+    "stated": true
+   },
+   {
+    "name": "loan_officer_name",
+    "type": "string",
+    "description": "Name of the lender's loan officer.",
+    "stated": true
+   },
+   {
+    "name": "seller_names",
+    "type": "string",
+    "description": "Names of the sellers of the property.",
+    "stated": false
+   },
+   {
+    "name": "lender_nmls_id",
+    "type": "string",
+    "description": "NMLS or license ID of the lender itself, not the loan officer's ID.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://files.consumerfinance.gov/f/201403_cfpb_loan-estimate_fixed-rate-loan-sample-H24B.pdf"
+ },
+ {
+  "doc": "pub-08",
+  "kind": "mortgage loan estimate (interest-only adjustable-rate purchase loan)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "## Loan Estimate",
+  "crop_end": "to transfer servicing of your loan.",
+  "fields": [
+   {
+    "name": "loan_amount",
+    "type": "number",
+    "description": "Loan amount from the Loan Terms table, not the sale price.",
+    "stated": true
+   },
+   {
+    "name": "sale_price",
+    "type": "number",
+    "description": "Sale price of the property.",
+    "stated": true
+   },
+   {
+    "name": "loan_product",
+    "type": "string",
+    "description": "Loan product as named on the form, including any interest-only and adjustable-rate terms.",
+    "stated": true
+   },
+   {
+    "name": "initial_interest_rate",
+    "type": "number",
+    "description": "Initial interest rate in percent before any adjustment.",
+    "stated": true
+   },
+   {
+    "name": "maximum_interest_rate",
+    "type": "number",
+    "description": "Highest interest rate the loan can reach, not the minimum rate or the initial rate.",
+    "stated": true
+   },
+   {
+    "name": "index_and_margin",
+    "type": "string",
+    "description": "Index and margin used to set the adjustable rate.",
+    "stated": true
+   },
+   {
+    "name": "interest_only_months",
+    "type": "integer",
+    "description": "Number of initial monthly payments that are interest only.",
+    "stated": true
+   },
+   {
+    "name": "maximum_monthly_payment",
+    "type": "number",
+    "description": "Highest possible monthly principal and interest payment, not the initial interest-only payment.",
+    "stated": true
+   },
+   {
+    "name": "estimated_cash_to_close",
+    "type": "number",
+    "description": "Estimated cash the borrower needs at closing, not the estimated closing costs.",
+    "stated": true
+   },
+   {
+    "name": "annual_percentage_rate",
+    "type": "number",
+    "description": "Annual percentage rate (APR) in percent, not the interest rate or the total interest percentage.",
+    "stated": true
+   },
+   {
+    "name": "mortgage_broker_name",
+    "type": "string",
+    "description": "Name of the mortgage broker on the loan, not the lender or the loan officer.",
+    "stated": false
+   },
+   {
+    "name": "seller_names",
+    "type": "string",
+    "description": "Names of the sellers of the property.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://files.consumerfinance.gov/f/201403_cfpb_loan-estimate_interest-only-adjustable-rate-loan-sample-H24C.pdf"
+ },
+ {
+  "doc": "pub-09",
+  "kind": "mortgage closing disclosure (purchase loan)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "**Closing Disclosure**",
+  "crop_end": "To Seller |  | $64,414.96 |",
+  "fields": [
+   {
+    "name": "settlement_agent",
+    "type": "string",
+    "description": "Name of the settlement agent handling the closing, not the lender.",
+    "stated": true
+   },
+   {
+    "name": "file_number",
+    "type": "string",
+    "description": "Settlement file number, not the loan ID or the mortgage insurance case number.",
+    "stated": true
+   },
+   {
+    "name": "disbursement_date",
+    "type": "date",
+    "description": "Date the loan funds are disbursed, not the closing date.",
+    "stated": true
+   },
+   {
+    "name": "loan_type",
+    "type": "enum",
+    "options": [
+     "Conventional",
+     "FHA",
+     "VA",
+     "Other"
+    ],
+    "description": "Loan type checked on the form.",
+    "stated": true
+   },
+   {
+    "name": "loan_term_years",
+    "type": "integer",
+    "description": "Loan term in years.",
+    "stated": true
+   },
+   {
+    "name": "prepayment_penalty_max",
+    "type": "number",
+    "description": "Maximum prepayment penalty the borrower could be charged, in dollars.",
+    "stated": true
+   },
+   {
+    "name": "estimated_total_monthly_payment",
+    "type": "number",
+    "description": "Estimated total monthly payment for the first payment period including mortgage insurance and escrow, not principal and interest alone.",
+    "stated": true
+   },
+   {
+    "name": "total_closing_costs",
+    "type": "number",
+    "description": "Total borrower-paid closing costs (J), not the Loan Estimate figure or a column subtotal.",
+    "stated": true
+   },
+   {
+    "name": "seller_credit",
+    "type": "number",
+    "description": "Credit from the seller to the borrower at closing.",
+    "stated": true
+   },
+   {
+    "name": "cash_to_seller",
+    "type": "number",
+    "description": "Cash due to the seller at closing, not the borrower's cash to close.",
+    "stated": true
+   },
+   {
+    "name": "mortgage_insurance_premium_at_closing",
+    "type": "number",
+    "description": "Upfront mortgage insurance premium paid at closing in Prepaids, not the monthly mortgage insurance in Projected Payments.",
+    "stated": false
+   },
+   {
+    "name": "second_mortgage_payoff",
+    "type": "number",
+    "description": "Amount paid at closing to pay off a second mortgage on the property, not the first-mortgage payoff.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://files.consumerfinance.gov/f/201403_cfpb_closing-disclosure_cover-H25B.pdf"
+ },
+ {
+  "doc": "pub-10",
+  "kind": "mortgage closing disclosure (refinance loan)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "## Closing Disclosure",
+  "crop_end": "as a percentage of your loan amount. | 77.29% |",
+  "fields": [
+   {
+    "name": "closing_date",
+    "type": "date",
+    "description": "Date the loan closes, not the date issued or the disbursement date.",
+    "stated": true
+   },
+   {
+    "name": "borrower_names",
+    "type": "string",
+    "description": "Names of the borrowers, without their address.",
+    "stated": true
+   },
+   {
+    "name": "appraised_property_value",
+    "type": "number",
+    "description": "Appraised value of the property, not the loan amount or the appraisal fee.",
+    "stated": true
+   },
+   {
+    "name": "loan_amount",
+    "type": "number",
+    "description": "Loan amount from the Loan Terms table.",
+    "stated": true
+   },
+   {
+    "name": "interest_rate",
+    "type": "number",
+    "description": "Note interest rate in percent, not the APR.",
+    "stated": true
+   },
+   {
+    "name": "existing_loan_payoff_amount",
+    "type": "number",
+    "description": "Final amount paid to pay off the existing mortgage, not the Loan Estimate figure.",
+    "stated": true
+   },
+   {
+    "name": "lender_credits",
+    "type": "number",
+    "description": "Total lender credits applied toward closing costs, as a positive amount.",
+    "stated": true
+   },
+   {
+    "name": "cash_to_close",
+    "type": "number",
+    "description": "Final cash to close amount, not the Loan Estimate figure.",
+    "stated": true
+   },
+   {
+    "name": "cash_to_close_direction",
+    "type": "enum",
+    "options": [
+     "from_borrower",
+     "to_borrower"
+    ],
+    "description": "Whether the final cash to close is paid by the borrower or paid to the borrower.",
+    "stated": true
+   },
+   {
+    "name": "annual_percentage_rate",
+    "type": "number",
+    "description": "Annual percentage rate (APR) in percent, not the interest rate or the total interest percentage.",
+    "stated": true
+   },
+   {
+    "name": "sale_price",
+    "type": "number",
+    "description": "Sale price of the property, not the appraised value.",
+    "stated": false
+   },
+   {
+    "name": "seller_names",
+    "type": "string",
+    "description": "Names of the sellers of the property.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://files.consumerfinance.gov/f/201403_cfpb_closing-disclosure_cover-H25E.pdf"
+ },
+ {
+  "doc": "pub-11",
+  "kind": "FDIC quarterly deposit insurance assessment invoice (small institution)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "# FEDERAL DEPOSIT INSURANCE CORPORATION QUARTERLY",
+  "crop_end": "select option 1 or email <email>",
+  "fields": [
+   {
+    "name": "payment_date",
+    "type": "date",
+    "description": "Date the assessment payment will be collected.",
+    "stated": true
+   },
+   {
+    "name": "insurance_period_start",
+    "type": "date",
+    "description": "First day of the insurance period the assessment covers.",
+    "stated": true
+   },
+   {
+    "name": "insurance_period_end",
+    "type": "date",
+    "description": "Last day of the insurance period the assessment covers.",
+    "stated": true
+   },
+   {
+    "name": "total_assessment_base",
+    "type": "number",
+    "description": "Total assessment base in dollars, not average consolidated total assets.",
+    "stated": true
+   },
+   {
+    "name": "quarterly_assessment_multiplier",
+    "type": "number",
+    "description": "Quarterly multiplier applied to the assessment base.",
+    "stated": true
+   },
+   {
+    "name": "quarterly_payment_amount",
+    "type": "number",
+    "description": "Quarterly payment before the PPP/MMLF offset and adjustments, not the net payment due.",
+    "stated": true
+   },
+   {
+    "name": "ppp_mmlf_offset_amount",
+    "type": "number",
+    "description": "Offset for PPP and MMLF assets subtracted from the quarterly payment.",
+    "stated": true
+   },
+   {
+    "name": "net_assessment_payment_due",
+    "type": "number",
+    "description": "Net assessment payment due for the quarter.",
+    "stated": true
+   },
+   {
+    "name": "annual_assessment_rate_bps",
+    "type": "number",
+    "description": "Annual assessment rate in basis points after adjustments, not the initial base rate or the quarterly rate.",
+    "stated": true
+   },
+   {
+    "name": "camels_composite_rating",
+    "type": "integer",
+    "description": "CAMELS composite rating, not a component rating or the weighted average.",
+    "stated": true
+   },
+   {
+    "name": "certificate_number",
+    "type": "string",
+    "description": "FDIC certificate number of the insured institution.",
+    "stated": false
+   },
+   {
+    "name": "institution_name",
+    "type": "string",
+    "description": "Name of the insured institution being invoiced.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://www.fdic.gov/deposit-insurance-assessments/small-bank-sample-invoice"
+ },
+ {
+  "doc": "pub-12",
+  "kind": "FDIC quarterly deposit insurance assessment invoice (large institution)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "# FEDERAL DEPOSIT INSURANCE CORPORATION QUARTERLY",
+  "crop_end": "select option 1 or email <email>",
+  "fields": [
+   {
+    "name": "payment_date",
+    "type": "date",
+    "description": "Date the assessment payment will be collected.",
+    "stated": true
+   },
+   {
+    "name": "insurance_period_start",
+    "type": "date",
+    "description": "First day of the insurance period the assessment covers.",
+    "stated": true
+   },
+   {
+    "name": "insurance_period_end",
+    "type": "date",
+    "description": "Last day of the insurance period the assessment covers.",
+    "stated": true
+   },
+   {
+    "name": "total_assessment_base",
+    "type": "number",
+    "description": "Total assessment base in dollars, not average consolidated total assets.",
+    "stated": true
+   },
+   {
+    "name": "quarterly_payment_amount",
+    "type": "number",
+    "description": "Quarterly payment before offsets and adjustments, not the net payment due.",
+    "stated": true
+   },
+   {
+    "name": "prior_period_adjustment_amount",
+    "type": "number",
+    "description": "Total prior-period adjustments or special assessment added to this invoice.",
+    "stated": true
+   },
+   {
+    "name": "adjustment_transaction_date",
+    "type": "date",
+    "description": "Transaction date of the prior-period adjustment, not the payment date.",
+    "stated": true
+   },
+   {
+    "name": "net_assessment_payment_due",
+    "type": "number",
+    "description": "Net assessment payment due for the quarter including adjustments.",
+    "stated": true
+   },
+   {
+    "name": "total_score",
+    "type": "number",
+    "description": "Large-institution scorecard total score, not the total performance score.",
+    "stated": true
+   },
+   {
+    "name": "initial_base_assessment_rate",
+    "type": "number",
+    "description": "Initial base assessment rate (IBAR) in basis points, before the unsecured debt adjustment.",
+    "stated": true
+   },
+   {
+    "name": "invoice_number",
+    "type": "string",
+    "description": "FDIC invoice number.",
+    "stated": false
+   },
+   {
+    "name": "routing_transit_number",
+    "type": "string",
+    "description": "Routing transit number of the account the payment is debited from.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://www.fdic.gov/deposit-insurance-assessments/large-bank-sample-invoice"
+ },
+ {
+  "doc": "pub-13",
+  "kind": "DoD civilian leave and earnings statement",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "1. RAY REXOED SHO 08/14/03",
+  "crop_end": "| FEHB |  | 123.44 | 369.04 |",
+  "fields": [
+   {
+    "name": "employee_name",
+    "type": "string",
+    "description": "Employee's name as printed on the statement.",
+    "stated": true
+   },
+   {
+    "name": "pay_plan_grade_step",
+    "type": "string",
+    "description": "Pay plan, grade and step of the employee's position, not the hourly rate.",
+    "stated": true
+   },
+   {
+    "name": "hourly_rate",
+    "type": "number",
+    "description": "Hourly rate of basic pay, not the overtime rate.",
+    "stated": true
+   },
+   {
+    "name": "locality_pay_percent",
+    "type": "number",
+    "description": "Locality pay percentage applied to basic pay.",
+    "stated": true
+   },
+   {
+    "name": "flsa_category",
+    "type": "enum",
+    "options": [
+     "E",
+     "N"
+    ],
+    "description": "FLSA category code, E for exempt or N for non-exempt.",
+    "stated": true
+   },
+   {
+    "name": "net_pay_financial_institution",
+    "type": "string",
+    "description": "Financial institution receiving the net pay deposit, not an allotment institution.",
+    "stated": true
+   },
+   {
+    "name": "gross_pay",
+    "type": "number",
+    "description": "Gross pay for the current pay period, not the year-to-date amount.",
+    "stated": true
+   },
+   {
+    "name": "federal_tax_withheld",
+    "type": "number",
+    "description": "Federal income tax withheld this pay period, not the year-to-date amount.",
+    "stated": true
+   },
+   {
+    "name": "annual_leave_balance_hours",
+    "type": "number",
+    "description": "Current annual leave balance in hours, not sick leave or the prior-year balance.",
+    "stated": true
+   },
+   {
+    "name": "tsp_contribution_percent",
+    "type": "number",
+    "description": "Percentage of pay the employee contributes to the Thrift Savings Plan.",
+    "stated": true
+   },
+   {
+    "name": "position_title",
+    "type": "string",
+    "description": "Employee's job or position title.",
+    "stated": false
+   },
+   {
+    "name": "pay_period_start",
+    "type": "date",
+    "description": "First day of the pay period covered by the statement, not the pay period end date.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://www.dfas.mil/Portals/98/17-3_LES.PDF"
+ },
+ {
+  "doc": "pub-14",
+  "kind": "Army leave and earnings statement reading guide",
+  "usable": false,
+  "why_not": "Field-by-field explanation of the LES only; there is no filled statement with concrete values.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": [],
+  "source_url": "https://www.dfas.mil/Portals/98/Documents/Military%20Members/Payentitlements/aboutpay/Army_reading_your_LES.pdf"
+ },
+ {
+  "doc": "pub-15",
+  "kind": "Medicare premium bill (CMS-500)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "#### Sample Page 1",
+  "crop_end": "4320224635204728264944 182834 0271560 120",
+  "fields": [
+   {
+    "name": "bill_type",
+    "type": "enum",
+    "options": [
+     "first bill",
+     "second bill",
+     "delinquent bill",
+     "estate bill"
+    ],
+    "description": "Type of premium bill printed at the top of the bill.",
+    "stated": true
+   },
+   {
+    "name": "statement_date",
+    "type": "date",
+    "description": "Date the bill was issued, not the due date or the last payment date.",
+    "stated": true
+   },
+   {
+    "name": "medicare_number",
+    "type": "string",
+    "description": "Beneficiary's Medicare Number.",
+    "stated": true
+   },
+   {
+    "name": "beneficiary_name",
+    "type": "string",
+    "description": "Name of the person with Medicare the bill is addressed to.",
+    "stated": true
+   },
+   {
+    "name": "last_payment_amount",
+    "type": "number",
+    "description": "Amount of the last payment received.",
+    "stated": true
+   },
+   {
+    "name": "last_payment_date",
+    "type": "date",
+    "description": "Date the last payment was received.",
+    "stated": true
+   },
+   {
+    "name": "total_amount_due",
+    "type": "number",
+    "description": "Total amount due including any past-due premiums, not the current premium total alone.",
+    "stated": true
+   },
+   {
+    "name": "due_date",
+    "type": "date",
+    "description": "Date by which the total amount due must be paid.",
+    "stated": true
+   },
+   {
+    "name": "current_part_b_premium",
+    "type": "number",
+    "description": "Part B premium for the current coverage period, excluding Part B IRMAA and past-due amounts.",
+    "stated": true
+   },
+   {
+    "name": "past_premium_due",
+    "type": "number",
+    "description": "Total past-due premium amount from earlier coverage periods.",
+    "stated": true
+   },
+   {
+    "name": "coverage_termination_date",
+    "type": "date",
+    "description": "Date Medicare coverage will end if the past-due balance is not paid.",
+    "stated": false
+   },
+   {
+    "name": "part_b_late_enrollment_penalty",
+    "type": "number",
+    "description": "Part B late enrollment penalty included in the charges.",
+    "stated": false
+   }
+  ],
+  "source_url": "https://www.medicare.gov/publications/11659-understanding-cms-500-trifold-508c.pdf"
+ }
+]

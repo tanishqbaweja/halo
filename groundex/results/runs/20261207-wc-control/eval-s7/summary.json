@@ -1,0 +1,150 @@
+{
+  "served_model": "/vol/ckpt/grpo-cc-r1k-s7/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/grpo-cc-r1k-s7/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 210,
+  "also": {
+    "eval": {
+      "items": 500,
+      "strict_f1": 0.9519,
+      "value_f1": 0.959,
+      "hallucination_rate": 0.0,
+      "miss_rate": 0.0734,
+      "evidence_ok_rate": 0.9926,
+      "json_ok_rate": 0.944,
+      "keys_ok_rate": 0.944,
+      "doc_exact_rate": 0.78,
+      "outcomes": {
+        "bad_evidence": 37,
+        "correct": 4972,
+        "correct_null": 951,
+        "hallucinated": 0,
+        "missed": 398,
+        "wrong_value": 15
+      },
+      "by_family": {
+        "bank_statement": 0.9119,
+        "employment_offer": 0.9675,
+        "insurance_claim": 0.9094,
+        "invoice": 0.9758,
+        "lab_report": 0.9392,
+        "lease": 0.98,
+        "payslip": 0.8947,
+        "purchase_order": 0.973,
+        "receipt": 0.9616,
+        "utility_bill": 0.9863
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/grpo-cc-r1k-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 512720,
+      "completion_tokens": 260133,
+      "truncated": 28,
+      "eval_s": 91
+    },
+    "probe": {
+      "items": 4000,
+      "strict_f1": 0.9768,
+      "value_f1": 0.9827,
+      "hallucination_rate": 0.0001,
+      "miss_rate": 0.0324,
+      "evidence_ok_rate": 0.994,
+      "json_ok_rate": 0.9728,
+      "keys_ok_rate": 0.9718,
+      "doc_exact_rate": 0.9155,
+      "outcomes": {
+        "bad_evidence": 236,
+        "correct": 39203,
+        "correct_null": 9927,
+        "hallucinated": 1,
+        "missed": 1320,
+        "wrong_value": 35
+      },
+      "by_family": {
+        "bank_statement": 0.98,
+        "employment_offer": 0.9752,
+        "invoice": 0.9567,
+        "lab_report": 0.9935,
+        "lease": 0.9915,
+        "payslip": 0.966,
+        "purchase_order": 0.9731,
+        "receipt": 0.9765
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/grpo-cc-r1k-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 4093413,
+      "completion_tokens": 1901086,
+      "truncated": 105,
+      "eval_s": 598
+    },
+    "real": {
+      "items": 22,
+      "strict_f1": 0.6957,
+      "value_f1": 0.7826,
+      "hallucination_rate": 0.0,
+      "miss_rate": 0.3133,
+      "evidence_ok_rate": 0.8889,
+      "json_ok_rate": 0.8636,
+      "keys_ok_rate": 0.8636,
+      "doc_exact_rate": 0.1818,
+      "outcomes": {
+        "bad_evidence": 11,
+        "correct": 88,
+        "correct_null": 74,
+        "hallucinated": 0,
+        "missed": 47,
+        "wrong_value": 4
+      },
+      "by_family": {
+        "bank_statement": 0.9032,
+        "insurance_claim": 0.4706,
+        "invoice": 0.7143,
+        "lab_report": 0.7692,
+        "lease": 0.75,
+        "payslip": 0.5783,
+        "purchase_order": 0.5714,
+        "receipt": 0.5714,
+        "utility_bill": 1.0
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/grpo-cc-r1k-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 39863,
+      "completion_tokens": 11893,
+      "truncated": 3,
+      "eval_s": 17
+    }
+  }
+}

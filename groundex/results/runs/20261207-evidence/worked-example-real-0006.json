@@ -1,0 +1,201 @@
+{
+ "id": "real-0006",
+ "source_url": "https://19january2021snapshot.epa.gov/sites/static/files/2019-02/documents/les_sample.pdf",
+ "publisher": null,
+ "license": null,
+ "fields": [
+  {
+   "name": "employee_name",
+   "type": "string",
+   "description": "Name of the employee the payslip is for.",
+   "gold": "John P. Doe",
+   "base": [
+    "John P. Doe",
+    "Name                                  Pay Plan/ Grade /Step John P. Doe                              GS              08          06"
+   ],
+   "base_outcome": "correct",
+   "groundex": [
+    "John P. Doe",
+    "Name                                  Pay Plan/ Grade /Step John P. Doe                              GS              08          06 |  |  | Annual Salary $ 58,126.00 |  | Hourly Rate $27.06"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "pay_period_end",
+   "type": "date",
+   "description": "Last day of the pay period the payslip covers.",
+   "gold": "2019-02-02",
+   "base": [
+    "2019-02-02",
+    "rFor Pay Period Endi 02/02/2019"
+   ],
+   "base_outcome": "correct",
+   "groundex": [
+    "2019-02-02",
+    "| Department of the Interio EARNINGS AND LEAVE STATEMENT |  |  | rFor Pay Period Endi 02/02/2019 |  | ng          Net Pay |"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "pay_date",
+   "type": "date",
+   "description": "Date the net pay is paid to the employee; not a day of the pay period range.",
+   "gold": "2019-02-12",
+   "base": [
+    "2019-02-12",
+    "Pay Date 02/12/2019"
+   ],
+   "base_outcome": "correct",
+   "groundex": [
+    "2019-02-12",
+    "| Department of the Interio EARNINGS AND LEAVE STATEMENT |  |  | Pay Period # 03 |  | Pay Date 02/12/2019 |"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "gross_pay",
+   "type": "number",
+   "description": "Total gross pay for this pay period, before deductions; not the year-to-date figure.",
+   "gold": 1847.23,
+   "base": [
+    1847.23,
+    "Gross Pay                 1,847.23"
+   ],
+   "base_outcome": "correct",
+   "groundex": [
+    1847.23,
+    "Gross Pay                 1,847.23    31,782.55 Total Deductions           1,260.02    14,128.14 Net Pay                     587.21"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "net_pay",
+   "type": "number",
+   "description": "Net pay for this period after all deductions: the amount paid to the employee.",
+   "gold": 587.21,
+   "base": [
+    587.21,
+    "Net Pay                     587.21"
+   ],
+   "base_outcome": "correct",
+   "groundex": [
+    587.21,
+    "Gross Pay                 1,847.23    31,782.55 Total Deductions           1,260.02    14,128.14 Net Pay                     587.21"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "income_tax",
+   "type": "number",
+   "description": "Income tax withheld from this period's pay (federal income tax, PAYE, Lohnsteuer, TDS, PAYG or prélèvement à la source); not state or church tax, not social contributions, not year to date.",
+   "gold": 201.12,
+   "base": [
+    44.0,
+    "Federal Taxes | ... | CURRENT | 44.00"
+   ],
+   "base_outcome": "wrong_value",
+   "groundex": [
+    201.12,
+    "| Federal Taxes |  |  | 44.00 | 201.12 | 3,013.34 |"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "social_security",
+   "type": "number",
+   "description": "The employee's social contribution deducted this period: US Social Security (not Medicare), UK National Insurance, German or French employee social insurance total, Indian Provident Fund or Singapore CPF employee share; not employer contributions, not year to date.",
+   "gold": 106.2,
+   "base": [
+    75.0,
+    "OASDI Tax | 6.2 | ... | CURRENT | 106.20"
+   ],
+   "base_outcome": "wrong_value",
+   "groundex": [
+    106.2,
+    "| OASDI Tax | 6.2 |  | 75.00 | 106.20 | 1,832.79 |"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "ytd_gross",
+   "type": "number",
+   "description": "Gross pay for the tax year to date, including this period.",
+   "gold": 31782.55,
+   "base": [
+    31782.55,
+    "Gross Pay                 1,847.23    31,782.55"
+   ],
+   "base_outcome": "correct",
+   "groundex": [
+    31782.55,
+    "Gross Pay                 1,847.23    31,782.55 Total Deductions           1,260.02    14,128.14 Net Pay                     587.21"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "ytd_tax",
+   "type": "number",
+   "description": "Income tax withheld in the tax year to date, including this period.",
+   "gold": 3013.34,
+   "base": [
+    3013.34,
+    "Federal Taxes | ... | YTD | 3,013.34"
+   ],
+   "base_outcome": "bad_evidence",
+   "groundex": [
+    3013.34,
+    "| Federal Taxes |  |  | 44.00 | 201.12 | 3,013.34 |"
+   ],
+   "groundex_outcome": "correct"
+  },
+  {
+   "name": "tax_code",
+   "type": "string",
+   "description": "The UK PAYE tax code as printed, e.g. 1257L or BR; not a filing status.",
+   "gold": null,
+   "base": [
+    null,
+    null
+   ],
+   "base_outcome": "correct_null",
+   "groundex": [
+    null,
+    null
+   ],
+   "groundex_outcome": "correct_null"
+  },
+  {
+   "name": "job_title",
+   "type": "string",
+   "description": "The employee's job title or position as printed.",
+   "gold": null,
+   "base": [
+    null,
+    null
+   ],
+   "base_outcome": "correct_null",
+   "groundex": [
+    null,
+    null
+   ],
+   "groundex_outcome": "correct_null"
+  },
+  {
+   "name": "pay_period_start",
+   "type": "date",
+   "description": "First day of the pay period the payslip covers.",
+   "gold": null,
+   "base": [
+    null,
+    null
+   ],
+   "base_outcome": "correct_null",
+   "groundex": [
+    null,
+    null
+   ],
+   "groundex_outcome": "correct_null"
+  }
+ ],
+ "document_excerpt": "00                     24,555.95 State-CO                     S 0                  0.00                     24,555.95 |  |  |  |\n| Gross Pay                 1,847.23    31,782.55 Total Deductions           1,260.02    14,128.14 Net Pay                     587.21 |  | Tax Information  Marital  Exemptions Additional   Current YTD Status Withholding Wages     Wages Federal                        S 0                  0.00                     24,555.95 State-CO                     S 0                  0.00                     24,555.95 |  |  |  |\n\n**EARNINGS**\n\n| TYPE | RATE | ADJUSTED | ADJ HOURS | HOURS | CURRENT | YTD |\n| --- | --- | --- | --- | --- | --- | --- |\n| Regular | 23.09 | 2,000.00 | 168.00 | 80:00 | 1,847,23 |  |\n| Advance Pay |  | 1,000.00 | B | C |  |  |\n\n**DEDUCTIONS**  \nCURRENT  YTD TYPE\n\n| TYPE | D | MISC | ADJUSTED | CURRENT | YTD |\n| --- | --- | --- | --- | --- | --- |\n| Federal Taxes |  |  | 44.00 | 201.12 | 3,013.34 |\n| Health Benefits – Pretax |  | 9E2 |  | 33.51 | 2,221.41 |\n| Thrift Savings Plan (TSP) |  |  |  | 295.56 | 5,005.19 |\n| Thrift Savings Plan Loan |  |  |  | 389.30 | 0.00 |\n| OASDI Tax | 6.2 |  | 75.00 | 106.20 | 1,832.79 |\n| FEGLI – Regular |  |  | 12.00 | 7.65 | 129.45 |\n| Advance Pay - Deduction |  |  | 1,000.00 |  |  |\n\n| ONS | D |  |  |  |  |\n| --- | --- | --- | --- | --- | --- |\n| TYPE |  | MISC | ADJUSTED | CURRENT | YTD |\n| State Tax 1 / CO |  |  | 25.00 | 62.00 | 1,077.00 |\n| Dental/Vision |  |  |  |  |  |\n| Health Benefits Pre-Tax/Post-Tax Debt |  |  |  | 0.00 | 67.02 |\n| FERS Retirement | .8 |  | 50.00 | 14.78 | 250.30 |\n| Medicare"
+}

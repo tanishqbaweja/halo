@@ -1,0 +1,45 @@
+{
+  "items": 4000,
+  "strict_f1": 0.9768,
+  "value_f1": 0.9827,
+  "hallucination_rate": 0.0001,
+  "miss_rate": 0.0324,
+  "evidence_ok_rate": 0.994,
+  "json_ok_rate": 0.9728,
+  "keys_ok_rate": 0.9718,
+  "doc_exact_rate": 0.9155,
+  "outcomes": {
+    "bad_evidence": 236,
+    "correct": 39203,
+    "correct_null": 9927,
+    "hallucinated": 1,
+    "missed": 1320,
+    "wrong_value": 35
+  },
+  "by_family": {
+    "bank_statement": 0.98,
+    "employment_offer": 0.9752,
+    "invoice": 0.9567,
+    "lab_report": 0.9935,
+    "lease": 0.9915,
+    "payslip": 0.966,
+    "purchase_order": 0.9731,
+    "receipt": 0.9765
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "/vol/ckpt/grpo-cc-r1k-s7/merged"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 4093413,
+  "completion_tokens": 1901086,
+  "truncated": 105
+}

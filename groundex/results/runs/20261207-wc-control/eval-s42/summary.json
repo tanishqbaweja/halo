@@ -1,0 +1,150 @@
+{
+  "served_model": "/vol/ckpt/grpo-cc-r1k-s42/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/grpo-cc-r1k-s42/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 185,
+  "also": {
+    "eval": {
+      "items": 500,
+      "strict_f1": 0.9892,
+      "value_f1": 0.9918,
+      "hallucination_rate": 0.0011,
+      "miss_rate": 0.0127,
+      "evidence_ok_rate": 0.9974,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.834,
+      "outcomes": {
+        "bad_evidence": 14,
+        "correct": 5330,
+        "correct_null": 950,
+        "hallucinated": 1,
+        "missed": 69,
+        "wrong_value": 9
+      },
+      "by_family": {
+        "bank_statement": 0.9886,
+        "employment_offer": 0.9664,
+        "insurance_claim": 0.9788,
+        "invoice": 0.9973,
+        "lab_report": 0.999,
+        "lease": 0.9981,
+        "payslip": 0.977,
+        "purchase_order": 0.9954,
+        "receipt": 0.9975,
+        "utility_bill": 0.9911
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/grpo-cc-r1k-s42/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 512720,
+      "completion_tokens": 216750,
+      "truncated": 0,
+      "eval_s": 71
+    },
+    "probe": {
+      "items": 4000,
+      "strict_f1": 0.9965,
+      "value_f1": 0.9973,
+      "hallucination_rate": 0.0001,
+      "miss_rate": 0.0046,
+      "evidence_ok_rate": 0.9992,
+      "json_ok_rate": 0.9992,
+      "keys_ok_rate": 0.9992,
+      "doc_exact_rate": 0.9493,
+      "outcomes": {
+        "bad_evidence": 32,
+        "correct": 40558,
+        "correct_null": 9927,
+        "hallucinated": 1,
+        "missed": 189,
+        "wrong_value": 15
+      },
+      "by_family": {
+        "bank_statement": 0.9936,
+        "employment_offer": 0.9961,
+        "invoice": 0.9946,
+        "lab_report": 0.9988,
+        "lease": 0.9983,
+        "payslip": 0.9963,
+        "purchase_order": 0.9968,
+        "receipt": 0.9974
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/grpo-cc-r1k-s42/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 4093413,
+      "completion_tokens": 1737408,
+      "truncated": 0,
+      "eval_s": 545
+    },
+    "real": {
+      "items": 22,
+      "strict_f1": 0.8683,
+      "value_f1": 0.9039,
+      "hallucination_rate": 0.0,
+      "miss_rate": 0.1267,
+      "evidence_ok_rate": 0.9606,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.3182,
+      "outcomes": {
+        "bad_evidence": 5,
+        "correct": 122,
+        "correct_null": 74,
+        "hallucinated": 0,
+        "missed": 19,
+        "wrong_value": 4
+      },
+      "by_family": {
+        "bank_statement": 0.8387,
+        "insurance_claim": 0.5556,
+        "invoice": 0.7143,
+        "lab_report": 0.9231,
+        "lease": 0.75,
+        "payslip": 0.9623,
+        "purchase_order": 0.5714,
+        "receipt": 0.8889,
+        "utility_bill": 1.0
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/grpo-cc-r1k-s42/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 39863,
+      "completion_tokens": 7407,
+      "truncated": 0,
+      "eval_s": 8
+    }
+  }
+}

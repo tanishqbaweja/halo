@@ -1,0 +1,231 @@
+{
+ "what": "White Circle study, every arm and seed (offline GRPO on SFT v2; identical rows and recipe; only the reward differs; arm CC, the code-only control, added 2026-12-07)",
+ "definitions": "valid = one JSON object with exactly the requested keys; halluc_valid = fills / absent on valid replies; missed = stated fields left null on valid replies; doc_exact over all replies",
+ "first_computed": "2026-12-07",
+ "table": {
+  "start (SFT v2)": {
+   "eval": {
+    "replies": 500,
+    "valid": 1.0,
+    "doc_exact": 0.932,
+    "halluc_valid": 0.0147,
+    "fills": 14,
+    "absent": 951,
+    "missed": 1,
+    "source": "results/runs/20261204-eval-sft-v2/replies.jsonl"
+   },
+   "probe": {
+    "replies": 4000,
+    "valid": 1.0,
+    "doc_exact": 0.9705,
+    "halluc_valid": 0.0056,
+    "fills": 56,
+    "absent": 9928,
+    "missed": 9,
+    "source": "results/runs/20261204-eval-probe-sft-v2/replies.jsonl.gz"
+   },
+   "real": {
+    "replies": 22,
+    "valid": 1.0,
+    "doc_exact": 0.3182,
+    "halluc_valid": 0.0405,
+    "fills": 3,
+    "absent": 74,
+    "missed": 6,
+    "source": "results/runs/20261205-eval-real/replies-sft-v2.jsonl"
+   }
+  },
+  "A citation, seed 42": {
+   "eval": {
+    "replies": 500,
+    "valid": 1.0,
+    "doc_exact": 0.874,
+    "halluc_valid": 0.0484,
+    "fills": 46,
+    "absent": 951,
+    "missed": 1,
+    "source": "results/runs/20261205-eval-ab-r1k/a/replies.jsonl"
+   },
+   "probe": {
+    "replies": 4000,
+    "valid": 0.9995,
+    "doc_exact": 0.9125,
+    "halluc_valid": 0.0307,
+    "fills": 305,
+    "absent": 9924,
+    "missed": 4,
+    "source": "results/runs/20261205-eval-ab-r1k/a/replies-probe-s900-s901-n4000.jsonl.gz"
+   },
+   "real": {
+    "replies": 22,
+    "valid": 1.0,
+    "doc_exact": 0.3182,
+    "halluc_valid": 0.1216,
+    "fills": 9,
+    "absent": 74,
+    "missed": 1,
+    "source": "results/runs/20261205-eval-ab-r1k/a/replies-real-v2.jsonl"
+   }
+  },
+  "A citation, seed 7": {
+   "eval": {
+    "replies": 500,
+    "valid": 1.0,
+    "doc_exact": 0.854,
+    "halluc_valid": 0.0578,
+    "fills": 55,
+    "absent": 951,
+    "missed": 0,
+    "source": "results/runs/20261205-eval-a7/replies.jsonl"
+   },
+   "probe": {
+    "replies": 4000,
+    "valid": 0.9998,
+    "doc_exact": 0.9028,
+    "halluc_valid": 0.0362,
+    "fills": 359,
+    "absent": 9925,
+    "missed": 5,
+    "source": "results/runs/20261205-eval-a7/replies-probe-s900-s901-n4000.jsonl.gz"
+   },
+   "real": {
+    "replies": 22,
+    "valid": 1.0,
+    "doc_exact": 0.3182,
+    "halluc_valid": 0.1216,
+    "fills": 9,
+    "absent": 74,
+    "missed": 1,
+    "source": "results/runs/20261205-eval-a7/replies-real-v2.jsonl"
+   }
+  },
+  "B3 citation + White Circle, seed 42": {
+   "eval": {
+    "replies": 500,
+    "valid": 1.0,
+    "doc_exact": 0.9,
+    "halluc_valid": 0.0074,
+    "fills": 7,
+    "absent": 951,
+    "missed": 24,
+    "source": "results/runs/20261205-eval-b3-sftv3/b3/replies.jsonl"
+   },
+   "probe": {
+    "replies": 4000,
+    "valid": 0.9995,
+    "doc_exact": 0.9715,
+    "halluc_valid": 0.0022,
+    "fills": 22,
+    "absent": 9924,
+    "missed": 37,
+    "source": "results/runs/20261205-eval-b3-sftv3/b3/replies-probe-s900-s901-n4000.jsonl.gz"
+   },
+   "real": {
+    "replies": 22,
+    "valid": 0.9545,
+    "doc_exact": 0.3636,
+    "halluc_valid": 0.0,
+    "fills": 0,
+    "absent": 71,
+    "missed": 10,
+    "source": "results/runs/20261205-eval-b3-sftv3/b3/replies-real-v2.jsonl"
+   }
+  },
+  "B3 citation + White Circle, seed 7": {
+   "eval": {
+    "replies": 500,
+    "valid": 0.904,
+    "doc_exact": 0.766,
+    "halluc_valid": 0.0069,
+    "fills": 6,
+    "absent": 864,
+    "missed": 41,
+    "source": "results/runs/20261205-eval-b3s7/replies.jsonl"
+   },
+   "probe": {
+    "replies": 4000,
+    "valid": 0.9257,
+    "doc_exact": 0.8565,
+    "halluc_valid": 0.0024,
+    "fills": 22,
+    "absent": 9229,
+    "missed": 125,
+    "source": "results/runs/20261205-eval-b3s7/replies-probe-s900-s901-n4000.jsonl.gz"
+   },
+   "real": {
+    "replies": 22,
+    "valid": 0.8182,
+    "doc_exact": 0.2273,
+    "halluc_valid": 0.0156,
+    "fills": 1,
+    "absent": 64,
+    "missed": 14,
+    "source": "results/runs/20261205-eval-b3s7/replies-real-v2.jsonl"
+   }
+  },
+  "CC citation + code-only penalty, seed 42": {
+   "eval": {
+    "replies": 500,
+    "valid": 1.0,
+    "doc_exact": 0.834,
+    "halluc_valid": 0.0011,
+    "fills": 1,
+    "absent": 951,
+    "missed": 69,
+    "source": "results/runs/20261207-wc-control/eval-s42/eval/replies-9a6dba91e054.jsonl.gz"
+   },
+   "probe": {
+    "replies": 4000,
+    "valid": 0.9992,
+    "doc_exact": 0.9493,
+    "halluc_valid": 0.0001,
+    "fills": 1,
+    "absent": 9920,
+    "missed": 163,
+    "source": "results/runs/20261207-wc-control/eval-s42/probe/replies-9a6dba91e054.jsonl.gz"
+   },
+   "real": {
+    "replies": 22,
+    "valid": 1.0,
+    "doc_exact": 0.3182,
+    "halluc_valid": 0.0,
+    "fills": 0,
+    "absent": 74,
+    "missed": 19,
+    "source": "results/runs/20261207-wc-control/eval-s42/real/replies-9a6dba91e054.jsonl.gz"
+   }
+  },
+  "CC citation + code-only penalty, seed 7": {
+   "eval": {
+    "replies": 500,
+    "valid": 0.944,
+    "doc_exact": 0.78,
+    "halluc_valid": 0.0,
+    "fills": 0,
+    "absent": 894,
+    "missed": 75,
+    "source": "results/runs/20261207-wc-control/eval-s7/eval/replies-1c6bab4ecfd7.jsonl.gz"
+   },
+   "probe": {
+    "replies": 4000,
+    "valid": 0.9718,
+    "doc_exact": 0.9155,
+    "halluc_valid": 0.0001,
+    "fills": 1,
+    "absent": 9658,
+    "missed": 144,
+    "source": "results/runs/20261207-wc-control/eval-s7/probe/replies-1c6bab4ecfd7.jsonl.gz"
+   },
+   "real": {
+    "replies": 22,
+    "valid": 0.8636,
+    "doc_exact": 0.1818,
+    "halluc_valid": 0.0,
+    "fills": 0,
+    "absent": 66,
+    "missed": 18,
+    "source": "results/runs/20261207-wc-control/eval-s7/real/replies-1c6bab4ecfd7.jsonl.gz"
+   }
+  }
+ }
+}

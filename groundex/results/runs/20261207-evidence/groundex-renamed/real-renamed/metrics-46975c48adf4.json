@@ -1,0 +1,46 @@
+{
+  "items": 22,
+  "strict_f1": 0.8428,
+  "value_f1": 0.9097,
+  "hallucination_rate": 0.0541,
+  "miss_rate": 0.0333,
+  "evidence_ok_rate": 0.9265,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.2727,
+  "outcomes": {
+    "bad_evidence": 10,
+    "correct": 126,
+    "correct_null": 70,
+    "hallucinated": 4,
+    "missed": 5,
+    "wrong_value": 9
+  },
+  "by_family": {
+    "bank_statement": 0.8485,
+    "insurance_claim": 0.7,
+    "invoice": 0.7143,
+    "lab_report": 0.9302,
+    "lease": 0.7647,
+    "payslip": 0.8807,
+    "purchase_order": 0.6667,
+    "receipt": 0.7619,
+    "utility_bill": 1.0
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "trebell/ministral3-8b-groundex"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 40392,
+  "completion_tokens": 8765,
+  "truncated": 0
+}

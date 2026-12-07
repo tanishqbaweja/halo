@@ -114,13 +114,13 @@ def study_figure(sets: list[tuple[str, dict, dict[str, list[list]]]], names: lis
                 "valid": [s["valid"] for s in per],
             }
             x = i * (w + 0.03)  # a surface gap between adjacent bars
-            _bar(ax, x, w, v, SLOTS[i])
+            _bar(ax, x, w, v, (SLOTS4 if len(names) > 3 else SLOTS)[i])
             if len(dots) > 1:
                 for j, d in enumerate(dots):
                     ax.plot(x + w * (0.35 + 0.3 * j), d, "o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2, zorder=5)
             top = max([v] + dots)
             ax.text(x + w / 2, top + ymax * 0.02, f"{v:.1f}%", ha="center", va="bottom", fontsize=9, color=TEXT)
-    handles = [Rectangle((0, 0), 1, 1, color=SLOTS[i]) for i in range(len(names))]
+    handles = [Rectangle((0, 0), 1, 1, color=(SLOTS4 if len(names) > 3 else SLOTS)[i]) for i in range(len(names))]
     labels = list(names)
     if any(len(stats[k][1]) > 1 for k in stats):
         handles.append(Line2D([], [], ls="", marker="o", ms=5, mfc=SURFACE, mec=TEXT, mew=1.2))
@@ -312,7 +312,8 @@ def main(argv: list[str] | None = None) -> int:
     names = ["Start (SFT v2)", "A: citation reward", "B3: citation + White Circle"]
 
     def reps(path: Path) -> list:
-        return _load(path)
+        # results/runs keeps the 4,000-item replies gzip-compressed; the build's own run folders keep them plain
+        return _load(path if path.exists() else Path(str(path) + ".gz"))
 
     runs = {
         "eval": {
@@ -343,6 +344,12 @@ def main(argv: list[str] | None = None) -> int:
             ],
         },
     }
+    cc = sorted(R.glob("20261207-wc-control/eval-s*"))  # the code-only control, added 2026-12-07
+    if cc:
+        name = "CC: citation + code-only penalty"
+        names.append(name)
+        for which in ("eval", "probe", "real"):
+            runs[which][name] = [reps(Path(sorted(glob.glob(str(d / which / "replies-*.jsonl*")))[0])) for d in cc]
     numbers = {
         "study": study_figure(
             [

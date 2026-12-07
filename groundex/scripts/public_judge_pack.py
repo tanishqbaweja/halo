@@ -64,8 +64,9 @@ def tally(args: argparse.Namespace) -> None:
         counts.setdefault(model, Counter())[v["verdict"]] += 1
         rows.append({**v, "model": model})
     out = {
-        "what": "real-applications check: 14 new public specimen documents, 12 fields each, judged field by field by a "
-        "sub-agent of the coding agent, blind to which model wrote which reply (eval only; no gold labels)",
+        "what": "real-applications check: 14 new public specimen documents, 12 fields each, judged field by field by two "
+        "sub-agents of the coding agent (7 documents each), blind to which model wrote which reply (eval only; no gold "
+        "labels)",
         "first_computed": "2026-12-07",
         "verdict_kinds": VERDICTS,
         "counts": {m: dict(c) for m, c in counts.items()},

@@ -71,11 +71,22 @@ no exact or near duplicate of any eval document (`results/contamination.json`). 
 these numbers, are in `results/runs/`: `results/runs/README.md` maps each number to its files and shows how to recompute
 it, and `results/EXPERIMENTS.md` describes every run of the build, failed ones included.
 
+Later checks (2026-12-07; `results/evidence.json`, `results/public_docs.json`; every base-vs-model point is in the
+manifest): the untouched eval seeds 5 and 6 give 0.524 -> 0.926 and 0.528 -> 0.932 document exact. On seed 4 the base
+model with 3 worked examples scores 0.624, with schema-constrained decoding 0.550, and Ministral 3 14B zero-shot
+0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
+0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right goes 0.7202 ->
+0.9702. The larger general check (1,319 / 1,100 / 541 / 400 items, two system prompts) shows no drop beyond 0.6
+points. On one 24 GB L4 the model keeps its H100 results (seed 4: 0.936; `results/EXPERIMENTS.md`,
+20261207-local-feasibility).
+
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 
 A study with Halo's offline GRPO (`groundex/grpo_rows.py`, `configs/grpo-ministral3-8b-lora.yaml`, two training
 seeds): a label-free reward that checks only that each value is quoted verbatim teaches the model to fill fields the
 document does not state from related lines; adding a White Circle policy term that judges only the contested fills
-prevents it. Numbers in `results/white_circle_study.json`.
+prevents it. A code-only control (the same penalty without White Circle's verdict) stops the fills too, but leaves
+more stated fields empty (69 against 24 on the generated eval at seed 42). Numbers in
+`results/white_circle_study.json`; every arm and seed with its costs in `results/white_circle_table.json`.
 
-![Hallucination on absent fields: start, citation reward, citation reward with White Circle](results/white_circle_study.png)
+![Answers for absent fields: start, citation reward, with White Circle, and the code-only control](results/white_circle_study.png)

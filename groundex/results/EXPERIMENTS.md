@@ -616,3 +616,236 @@ Entry template:
 - run.minutes is now 4.6, measured on this commit's command. It was 6.3 on 12-06; the download speed varies.
 - The Halo vLLM image itself was not tried again. It does not start under Modal's runtime (20261204-modal-setup), and
   Hugging Face Jobs need a Pro plan, which is a payment and was not made.
+
+## 20261207-final-smoke and 20261207-probe-base (registered before running)
+- final-smoke: modal_jobs/train_sft.py with configs/sft-ministral3-8b-lora-final.yaml (the submitted recipe, which
+  reads trebell/groundex-data:sft@train from the Hub) and `--max_steps=20 --save_steps=20`, then the job's merge step
+  (`halo run merge-peft-adapters`). It passes if training runs from the Hub dataset with 6,748 rows (6,613 trained
+  after the 2% hold-out) and the merge produces a checkpoint. A failure would mean the judges' retrain path is
+  broken. Image: Halo's hopper-1.3.0 plus the pip lines Modal's runtime needs (train_sft.py).
+- probe-base: the base model on the 4,000-item probe (eval/probe-s900-s901.jsonl, the same file and settings as
+  SFT v3's probe run). It gives the probe numbers a base to compare against. Reported whatever it shows.
+
+## 20261207-general-variants (registered before running)
+- Question: does groundex's general check hold under serving conditions other than ours? The judges' prompt and
+  serving setup are not public. Our check and the 907 general training rows both use the model's default system
+  prompt; the chat template inserts that same prompt when a request has none.
+- Sets (bigger and pinned; scripts/fetch_general_check.py --large, data/general_check_large): GSM8K test 1,319,
+  MMLU 1,100 (20 per subject; 2 subjects' fetches failed), IFEval 541, BFCL v4 simple_python 400.
+- Conditions, each on the base and on the published groundex model, greedy:
+  - G1: the default system prompt, Hugging Face chat template (our setting);
+  - G2: a generic system prompt ("You are a helpful assistant.");
+  - G3: vLLM's mistral tokenizer mode, tokenizer from the base repository (it has tekken.json; fine-tuning left the
+    vocabulary unchanged), default system prompt.
+- Every base-vs-groundex number becomes a manifest point. A drop of more than 5 points on any benchmark under any
+  condition is disclosed as a limitation in the writeup and SUBMISSION.md. No model change follows from this check.
+
+## 20261207-evidence (registered before running): untouched seeds, renamed fields, baselines
+- Untouched eval seeds 5 and 6 (500 items each; never generated before): the base vs groundex, the same settings as
+  the headline. Reported as manifest points.
+- Renamed-field test (groundex/rename_fields.py):
+  - Every distinct field of eval seed 4 (657 field definitions; the 22 real documents use a subset of them) gets a new
+    snake_case name and a reworded description from openai/gpt-oss-120b (Nebius Token Factory; another family than
+    Mistral). Types and enum options stay as they are.
+  - Paraphrases that fail the mechanical checks, or that a sub-agent judges to change the meaning, keep the original
+    wording. Its verdicts are published with a one-line reason each, and all of this happens before any model is
+    scored on the renamed items.
+  - Scored: seed 4 renamed and the real set renamed; base and groundex. The question is whether groundex's lead holds
+    when the field wording is new. The result is reported whatever it shows.
+- Baselines on seed 4 and the real set, reported with strict F1, doc exact, value F1 and hallucination:
+  - (a) the base with 3 worked examples: the 3 shortest train-split documents of distinct families with an absent
+    field, generator seed 7777 (data/baselines/shots-train-s7777.jsonl; picked by that rule before any scoring);
+  - (b) the base with decoding constrained to the reply's JSON Schema (vLLM structured output; prompt.json_schema);
+  - (c) mistralai/Ministral-3-14B-Instruct-2512-BF16, zero-shot, if that repository exists and serves on the same
+    route.
+- No decision about the submitted model depends on any of these.
+- final-smoke result: passed.
+  - Halo read trebell/groundex-data:sft@train from the Hub: 6,748 rows; 6,613 train and 135 test after the 2%
+    hold-out; 0 rows filtered.
+  - 20 steps in 142 s; `halo run merge-peft-adapters` produced the merged checkpoint (job total 228 s).
+  - So the submitted recipe loads the same data the model was trained on and runs end to end. The smoke checkpoint
+    was then deleted from the Volume.
+  - Logs: runs/20261207-final-smoke/ (modal.log, train.log).
+
+## 20261207-wc-control (registered before training): the code-only control for the White Circle study
+- Arm CC = the citation reward minus 1.0 for every reply that answers a field another reply of its group leaves null
+  (groundex.grpo_rows rescore --rule contested_code). It uses arm A's 340 groups and 5,432 replies, the same rows B3
+  was built from. The only difference from B3 is that no White Circle verdict decides whether the penalty applies.
+- Free analysis first (runs/20261207-wc-control/penalty-analysis.json):
+  - CC penalises 1,415 replies; 542 of them fill an absent field, and 873 answer only fields the document states.
+    The latter are penalised because a sibling reply left a stated field null.
+  - B3 penalises 565 replies: 390 fill an absent field, 175 answer only stated fields.
+  - Mean z_norm advantage of replies that fill an absent field: CC -0.98, B3 -0.63.
+  - Mean z_norm advantage of honest contested replies (answering a stated field another reply left null): CC -0.28,
+    B3 +0.16.
+  - So code alone also pushes down honest answers. White Circle spares most of them.
+- Training: configs/grpo-ministral3-8b-lora.yaml (kl 0.2, -1.0 floor, reinforce, z_norm, lr 2e-5, one pass) on SFT
+  v2, seeds 42 and 7, as A and B3 were.
+- Evaluation: eval s1 (dataset eval/eval-s1.jsonl), the 4,000-item probe and the 22 real documents. Measures:
+  hallucination on valid replies, missed fields, valid replies and doc exact, against A and B3 for the same seeds.
+- Question: does White Circle's verdict add anything over code's disagreement rule? Reported either way, as a row in
+  the study's table.
+- probe-base result: the base model on the 4,000-item probe (eval_vllm.py, greedy, vLLM 0.32.0; 536 s) scores strict
+  F1 0.8887, value F1 0.9713, doc exact 0.470, hallucination 3.43%, miss rate 1.55%, JSON 99.6%. SFT v3 on the same
+  file: doc exact 0.984, hallucination 0.16% (final.json). The probe holds fresh train-split items (training
+  layouts, never trained on), so this is an in-distribution comparison, labelled as such.
+  Replies: runs/20261207-probe-base/.
+
+## 20261207-provenance: the training file rebuilt byte for byte; provenance and model-made inputs published
+- scripts/rebuild_sft.py rebuilds the published sft/train.jsonl from the generator and the two model-made inputs:
+  6,748 rows, SHA-256 6871ecae...c708, equal to the published file.
+  - Data v3 = data v2 (groundex.sft, seed 0, general share 0.15) + the 1,000 hard items + the 53 unused general rows,
+    shuffled with "sft-order|v3". This is the build session's own code from 12-05.
+  - The published file's rows end with CRLF (written on Windows); the rebuild writes the same bytes.
+- Provenance per row (provenance/sft-v3-rows.jsonl in the dataset): 4,000 standard and 1,000 hard generated items;
+  841 rewrites (gpt-oss-120b 291, Qwen3.8-27B 249, DeepSeek-V4.1-Flash 301); 907 general rows.
+- Known flaws, counted here:
+  - 1 kept rewrite (train-300-000148-rw) carries rewriting notes ("kept from original"); 5 others mention "the
+    original" document.
+  - 9 of the 300 GSM8K self-answers end on a wrong number (the gold number is absent from the last 300 characters).
+  - 466 of the 42,103 gold quotes in the 4,000 standard items (1.1%) span two or more sentences.
+- trufflehog on the new files: one unverified JDBC match, a generic `jdbc:postgresql://localhost:5432/mydb` inside a
+  general answer, with no credential. That row is already in the published training file.
+
+## 20261207-local-feasibility (registered before running)
+- Question: does groundex run on one 24 GB GPU, and what does FP8 cost in accuracy?
+- Setup: modal_jobs/local_feasibility.py on a Modal L4 (24 GB) with vLLM 0.32.0, our serving flags and max model
+  length 16,384. Two runs: BF16, and FP8 (vLLM's dynamic --quantization fp8).
+- Measures:
+  - accuracy on eval seed 4 and the 22 real documents (same scorer, greedy);
+  - batch-1 latency per document (median and p90 over 50 seed-4 items);
+  - throughput with 8 requests in flight (100 items);
+  - GPU memory in use.
+- Reported as a feasibility measurement on that setup, not as an efficiency claim against the base. An FP8 checkpoint
+  is published only if its accuracy holds, labelled as a derivative.
+
+## 20261207-evidence results, part 1 (sessions ev-base-hf, ev-groundex-hf, ev-base-renamed; 10:12-11:30)
+- Runs: one vLLM server per model (our serving flags, greedy), the item sets in turn. Replies and per-item
+  general-check answers are in runs/20261207-evidence/*-vol/.
+- Untouched eval seeds 5 and 6 (500 items each; strict F1 / doc exact / hallucination):
+  - seed 5: base 0.9187 / 0.524 / 4.0% -> groundex 0.9925 / 0.926 / 0.82%
+  - seed 6: base 0.9245 / 0.528 / 2.87% -> groundex 0.9942 / 0.932 / 0.31%
+- Baselines on the base model (strict F1 / doc exact / hallucination):
+  - 3 worked examples: seed 4 0.9366 / 0.624 / 3.91%; real 0.6263 / 0.091 / 8.11%. The real documents get worse
+    than zero-shot (0.639 / 0.18).
+  - schema-constrained decoding: seed 4 0.9334 / 0.550 / 3.91%; real 0.6529 / 0.227 / 4.05%.
+  - For reference, groundex: seed 4 0.9932 / 0.932; real 0.882 / 0.45.
+- Renamed fields, base model: seed 4 renamed 0.9185 / 0.526 / 4.32% (original wording 0.9229 / 0.510); real renamed
+  0.6414 / 0.182 / 6.76%. The rewording does not make the task harder for the base. groundex's run is next.
+- General check on the larger, pinned sets (accuracy; GSM8K n 1,319 / MMLU 1,100 / IFEval 541 / BFCL simple 400):
+  - G1, default system prompt: base 0.9409 / 0.710 / 0.5767 / 0.8625 -> groundex 0.9363 / 0.710 / 0.597 / 0.870
+    (-0.5 / 0 / +2.0 / +0.75 points).
+  - G2, generic system prompt: base 0.9378 / 0.7227 / 0.6137 / 0.905 -> groundex 0.9348 / 0.7345 / 0.6081 / 0.9125
+    (-0.3 / +1.2 / -0.6 / +0.75 points).
+  - No drop beyond 1 point in either condition, against -2.0 on GSM8K in the 200-item check. The pre-registered
+    5-point disclosure line is not reached. G3 (mistral tokenizer mode) is next.
+- Renamed fields, groundex (session ev-groundex-renamed), strict F1 / value F1 / doc exact / hallucination:
+  - seed 4 renamed: 0.9912 / 0.9946 / 0.902 / 1.44% (original wording 0.9932 / - / 0.932 / 0.62%; base renamed
+    0.9185 / 0.9744 / 0.526 / 4.32%). Most of the lead holds when the field wording is new: doc exact 0.526 -> 0.902,
+    against 0.510 -> 0.932.
+  - 22 real documents renamed: 0.8428 / 0.9097 / 0.273 / 5.41% (original wording 0.882 / 0.929 / 0.45 / 2.7%; base
+    renamed 0.6414 / 0.8828 / 0.182 / 6.76%). On real documents the gain shrinks with new wording: doc exact
+    0.18 -> 0.27 (against 0.18 -> 0.45), value F1 +2.7 points (against +5.0). Strict F1 still rises 0.64 -> 0.84.
+  - Reading: part of groundex's real-document advantage rests on the training field vocabulary. This is reported as
+    a limitation, beside the result.
+
+## 20261207-public-docs (registered 2026-12-07 13:45 IST, before running): real applications on new public documents
+- 18 public specimen documents were found with Firecrawl search (US federal sources) and scraped. 14 are usable
+  (2 were image-only scrapes, 1 a download page, 1 a reading guide with no filled values).
+- The new kinds: a Social Security Statement; electricity, water and natural-gas bills; a student-loan billing
+  statement; mortgage loan estimates (2) and closing disclosures (3); FDIC assessment invoices (2); a DoD civilian
+  leave and earnings statement; a Medicare premium bill.
+- A sub-agent cropped each to its specimen and wrote 12 fields that fit it: 140 stated and 28 not stated in total,
+  at least 3 per document outside the training field vocabulary. The field lists are in
+  runs/20261207-public-docs/fields.json. There are no gold labels.
+- Runs: base and groundex, our serving settings, greedy.
+- Judging: a sub-agent sees each document with the two replies as "reply 1" and "reply 2", in an order fixed per
+  document by a hash, so it does not know which model wrote which. It rates every field: correct; wrong value;
+  answered but not stated; stated but missed; quote not in the document. It gives a one-line reason for each.
+  Counts per model are reported with every verdict published, as the coding agent's check.
+- This is a check on new kinds of documents, not a benchmark. It is reported whatever it shows.
+- Ministral 3 14B, zero-shot (2026-12-07 14:03 IST; session ev-14b; mistralai/Ministral-3-14B-Instruct-2512-BF16, our serving flags and
+  prompt), strict F1 / value F1 / doc exact / hallucination / JSON:
+  - seed 4: 0.946 / 0.979 / 0.634 / 2.78% / 99.2% (base 8B 0.9229 / - / 0.510; groundex 0.9932 / - / 0.932);
+  - 22 real documents: 0.591 / 0.920 / 0.136 / 6.76% / 100% (base 8B 0.639 / 0.880 / 0.18; groundex 0.882 / 0.929 /
+    0.45).
+  - The larger model of the same family closes little of the gap on generated documents. On real documents its values
+    are close to groundex's (value F1 0.920 against 0.929), but its quotes are rarely verbatim (strict F1 0.591).
+- G3 (mistral tokenizer mode) could not be run: vLLM 0.32.0 does not serve the HF-format checkpoint in that mode.
+  - First, its image-processor profiling failed ("Expected 1 prompt placeholder ... found 0").
+  - With images disabled (--limit-mm-per-prompt image 0), every chat request returned HTTP 400, for the base model as
+    well as for groundex.
+  - Every Halo-merged Ministral 3 checkpoint is in this HF format. Halo's documentation and our eval command serve it
+    with --tokenizer-mode hf.
+  - G3 is reported as not runnable; the general check rests on G1 and G2.
+- wc-control training, seed 42 (grpo-cc-r1k-s42, 2026-12-07 14:07 IST): 2,485 s; stable to the end (last steps: positive logps
+  -0.006 to -0.012, negative -0.018 to -0.044; KL ~0.001). Merged. Evaluating on eval s1, the probe and real
+  (session wc-cc-s42).
+- public-docs result (2026-12-07 14:09 IST): 14 documents x 12 fields, both models, judged blind by two sub-agents. 336 verdicts:
+  runs/20261207-public-docs/verdicts.jsonl; the key is judge-key.json; the tally is results/public_docs.json.
+  - Fields right (correct + correct null): base 121 of 168 (72.0%), groundex 163 of 168 (97.0%).
+  - Base: 94 correct, 27 correct null, 44 right values with a quote not in the document (mostly table pipes
+    dropped), 2 wrong values, 1 answered but not stated.
+  - groundex: 135 correct, 28 correct null, 4 quotes not in the document, 1 wrong value, 0 answered but not stated.
+  - Values on stated fields: base right on 138 of 140, groundex on 139 of 140. Unstated fields: groundex left 28 of
+    28 null, base 27 of 28.
+  - Nearly all of the difference is verbatim evidence, as on the 22 real documents.
+  - 143 of the 168 field names are outside the training vocabulary.
+  - Shared error: both read the DoD statement's hourly rate as 25.25 (the overtime rate) instead of 22.16.
+  - The base alone gave the FDIC assessment base in thousands instead of dollars, and filled a Medicare bill's late
+    enrollment penalty with the income-related amount ($59.40). groundex returned null there.
+- wc-control training, seed 7 (grpo-cc-r1k-s7, 2026-12-07 14:11 IST): 2,420 s; a little late drift (last steps: positive logps about
+  -0.024 to -0.028, negative -0.036 to -0.085). Merged. Evaluating (session wc-cc-s7).
+
+## 20261207-wc-control results (sessions wc-cc-s42, wc-cc-s7; evaluated 14:06-14:45)
+- Arm CC, the code-only control, training seeds 42 and 7, on eval s1, the 4,000-item probe and the 22 real documents.
+  Every number is recomputed from the saved replies with groundex.report's definitions (scripts/wc_full_table.py,
+  results/white_circle_table.json); written up 2026-12-07 18:25 IST.
+- Answers for absent fields on valid replies (fills / absent fields):
+  - seed 42: eval 1 / 951 (0.11%), probe 1 / 9,920 (0.01%), real 0 / 74.
+  - seed 7: eval 0 / 894, probe 1 / 9,658 (0.01%), real 0 / 66.
+  - Pooled over the two seeds: 0.05% / 0.01% / 0.0%. For comparison: B3 0.72% / 0.23% / 0.74%; A 5.31% / 3.35% /
+    12.16%; the start (SFT v2) 1.47% / 0.56% / 4.05%.
+- Costs (eval / probe / real):
+  - seed 42: missed stated fields 69 / 163 / 19 (B3 seed 42: 24 / 37 / 10; start 1 / 9 / 6); document exact 0.834 /
+    0.9493 / 0.3182 (B3 seed 42: 0.900 / 0.9715 / 0.3636; start 0.932 / 0.9705 / 0.3182); valid replies 100% /
+    99.92% / 100%.
+  - seed 7: missed 75 / 144 / 18 (B3 seed 7: 41 / 125 / 14); document exact 0.780 / 0.9155 / 0.1818 (B3 seed 7:
+    0.766 / 0.8565 / 0.2273); valid replies 94.4% / 97.18% / 86.36% (B3 seed 7: 90.4% / 92.57% / 81.82%).
+- Answer to the registered question: White Circle's verdict adds something over code's disagreement rule.
+  - Code alone stops answers for absent fields even more completely. But at seed 42 it leaves more stated fields
+    empty than B3 (69 against 24, 163 against 37, 19 against 10), and its document exact is lower on all three sets.
+  - At seed 7 both runs drifted late. The code-only run kept more valid replies and a higher document exact on the two
+    generated sets, but it still missed more stated fields on every set.
+  - This matches the free analysis made before training: code alone also pushes honest contested answers down (mean
+    advantage -0.28, against +0.16 under B3).
+
+## 20261207-local-feasibility results (sessions l4-bf16, l4-fp8; 13:54-14:49)
+- One L4 (24 GB), vLLM 0.32.0, our serving flags, max model length 16,384, --gpu-memory-utilization 0.92. vLLM fills
+  the free memory with KV cache, so the memory in use (about 20.6 GB) is what vLLM reserved, not the model's minimum.
+- BF16, the published weights unchanged:
+  - startup 315 s (weights load, compile, CUDA graphs);
+  - seed 4: strict F1 0.9934, value F1 0.9964, doc exact 0.936, hallucination 0.51% (H100: 0.9932 / - / 0.932 /
+    0.62%);
+  - 22 real documents: 0.8746 / 0.922 / 0.4091 / 2.7% (H100: 0.8822 / 0.929 / 0.4545);
+  - one document at a time: median 24.2 s, p90 33.6 s (about 396 output tokens);
+  - 8 requests in flight: 14.9 documents per minute.
+- FP8, vLLM's dynamic quantization of the same weights (--quantization fp8):
+  - startup 325 s;
+  - seed 4: 0.9929 / 0.9963 / 0.922 / 0.82%; real: 0.8792 / 0.9329 / 0.4545 / 2.7%;
+  - one at a time: median 14.8 s, p90 20.6 s; 8 in flight: 23.8 documents per minute.
+- Reading: the released model runs on one 24 GB GPU at the full 16,384-token context. Its results there are within 2
+  documents of the H100 run on seed 4 (468 against 466 of 500) and within 1 on the real set (9 against 10 of 22).
+  FP8 cuts the time per document by 39% and raises throughput by 60%, for 1.4 points less document exact on seed 4
+  (461 against 468) and 1 more real document.
+- No FP8 checkpoint is published: the measured FP8 setup is one vLLM flag on the published weights, so a second
+  checkpoint would give users nothing new.
+
+## 20261207-demo: the demo Space (trebell/groundex-demo, private while testing)
+- Docker Space on one L4 paid from Hugging Face credits, sleeping after 30 minutes idle. vLLM runs inside the app
+  with the eval's prompt and greedy settings (groundex/demo/).
+- Test call 14:04-14:25: the model had not finished loading after 20 minutes. The log stops after the engine starts,
+  so the weights download from the Hub at each cold start was the likely wait (on Modal the same load, with the
+  weights cached, took 315 s). The test client timed out and the Space went to sleep.
+- The Space stays private, at no cost while asleep, until a cold start is measured to finish in a few minutes and its
+  cost has a guard under the Hugging Face cap.

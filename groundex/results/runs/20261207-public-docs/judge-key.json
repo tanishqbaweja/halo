@@ -1,0 +1,58 @@
+{
+ "pub-00": {
+  "reply 1": "base",
+  "reply 2": "groundex"
+ },
+ "pub-02": {
+  "reply 1": "groundex",
+  "reply 2": "base"
+ },
+ "pub-03": {
+  "reply 1": "groundex",
+  "reply 2": "base"
+ },
+ "pub-04": {
+  "reply 1": "groundex",
+  "reply 2": "base"
+ },
+ "pub-05": {
+  "reply 1": "base",
+  "reply 2": "groundex"
+ },
+ "pub-06": {
+  "reply 1": "base",
+  "reply 2": "groundex"
+ },
+ "pub-07": {
+  "reply 1": "groundex",
+  "reply 2": "base"
+ },
+ "pub-08": {
+  "reply 1": "base",
+  "reply 2": "groundex"
+ },
+ "pub-09": {
+  "reply 1": "groundex",
+  "reply 2": "base"
+ },
+ "pub-10": {
+  "reply 1": "groundex",
+  "reply 2": "base"
+ },
+ "pub-11": {
+  "reply 1": "groundex",
+  "reply 2": "base"
+ },
+ "pub-12": {
+  "reply 1": "base",
+  "reply 2": "groundex"
+ },
+ "pub-13": {
+  "reply 1": "base",
+  "reply 2": "groundex"
+ },
+ "pub-15": {
+  "reply 1": "base",
+  "reply 2": "groundex"
+ }
+}

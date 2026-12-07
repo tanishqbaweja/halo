@@ -1,0 +1,12 @@
+sample adjustable rate loan estimate H-24(C) site:consumerfinance.gov
+sample closing disclosure H-25(B) filled site:consumerfinance.gov
+sample HUD-1 settlement statement completed example site:hud.gov
+SSA-1099 benefit statement sample site:ssa.gov
+sample Form 1098-T filled example site:irs.gov
+sample account statement example site:fdic.gov
+sample earnings statement example site:opm.gov
+sample leave and earnings statement example site:dfas.mil
+sample remittance advice example site:cms.gov
+sample electronic funds transfer invoice example site:treasury.gov
+sample bill for medical services example site:medicare.gov
+sample notice of award example site:sba.gov

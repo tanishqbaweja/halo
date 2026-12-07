@@ -46,6 +46,17 @@ ARMS = {
         "probe": R + "20261205-eval-b3s7/replies-probe-s900-s901-n4000.jsonl.gz",
         "real": R + "20261205-eval-b3s7/replies-real-v2.jsonl",
     },
+    # the code-only control (2026-12-07): the B3 rows and recipe, with no White Circle verdict on the penalty
+    "CC citation + code-only penalty, seed 42": {
+        "eval": R + "20261207-wc-control/eval-s42/eval/replies-9a6dba91e054.jsonl.gz",
+        "probe": R + "20261207-wc-control/eval-s42/probe/replies-9a6dba91e054.jsonl.gz",
+        "real": R + "20261207-wc-control/eval-s42/real/replies-9a6dba91e054.jsonl.gz",
+    },
+    "CC citation + code-only penalty, seed 7": {
+        "eval": R + "20261207-wc-control/eval-s7/eval/replies-1c6bab4ecfd7.jsonl.gz",
+        "probe": R + "20261207-wc-control/eval-s7/probe/replies-1c6bab4ecfd7.jsonl.gz",
+        "real": R + "20261207-wc-control/eval-s7/real/replies-1c6bab4ecfd7.jsonl.gz",
+    },
 }
 
 
@@ -78,7 +89,8 @@ def main() -> int:
             }
             table[arm][which]["source"] = path
     out = {
-        "what": "White Circle study, every arm and seed (offline GRPO on SFT v2; identical rows and recipe; only the reward differs)",
+        "what": "White Circle study, every arm and seed (offline GRPO on SFT v2; identical rows and recipe; only the reward "
+        "differs; arm CC, the code-only control, added 2026-12-07)",
         "definitions": "valid = one JSON object with exactly the requested keys; halluc_valid = fills / absent on valid "
         "replies; missed = stated fields left null on valid replies; doc_exact over all replies",
         "first_computed": "2026-12-07",

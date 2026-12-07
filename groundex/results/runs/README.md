@@ -29,6 +29,15 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | Study, arm B3, seed 7 | `20261205-grpo-b3s7`, `20261205-eval-b3s7` | `b3/train.log`, `eval.log`; replies |
 | Post-hoc secondary analyses (`secondary.json`, first computed 2026-12-07): value F1, markup-tolerant evidence, bootstrap intervals, McNemar tests, training vs eval-only families, field-wording overlap | the reply files of the rows above (real documents: base, SFT v3, Mistral Large 3, Claude Sonnet 5.5; eval seeds 1-4: base, SFT v3) | the dataset's `eval/`, `real/` and `sft/` files |
 | Study rows: sampling and White Circle checks | `20261204-samples-hard-s400`, `20261204-wc-r1` | logs and summaries (the rows, rewards and White Circle verdicts are in the dataset's `study_*` configs) |
+| Eval seeds 5 and 6 (never used for a decision); base with 3 worked examples and with schema-constrained decoding; the larger general check under the default and a generic system prompt (`evidence.json`, first computed 2026-12-07) | `20261207-evidence` | `base-hf/`, `groundex-hf/` (per set: `metrics-*.json`, `replies-*.jsonl.gz`, `scored-*.jsonl.gz`; `general/`, `general-generic/`), `eval-s5-n500.jsonl.gz`, `eval-s6-n500.jsonl.gz` |
+| Reworded field names and descriptions (`evidence.json`) | `20261207-renamed` (the rewording and its checks), `20261207-evidence` (the runs) | `eval-s4-renamed.jsonl.gz`, the paraphrase verdicts; `base-renamed/`, `groundex-renamed/` |
+| Ministral 3 14B zero-shot, seed 4 and the 22 real documents (`evidence.json`) | `20261207-evidence` | `ministral-14b/` |
+| vLLM's mistral tokenizer mode (not runnable on this checkpoint: every request refused) | `20261207-evidence` | `base-g3/modal.log`, `groundex-g3/modal.log` |
+| Base model on the 4,000-item probe (`evidence.json`) | `20261207-probe-base` | `replies-55533f0b2453.jsonl.gz`, `modal.log` |
+| Real-applications check: 14 new public documents, blind verdicts (`public_docs.json`) | `20261207-public-docs` | `public-items-published.jsonl.gz` (the items; one document is a pointer with its text's SHA-256), `fields.json`, `judge-workflow.js` (the judges' instructions), `judge-key.json` (which reply was which model), `verdicts.jsonl.gz`, `base-public/`, `groundex-public/` |
+| White Circle study, arm CC (code-only control), training seeds 42 and 7 (`white_circle_table.json`) | `20261207-wc-control` | `arm-cc-code-only.jsonl.gz` (the rescored rows), `penalty-analysis.json`, `train-s42/`, `train-s7/`, `eval-s42/`, `eval-s7/` |
+| 24 GB GPU feasibility: L4, BF16 and FP8 | `20261207-local-feasibility` | `l4-bf16/`, `l4-fp8/` (`feasibility.json`, logs) |
+| The -final recipe trained from the Hub dataset and merged (smoke run) | `20261207-final-smoke` | logs |
 
 The other folders hold the logs of the remaining runs in `EXPERIMENTS.md`: pilots, smoke tests, SFT v1 and v2, the
 White Circle calibration, and the GRPO arms that drifted or collapsed. Durations in `EXPERIMENTS.md` are the training
@@ -49,7 +58,11 @@ python -m groundex.figures --runs-dir results/runs --items-dir <dataset> --out <
 `secondary.json` (post-hoc; the full command is in `../EXPERIMENTS.md`, entry 20261207-secondary):
 
 ```bash
-python -m groundex.secondary --train <dataset>/sft/train.jsonl --real-items <all 22 real items> \n    --real base=results/runs/20261205-eval-real/replies-base.jsonl sft-v3=results/runs/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl \n    mistral-large-3=results/runs/20261205-ref-real/mistral-large-v2/replies-b18486d4f569.jsonl \n    claude-sonnet-5.5=results/runs/20261205-ref-real/sonnet-v2/replies-ac00bf5f5353.jsonl \n    --eval-items-dir <dataset>/eval --eval base:1=... sft-v3:1=... (seeds 1-4, the reply files in the table) --out <file>
+python -m groundex.secondary --train <dataset>/sft/train.jsonl --real-items <all 22 real items> \
+    --real base=results/runs/20261205-eval-real/replies-base.jsonl sft-v3=results/runs/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl \
+    mistral-large-3=results/runs/20261205-ref-real/mistral-large-v2/replies-b18486d4f569.jsonl \
+    claude-sonnet-5.5=results/runs/20261205-ref-real/sonnet-v2/replies-ac00bf5f5353.jsonl \
+    --eval-items-dir <dataset>/eval --eval base:1=... sft-v3:1=... (seeds 1-4, the reply files in the table) --out <file>
 ```
 
 With the 21 rebuildable real documents the `all` view matches the published `rebuildable` view.

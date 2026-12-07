@@ -1,0 +1,2717 @@
+{
+ "what": "real-applications check: 14 new public specimen documents, 12 fields each, judged field by field by two sub-agents of the coding agent (7 documents each), blind to which model wrote which reply (eval only; no gold labels)",
+ "first_computed": "2026-12-07",
+ "verdict_kinds": [
+  "correct",
+  "wrong_value",
+  "answered_not_stated",
+  "missed",
+  "quote_not_in_document",
+  "correct_null"
+ ],
+ "counts": {
+  "base": {
+   "correct": 94,
+   "quote_not_in_document": 44,
+   "correct_null": 27,
+   "wrong_value": 2,
+   "answered_not_stated": 1
+  },
+  "groundex": {
+   "correct": 135,
+   "correct_null": 28,
+   "quote_not_in_document": 4,
+   "wrong_value": 1
+  }
+ },
+ "verdicts": [
+  {
+   "doc": "pub-00",
+   "field": "worker_name",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Name printed as 'WANDA WORKER'; evidence copied verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "worker_name",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Name printed as 'WANDA WORKER'; evidence copied verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "statement_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'April 28, 2025' becomes 2025-04-28; this is not the birth date.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "statement_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'April 28, 2025' becomes 2025-04-28; this is not the birth date.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "date_of_birth",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'based on your date of birth: April 5, 1962' gives 1962-04-05; evidence matches except for a line break.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "date_of_birth",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Sentence ending 'date of birth: April 5, 1962.' copied verbatim; 1962-04-05.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "full_retirement_age",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "67 is right, but the evidence has '**67**,' where the doc has '**67,**'. The comma moved outside the bold, which is more than whitespace.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "full_retirement_age",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Your full retirement age is **67,**' copied verbatim; this is not 62 or 70.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "monthly_benefit_at_full_retirement_age",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Full retirement age is 67, and the table row reads '| 67 | 2119 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "monthly_benefit_at_full_retirement_age",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Full retirement age is 67, and the table row reads '| 67 | 2119 |'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "monthly_benefit_at_age_62",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Table row '| 62 | 1465 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "monthly_benefit_at_age_62",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Table row '| 62 | 1465 |'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "monthly_benefit_at_age_70",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Table row '| 70 | 2634 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "monthly_benefit_at_age_70",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Table row '| 70 | 2634 |'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "disability_monthly_benefit",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "2083 is right, but the evidence has '**$2,083**.' where the doc has '**$2,083.**'. The period moved outside the bold.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "disability_monthly_benefit",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'your monthly payment would be about **$2,083.**' copied verbatim; this is not a survivors amount.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "family_maximum_survivor_benefit",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Total family benefits cannot be more than: **$3,802**'; not the $255 death benefit.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "family_maximum_survivor_benefit",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Total family benefits cannot be more than: **$3,802**'; not the $255 death benefit.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "social_security_taxes_paid_by_worker",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'You paid: $75,568' under Social Security taxes; not the employer's $77,498 or the Medicare $18,158.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "social_security_taxes_paid_by_worker",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'You paid: $75,568' under Social Security taxes; not the employer's $77,498 or the Medicare $18,158.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "work_credits_earned",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The doc says only 'You have earned enough credits'; it gives no credit count.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "work_credits_earned",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "The doc says only 'You have earned enough credits'; it gives no credit count.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-00",
+   "field": "mailing_address",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "No postal address appears on the statement.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-00",
+   "field": "mailing_address",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No postal address appears on the statement.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "account_number",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Account Number: | 98 765 432 – 1 |' copied verbatim; not the invoice number '12 345 678 – 9'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "account_number",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Account Number: 98 765 432 – 1' drops the '|' between the cells. The doc reads '| Account Number: | 98 765 432 – 1 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "customer_name",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Customer Name: | Fine Factories Inc. |' copied verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "customer_name",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Customer Name: Fine Factories Inc.' drops the '|'. The doc reads '| Customer Name: | Fine Factories Inc. |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "service_address",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Service Address: | 123 Four Street Dallas, TX 75005 |' copied verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "service_address",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but the evidence drops the '|'. The doc reads '| Service Address: | 123 Four Street Dallas, TX 75005 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "billing_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Billing Date: | 04/01/2020' gives 2020-04-01; this is not the due date.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "billing_date",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Billing Date: 04/01/2020' is not verbatim. The doc reads '| Billing Date: | 04/01/2020 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "due_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Due Date: | 04/15/2020' gives 2020-04-15.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "due_date",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Due Date: 04/15/2020' drops the '|'. The doc reads '| Due Date: | 04/15/2020 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "amount_due",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Amount Due: | $10,629.19'; not the after-due amount of $11,160.65.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "amount_due",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Amount Due: $10,629.19' is not verbatim. The doc reads '| Amount Due: | $10,629.19 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "amount_due_after_due_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'After Due Date: | $11,160.65' copied verbatim inside the row.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "amount_due_after_due_date",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'After Due Date: $11,160.65' drops the '|'. The doc reads '| After Due Date: | $11,160.65 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "kwh_consumption",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| kWh Consumption: | 99,633 |'; not a meter reading.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "kwh_consumption",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'kWh Consumption: 99,633' drops the '|'. The doc reads '| kWh Consumption: | 99,633 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "kw_demand",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| kW Demand: | 451 |' copied verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "kw_demand",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'kW Demand: 451' drops the '|'. The doc reads '| kW Demand: | 451 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "power_factor",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Power Factor | 0.88 |' copied verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "power_factor",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Power Factor: 0.88' adds a colon and drops the '|'. The doc reads '| Power Factor | 0.88 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "meter_number",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The bill gives meter readings and 'Meter Multiplier: 20' but no meter ID.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "meter_number",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "The bill gives meter readings and 'Meter Multiplier: 20' but no meter ID.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-02",
+   "field": "demand_charge",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The charges are Energy, TDSP Pass-through, Base Charge and Sales Tax; there is no separate demand charge line.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-02",
+   "field": "demand_charge",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "The charges are Energy, TDSP Pass-through, Base Charge and Sales Tax; there is no separate demand charge line.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "account_number",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Account Number: | AB123W987-654 |' copied verbatim; not the invoice number '29-08-789321'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "account_number",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Account Number: AB123W987-654' drops the '|'. The doc reads '| Account Number: | AB123W987-654 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "customer_name",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Customer Name: | Fine Factories Inc. |' copied verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "customer_name",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Customer Name: Fine Factories Inc.' drops the '|'. The doc reads '| Customer Name: | Fine Factories Inc. |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "service_address",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but the evidence joins '123 Four Street' and 'Huntington, WV 25701' without the separators between them. The doc reads '| 123 Four Street |', then '|  | Huntington, WV 25701 |'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "service_address",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Service Address: 123 Four Street ... Huntington, WV 25701' drops the '|' cells. The doc reads '| Service Address: | 123 Four Street |' then '|  | Huntington...'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "billing_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Billing Date: | 9/04/2020' gives 2020-09-04; not the 8/31/2020 meter read date.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "billing_date",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Billing Date: 9/04/2020' is not verbatim. The doc reads '| Billing Date: | 9/04/2020 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "due_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Due Date: | 9/18/2020' gives 2020-09-18.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "due_date",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Due Date: 9/18/2020' drops the '|'. The doc reads '| Due Date: | 9/18/2020 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "amount_due",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Amount Due: | $7,688.26'; not the after-due amount of $8,072.67.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "amount_due",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Amount Due: $7,688.26' is not verbatim. The doc reads '| Amount Due: | $7,688.26 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "water_usage_gallons",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Usage: | 524,300 gal |'; not a meter reading.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "water_usage_gallons",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Usage: 524,300 gal' drops the '|'. The doc reads '| Usage: | 524,300 gal |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "meter_read_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Meter Read Date: | 8/31/2020 |' gives 2020-08-31.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "meter_read_date",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Meter Read Date: 8/31/2020' drops the '|'. The doc reads '| Meter Read Date: | 8/31/2020 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "sewer_charge",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Sewer Cost: | 524,300 gal | $2,815.11 |'; not the usage cost of $3,582.64.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "sewer_charge",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Sewer Cost: 524,300 gal $2,815.11' drops the cell separators of '| Sewer Cost: | 524,300 gal | $2,815.11 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "current_meter_reading",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Current Meter Reading: | 648,844 |'; not the previous reading of 124,544.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "current_meter_reading",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Current Meter Reading: 648,844' drops the '|'. The doc reads '| Current Meter Reading: | 648,844 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "meter_number",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The bill gives meter readings but no meter ID.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "meter_number",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "The bill gives meter readings but no meter ID.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-03",
+   "field": "meter_size",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "No meter or service-line size is printed.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-03",
+   "field": "meter_size",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No meter or service-line size is printed.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "account_number",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Account #: X123LG456-789'; not the invoice number '98-75-54321'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "account_number",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Account #: X123LG456-789'; not the invoice number '98-75-54321'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "service_period_start",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Service Dates: 02/06/2021 to 03/04/2021' gives 2021-02-06.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "service_period_start",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Service Dates: 02/06/2021 to 03/04/2021' gives 2021-02-06.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "service_period_end",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'... to 03/04/2021' gives 2021-03-04.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "service_period_end",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'... to 03/04/2021' gives 2021-03-04.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "due_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Total Amount Due by 03/20/2021' gives 2021-03-20.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "due_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Total Amount Due by 03/20/2021' gives 2021-03-20.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "amount_due",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Total Amount Due by 03/20/2021 $181,088.28'; not the after-due $183,806.60 or the previous balance of $177,294.35.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "amount_due",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Total Amount Due by 03/20/2021 $181,088.28'; not the after-due $183,806.60 or the previous balance of $177,294.35.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "meter_number",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "The 'Meter #:' line, copied verbatim, reads 800181754; the circled 1 before it is a callout marker.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "meter_number",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "The 'Meter #:' line, copied verbatim, reads 800181754; the circled 1 before it is a callout marker.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "gas_usage_mcf",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Estimated Usage: 49,532 MCF'; not the Max Daily Demand of 750 MCF.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "gas_usage_mcf",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Estimated Usage: 49,532 MCF'; not the Max Daily Demand of 750 MCF.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "energy_factor",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Energy Factor: 1.113'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "energy_factor",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Energy Factor: 1.113'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "rate_schedule",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Rate Schedule: LGS-I'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "rate_schedule",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Rate Schedule: LGS-I'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "usage_reading_type",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Estimated Usage: 49,532 MCF' gives estimated.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "usage_reading_type",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Estimated Usage: 49,532 MCF' gives estimated.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "current_meter_reading",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "No meter reading is printed; usage is estimated.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "current_meter_reading",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No meter reading is printed; usage is estimated.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-04",
+   "field": "average_temperature",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "No temperature is printed on the bill.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-04",
+   "field": "average_temperature",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No temperature is printed on the bill.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "account_number",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'ACCOUNT: 0000000000-1'; not the loan IDs 1-01 to 1-03.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "account_number",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'ACCOUNT: 0000000000-1'; not the loan IDs 1-01 to 1-03.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "billing_cycle_start",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Billing Cycle: 02/22/22 to 03/21/22' gives 2022-02-22.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "billing_cycle_start",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Billing Cycle: 02/22/22 to 03/21/22' gives 2022-02-22.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "billing_cycle_end",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'... to 03/21/22' gives 2022-03-21.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "billing_cycle_end",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'... to 03/21/22' gives 2022-03-21.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "unpaid_principal_balance",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Unpaid Principal $5,311.45'; not the original principal of $25,500.00.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "unpaid_principal_balance",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Unpaid Principal $5,311.45'; not the original principal of $25,500.00.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "current_amount_due",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Current Amount Due $295.77' (past due is $0.00).",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "current_amount_due",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Current Amount Due $295.77' (past due is $0.00).",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "past_due_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Past Due Amount (if applicable) +$0.00' gives 0.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "past_due_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Past Due Amount (if applicable) +$0.00' gives 0.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "last_payment_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Last Payment Received $500.00'; not the life-of-loan total of $28,305.65.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "last_payment_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Last Payment Received $500.00'; not the life-of-loan total of $28,305.65.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "next_payment_due_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'your next payment is due on 04/18/22.' gives 2022-04-18.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "next_payment_due_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Otherwise, your next payment is due on 04/18/22.' gives 2022-04-18.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "total_original_principal",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Total column of 'Original Principal ... $25,500.00'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "total_original_principal",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Total column of 'Original Principal ... $25,500.00'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "total_interest_paid",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Total column of 'Total Interest Paid ... $8,117.10'; not the unpaid interest.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "total_interest_paid",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Total column of 'Total Interest Paid ... $8,117.10'; not the unpaid interest.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "borrower_name",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "No borrower name appears on the statement.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "borrower_name",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No borrower name appears on the statement.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-05",
+   "field": "repayment_plan",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "There is only a generic note about 'enrolling in income driven plans'; no current plan is named.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-05",
+   "field": "repayment_plan",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "There is only a generic note about 'enrolling in income driven plans'; no current plan is named.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "closing_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Closing Date | 4/15/2013' gives 2013-04-15.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "closing_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Closing Date | 4/15/2013 |' gives 2013-04-15.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "borrower_names",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Borrower | Michael Jones and Mary Stone', with the address left out.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "borrower_names",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Borrower | Michael Jones and Mary Stone |', with the address left out.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "seller_names",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Seller | Steve Cole and Amy Doe', with the address left out.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "seller_names",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Seller | Steve Cole and Amy Doe |', with the address left out.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "lender_name",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Lender | Ficus Bank'; not the settlement agent, Epsilon Title Co.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "lender_name",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Lender | Ficus Bank |'; not the settlement agent, Epsilon Title Co.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "property_address",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'Property | 456 Somewhere Ave' plus a line break plus 'Anytown, ST 12345' skips the '|  |' cells. The doc reads '| Property | 456 Somewhere Ave |  | Anytown, ST 12345 |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "property_address",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Property | 456 Somewhere Ave |  | Anytown, ST 12345 |' is verbatim and gives the property street and city; not the borrower's or seller's address.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "sale_price",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Sale Price | $180,000'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "sale_price",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Sale Price | $180,000 |'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "loan_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Loan Terms 'Loan Amount | $162,000'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "loan_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Loan Terms '| Loan Amount | $162,000 |'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "interest_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Interest Rate | 3.875%'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "interest_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Interest Rate | 3.875% |'.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "monthly_principal_and_interest",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "761.78 is right, but 'Monthly Principal & Interest | $761.78' is not in the doc, which reads 'Monthly Principal &amp; Interest See Projected Payments below for your Estimated Total Monthly Payment | $761.78'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "monthly_principal_and_interest",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "The row '| Monthly Principal &amp; Interest See Projected Payments ... | $761.78 | NO |' is copied verbatim; not the $1,050.26 total payment.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "cash_to_close",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Cash to Close | $14,147.26' is the final figure; not the Loan Estimate's $16,054.00.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "cash_to_close",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Cash to Close | $14,147.26 Includes Closing Costs...' is the final figure; not the Loan Estimate's $16,054.00.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "appraised_property_value",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "Only an 'Appraisal Fee ... $405.00' appears; no appraised value is stated.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "appraised_property_value",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "Only an 'Appraisal Fee ... $405.00' appears; no appraised value is stated.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-06",
+   "field": "mortgage_broker_name",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "Only real estate brokers (Alpha, Omega) are named; there is no mortgage broker.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-06",
+   "field": "mortgage_broker_name",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "Only real estate brokers (Alpha, Omega) are named; there is no mortgage broker.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "date_issued",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'**DATE ISSUED** 2/15/2013' gives 2013-02-15.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "date_issued",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'DATE ISSUED 2/15/2013' drops the '**' bold markers. The doc reads '**DATE ISSUED** 2/15/2013'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "applicant_names",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'**APPLICANTS** Michael Jones and Mary Stone' copied verbatim, with the address left out.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "applicant_names",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'APPLICANTS Michael Jones and Mary Stone' drops the '**' of '**APPLICANTS**'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "property_address",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'456 Somewhere Avenue', a line break and 'Anytown, ST 12345' are verbatim; not the applicants' 123 Anywhere Street.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "property_address",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'PROPERTY 456 Somewhere Avenue...' drops the '**' of '**PROPERTY** 456 Somewhere Avenue'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "loan_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Loan Amount | $162,000 | NO |'; not the $180,000 sale price.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "loan_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Loan Amount | $162,000' copied verbatim; not the $180,000 sale price.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "interest_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| Interest Rate | 3.875% | NO |'; not the 4.274% APR.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "interest_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Interest Rate | 3.875%' copied verbatim; not the 4.274% APR.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "monthly_principal_and_interest",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "The Loan Terms row with '$761.78' is copied verbatim; not the $1,050 total payment.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "monthly_principal_and_interest",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "761.78 is right, but 'Monthly Principal & Interest | $761.78' is not in the doc, which reads '&amp; Interest See Projected Payments below ... | $761.78'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "rate_lock_expiration_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'YES, until 4/16/2013 at 5:00 p.m. EDT' gives 2013-04-16; not the 3/4/2013 closing-cost expiry.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "rate_lock_expiration_date",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "Value right, but 'RATE LOCK ... YES, until 4/16/2013' cuts text out with '...'. The doc reads '**RATE LOCK** NO   **x** YES, until 4/16/2013'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "estimated_cash_to_close",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Estimated Cash to Close | $16,054'; not the $8,054 closing costs.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "estimated_cash_to_close",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Estimated Cash to Close | $16,054' copied verbatim; not the $8,054 closing costs.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "annual_percentage_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Annual Percentage Rate (APR) | 4.274%'; not the 69.45% TIP or the 3.875% rate.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "annual_percentage_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Annual Percentage Rate (APR) | 4.274%'; not the 69.45% TIP or the 3.875% rate.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "loan_officer_name",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'| LOAN OFFICER | Joe Smith |' copied verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "loan_officer_name",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'LOAN OFFICER | Joe Smith' copied verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "seller_names",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The Loan Estimate names no seller.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "seller_names",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "The Loan Estimate names no seller.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-07",
+   "field": "lender_nmls_id",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The lender's 'NMLS/__ LICENSE ID' cell is blank; 12345 is the loan officer's ID.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-07",
+   "field": "lender_nmls_id",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "The lender's 'NMLS/__ LICENSE ID' cell is blank; 12345 is the loan officer's ID.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "loan_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Loan Terms 'Loan Amount | $211,000' = 211000; quote verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "loan_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Full Loan Amount row quoted verbatim, $211,000 = 211000.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "sale_price",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'SALE PRICE | $240,000' = 240000; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "sale_price",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "SALE PRICE row quoted verbatim, 240000.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "loan_product",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'PRODUCT | 5 Year Interest Only, 5/3 Adjustable Rate' matches; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "loan_product",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "APPLICANTS/PRODUCT row quoted verbatim and contains the product name.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "initial_interest_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Interest Rate | 4%' (AIR table also says initial 4%); verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "initial_interest_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Interest Rate row quoted verbatim, shows 4%.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "maximum_interest_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Can go as high as 12% in year 15' (AIR max 12%); verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "maximum_interest_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Interest Rate row with 'Can go as high as 12%' quoted verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "index_and_margin",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Index + Margin | MTA + 4%'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "index_and_margin",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| Index + Margin | MTA + 4% |' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "interest_only_months",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'YES for your first 60 payments' = 60; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "interest_only_months",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Same AP Table row quoted verbatim, 60.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "maximum_monthly_payment",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Maximum Payment | $2,068 starting at 169th payment'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "maximum_monthly_payment",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Maximum Payment row quoted verbatim, 2068.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "estimated_cash_to_close",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Estimated Cash to Close | $27,791' (not closing costs $8,791); verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "estimated_cash_to_close",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Estimated Cash to Close row quoted verbatim, 27791.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "annual_percentage_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Annual Percentage Rate (APR) | 4.617%'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "annual_percentage_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "APR row quoted verbatim, 4.617.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "mortgage_broker_name",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "MORTGAGE BROKER column is empty; only lender Ficus Bank and officer Joe Smith named.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "mortgage_broker_name",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No broker name filled in; null is right.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-08",
+   "field": "seller_names",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "Loan Estimate names no sellers.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-08",
+   "field": "seller_names",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No seller stated; null is right.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "settlement_agent",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Settlement Agent | Epsilon Title Co.'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "settlement_agent",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Settlement Agent | Epsilon Title Co.'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "file_number",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'File # | 12-3456'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "file_number",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'File # | 12-3456'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "disbursement_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Disbursement Date | 4/15/2013' = 2013-04-15.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "disbursement_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Disbursement Date | 4/15/2013' = 2013-04-15.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "loan_type",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Loan Type | ☒ Conventional'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "loan_type",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Loan Type | ☒ Conventional ☐ FHA'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "loan_term_years",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Loan Term | 30 years'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "loan_term_years",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Loan Term | 30 years'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "prepayment_penalty_max",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'As high as $3,240 if you pay off the loan during the first 2 years' quoted verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "prepayment_penalty_max",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "3240 is right, but the quote joins 'Prepayment Penalty |' to 'As high as $3,240...' and drops the cells in between ('Does the loan have these features? YES •').",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "estimated_total_monthly_payment",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Years 1-7 'Estimated Total Monthly Payment | $1,050.26'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "estimated_total_monthly_payment",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Estimated Total Monthly Payment | $1,050.26'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "total_closing_costs",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Closing Costs | $9,712.10' equals J total; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "total_closing_costs",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Closing Costs | $9,712.10 Includes...' verbatim, 9712.10.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "seller_credit",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Seller Credits | $0 | -$2,500.00' Final column = 2500; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "seller_credit",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Seller Credit | $2,500.00' (section N) verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "cash_to_seller",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "64414.96 is right, but the document reads '| Cash ☐ From ☒ To Seller |  | $64,414.96 |'. The quote drops the empty cell, so it is not verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "cash_to_seller",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "64414.96 is right, but 'To Seller | $64,414.96' is not verbatim. The document has an empty cell in between ('To Seller |  | $64,414.96').",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "mortgage_insurance_premium_at_closing",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "Prepaids '02 Mortgage Insurance Premium ( mo.)' has no amount.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "mortgage_insurance_premium_at_closing",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No upfront MI amount in Prepaids; null is right.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-09",
+   "field": "second_mortgage_payoff",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "'05 | Payoff of Second Mortgage Loan |' is blank.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-09",
+   "field": "second_mortgage_payoff",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "Second mortgage payoff line is blank; only the first-mortgage payoff of $100,000 is filled in.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "closing_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Closing Date | 4/15/2013' = 2013-04-15; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "closing_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Closing Date | 4/15/2013'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "borrower_names",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Borrower | Michael Jones and Mary Stone'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "borrower_names",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Borrower | Michael Jones and Mary Stone'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "appraised_property_value",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "180000 is right, but the quote ends in empty cells where the document has '| MIC # | 009874513 |', so it is not verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "appraised_property_value",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Appraised Prop.Value | $180,000'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "loan_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Loan Amount | $150,000 | NO'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "loan_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Loan Amount | $150,000'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "interest_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Interest Rate | 4.25%' (APR is 4.543%); verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "interest_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Interest Rate | 4.25%'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "existing_loan_payoff_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Rho Servicing to pay off existing loan | $115,000.00' is the final figure (the LE figure was $120,000).",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "existing_loan_payoff_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Payoff line $115,000.00 quoted verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "lender_credits",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Lender Credits | -$500.00' gives a positive 500.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "lender_credits",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Lender Credits | -$500.00' gives 500; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "cash_to_close",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Final 'Cash to Close | $29,677.43' (the LE figure was $24,901.00); verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "cash_to_close",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Cash to Close | $29,677.43'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "cash_to_close_direction",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'☐From ☒To Borrower' gives to_borrower; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "cash_to_close_direction",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'☐From ☒To Borrower' verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "annual_percentage_rate",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "APR row ending '| 4.543% |' quoted verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "annual_percentage_rate",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "4.543 is right, but 'Annual Percentage Rate (APR) | 4.543%' drops the sentence the document has between the label and the value.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "sale_price",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "Refinance: there is no sale price, only the appraised value.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "sale_price",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No sale price stated; null is right.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-10",
+   "field": "seller_names",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "Refinance: no seller is listed.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-10",
+   "field": "seller_names",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No seller stated; null is right.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "payment_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Payment Date: 6/30/2024' = 2024-06-30; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "payment_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Payment Date: 6/30/2024'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "insurance_period_start",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'January 1, 2024 through March 31, 2024' gives start 2024-01-01.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "insurance_period_start",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Dates to which rate applies | 2024-01-01 through 2024-03-31' is the same period; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "insurance_period_end",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'...through March 31, 2024' gives 2024-03-31; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "insurance_period_end",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'2024-01-01 through 2024-03-31' verbatim; end 2024-03-31.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "total_assessment_base",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Total Assessment Base ... | 3, 424, 062, 000' = 3424062000.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "total_assessment_base",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Same line quoted verbatim, 3424062000.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "quarterly_assessment_multiplier",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Quarterly Multiplier ... | 0.0001938'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "quarterly_assessment_multiplier",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Quarterly Assessment Multiplier (Line 10 x 0.0001) | 0.0001938'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "quarterly_payment_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Quarterly Payment Amount (Lines 4 x 5) | 663, 583.22'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "quarterly_payment_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Same line verbatim, 663583.22.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "ppp_mmlf_offset_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'PPP and MMLF Offset Amount ... | 24, 266.67'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "ppp_mmlf_offset_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Same line verbatim, 24266.67.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "net_assessment_payment_due",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Assessment Payment Due ... | 639, 316.55', equal to the Net Assessment Payment Due.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "net_assessment_payment_due",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "639316.55 quoted verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "annual_assessment_rate_bps",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Annual (Basis Points) (Lines 5 + 6 + 7 + 8) | 7.75' (not the IBAR of 8.47).",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "annual_assessment_rate_bps",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "7.75 quoted verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "camels_composite_rating",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'CAMELS Composite | 2' (not the weighted average of 2.100).",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "camels_composite_rating",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'CAMELS Composite | 2'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "certificate_number",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "'Certificate Number:' is blank everywhere.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "certificate_number",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No certificate number given; null is right.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-11",
+   "field": "institution_name",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The institution information section names no institution.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-11",
+   "field": "institution_name",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No institution name stated; null is right.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "payment_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'**Payment Date: 6/30/2024**' verbatim, 2024-06-30.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "payment_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'**Payment Date: 6/30/2024**' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "insurance_period_start",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "2024-01-01 is right, but the document reads 'Insurance Period | January 1, 2024...', not 'Insurance Period: ...'. The quote is altered.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "insurance_period_start",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Insurance Period | January 1, 2024 through March 31, 2024'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "insurance_period_end",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "2024-03-31 is right, but 'Insurance Period:' with a colon is not in the document, which has 'Insurance Period |'.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "insurance_period_end",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Insurance Period row verbatim; end 2024-03-31.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "total_assessment_base",
+   "reply": "reply 1",
+   "verdict": "wrong_value",
+   "reason": "Gives 80594550, the ($000) figure. In dollars the base is '80, 594, 550, 000', the very line the reply quotes.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "total_assessment_base",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'Total Assessment Base ... | 80, 594, 550, 000' = 80594550000; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "quarterly_payment_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Quarterly Payment Amount (Lines 4 x 5) | 13,402,873.67'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "quarterly_payment_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Same row verbatim, 13402873.67.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "prior_period_adjustment_amount",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "7450326.53 is right, but the quote drops '(see Section V below for detail)' from the middle of the line.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "prior_period_adjustment_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Full 'Prior Period Adjustments / Special Assessment (see Section V...) | 7,450,326.53' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "adjustment_transaction_date",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "2024-05-17 is right, but 'Transaction Date | 5/17/2024' is not in the document; the header is split over two rows above the data.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "adjustment_transaction_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'| 5/17/2024 | 90 | SRE Spl Asmt | SREFV1 |...' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "net_assessment_payment_due",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Assessment Payment Due ... | 20,713,149.49'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "net_assessment_payment_due",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Same row verbatim, 20713149.49.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "total_score",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "48.266 is right (not the performance score of 54.110), but 'Total Score | 48.266' joins the header row to the data row; it is not verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "total_score",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Scorecard data row quoted verbatim; the Total Score column shows 48.266.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "initial_base_assessment_rate",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "8.29 is right, but 'Initial Base Assessment Rate (IBAR) | 8.29' is a header joined to a value; it is not in the document.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "initial_base_assessment_rate",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Data row quoted verbatim; the IBAR column shows 8.29.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "invoice_number",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "'Invoice Number:' is blank.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "invoice_number",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No invoice number given; null is right.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-12",
+   "field": "routing_transit_number",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "'Routing Transit Number |  |' is blank.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-12",
+   "field": "routing_transit_number",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No routing number given; null is right.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "employee_name",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'3. NAME DOE JANE Q'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "employee_name",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'3. NAME DOE JANE Q'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "pay_plan_grade_step",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Block 4 '... GS12/02'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "pay_plan_grade_step",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'4. RAY FEDERAL CREDIT GS12/02'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "hourly_rate",
+   "reply": "reply 1",
+   "verdict": "wrong_value",
+   "reason": "25.25 is the overtime rate ('OVERTIME 1.50 ... 37.88' = 1.5 x 25.25). The basic hourly rate is block 5 'HOURS/DAYS RATE 22.16' (REGULAR 80.00 h = 1772.80).",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "hourly_rate",
+   "reply": "reply 2",
+   "verdict": "wrong_value",
+   "reason": "25.25 matches the overtime pay (1.50 h = 37.88). The basic rate is 22.16 ('5. HOURS/DAYS RATE 22.16', 80 h = 1772.80).",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "locality_pay_percent",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'9. LOCALITY % 5.42'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "locality_pay_percent",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'9. LOCALITY % 5.42'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "flsa_category",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'10. FLSA CATEGORY E'; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "flsa_category",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'10. FLSA CATEGORY E'; verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "net_pay_financial_institution",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'14. FINANCIAL INSTITUTION - NET RAY AMSOUTH BANK OF FLORIDA' (not the allotment banks).",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "net_pay_financial_institution",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Same block 14 quoted verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "gross_pay",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "1810.68 is right (current, not the YTD 27751.80), but 'GROSS PAY ... CURRENT 1810.68' is an ellipsis paraphrase, not in the document.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "gross_pay",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'1810.68 1668.86' is the current cell, verbatim, holding gross pay 1810.68.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "federal_tax_withheld",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "288.42 is right (not the YTD 4518.52), but 'TAX, FEDERAL ... CURRENT 288.42' is not verbatim (document: 'TAX, FEDERAL |  | 288.42').",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "federal_tax_withheld",
+   "reply": "reply 2",
+   "verdict": "quote_not_in_document",
+   "reason": "288.42 is right, but the evidence 'TAX, FEDERAL' is only the label and does not contain the amount. Nothing in the quote supports the value.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "annual_leave_balance_hours",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "207.5 is right, but 'CURRENT BALANCE ... ANNUAL ... 207.50' is an ellipsis paraphrase, not in the document.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "annual_leave_balance_hours",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'207.50' is verbatim, the ANNUAL current balance (not sick 75.25 or prior 177.00).",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "tsp_contribution_percent",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "13 is right, but 'TSP DATA ... 13%' is not verbatim (document: 'TSP DATA |  | 13%').",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "tsp_contribution_percent",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'13%' verbatim from TSP DATA.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "position_title",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "The statement shows no position title.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "position_title",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No title stated; null is right.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-13",
+   "field": "pay_period_start",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "Only the pay period end ('1. RAY REXOED SHO 08/14/03') is shown; no start date.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-13",
+   "field": "pay_period_start",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No pay period start stated; null is right.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "bill_type",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'DELINQUENT BILL Medicare Premium Bill' gives delinquent bill; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "bill_type",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'## DELINQUENT BILL Medicare Premium Bill' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "statement_date",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "2021-09-27 is right, but 'Statement Date 09/27/2021' joins text across the 'Your Medicare Number' line; it is not verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "statement_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'**09/27/2021**' verbatim, the date under Statement Date.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "medicare_number",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "Matches the labelled 'Medicare Number: 1EG4TE5MK70' (unlabelled copies elsewhere read 1EG4TE5MK7); verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "medicare_number",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'## Medicare Number: 1EG4TE5MK70' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "beneficiary_name",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'CHARLIE MEDICARE'; the quote differs from the document only by a line break.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "beneficiary_name",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'CHARLIE MEDICARE'; the quote differs only in whitespace.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "last_payment_amount",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'$678.90 on 07/22/2021' under Last Payment Received; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "last_payment_amount",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'**$678.90 on 07/22/2021**' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "last_payment_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'on 07/22/2021' = 2021-07-22; verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "last_payment_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'on 07/22/2021' verbatim, 2021-07-22.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "total_amount_due",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'Total Amount Due $2,715.60 by 10/25/2021' (includes past due); verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "total_amount_due",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'**$2,715.60 by 10/25/2021**' verbatim.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "due_date",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'$2,715.60 by 10/25/2021' gives 2021-10-25.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "due_date",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "'by 10/25/2021' verbatim, 2021-10-25.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "current_part_b_premium",
+   "reply": "reply 1",
+   "verdict": "correct",
+   "reason": "'$148.50' is the current Part B premium (IRMA $59.40 excluded); verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "current_part_b_premium",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Current Premium Due row verbatim; Part B $148.50.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "past_premium_due",
+   "reply": "reply 1",
+   "verdict": "quote_not_in_document",
+   "reason": "2036.70 is right, but 'Past Premium Due 08/01/2021 – 10/31/2021 $2,036.70' drops the pipes and the middle cells; it is not verbatim.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "past_premium_due",
+   "reply": "reply 2",
+   "verdict": "correct",
+   "reason": "Full Past Premium Due row verbatim, $2,036.70.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "coverage_termination_date",
+   "reply": "reply 1",
+   "verdict": "correct_null",
+   "reason": "'Part B Termination' and 'Part D Termination' appear with no date; the value given is null.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "coverage_termination_date",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No termination date printed; null is right.",
+   "model": "groundex"
+  },
+  {
+   "doc": "pub-15",
+   "field": "part_b_late_enrollment_penalty",
+   "reply": "reply 1",
+   "verdict": "answered_not_stated",
+   "reason": "$59.40 sits under '7 Part B IRMA' (income-related amount). The bill states no late enrollment penalty.",
+   "model": "base"
+  },
+  {
+   "doc": "pub-15",
+   "field": "part_b_late_enrollment_penalty",
+   "reply": "reply 2",
+   "verdict": "correct_null",
+   "reason": "No Part B late enrollment penalty on the bill; null is right.",
+   "model": "groundex"
+  }
+ ]
+}
