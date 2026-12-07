@@ -1,9 +1,9 @@
-"""Real public documents: fetch them with Firecrawl, then turn hand-written labels into eval items.
+"""Real public documents: fetch them with Firecrawl, then turn written labels into eval items.
 
 Fetch (needs FIRECRAWL_API_KEY; the redeemed credits allow 10 scrapes a minute):
     python -m groundex.real fetch --urls urls.txt --out data/real/raw.jsonl --env-file ../../.env
 
-Labels are written by hand in a JSONL file, one document per line (optionally "crop": {"start", "end"}: the specimen
+Labels are written in a JSONL file (for this project: drafted by agents, reviewed by the coding agent), one document per line (optionally "crop": {"start", "end"}: the specimen
 inside a longer page, from the first marker through the second, each found once):
     {"source_url": ..., "fields": [{"name", "type", "description", "options"?, "value", "evidence", "surface"} ...]}
 A present field gives `evidence` (copied from the document) and `surface` (the part of the evidence that states the
@@ -128,7 +128,7 @@ def build(raw_path: str, labels_path: str, out_path: str) -> None:
                 "evidence": evidence_for(doc, span),
             }
             # other places the document states the same field (a name repeated in page headers, net pay in the header
-            # and on the deposit line), chosen by hand: positions in the (cropped) document where the surface starts
+            # and on the deposit line), chosen when labelling: positions in the (cropped) document where the surface starts
             alts = []
             for p in f.get("alt_positions", []):
                 if doc[p : p + len(f["surface"])] != f["surface"]:

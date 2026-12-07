@@ -24,7 +24,8 @@ configs:
 # Grounded extraction: training and evaluation data
 
 Data for fine-tuning Ministral 3 8B to extract fields from documents with a verbatim quote for every value, made
-for White Circle's Halo Competition. Code that generates and checks all of it: `groundex/` in the
+for White Circle's Halo Competition. Writeup: [huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex).
+Code that generates and checks all of it: `groundex/` in the
 [code repository](https://github.com/tanishqbaweja/halo/tree/work/groundex).
 
 ## Splits
@@ -32,8 +33,8 @@ for White Circle's Halo Competition. Code that generates and checks all of it: `
 | Config | Rows | What |
 |---|---|---|
 | `sft` | 6,748 | The training file of the released model: Halo SFT rows (`messages`: system, user, assistant); 5,841 extraction rows and 907 general rows. Halo's config holds out 2% as its validation split, so the model trained on 6,613 of them (135 held out). Extraction rows: generated documents (generator seed 100, and 1,000 "hard" documents, seed 500) and LLM rewrites of generated documents; targets are built from the generator's records. General rows: UltraChat prompts and GSM8K questions answered by the base model (Ministral 3 8B through Mistral's API), to keep general skills. |
-| `eval` | 4 x 500 | The eval split, generator seeds 1-4 (seed 1 was the development eval set; seeds 2 and 3 were first used for the final comparison; seed 4 was generated after the model was chosen): eval-only layouts of the 8 training families plus 2 families that never appear in training (insurance claims, utility bills). Each item: document, requested fields (name, type, description, options), gold value, verbatim reference evidence, anchor spans. |
-| `real` | 22 | Real public specimen documents from US federal sources (CFPB, FDIC, CMS, GSA, DOI, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy, DOE), with hand-checked labels; values are the documents' own fictitious sample data. Every row keeps `source_url`, `publisher` and `license` (the basis for republishing it). Two rows were made by contractors for the agency (`real-0004`, ONC training material; `real-0010`, a DOE webinar deck prepared by Oak Ridge National Laboratory staff), so their licence is not confirmed and their text is not republished: they keep their labels, the URL, the crop markers and the SHA-256 of the scored text. `python -m groundex.real rebuild` (code repository; needs a Firecrawl key) restores `real-0004` and checks its hash; `real-0010` no longer scrapes to the same text, so the rebuilt file has 21 rows. |
+| `eval` | 4 x 500 | The eval split, generator seeds 1-4 (seed 1 was the development eval set; seeds 2 and 3 were first used for the final comparison; seed 4 was generated after the model was chosen): eval-only layouts of the 8 training families plus 2 families that never appear in training (insurance claims, utility bills). Items of the 8 training families reuse the training field names, types and descriptions word for word; the 2 eval-only families use none of them. Each item: document, requested fields (name, type, description, options), gold value, verbatim reference evidence, anchor spans. |
+| `real` | 22 | Real public specimen documents from US federal sources (CFPB, FDIC, CMS, GSA, DOI, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy, DOE), with labels drafted and reviewed by Claude Opus 5.5 agents (no person checked them); values are the documents' own fictitious sample data. Every row keeps `source_url`, `publisher` and `license` (the basis for republishing it). Two rows were made by contractors for the agency (`real-0004`, ONC training material; `real-0010`, a DOE webinar deck prepared by Oak Ridge National Laboratory staff), so their licence is not confirmed and their text is not republished: they keep their labels, the URL, the crop markers and the SHA-256 of the scored text. `python -m groundex.real rebuild` (code repository; needs a Firecrawl key) restores `real-0004` and checks its hash; `real-0010` no longer scrapes to the same text, so the rebuilt file has 21 rows. |
 | `probe` | 4,000 | Fresh train-split items (generator seeds 900 and 901, standard and "hard" profiles) never used for training: a larger check of answers for fields the document does not state. |
 | `study_rows_citation`, `study_rows_citation_whitecircle` | 340 each | The offline-GRPO rows of the White Circle study (Halo format: `prompt`, `completions`, `rewards`; 16 completions per group, 14-15 in the seven groups where a sample did not finish: 5,432 in all), sampled from the SFT v2 checkpoint on hard train items. Rewards: the label-free citation reward, and the same minus 1.0 when White Circle flags a reply that answers a field another reply of its group leaves `null`. |
 | `study_items` | 800 | The hard-profile train items (generator seed 400) the study's replies were sampled on, with gold records. |
@@ -48,8 +49,11 @@ for White Circle's Halo Competition. Code that generates and checks all of it: `
   kept only when every stated value survives verbatim and no new number appears; anchors recomputed.
 - Real documents: found by a search for federal specimen documents with a licence basis checked per URL, scraped with
   Firecrawl from the public URLs listed in each item (`source_url`), cropped to the specimen; labels drafted by two
-  Claude Code agents (Claude Opus 5.5) and every one reviewed by hand; restatements of a field are accepted as
-  alternative evidence.
+  Claude Code sub-agents (Claude Opus 5.5) and reviewed and edited by the coding agent (also Claude Opus 5.5); no
+  person checked them. Code checks that every gold quote is verbatim and unique in its document; restatements of a
+  field are accepted as alternative evidence. Five contestable fields were dropped after the two reference models had
+  been scored on a first version, before any fine-tuned model was scored. 190 of the 224 requested fields reuse the
+  training field wording.
 - Overlap: 0 exact and 0 near duplicates (MinHash on word 5-grams, Jaccard 0.8) between training documents and any
   eval set (report: `groundex/results/contamination.json` in the code repository).
 

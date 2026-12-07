@@ -15,8 +15,8 @@ update this file in the same commit as the manifest, and state no number here th
 
 A Halo SFT LoRA (merged into the weights) teaches Ministral 3 8B grounded extraction: given a document and a list of fields, it
 replies with one JSON object in which each value carries a verbatim quote of where the document states it, and a field
-the document does not state is `null`. Every answer can be checked against its quote, and an 8B model runs locally, so
-private documents stay on the machine. The training data come from a seeded generator with gold answers by
+the document does not state is `null`. Every answer can be checked against its quote, and an 8B model is meant to run on
+one's own hardware, so private documents can stay on the machine (not yet measured off an H100). The training data come from a seeded generator with gold answers by
 construction (10 document families, eval-only layouts and two eval-only families), LLM rewrites kept only when every
 value survives verbatim, and the base model's own answers to general prompts. All code is in `groundex/`; Halo itself
 is unchanged. A study with Halo's offline GRPO shows a label-free citation reward teaching the model to fill unstated
@@ -33,7 +33,11 @@ model length 16,384; training seed 42.
 - Strict field F1, eval seeds 1 / 2 / 3: 0.9193 / 0.9318 / 0.9254 (base) and 0.9935 / 0.9939 / 0.9938 (ours)
 - Eval seed 4, run after the model was chosen (never used for a decision): document exact 0.510 -> 0.932, strict
   field F1 0.9229 -> 0.9932
-- 22 real public documents: strict field F1 0.6392 -> 0.8822, document exact 0.1818 -> 0.4545
+- 22 real public documents: strict field F1 0.6392 -> 0.8822, document exact 0.1818 -> 0.4545; post-hoc
+  (2026-12-07, `results/secondary.json`): value F1 0.8797 -> 0.9293, documents with every value right 0.3182 ->
+  0.6364, strict F1 with table markup ignored in the evidence check 0.7766 -> 0.8822
+- Eval seeds 1-4 by family (post-hoc): the 8 training families 0.5662 -> 0.9527 document exact (answers for absent
+  fields 0.0365 -> 0.0015); the 2 eval-only families 0.413 -> 0.8333 (0.0516 -> 0.0435)
 - General check: GSM8K 0.930 -> 0.910, MMLU 0.713 -> 0.702, IFEval 0.573 -> 0.593, BFCL simple 0.920 -> 0.915
 
 ## How to reproduce
@@ -59,7 +63,9 @@ general check. Data generated with openai/gpt-oss-120b, Qwen/Qwen3.8-27B and dee
 ## Limits
 
 English documents from the generator's 10 families plus 22 real public documents (US federal specimens); results on
-real documents rest on those 22, and frontier models are still ahead on whole-document exactness there. Evidence must
+real documents rest on those 22 (labels drafted and reviewed by Claude Opus 5.5 agents, no person), frontier models
+are still ahead on whole-document exactness there, and Mistral Large 3 is more accurate on values. Eval items of the
+training families reuse the training field wording. Evidence must
 be a verbatim quote, so a value the document restates differently is judged against the places labelled in the eval.
 The largest general-check drop is GSM8K (0.930 -> 0.910). Offline GRPO did not beat the SFT model on every eval set,
 so it is reported as a study, and its penalty rewards were fragile: one training seed of the White Circle arm ended

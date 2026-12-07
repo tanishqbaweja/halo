@@ -1,5 +1,5 @@
 {
- "model": "SFT v3 (configs/sft-ministral3-8b-lora-v3.yaml, seed 42, data v3)",
+ "model": "SFT v3 (configs/sft-ministral3-8b-lora-v3.yaml, seed 42, data v3). The submitted recipe configs/sft-ministral3-8b-lora-final.yaml is the same config reading the published copy of the same training file (trebell/groundex-data:sft@train) instead of the Modal Volume copy",
  "base_model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
  "eval_settings": "groundex/scripts/eval.sh: vLLM 0.32.0, temperature 0, max 2,048 output tokens, max model length 16,384",
  "generated_eval": {

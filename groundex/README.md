@@ -17,6 +17,9 @@ payslips, statements...) never leave the machine, and every extracted value can 
 | `groundex/rl.py` | offline GRPO rows rewarded by the scorer |
 | `groundex/dedup.py` | exact and near-duplicate check between training and eval documents |
 | `groundex/general_check.py` | our stand-in for the general check (math, knowledge, IFEval, tool use) |
+| `groundex/secondary.py` | post-hoc secondary analyses of saved replies (value F1, markup-tolerant evidence, intervals, family split) |
+| `scripts/check_numbers.py` | checks every decimal and percentage in the writeup, the cards and SUBMISSION.md against the results |
+| `writeup/` | the source of the writeup Space ([huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex)) |
 | `configs/` | Halo training configs |
 | `modal_jobs/` | the Modal jobs behind the GPU runs (training, sampling, vLLM evals) |
 
@@ -59,7 +62,11 @@ dataset from the Hub is `configs/sft-ministral3-8b-lora-final.yaml`). Every numb
 | 22 real public documents (US federal specimens) | strict field F1 / document exact | 0.639 / 0.18 | 0.882 / 0.45 |
 | General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
 
-On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68. The training data has
+On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68. A post-hoc look at the
+same replies (`results/secondary.json`, 2026-12-07) adds value-level numbers: documents with every value right go
+from 7 to 14 of 22 (Mistral Large 3: 18), and more than half of the strict-F1 gain on real documents comes from
+quoting table markup verbatim. On the two eval families never trained on, document exact rises 0.413 -> 0.833 but
+answers for absent fields barely drop (0.0516 -> 0.0435). The training data has
 no exact or near duplicate of any eval document (`results/contamination.json`). Every run's logs, and the replies behind
 these numbers, are in `results/runs/`: `results/runs/README.md` maps each number to its files and shows how to recompute
 it, and `results/EXPERIMENTS.md` describes every run of the build, failed ones included.

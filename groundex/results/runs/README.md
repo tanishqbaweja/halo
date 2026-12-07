@@ -27,6 +27,7 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | Study, arm B3 (citation + White Circle), seed 42 | `20261205-grpo-b3-r1k`, `20261205-eval-b3-sftv3` | `b3/train.log`; `b3/` |
 | Study, arm A, seed 7 | `20261205-grpo-c-a7`, `20261205-eval-queue`, `20261205-eval-a7` | `a7/train.log`; `a7.log`; replies |
 | Study, arm B3, seed 7 | `20261205-grpo-b3s7`, `20261205-eval-b3s7` | `b3/train.log`, `eval.log`; replies |
+| Post-hoc secondary analyses (`secondary.json`, first computed 2026-12-07): value F1, markup-tolerant evidence, bootstrap intervals, McNemar tests, training vs eval-only families, field-wording overlap | the reply files of the rows above (real documents: base, SFT v3, Mistral Large 3, Claude Sonnet 5.5; eval seeds 1-4: base, SFT v3) | the dataset's `eval/`, `real/` and `sft/` files |
 | Study rows: sampling and White Circle checks | `20261204-samples-hard-s400`, `20261204-wc-r1` | logs and summaries (the rows, rewards and White Circle verdicts are in the dataset's `study_*` configs) |
 
 The other folders hold the logs of the remaining runs in `EXPERIMENTS.md`: pilots, smoke tests, SFT v1 and v2, the
@@ -44,6 +45,14 @@ python -m groundex.report --items <dataset>/eval/eval-s1.jsonl \
     --runs base=results/runs/20261204-eval-base/replies.jsonl sft-v3=results/runs/20261205-eval-b3-sftv3/sftv3/replies.jsonl
 python -m groundex.figures --runs-dir results/runs --items-dir <dataset> --out <dir>
 ```
+
+`secondary.json` (post-hoc; the full command is in `../EXPERIMENTS.md`, entry 20261207-secondary):
+
+```bash
+python -m groundex.secondary --train <dataset>/sft/train.jsonl --real-items <all 22 real items> \n    --real base=results/runs/20261205-eval-real/replies-base.jsonl sft-v3=results/runs/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl \n    mistral-large-3=results/runs/20261205-ref-real/mistral-large-v2/replies-b18486d4f569.jsonl \n    claude-sonnet-5.5=results/runs/20261205-ref-real/sonnet-v2/replies-ac00bf5f5353.jsonl \n    --eval-items-dir <dataset>/eval --eval base:1=... sft-v3:1=... (seeds 1-4, the reply files in the table) --out <file>
+```
+
+With the 21 rebuildable real documents the `all` view matches the published `rebuildable` view.
 
 Seed 4's items are `eval/eval-s4.jsonl` of the dataset (`python -m groundex.generate --split eval --seed 4 --n 500`
 makes the same items).

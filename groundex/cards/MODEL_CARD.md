@@ -15,12 +15,27 @@ empty instead of being guessed.
 Fine-tuned from `mistralai/Ministral-3-8B-Instruct-2512-BF16` with [Halo](https://github.com/whitecircle/halo)
 1.3.0 (LoRA r32 on the language model's projections, merged) for White Circle's Halo Competition (track
 `ft-mistral`). Code, training recipe and run logs: the [code repository](https://github.com/tanishqbaweja/halo/tree/work/groundex)
-(`groundex/`).
+(`groundex/`). Writeup: [huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex).
 
 ## How to use
 
-The prompt format is in `groundex/prompt.py` of the code repository (a system turn and one user turn with the
-instructions, the field list and the document). Serve with vLLM:
+The model expects the system turn and user turn of `groundex/prompt.py` (code repository). System turn:
+
+```text
+You extract information from documents. You answer with one JSON object and nothing else, and you never state a value the document does not support.
+```
+
+The user turn holds fixed instructions (`_INSTRUCTIONS` in `prompt.py`: reply with exactly the listed keys in order;
+`{"value", "evidence"}` with the shortest verbatim passage, or `null`; formats for dates, numbers and enums), then
+`Fields:` with one line per field (`- name (type): description`), then the document between triple quotes. An
+illustration of the reply format (written for this card, not a logged model output), for the fields `invoice_number`,
+`invoice_date`, `total_due` and `po_number` on a short invoice:
+
+```json
+{"invoice_number": {"value": "INV-20417", "evidence": "INVOICE No. INV-20417"}, "invoice_date": {"value": "2025-03-14", "evidence": "Date: 14 March 2025"}, "total_due": {"value": 1284.5, "evidence": "Total due: $1,284.50"}, "po_number": null}
+```
+
+Serve with vLLM:
 
 ```bash
 vllm serve trebell/ministral3-8b-groundex --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf
@@ -35,14 +50,20 @@ vllm serve trebell/ministral3-8b-groundex --max-model-len 16384 --config-format 
 | same | answers for fields the document does not state | 2.7-5.1% | 0.3-1.4% |
 | Generated eval, seed 4 (500 items, run after the model was chosen: never used for a decision) | document exact / strict field F1 | 0.510 / 0.9229 | 0.932 / 0.9932 |
 | 22 real public documents (US federal specimens) | strict F1 / document exact | 0.639 / 0.18 | 0.882 / 0.45 |
+| same (post-hoc, 2026-12-07) | value F1 / documents with every value right | 0.880 / 7 of 22 | 0.929 / 14 of 22 |
+| same (post-hoc) | strict F1 with table markup ignored in the evidence check | 0.777 | 0.882 |
+| Generated eval seeds 1-4, the 2 families never trained on (414 items; post-hoc) | document exact / answers for absent fields | 0.413 / 5.16% | 0.833 / 4.35% |
 | General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
 
-On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68.
+On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68. Mistral Large 3 is
+more accurate on values (value F1 0.983, every value right on 18 of 22 documents). The post-hoc rows come from
+`groundex/results/secondary.json` (`python -m groundex.secondary`).
 
 Strict field F1 counts a field right only when the value is right (after type normalisation) and the evidence is a
 verbatim quote that covers a place where the document states that field; an answer for a field the document does
-not state counts as a false positive. Every number comes from a logged run: the logs and the replies behind them are
-in `groundex/results/runs/` of the code repository, where `results/runs/README.md` maps each number to its files.
+not state counts as a false positive. Every model score traces to saved replies in `groundex/results/runs/` of the code
+repository (`results/runs/README.md` maps each number to its files), except this model's general-check scores, whose
+per-item answers were not saved (totals in the run log).
 
 ## Training data
 
@@ -56,7 +77,13 @@ in `groundex/results/runs/` of the code repository, where `results/runs/README.m
 
 ## Limitations
 
-- English documents; the 10 document families of the generator. Real-document results are on 22 documents only.
+- English documents; the 10 document families of the generator. Real-document results are on 22 documents only, with
+  labels drafted and reviewed by Claude Opus 5.5 agents (no person checked them).
+- Eval items of the 8 training families reuse the training field wording; on the 2 families never trained on, the
+  document exact gain holds but answers for absent fields barely drop (5.16% to 4.35%).
+- More than half of the strict-F1 gain on real documents comes from quoting table markup verbatim (see the post-hoc
+  row).
+- Released in BF16 (17.85 GB); not yet measured quantized or on hardware smaller than an H100.
 - Frontier models (Claude Sonnet 5.5, Mistral Large 3) are still ahead on whole-document exactness on real documents.
 - Evidence must be verbatim: a document that rewrites a value between two places is judged against the place
   labelled in the eval.

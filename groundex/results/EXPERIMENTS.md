@@ -167,7 +167,7 @@ Entry template:
   lease 1.0, payslip 0.83, purchase_order 0.981, receipt 0.967; eval-only insurance_claim 0.755, utility_bill 0.891.
 - General check: GSM8K 0.915 (base 0.930), MMLU 0.724 (0.713), IFEval 0.577 (0.573), BFCL simple 0.905 (0.920):
   largest drop 1.5 points.
-- Remaining errors (34 documents; all checked by hand as genuine, not scorer artefacts): 14 hallucinated fields,
+- Remaining errors (34 documents; all read by the coding agent and judged genuine, not scorer artefacts [corrected 2026-12-07: the check was the coding agent's (Claude Opus 5.5); no person did it]): 14 hallucinated fields,
   mostly a related field's value with its own verbatim line (lab "Date Received" as report date, an EDI receiver id
   as vendor number, kWh used as a meter reading, "Estimated loss" as payout); 14 bad evidence (payslip gross pay
   quoted from the base-salary line; two-column scans where the quote stitches two rows); 8 wrong values (OCR digits,
@@ -457,7 +457,7 @@ Entry template:
 - A two-agent search for public specimen documents from US federal sources (44 candidates, licence basis checked per
   URL) gave 24 documents: sample pay stubs, Medicare Summary Notices, card and mortgage statements, a rental agreement,
   a vehicle lease, lab reports, remittance receipts, invoices, a purchase order, an electricity bill. Scraped with
-  Firecrawl (`groundex.real fetch`, 106 credits). Labels drafted by two read-only agents, every label checked by hand;
+  Firecrawl (`groundex.real fetch`, 106 credits). Labels drafted by two read-only agents and reviewed by the coding agent [corrected 2026-12-07: the check was the coding agent's (Claude Opus 5.5); no person did it];
   2 of the 24 skipped by the labellers (a notice with three claims, a provider remittance advice): 22 documents.
   Real set v2 (5 contestable fields dropped): 224 requested fields, 150 stated, 74 absent. URLs: runs/20261205-real-sources/urls.txt.
 
@@ -517,7 +517,7 @@ Entry template:
   trebell/ministral3-8b-groundex (14 files, 17.85 GB, card = cards/MODEL_CARD.md), created private, made public
   08:04. Dataset: the release folder (the files of the dataset card's configs) uploaded by scripts/publish_dataset.py to trebell/groundex-data (13 files,
   0.09 GB, card = cards/DATASET_CARD.md), private, then public 08:04. Both answer anonymous requests (HTTP 200).
-- Writeup: drafted by ChatGPT from a fact brief (work numbers only), fact-checked and corrected by hand, published as
+- Writeup: drafted by ChatGPT from a fact brief (work numbers only), fact-checked and corrected by the coding agent [corrected 2026-12-07: the check was the coding agent's (Claude Opus 5.5); no person did it], published as
   the static Space trebell/groundex (index.html + the three figures). X post from @trebellstudio linking it.
 - Logs: runs/20261206-publish/ (dataset-upload.log, model-upload.log).
 
@@ -526,3 +526,75 @@ Entry template:
   modal_jobs/repro_eval.py --cold from a `git archive` of 9aa19e32 (CUDA 13.0.2 image, vLLM 0.32.0, 1x H100, empty HF
   cache, no token): exit 0 in 6.3 minutes, the 17.85 GB download from the Hub included. SFT v3 on eval seed 1:
   strict F1 0.9935, doc exact 0.920, hallucination 1.37%, JSON valid 100%: the reported numbers exactly.
+
+## 20261207-review: an independent review of the published entry (read-only; 03:33-08:43)
+- A workflow of six agents, run at most two at a time:
+  - a track judge; a scan of the public forks of whitecircle/halo; a best-use judge; a practitioner skeptic;
+  - then a planner and a critic.
+  Output: the build's REVIEW-2026-12-07.md (not in this repository). No paid calls and no GPU.
+- The judge's estimate: 68/100.
+- Public claims that the logs or trajectories contradicted:
+  - "checked by hand" for the real labels: the coding agent's own read, not a person's;
+  - GRPO "resolved" (writeup 7.1);
+  - the costs of the White Circle arms left out;
+  - 1,050 rewrites "sent" (1,036 were);
+  - "every number backed by logs" (the SFT v3 general-check answers were not saved).
+- What follows from it: the entries 20261207-secondary and 20261207-corrections below.
+
+## 20261207-secondary: post-hoc secondary analyses of the saved replies (CPU, 09:20-09:45)
+- `python -m groundex.secondary` (new module; tests in tests/test_secondary.py) over:
+  - the replies of the 22 real documents (base, SFT v3, Mistral Large 3, Claude Sonnet 5.5);
+  - generated eval seeds 1-4 (base, SFT v3);
+  - the SFT training file.
+  Output: results/secondary.json. These questions were raised by the review after the results were published, so
+  nothing here was pre-registered. The headline metric and the scorer are unchanged.
+- Real documents (22), strict F1 / doc exact | value F1 / every value right | strict F1 with table markup ignored in the
+  evidence check:
+  - base 0.639 / 0.18 | 0.880 / 7 of 22 | 0.777
+  - SFT v3 0.882 / 0.45 | 0.929 / 14 of 22 | 0.882
+  - Mistral Large 3 0.890 / 0.50 | 0.983 / 18 of 22 | 0.917
+  - Claude Sonnet 5.5 0.952 / 0.68 | 0.959 / 15 of 22 | 0.952
+- Real-document differences, with document-bootstrap 95% CIs and exact McNemar tests:
+  - SFT v3 - base: value F1 +0.050 [0.012, 0.095]; every value right +0.318 [0.136, 0.500], McNemar 7-0, p = 0.016.
+  - Mistral Large 3 - SFT v3: value F1 +0.054 [0.014, 0.109]; every value right +0.18 [0.00, 0.41], McNemar 5-1,
+    p = 0.22.
+  - More than half of the strict-F1 gain comes from quoting table markup verbatim: +0.105 with markup ignored,
+    against +0.243.
+  - On the 21 rebuildable documents (real-0010 left out): SFT v3 0.875 / 0.43, Mistral Large 3 0.905 / 0.52.
+- Generated eval, seeds 1-4 pooled (2,000 items), base -> SFT v3:
+  - The 8 training families (1,586 items): doc exact 0.566 -> 0.953 (+0.387 [0.361, 0.412]); hallucination
+    3.65% -> 0.15%.
+  - The 2 eval-only families (414 items): doc exact 0.413 -> 0.833 (+0.420 [0.365, 0.473]); hallucination
+    5.16% -> 4.35% (-0.8 points [-2.3, +0.7]: the restraint does not carry over to unseen families).
+  - Per-seed numbers reproduce results/final.json exactly.
+- Field vocabulary:
+  - The items of the 8 training families reuse the training field lines (name, type, description) word for word:
+    100% on every seed. On seed 4 that is 4,925 of 6,261 fields, 78.7%.
+  - The eval-only families reuse none of them.
+  - Of the real documents' 224 fields, 190 reuse a training field line.
+- Command, from groundex/, with the dataset's files and all 22 real items:
+  `python -m groundex.secondary --train <dataset>/sft/train.jsonl --real-items <22 real items> --real base=results/runs/20261205-eval-real/replies-base.jsonl sft-v3=results/runs/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl mistral-large-3=results/runs/20261205-ref-real/mistral-large-v2/replies-b18486d4f569.jsonl claude-sonnet-5.5=results/runs/20261205-ref-real/sonnet-v2/replies-ac00bf5f5353.jsonl --eval-items-dir <dataset>/eval --eval base:1=results/runs/20261204-eval-base/replies.jsonl base:2=results/runs/20261205-eval-base-fresh/replies-s2.jsonl base:3=results/runs/20261205-eval-base-fresh/replies-s3.jsonl base:4=results/runs/20261205-eval-fresh-s4/base/replies-55533f0b2453.jsonl sft-v3:1=results/runs/20261205-eval-b3-sftv3/sftv3/replies.jsonl sft-v3:2=results/runs/20261205-eval-v3-fresh/replies-s2.jsonl sft-v3:3=results/runs/20261205-eval-v3-fresh/replies-s3.jsonl sft-v3:4=results/runs/20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl --out results/secondary.json` (about 5 s on a laptop CPU).
+
+## 20261207-corrections: the public claims corrected (09:30-09:50)
+- Writeup (Space trebell/groundex): 23 exact replacements on the live copy, made by a script in the build's tools
+  folder (not in this repository). The changes:
+  - the label review is now attributed correctly: Claude Opus 5.5 sub-agents drafted the labels and the coding agent
+    reviewed them; no person did;
+  - section 7.1 says what the logs show;
+  - the White Circle costs are added: B3 misses 1->24 and 9->37; doc exact 0.932->0.900 for B3 seed 42 and 0.874 for
+    arm A; B3 seed 7 at 0.766 / 0.857 / 0.227 with 90.4 / 92.6 / 81.8% valid replies; real-document fill counts 3/74,
+    9/74, 0/71, 1/64; B2 at 36.4% valid on real documents; the detector at 192/239; no code-only control yet;
+  - the rewrite counts (1,050 selected, 14 skipped, 1,036 sent, 841 kept);
+  - the post-hoc rows above;
+  - the shared field wording;
+  - "runs locally" changed to "meant to run on your own hardware" (not yet measured);
+  - no base number on the probe;
+  - what traces to saved replies;
+  - the models table: ChatGPT (drafted the page), the label-drafting sub-agents, the Mistral Large 4.0 attempt;
+  - a Mistral API row under Platforms.
+- Cards: the writeup link; the model card gets the system prompt, the user-turn format, an illustrated reply (marked
+  as such), the post-hoc rows and the limitations above. "Hand-checked" / "reviewed by hand" corrected in the
+  dataset card.
+- Code comments: groundex/real.py no longer says the labels were written "by hand".
+- This log: the three entries that said "by hand" (20261204-sft-v2, 20261205-real-sources, 20261206-publish) are
+  corrected in place and marked with the date.
