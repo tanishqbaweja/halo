@@ -1,0 +1,6 @@
+{
+ "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+ "cais/mmlu": "c30699e8356da336a370243923dbaf21066bb9fe",
+ "google/IFEval": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+ "ShishirPatil/gorilla": "58f57e9124ea981403792dd51e00a6577e621fae"
+}

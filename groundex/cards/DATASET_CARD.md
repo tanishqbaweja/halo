@@ -57,6 +57,33 @@ Code that generates and checks all of it: `groundex/` in the
 - Overlap: 0 exact and 0 near duplicates (MinHash on word 5-grams, Jaccard 0.8) between training documents and any
   eval set (report: `groundex/results/contamination.json` in the code repository).
 
+## Provenance and rebuild
+
+- `provenance/sft-v3-rows.jsonl`: one row per row of `sft/train.jsonl`, by id. It gives the kind of row (generated,
+  standard or hard profile; LLM rewrite; general), the generator seed, index, family and layout of generated rows,
+  the rewriting model, style and source item of rewrites, and the prompt source and answering model of general rows.
+  The training file: 4,000 standard and 1,000 hard generated documents, 841 rewrites (openai/gpt-oss-120b 291,
+  Qwen/Qwen3.8-27B 249, deepseek-ai/DeepSeek-V4.1-Flash-1017 301), 907 general rows.
+- `sources/`, the model-made inputs of the training file:
+  - `rewrites-v1-kept.jsonl`: the 841 kept rewrites, with their gold anchors;
+  - `rewrites-v1-raw.jsonl`: all 1,036 rewrite replies, with the reason each was kept or rejected;
+  - `general-answers-ministral-8b-2512.jsonl`: the base model's 907 answers to the general prompts.
+- `python scripts/rebuild_sft.py --rewrites sources/rewrites-v1-kept.jsonl --general
+  sources/general-answers-ministral-8b-2512.jsonl --out train.jsonl` (code repository) rebuilds `sft/train.jsonl` byte
+  for byte from these files and the generator (SHA-256 6871ecae...c708).
+
+## Known flaws
+
+- One kept rewrite (`train-300-000148-rw`) contains notes from the rewriting ("kept from original"), and five others
+  mention "the original" document in passing.
+- The generator's scan noise (misread letters and digits) also lands on some e-mail layouts, which a born-digital
+  e-mail would not have.
+- The general rows' GSM8K answers are the base model's own and were not checked against the gold answers: 9 of the
+  300 end on a wrong number.
+- About 1.1% of the gold quotes in the standard generated items (466 of 42,103) span two or more sentences, although
+  the prompt asks for the shortest passage (one line or sentence). The scorer accepts any verbatim quote that covers
+  the labelled place, so this affects the length of some training targets, not the scores.
+
 ## Licence
 
 Generated data and labels: Apache-2.0. Real documents: US federal government works (public domain) as each row's

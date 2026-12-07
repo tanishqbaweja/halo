@@ -20,8 +20,22 @@ from typing import Any
 
 from .client import ChatClient, load_env
 from .generate import generate
-from .prompt import messages
+from .prompt import few_shot_messages, json_schema, messages
 from .score import aggregate, score_item
+
+
+def load_shots(args: argparse.Namespace) -> list[dict[str, Any]]:
+    k, path = getattr(args, "shots", 0), getattr(args, "shots_file", "")
+    if not k or not path:
+        return []
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()][:k]
+
+
+def guided_params(item: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "response_format": {"type": "json_schema", "json_schema": {"name": "extraction", "schema": json_schema(item)}}
+    }
 
 
 def load_items(args: argparse.Namespace) -> list[dict[str, Any]]:
@@ -46,6 +60,12 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     # the model behind the served name, so one --out folder never reuses another model's replies
     if getattr(args, "model_id", ""):
         settings["model_id"] = args.model_id
+    shots = load_shots(args)
+    if shots:  # baselines only: k worked examples from the train split before the item
+        settings["shots"] = [ex["id"] for ex in shots]
+    guided = getattr(args, "guided", False)
+    if guided:  # baselines only: decoding constrained to the reply's JSON Schema
+        settings["guided"] = True
     tag = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()[:12]
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -59,7 +79,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     todo = [it for it in items if it["id"] not in done]
     t0 = time.time()
     with open(cache_path, "a", encoding="utf-8") as cache, cf.ThreadPoolExecutor(args.workers) as pool:
-        futures = {pool.submit(client.complete, messages(it), args.model, **params): it for it in todo}
+        futures = {
+            pool.submit(
+                client.complete,
+                few_shot_messages(it, shots) if shots else messages(it),
+                args.model,
+                **params,
+                **(guided_params(it) if guided else {}),
+            ): it
+            for it in todo
+        }
         for n, fut in enumerate(cf.as_completed(futures), start=1):
             it = futures[fut]
             try:
@@ -112,6 +141,9 @@ def main(argv: list[str] | None = None) -> int:
         choices=["seed", "random_seed", "none"],
         help="name of the seed parameter the endpoint takes (Mistral's API: random_seed)",
     )
+    ap.add_argument("--shots", type=int, default=0, help="baselines: worked examples before each item")
+    ap.add_argument("--shots-file", default="", help="train-split items to take the examples from")
+    ap.add_argument("--guided", action="store_true", help="baselines: decoding constrained to the reply schema")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--top-p", type=float, default=1.0)
     ap.add_argument("--max-tokens", type=int, default=2048)

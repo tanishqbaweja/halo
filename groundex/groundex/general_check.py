@@ -25,8 +25,16 @@ from .general import default_system_prompt
 _NUM = re.compile(r"-?\$?\d[\d,]*\.?\d*")
 
 
+GENERIC_SYSTEM_PROMPT = "You are a helpful assistant."
+_SYSTEM = {"which": "default"}  # set by run(): default (the model's own, fixed date), generic, or none
+
+
 def _msgs(user: str) -> list[dict[str, str]]:
-    return [{"role": "system", "content": default_system_prompt()}, {"role": "user", "content": user}]
+    which = _SYSTEM["which"]
+    if which == "none":
+        return [{"role": "user", "content": user}]
+    system = GENERIC_SYSTEM_PROMPT if which == "generic" else default_system_prompt()
+    return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
 def _to_float(s: str) -> float | None:
@@ -178,7 +186,18 @@ def _complete(client: ChatClient, model: str, req: dict, max_tokens: int) -> dic
     }
 
 
-def run(base_url: str, model: str, data_dir: str, suites: list[str], out_dir: str, workers: int = 32) -> dict:
+def run(
+    base_url: str,
+    model: str,
+    data_dir: str,
+    suites: list[str],
+    out_dir: str,
+    workers: int = 32,
+    system: str = "default",
+) -> dict:
+    if system not in ("default", "generic", "none"):
+        raise ValueError(f"unknown system prompt choice: {system}")
+    _SYSTEM["which"] = system
     client = ChatClient(base_url, None, timeout=600.0)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -234,8 +253,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data", required=True)
     ap.add_argument("--suites", default="gsm8k,mmlu,ifeval,tools")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--system", default="default", choices=["default", "generic", "none"])
     args = ap.parse_args(argv)
-    print(json.dumps(run(args.base_url, args.model, args.data, args.suites.split(","), args.out), indent=2))
+    report = run(args.base_url, args.model, args.data, args.suites.split(","), args.out, system=args.system)
+    print(json.dumps(report, indent=2))
     return 0
 
 

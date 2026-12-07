@@ -46,3 +46,35 @@ def gold_answer(item: dict[str, Any]) -> str:
         g = item["gold"][f["name"]]
         out[f["name"]] = None if g is None else {"value": g["value"], "evidence": g["evidence"]}
     return json.dumps(out, ensure_ascii=False)
+
+
+def few_shot_messages(item: dict[str, Any], examples: list[dict[str, Any]]) -> list[dict[str, str]]:
+    """The same system turn, then each example as a user turn and its reference reply, then the item (baselines only)."""
+    out = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for ex in examples:
+        out.append({"role": "user", "content": user_message(ex["fields"], ex["document"])})
+        out.append({"role": "assistant", "content": gold_answer(ex)})
+    out.append({"role": "user", "content": user_message(item["fields"], item["document"])})
+    return out
+
+
+_VALUE_SCHEMA = {"date": {"type": "string"}, "number": {"type": "number"}, "integer": {"type": "integer"}}
+
+
+def json_schema(item: dict[str, Any]) -> dict[str, Any]:
+    """A JSON Schema of the reply for schema-constrained decoding (a baseline): exactly the requested keys, each null or
+    {"value", "evidence"} with the field's value type."""
+    props: dict[str, Any] = {}
+    for f in item["fields"]:
+        if f["type"] == "enum":
+            value: dict[str, Any] = {"type": "string", "enum": list(f["options"])}
+        else:
+            value = _VALUE_SCHEMA.get(f["type"], {"type": "string"})
+        pair = {
+            "type": "object",
+            "properties": {"value": value, "evidence": {"type": "string"}},
+            "required": ["value", "evidence"],
+            "additionalProperties": False,
+        }
+        props[f["name"]] = {"anyOf": [{"type": "null"}, pair]}
+    return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}

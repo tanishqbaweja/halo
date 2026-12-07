@@ -43,6 +43,8 @@ image = (
         }
     )
     .add_local_dir(STAGING / "data" / "general_check", "/root/data/general_check")
+    .add_local_dir(STAGING / "data" / "general_check_large", "/root/data/general_check_large")
+    .add_local_dir(STAGING / "data" / "baselines", "/root/data/baselines")
     .add_local_dir(STAGING / "groundex", "/root/src/groundex", ignore=["__pycache__", "*.pyc"])
 )
 score_image = (
@@ -52,6 +54,7 @@ score_image = (
     .run_commands("python -c \"import nltk; nltk.download('punkt'); nltk.download('punkt_tab')\"")
     .env({"PYTHONPATH": "/root/src"})
     .add_local_dir(STAGING / "data" / "general_check", "/root/data/general_check")
+    .add_local_dir(STAGING / "data" / "general_check_large", "/root/data/general_check_large")
     .add_local_dir(STAGING / "groundex", "/root/src/groundex", ignore=["__pycache__", "*.pyc"])
 )
 
@@ -106,7 +109,7 @@ def _general_answers(prompts_path: str, out_path: str, model_label: str) -> dict
     return {"general_kept": len(kept), "general_dropped": dropped, "general_out": out_path}
 
 
-@app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=50 * 60)
+@app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=90 * 60)
 def evaluate(
     model: str,
     tag: str,
@@ -121,6 +124,10 @@ def evaluate(
     general_in: str = "",
     general_out: str = "",
     also_data: str = "",
+    general_data: str = "/root/data/general_check",
+    general_system: str = "default",
+    tokenizer_mode: str = "hf",
+    tokenizer: str = "",
 ) -> dict:
     import argparse
 
@@ -130,7 +137,7 @@ def evaluate(
     out_dir = Path("/vol/evals") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
     log = open(out_dir / "vllm.log", "a", encoding="utf-8")  # noqa: SIM115  (the vLLM server's output while it runs)
-    cmd = _vllm_cmd(model, max_model_len)
+    cmd = _vllm_cmd(model, max_model_len, tokenizer_mode, tokenizer)
     t0 = time.time()
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
     metrics: dict = {"served_model": model, "gpu": "H100", "vllm": VLLM_VERSION, "vllm_cmd": " ".join(cmd)}
@@ -159,12 +166,19 @@ def evaluate(
             t1 = time.time()
             metrics.update(run(args))
             metrics["eval_s"] = round(time.time() - t1)
-        # more item files on the same server (one vLLM start): each scored into <tag>/<file stem>/
-        for extra in [x for x in also_data.split(",") if x]:
-            sub = out_dir / Path(extra).stem
+        # more item files on the same server (one vLLM start): each scored into <tag>/<name>/. An entry is a path,
+        # optionally with options after '::': name=<sub-folder>, shots=<k>, shots_file=<path>, guided (baselines)
+        for spec in [x for x in also_data.split(",") if x]:
+            extra, *opts = spec.split("::")
+            o = dict(x.split("=", 1) if "=" in x else (x, "1") for x in opts)
+            sub = out_dir / o.get("name", Path(extra).stem)
             sub.mkdir(parents=True, exist_ok=True)
             args = argparse.Namespace(
                 model="model",
+                model_id=model,
+                shots=int(o.get("shots", 0)),
+                shots_file=o.get("shots_file", ""),
+                guided="guided" in o,
                 seed=seed,
                 data=extra,
                 gen_seed=gen_seed,
@@ -184,18 +198,24 @@ def evaluate(
             t1 = time.time()
             res = run(args)
             res["eval_s"] = round(time.time() - t1)
-            metrics.setdefault("also", {})[Path(extra).stem] = res
+            metrics.setdefault("also", {})[sub.name] = res
             volume.commit()
         if general_check:
-            t2 = time.time()
-            metrics["general_check"] = gc.run(
-                "http://127.0.0.1:8000/v1",
-                "model",
-                "/root/data/general_check",
-                ["gsm8k", "mmlu", "ifeval", "tools"],
-                str(out_dir / "general"),
-            )
-            metrics["general_check_s"] = round(time.time() - t2)
+            # one or more system-prompt choices (comma-separated); the first writes to general/ as before, the others
+            # to general-<choice>/
+            for i, system in enumerate(general_system.split(",")):
+                t2 = time.time()
+                key = "general_check" if i == 0 else f"general_check_{system}"
+                metrics[key] = gc.run(
+                    "http://127.0.0.1:8000/v1",
+                    "model",
+                    general_data,
+                    ["gsm8k", "mmlu", "ifeval", "tools"],
+                    str(out_dir / ("general" if i == 0 else f"general-{system}")),
+                    system=system,
+                )
+                metrics[key + "_s"] = round(time.time() - t2)
+                volume.commit()
         if general_in:
             t3 = time.time()
             metrics.update(_general_answers(general_in, general_out, model))
@@ -208,7 +228,11 @@ def evaluate(
         volume.commit()
 
 
-def _vllm_cmd(model: str, max_model_len: int) -> list[str]:
+def _vllm_cmd(model: str, max_model_len: int, tokenizer_mode: str = "hf", tokenizer: str = "") -> list[str]:
+    """The serving command every reported number used (tokenizer_mode hf). tokenizer_mode mistral, with a tokenizer
+    repository that has tekken.json (the base model's: fine-tuning left the vocabulary unchanged), serves the same
+    weights through mistral_common's chat format instead of the Hugging Face chat template."""
+    extra = ["--tokenizer", tokenizer] if tokenizer else []
     return [
         "vllm",
         "serve",
@@ -222,7 +246,8 @@ def _vllm_cmd(model: str, max_model_len: int) -> list[str]:
         "--load-format",
         "hf",
         "--tokenizer-mode",
-        "hf",
+        tokenizer_mode,
+        *extra,
         "--enable-auto-tool-choice",
         "--tool-call-parser",
         "mistral",
@@ -323,11 +348,11 @@ def sample(
 
 
 @app.function(image=score_image, volumes={"/vol": volume}, timeout=15 * 60)
-def score_ifeval(tag: str) -> dict:
+def score_ifeval(tag: str, data_dir: str = "/root/data/general_check", sub: str = "general") -> dict:
     from groundex.general_check import score_saved
 
-    gdir = Path("/vol/evals") / tag / "general"
-    res = score_saved("/root/data/general_check", str(gdir / "ifeval.jsonl"))
+    gdir = Path("/vol/evals") / tag / sub
+    res = score_saved(data_dir, str(gdir / "ifeval.jsonl"))
     report = json.loads((gdir / "general_check.json").read_text(encoding="utf-8"))
     report["ifeval"] = res
     (gdir / "general_check.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -348,6 +373,10 @@ def main(
     general_in: str = "",
     general_out: str = "",
     also_data: str = "",
+    general_data: str = "/root/data/general_check",
+    general_system: str = "default",
+    tokenizer_mode: str = "hf",
+    tokenizer: str = "",
 ) -> None:
     metrics = evaluate.remote(
         model=model,
@@ -361,9 +390,15 @@ def main(
         general_in=general_in,
         general_out=general_out,
         also_data=also_data,
+        general_data=general_data,
+        general_system=general_system,
+        tokenizer_mode=tokenizer_mode,
+        tokenizer=tokenizer,
     )
     if general_check:
-        metrics["general_check"] = score_ifeval.remote(tag)
+        for i, system in enumerate(general_system.split(",")):
+            key = "general_check" if i == 0 else f"general_check_{system}"
+            metrics[key] = score_ifeval.remote(tag, general_data, "general" if i == 0 else f"general-{system}")
     print(json.dumps(metrics, indent=2))
 
 

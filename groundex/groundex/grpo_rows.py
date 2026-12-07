@@ -196,12 +196,22 @@ def contested_fills(item: dict, texts: list[str]) -> list[bool]:
 def rescore_rows(items: dict, rows: list, wc: dict, rule: str, weight: float) -> tuple[list, dict]:
     """Arm A's rows (same groups, same replies, same order) with arm B's reward: citation + the White Circle term.
     The item of each row is found from its prompt. Rule `contested`: - weight when White Circle flags the reply (any
-    policy) and the reply answers a field another reply of its group leaves null; elsewhere the verdict is ignored."""
+    policy) and the reply answers a field another reply of its group leaves null; elsewhere the verdict is ignored.
+    Rule `contested_code` (the study's control, added 2026-12-07): - weight for every such contested fill, with no
+    White Circle verdict at all, so the two arms differ only in whether White Circle settles the disagreement."""
     by_prompt = {json.dumps(messages(it), ensure_ascii=False): it for it in items.values()}
     out, stats = [], Counter()
     for row in rows:
         item = by_prompt[json.dumps(row["prompt"], ensure_ascii=False)]
         texts = [c[0]["content"] for c in row["completions"]]
+        if rule == "contested_code":
+            contested = contested_fills(item, texts)
+            stats["replies_penalised"] += sum(contested)
+            rewards = [citation(item, t) - weight * c for t, c in zip(texts, contested, strict=True)]
+            stats["rows"] += 1
+            stats["flat_under_b"] += _flat(rewards)
+            out.append(_row(item, texts, rewards))
+            continue
         scores = [wc.get((item["id"], t)) for t in texts]
         if any(x is None for x in scores):
             raise SystemExit(f"a reply of {item['id']} has no White Circle score")
@@ -243,14 +253,14 @@ def main(argv: list[str] | None = None) -> int:
     q = sub.add_parser("rescore", help="arm A's rows with arm B's reward (identical groups and replies)")
     q.add_argument("--items", required=True)
     q.add_argument("--rows", required=True)
-    q.add_argument("--wc-scored", required=True)
-    q.add_argument("--rule", choices=["fraction", "two_flags", "contested"], required=True)
+    q.add_argument("--wc-scored", default="", help="White Circle verdicts (not needed for contested_code)")
+    q.add_argument("--rule", choices=["fraction", "two_flags", "contested", "contested_code"], required=True)
     q.add_argument("--wc-weight", type=float, required=True)
     q.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     if args.arm == "rescore":
         items = {it["id"]: it for it in _load(args.items)}
-        wc, _ = wc_scores(args.wc_scored)
+        wc = wc_scores(args.wc_scored)[0] if args.wc_scored else {}
         rows, stats = rescore_rows(items, _load(args.rows), wc, args.rule, args.wc_weight)
         _write(args.out, rows)
         print(json.dumps(stats, indent=1))
