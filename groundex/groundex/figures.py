@@ -140,6 +140,51 @@ def study_figure(sets: list[tuple[str, dict, dict[str, list[list]]]], names: lis
     return numbers
 
 
+def evidence_figure(panels: list[tuple[str, list[tuple[str, str, float]]]], out: Path) -> dict:
+    """Document exact per condition, one horizontal panel per item set. Each row is (label, role, value) with role
+    groundex, base (a variant of the base model) or other (another model); colours by role (slots 1-3), every bar
+    labelled with its value."""
+    colors = {"groundex": SLOTS[0], "base": SLOTS[1], "other": SLOTS[2]}
+    names = {"groundex": "groundex", "base": "Ministral 3 8B base, as prompted", "other": "other models"}
+    n = max(len(rows) for _, rows in panels)
+    fig, axes = plt.subplots(1, len(panels), figsize=(12, 0.42 * n + 1.6), facecolor=SURFACE)
+    numbers: dict = {}
+    for ax, (title, rows) in zip(axes, panels, strict=True):
+        numbers[title] = {}
+        ax.set_facecolor(SURFACE)
+        for side in ("top", "right", "bottom"):
+            ax.spines[side].set_visible(False)
+        ax.spines["left"].set_color(TEXT2)
+        ax.tick_params(colors=TEXT2, labelsize=9, length=0)
+        ax.set_xlim(0, 1.08)
+        ax.grid(axis="x", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.set_xlabel("documents with every requested field right", color=TEXT2, fontsize=9)
+        ax.set_title(title, color=TEXT, fontsize=11, loc="left", pad=10)
+        ys = list(range(len(rows)))[::-1]
+        for y, (label, role, value) in zip(ys, rows, strict=True):
+            ax.barh(y, value, height=0.56, color=colors[role], lw=0)
+            ax.text(value + 0.012, y, f"{value:.3f}", va="center", ha="left", fontsize=9, color=TEXT)
+            numbers[title][label] = value
+        ax.set_yticks(ys)
+        ax.set_yticklabels([r[0] for r in rows], color=TEXT, fontsize=9)
+    handles = [Rectangle((0, 0), 1, 1, color=colors[k]) for k in ("groundex", "base", "other")]
+    fig.legend(
+        handles,
+        [names[k] for k in ("groundex", "base", "other")],
+        loc="upper center",
+        ncol=3,
+        frameon=False,
+        fontsize=9.5,
+        labelcolor=TEXT,
+        bbox_to_anchor=(0.5, 1.0),
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    fig.savefig(out, dpi=200, facecolor=SURFACE)
+    plt.close(fig)
+    return numbers
+
+
 SLOTS4 = ["#257de0", "#f47230", "#00b894", "#f2a600"]  # slots 1-4 in the validated order (adjacent pairs pass)
 
 

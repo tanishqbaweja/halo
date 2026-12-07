@@ -233,6 +233,8 @@ def _vllm_cmd(model: str, max_model_len: int, tokenizer_mode: str = "hf", tokeni
     repository that has tekken.json (the base model's: fine-tuning left the vocabulary unchanged), serves the same
     weights through mistral_common's chat format instead of the Hugging Face chat template."""
     extra = ["--tokenizer", tokenizer] if tokenizer else []
+    if tokenizer_mode == "mistral":  # text only: skip the image-processor profiling that mistral mode trips over
+        extra += ["--limit-mm-per-prompt", '{"image": 0}']
     return [
         "vllm",
         "serve",
