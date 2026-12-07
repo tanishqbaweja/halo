@@ -5,7 +5,7 @@ colorFrom: blue
 colorTo: gray
 sdk: docker
 app_port: 7860
-suggested_hardware: l4x1
+suggested_hardware: a10g-small
 models:
 - trebell/ministral3-8b-groundex
 short_description: Document fields as JSON, each value with a verbatim quote
@@ -13,8 +13,11 @@ short_description: Document fields as JSON, each value with a verbatim quote
 
 A live demo of [trebell/ministral3-8b-groundex](https://huggingface.co/trebell/ministral3-8b-groundex) (writeup:
 [trebell/groundex](https://huggingface.co/spaces/trebell/groundex)). It runs on one GPU with vLLM, using the same
-prompt and greedy settings as the evaluation. The Space sleeps when idle, so the first request after a pause waits
-while the model loads.
+prompt and greedy settings as the evaluation (in vLLM's eager mode, for a shorter start). The Space sleeps after 30
+idle minutes; when it wakes it loads the model again, shows the progress, and the first request waits for it.
+
+Its GPU is paid from Hugging Face credits. A cost guard (`groundex/modal_jobs/demo_guard.py`, a Modal job every 10
+minutes) pauses the Space if it is kept awake for 3 hours in a row or for 40 hours in all.
 
 The example document is the EPA's sample leave and earnings statement, a public-domain specimen with fictitious data:
 https://19january2021snapshot.epa.gov/sites/static/files/2019-02/documents/les_sample.pdf

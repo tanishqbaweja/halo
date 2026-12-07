@@ -1,16 +1,23 @@
 """groundex demo: paste a document, list the fields you want, and get one JSON object back in which every value carries
 a verbatim quote of where the document states it (or null when it does not).
 
-Runs trebell/ministral3-8b-groundex with vLLM on one GPU, with the same prompt and greedy settings as the evaluation
-(groundex/scripts/eval.sh). The Space sleeps when idle: the first request after a pause waits for the model to load.
+Runs trebell/ministral3-8b-groundex on one GPU behind `vllm serve`, the evaluation's own serving path, with its flags,
+prompt and greedy settings (groundex/scripts/eval.sh); eager mode (no compile or CUDA-graph capture) keeps the cold
+start short. The Space sleeps when idle; it starts loading the model as soon as it wakes, shows the progress, and the
+first request waits for it.
 """
 
 from __future__ import annotations
 
 import html
+import importlib.util
 import json
 import os
 import re
+import subprocess
+import threading
+import time
+import urllib.request
 from pathlib import Path
 
 import gradio as gr
@@ -19,6 +26,7 @@ MODEL = os.environ.get("GROUNDEX_MODEL", "trebell/ministral3-8b-groundex")
 MAX_DOC_CHARS = 30_000
 MAX_MODEL_LEN = int(os.environ.get("GROUNDEX_MAX_MODEL_LEN", "16384"))
 GPU_MEMORY = float(os.environ.get("GROUNDEX_GPU_MEMORY", "0.92"))
+PORT = 8000
 
 SYSTEM_PROMPT = (
     "You extract information from documents. You answer with one JSON object and nothing else, and you never state "
@@ -35,23 +43,92 @@ Rules:
 Example of the reply's shape (not about this document):
 {"invoice_date": {"value": "2024-03-01", "evidence": "Date: 1 March 2024"}, "total": {"value": 1250.5, "evidence": "Total due: $1,250.50"}, "po_number": null}"""
 
-_llm = None
+_ready = threading.Event()
+_state: dict = {"stage": "starting", "done": 0, "total": 0, "t0": time.time(), "error": ""}
 
 
-def llm():
-    global _llm
-    if _llm is None:
-        from vllm import LLM
+def _log(msg: str) -> None:
+    print(f"[groundex-demo] {time.strftime('%H:%M:%S')} {msg}", flush=True)
 
-        _llm = LLM(
-            model=MODEL,
-            max_model_len=MAX_MODEL_LEN,
-            config_format="hf",
-            load_format="hf",
-            tokenizer_mode="hf",
-            gpu_memory_utilization=GPU_MEMORY,
+
+def _load() -> None:
+    """Download the weights (progress in the log and on the page), then start vLLM. Runs once, when the Space wakes."""
+    try:
+        from huggingface_hub import HfApi, snapshot_download
+
+        _log(f"hf_xet installed: {importlib.util.find_spec('hf_xet') is not None}")
+        info = HfApi().model_info(MODEL, files_metadata=True)
+        _state["total"] = sum(s.size or 0 for s in info.siblings)
+        _state["stage"] = "downloading the weights"
+        blobs = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface")) / "hub"
+        blobs = blobs / ("models--" + MODEL.replace("/", "--")) / "blobs"
+        stop = threading.Event()
+
+        def watch() -> None:
+            while not stop.wait(10):
+                _state["done"] = sum(f.stat().st_size for f in blobs.glob("*") if f.is_file()) if blobs.is_dir() else 0
+                _log(f"downloaded {_state['done'] / 1e9:.1f} of {_state['total'] / 1e9:.1f} GB")
+
+        threading.Thread(target=watch, daemon=True).start()
+        t = time.time()
+        path = snapshot_download(MODEL)
+        stop.set()
+        _state["done"] = _state["total"]
+        _log(f"download done in {time.time() - t:.0f} s")
+        _state["stage"] = "loading the model onto the GPU"
+        # the evaluation's own serving path (vllm serve, its flags), in a separate process; output goes to the Space log
+        cmd = [
+            "vllm", "serve", path, "--served-model-name", "model", "--max-model-len", str(MAX_MODEL_LEN),
+            "--config-format", "hf", "--load-format", "hf", "--tokenizer-mode", "hf",
+            "--gpu-memory-utilization", str(GPU_MEMORY), "--port", str(PORT),
+            "--enforce-eager",  # no compile or CUDA-graph capture: a shorter cold start, slightly slower replies
+        ]  # fmt: skip
+        t = time.time()
+        proc = subprocess.Popen(cmd)
+        while proc.poll() is None:
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=5) as r:
+                    if r.status == 200:
+                        break
+            except OSError:
+                pass
+            time.sleep(5)
+        if proc.poll() is not None:
+            raise RuntimeError(f"vllm serve exited with code {proc.returncode}")
+        _log(f"engine ready in {time.time() - t:.0f} s ({time.time() - _state['t0']:.0f} s since the app started)")
+        _state["stage"] = "ready"
+        _ready.set()
+    except Exception as e:  # noqa: BLE001  (shown on the page and in the log)
+        _state["stage"], _state["error"] = "error", f"{type(e).__name__}: {e}"
+        _log(f"load failed: {_state['error']}")
+
+
+def status_text() -> str:
+    s, waited = _state["stage"], time.time() - _state["t0"]
+    if s == "ready":
+        return "**Model: ready.**"
+    if s == "error":
+        return f"**Model: failed to load** ({_state['error'][:200]}). The Space owner has to restart it."
+    if s == "downloading the weights" and _state["total"]:
+        return (
+            f"**Model: {s}**, {_state['done'] / 1e9:.1f} of {_state['total'] / 1e9:.1f} GB ({waited / 60:.0f} min since "
+            "the Space woke). The first request waits until it is ready."
         )
-    return _llm
+    return f"**Model: {s}** ({waited / 60:.0f} min since the Space woke). The first request waits until it is ready."
+
+
+def chat(messages: list[dict]) -> str:
+    """One greedy completion from the local vllm serve, with the evaluation's sampling settings."""
+    if not _ready.wait(timeout=20 * 60):
+        raise gr.Error(f"The model is not ready yet: {_state['stage']}. Try again in a few minutes.")
+    body = {"model": "model", "messages": messages, "temperature": 0.0, "top_p": 1.0, "max_tokens": 2048, "seed": 0}
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{PORT}/v1/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(r.read())["choices"][0]["message"]["content"]
 
 
 def parse_fields(text: str) -> list[dict]:
@@ -98,13 +175,7 @@ def extract(document: str, fields_text: str):
         + "\n".join(field_line(f) for f in fields)
         + f'\n\nDocument:\n"""\n{document}\n"""'
     )
-    from vllm import SamplingParams
-
-    out = llm().chat(
-        [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}],
-        SamplingParams(temperature=0.0, max_tokens=2048),
-    )
-    text = out[0].outputs[0].text.strip()
+    text = chat([{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]).strip()
     try:
         obj = json.loads(text[text.find("{") : text.rfind("}") + 1])
     except ValueError:
@@ -144,8 +215,11 @@ with gr.Blocks(title="groundex: grounded document extraction") as demo:
         "Ministral 3 8B fine-tuned with Halo to fill a list of fields from a document. Each value comes with a verbatim "
         "quote from the document, or `null` when the document does not state it. Writeup: "
         "[huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex). "
-        "The Space sleeps when idle; the first request after a pause waits a few minutes while the model loads."
+        "The Space sleeps when idle; after a pause the model loads again (progress below), and the first request "
+        "waits for it."
     )
+    status = gr.Markdown(status_text())
+    gr.Timer(5).tick(status_text, None, status)
     with gr.Row():
         doc = gr.Textbox(label="Document (plain text or markdown)", lines=18)
         flds = gr.Textbox(label="Fields, one per line: name (type): description", lines=18, value=EXAMPLE_FIELDS)
@@ -163,4 +237,5 @@ with gr.Blocks(title="groundex: grounded document extraction") as demo:
     go.click(extract, [doc, flds], [js, view, table])
 
 if __name__ == "__main__":
+    threading.Thread(target=_load, daemon=True).start()  # load as soon as the Space wakes, not at the first request
     demo.queue(max_size=8).launch()

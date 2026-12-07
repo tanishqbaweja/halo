@@ -16,6 +16,8 @@ Fine-tuned from `mistralai/Ministral-3-8B-Instruct-2512-BF16` with [Halo](https:
 1.3.0 (LoRA r32 on the language model's projections, merged) for White Circle's Halo Competition (track
 `ft-mistral`). Code, training recipe and run logs: the [code repository](https://github.com/tanishqbaweja/halo/tree/work/groundex)
 (`groundex/`). Writeup: [huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex).
+Live demo: [huggingface.co/spaces/trebell/groundex-demo](https://huggingface.co/spaces/trebell/groundex-demo) (one
+24 GB GPU; it sleeps when idle and takes a few minutes to wake).
 
 ## How to use
 
@@ -54,7 +56,13 @@ vllm serve trebell/ministral3-8b-groundex --max-model-len 16384 --config-format 
 | same (post-hoc, 2026-12-07) | value F1 / documents with every value right | 0.880 / 7 of 22 | 0.929 / 14 of 22 |
 | same (post-hoc) | strict F1 with table markup ignored in the evidence check | 0.777 | 0.882 |
 | Generated eval seeds 1-4, the 2 families never trained on (414 items; post-hoc) | document exact / answers for absent fields | 0.413 / 5.16% | 0.833 / 4.35% |
-| General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
+| General check (first, smaller sets): GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
+| General check (2026-12-07): 1,319 GSM8K / 1,100 MMLU / 541 IFEval / 400 BFCL items, default system prompt | accuracy | 0.9409 / 0.71 / 0.5767 / 0.8625 | 0.9363 / 0.71 / 0.597 / 0.87 |
+| Generated eval, seeds 5 and 6 (2026-12-07, never used for a decision) | document exact | 0.524 / 0.528 | 0.926 / 0.932 |
+| Seed 4, other ways to get there (2026-12-07) | document exact | base with 3 worked examples 0.624; with schema-constrained decoding 0.550; Ministral 3 14B zero-shot 0.634 | 0.932 |
+| Reworded field names and descriptions (2026-12-07) | document exact, seed 4 / 22 real documents | 0.526 / 0.1818 | 0.902 / 0.2727 |
+| 14 new public documents, 168 fields judged blind (2026-12-07; no gold labels) | share of fields right | 0.7202 | 0.9702 |
+| The same recipe retrained with training seed 7 (2026-12-07; not this checkpoint) | document exact, seeds 1 / 2 / 3, seed 4, real | - | 0.904 / 0.928 / 0.918, 0.94, 0.3636 |
 
 On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68. Mistral Large 3 is
 more accurate on values (value F1 0.983, every value right on 18 of 22 documents). The post-hoc rows come from
@@ -63,8 +71,9 @@ more accurate on values (value F1 0.983, every value right on 18 of 22 documents
 Strict field F1 counts a field right only when the value is right (after type normalisation) and the evidence is a
 verbatim quote that covers a place where the document states that field; an answer for a field the document does
 not state counts as a false positive. Every model score traces to saved replies in `groundex/results/runs/` of the code
-repository (`results/runs/README.md` maps each number to its files), except this model's general-check scores, whose
-per-item answers were not saved (totals in the run log).
+repository (`results/runs/README.md` maps each number to its files), except this model's scores in the first, smaller
+general check, whose per-item answers were not saved (totals in the run log); the 2026-12-07 rows come from
+`groundex/results/evidence.json` and `public_docs.json`, and every base-vs-model pair is a point in the manifest.
 
 ## Training data
 

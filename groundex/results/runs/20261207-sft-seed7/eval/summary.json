@@ -1,0 +1,248 @@
+{
+  "served_model": "/vol/ckpt/sft-final-s7/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-final-s7/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 165,
+  "also": {
+    "s1": {
+      "items": 500,
+      "strict_f1": 0.9926,
+      "value_f1": 0.9963,
+      "hallucination_rate": 0.0158,
+      "miss_rate": 0.0017,
+      "evidence_ok_rate": 0.9963,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.904,
+      "outcomes": {
+        "bad_evidence": 20,
+        "correct": 5385,
+        "correct_null": 936,
+        "hallucinated": 15,
+        "missed": 9,
+        "wrong_value": 8
+      },
+      "by_family": {
+        "bank_statement": 0.998,
+        "employment_offer": 0.9931,
+        "insurance_claim": 0.9818,
+        "invoice": 1.0,
+        "lab_report": 0.999,
+        "lease": 1.0,
+        "payslip": 0.9761,
+        "purchase_order": 1.0,
+        "receipt": 1.0,
+        "utility_bill": 0.98
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/sft-final-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 512720,
+      "completion_tokens": 218793,
+      "truncated": 0,
+      "eval_s": 28
+    },
+    "s2": {
+      "items": 500,
+      "strict_f1": 0.9943,
+      "value_f1": 0.9977,
+      "hallucination_rate": 0.0031,
+      "miss_rate": 0.0025,
+      "evidence_ok_rate": 0.9966,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 0.998,
+      "doc_exact_rate": 0.928,
+      "outcomes": {
+        "bad_evidence": 18,
+        "correct": 5210,
+        "correct_null": 970,
+        "hallucinated": 3,
+        "missed": 13,
+        "wrong_value": 4
+      },
+      "by_family": {
+        "bank_statement": 1.0,
+        "employment_offer": 0.994,
+        "insurance_claim": 0.9901,
+        "invoice": 1.0,
+        "lab_report": 0.9981,
+        "lease": 1.0,
+        "payslip": 0.9716,
+        "purchase_order": 1.0,
+        "receipt": 0.9978,
+        "utility_bill": 0.9886
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/sft-final-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 502615,
+      "completion_tokens": 205165,
+      "truncated": 0,
+      "eval_s": 66
+    },
+    "s3": {
+      "items": 500,
+      "strict_f1": 0.9925,
+      "value_f1": 0.9956,
+      "hallucination_rate": 0.0135,
+      "miss_rate": 0.0034,
+      "evidence_ok_rate": 0.9968,
+      "json_ok_rate": 0.998,
+      "keys_ok_rate": 0.998,
+      "doc_exact_rate": 0.918,
+      "outcomes": {
+        "bad_evidence": 17,
+        "correct": 5328,
+        "correct_null": 948,
+        "hallucinated": 13,
+        "missed": 18,
+        "wrong_value": 8
+      },
+      "by_family": {
+        "bank_statement": 0.9837,
+        "employment_offer": 0.9924,
+        "insurance_claim": 0.9886,
+        "invoice": 1.0,
+        "lab_report": 1.0,
+        "lease": 1.0,
+        "payslip": 0.9729,
+        "purchase_order": 0.9983,
+        "receipt": 1.0,
+        "utility_bill": 0.9857
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/sft-final-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 508587,
+      "completion_tokens": 212337,
+      "truncated": 0,
+      "eval_s": 68
+    },
+    "s4": {
+      "items": 500,
+      "strict_f1": 0.9948,
+      "value_f1": 0.9974,
+      "hallucination_rate": 0.0041,
+      "miss_rate": 0.0009,
+      "evidence_ok_rate": 0.9973,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.94,
+      "outcomes": {
+        "bad_evidence": 14,
+        "correct": 5261,
+        "correct_null": 968,
+        "hallucinated": 4,
+        "missed": 5,
+        "wrong_value": 9
+      },
+      "by_family": {
+        "bank_statement": 0.9979,
+        "employment_offer": 0.9967,
+        "insurance_claim": 0.9899,
+        "invoice": 0.9946,
+        "lab_report": 1.0,
+        "lease": 1.0,
+        "payslip": 0.9808,
+        "purchase_order": 0.9992,
+        "receipt": 1.0,
+        "utility_bill": 0.9891
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/sft-final-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 509216,
+      "completion_tokens": 212278,
+      "truncated": 0,
+      "eval_s": 67
+    },
+    "real": {
+      "items": 22,
+      "strict_f1": 0.8503,
+      "value_f1": 0.9252,
+      "hallucination_rate": 0.027,
+      "miss_rate": 0.0533,
+      "evidence_ok_rate": 0.9191,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.3636,
+      "outcomes": {
+        "bad_evidence": 11,
+        "correct": 125,
+        "correct_null": 72,
+        "hallucinated": 2,
+        "missed": 8,
+        "wrong_value": 6
+      },
+      "by_family": {
+        "bank_statement": 0.8824,
+        "insurance_claim": 0.6667,
+        "invoice": 0.7143,
+        "lab_report": 0.9524,
+        "lease": 0.8235,
+        "payslip": 0.8598,
+        "purchase_order": 0.6667,
+        "receipt": 0.8,
+        "utility_bill": 1.0
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/sft-final-s7/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 39863,
+      "completion_tokens": 8089,
+      "truncated": 0,
+      "eval_s": 8
+    }
+  }
+}

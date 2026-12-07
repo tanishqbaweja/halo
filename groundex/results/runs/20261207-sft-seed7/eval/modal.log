@@ -1,0 +1,96 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+- Initializing...✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-pXfUwYifovzSyHbYeAivup
+- Initializing...- Initializing...
+- Creating objects...\ Creating objects.../ Creating objects...
+├── -
+├── -
+├── -
+├── -
+└── -| Creating objects...
+├── | Creating mount 
+│   groundex\modal_jobs\eval_vllm.py: 
+│   Uploaded 0/1 missing files
+├── | Creating mount 
+│   groundex\data\baselines: Finalizing 
+│   index of 1 files
+├── | Creating mount 
+│   groundex\data\general_check: Finalizing 
+│   index of 4 files
+├── | Creating mount 
+│   groundex\data\general_check_large: 
+│   Finalizing index of 5 files
+└── | Creating mount groundex\groundex: 
+    Finalizing index of 54 files- Creating objects...
+├── - Creating mount 
+│   groundex\modal_jobs\eval_vllm.py: 
+│   Uploaded 0/1 missing files
+├── ✓ Uploaded groundex\data\baselines
+├── - Creating mount 
+│   groundex\data\general_check: Finalizing 
+│   index of 4 files
+├── ✓ Uploaded 
+│   groundex\data\general_check_large
+└── - Creating mount groundex\groundex: 
+    Finalizing index of 54 files| Creating objects...
+├── | Creating mount 
+│   groundex\modal_jobs\eval_vllm.py: 
+│   Finalizing index of 1 files
+├── ✓ Uploaded groundex\data\baselines
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded 
+│   groundex\data\general_check_large
+└── | Creating mount groundex\groundex: 
+    Finalizing index of 54 files- Creating objects...
+├── - Creating mount 
+│   groundex\modal_jobs\eval_vllm.py: 
+│   Finalizing index of 1 files
+├── ✓ Uploaded groundex\data\baselines
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded 
+│   groundex\data\general_check_large
+└── ✓ Uploaded groundex\groundex| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\baselines
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded 
+│   groundex\data\general_check_large
+├── ✓ Uploaded groundex\groundex
+└── - Creating Function score_ifeval...- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\baselines
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded 
+│   groundex\data\general_check_large
+├── ✓ Uploaded groundex\groundex
+├── | Creating Function score_ifeval...
+├── - Creating Function evaluate...
+└── - Creating Function sample...\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\baselines
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded 
+│   groundex\data\general_check_large
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+├── ✓ Created Function evaluate.
+└── ✓ Created Function sample.
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded groundex\data\baselines
+├── ✓ Uploaded groundex\data\general_check
+├── ✓ Uploaded 
+│   groundex\data\general_check_large
+├── ✓ Uploaded groundex\groundex
+├── ✓ Created Function score_ifeval.
+├── ✓ Created Function evaluate.
+└── ✓ Created Function sample.
+- Running app...| Running app...- Running app...{"spawned": "<modal function call id>", "tag": "sft-final-s7"}
+- Running app...- Running app...
+[modal-client] 2026-12-07T20:04:54+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-pXfUwYifovzSyHbYeAivup

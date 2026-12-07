@@ -849,3 +849,50 @@ Entry template:
   weights cached, took 315 s). The test client timed out and the Space went to sleep.
 - The Space stays private, at no cost while asleep, until a cold start is measured to finish in a few minutes and its
   cost has a guard under the Hugging Face cap.
+
+## 20261207-sft-seed7 (registered 2026-12-07 18:45 IST, before training): the released recipe with training seed 7
+- Question: how far does the result move with the training seed? A judge who retrains the recipe gets seed 42 by
+  default, but the spread across seeds says how much of the headline is the seed.
+- Setup: modal_jobs/train_sft.py with configs/sft-ministral3-8b-lora-final.yaml (the submitted recipe, reading
+  trebell/groundex-data:sft@train) and --seed=7 as the only change (the seed also picks the 2% hold-out), one H100,
+  then the job's merge. Evaluation with eval_vllm.py, our serving flags, greedy: eval seeds 1-3 (the reported sets),
+  seed 4 and the 22 real documents.
+- Reported whatever it shows, beside the seed-42 numbers. The released model stays the seed-42 checkpoint; nothing is
+  chosen from this run.
+- 2026-12-07 18:42-19:00: the app rebuilt with a background loader (download progress in the log and on the page,
+  vLLM eager mode) and hf_xet. The build passed (vLLM 0.32.0, Gradio 6.33.0, hf-xet 1.8.0), but the start failed
+  after 12 minutes with "Scheduling failure: not enough hardware capacity" (no L4 free; no hardware attached, so
+  nothing billed). Restarted at 19:00 on L4.
+- sft-seed7 training (19:42 IST): 828 steps, 3,007 s (trainer runtime 2,948 s), train loss 0.05085, last eval loss
+  0.04467 (seed 42: 0.04461). Merged to /vol/ckpt/sft-final-s7/merged. The evaluation runs detached on Modal
+  (eval_vllm.py, tag sft-final-s7: seeds 1-4 and the 22 real documents).
+
+## 20261207-sft-seed7 results (training 18:45-19:38; evaluation spawned detached 20:04, done before 21:37)
+- The released recipe retrained with --seed=7 (sft-final-s7), same serving flags and greedy decoding; written up 2026-12-07 21:38 IST.
+- Document exact / strict F1 (seed 42, the released checkpoint, in brackets):
+  - eval seed 1: 0.904 / 0.9926 (0.920 / 0.9935); seed 2: 0.928 / 0.9943 (0.934 / 0.9939); seed 3: 0.918 / 0.9925
+    (0.926 / 0.9938). Mean of seeds 1-3: 0.9167 / 0.9931 (0.927 / 0.9937).
+  - seed 4: 0.940 / 0.9948 (0.932 / 0.9932).
+  - 22 real documents: 0.3636 / 0.8503, value F1 0.9252 (0.4545 / 0.8822 / 0.9293): 8 documents fully right against 10.
+  - Answers for absent fields: 1.58% / 0.31% / 1.35% on seeds 1-3, 0.41% on seed 4, 2.7% on real. JSON valid on
+    99.8-100% of replies (one reply on seed 3 did not parse; one on seed 2 had other keys).
+- Reading: the training seed moves document exact by about a point on the generated sets (0.9167 against 0.927 for
+  seeds 1-3; 0.940 against 0.932 on seed 4) and by two documents of 22 on the real set. Both seeds stay far above the
+  base (0.543 on seeds 1-3). The released model is still the seed-42 checkpoint, chosen before this run.
+- Note on the launch: a first detached launch was cancelled when its local client was stopped (Modal cancels the input
+  on SIGTERM); eval_vllm.py gained a spawn entrypoint, so the evaluation runs with no local process attached.
+- 2026-12-07 19:16-20:16, the fix and the working demo:
+  - The restart on L4 got a GPU after 15 minutes, and the weights downloaded in 89 s (hf_xet, about 200 MB/s). But the
+    in-process engine stopped logging at the same point as on the first try and never came up.
+  - The app was changed to run `vllm serve` (the evaluation's serving path and flags) as a subprocess, with flashinfer's
+    sampler off (greedy decoding never uses it; it skips a kernel compile). The next start on L4 failed again on
+    capacity. On a10g-small (24 GB), vllm serve now showed the real error: Triton's launcher compile needs Python.h,
+    which the image lacked. Adding python3-dev fixed it. The silent hangs were most likely the same failure, hidden
+    inside the in-process engine.
+  - Working start on the A10G: container up 2 min 40 s after scheduling, weights 104 s, engine ready 125 s later
+    (229 s after the app started). KV cache 3.08 GiB = 23,776 tokens (1.45 requests of 16,384 tokens at once).
+  - test_demo.py, private and then public without a token: the EPA example in 20 s; income_tax 201.12 with the
+    verbatim table row, social_security 106.2, job_title null; every quote found verbatim.
+  - The Space was made public at 20:16 and slept 30 minutes later. Hardware stays a10g-small (about $1.00 an hour
+    awake): L4 failed to schedule twice in three tries today. HF credits used so far: about $2 (estimate from running
+    times). Guard counters at 21:40: 110 awake minutes in all (the starting stage counted as awake, a safe overcount).

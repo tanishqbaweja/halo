@@ -21,6 +21,8 @@ LLM rewrites kept only when every value survives verbatim; and the base model's 
 training file is rebuilt byte for byte by `groundex/scripts/rebuild_sft.py`. All code is in `groundex/`; Halo itself
 is unchanged. A study with Halo's offline GRPO shows two things: a label-free citation reward teaches the model to
 fill unstated fields from related lines, and a White Circle policy term that judges contested fills prevents it.
+A code-only control (the same penalty with no White Circle verdict) prevents it too, but leaves more stated fields
+empty.
 
 ## Result
 
@@ -32,6 +34,8 @@ tokens, max model length 16,384; training seed 42.
 - Eval seeds 1 / 2 / 3: 0.506 / 0.614 / 0.508 -> 0.920 / 0.934 / 0.926. Strict field F1 0.9193 / 0.9318 / 0.9254
   -> 0.9935 / 0.9939 / 0.9938.
 - Seeds never used for a decision: seed 4 0.510 -> 0.932, seed 5 0.524 -> 0.926, seed 6 0.528 -> 0.932.
+- The same recipe retrained with training seed 7 (not the released checkpoint): 0.904 / 0.928 / 0.918 on seeds
+  1-3 (mean strict F1 0.9931), seed 4 0.94, real documents 0.3636.
 - Baselines on seed 4: the base with 3 worked examples 0.624, with schema-constrained decoding 0.550; Ministral 3
   14B zero-shot 0.634. Reworded field names and descriptions: 0.526 -> 0.902.
 - 22 real public documents:
@@ -44,7 +48,7 @@ tokens, max model length 16,384; training seed 42.
   0.5767 / 0.8625 -> 0.9363 / 0.71 / 0.597 / 0.87. Generic system prompt: in the manifest; its largest drop is IFEval,
   0.6137 -> 0.6081. vLLM's mistral tokenizer mode could not serve this checkpoint (every request was refused, for the
   base and for ours), so that variant is not reported.
-- Every measured point is in the manifest's `points`.
+- Every base-vs-model point measured is in the manifest's `points`.
 
 ## How to reproduce
 
@@ -53,6 +57,8 @@ bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --
 ```
 
 - One H100, 4.6 minutes from an empty cache. Outputs go to `${TMPDIR:-/tmp}/groundex-eval`, outside the repository.
+- Try it: a live demo at https://huggingface.co/spaces/trebell/groundex-demo (one 24 GB GPU; it sleeps when idle and
+  takes a few minutes to wake).
 - `--seed` picks the eval items: seeds 1-3 are the reported runs and seeds 4-6 the later checks; any other seed
   generates fresh items. `--model mistralai/Ministral-3-8B-Instruct-2512-BF16` scores the base.
 - Training: `halo launch sft groundex/configs/sft-ministral3-8b-lora-final.yaml -n 1 --output_dir=<dir>

@@ -405,6 +405,14 @@ def main(
 
 
 @app.local_entrypoint()
+def spawn(model: str, tag: str, n: int = 0, also_data: str = "", max_tokens: int = 2048) -> None:
+    """Start an evaluation and return at once: with `modal run --detach`, the app keeps running until it finishes, with
+    no local process to keep alive. Results land in /vol/evals/<tag>/ (summary.json, per-set replies and metrics)."""
+    evaluate.spawn(model=model, tag=tag, n=n, also_data=also_data, max_tokens=max_tokens)
+    print(json.dumps({"spawned": True, "tag": tag}))  # not the call id: it looks like a Firecrawl key to secret scans
+
+
+@app.local_entrypoint()
 def run_sample(
     model: str,
     tag: str,

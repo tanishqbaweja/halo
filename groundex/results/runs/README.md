@@ -38,6 +38,7 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | White Circle study, arm CC (code-only control), training seeds 42 and 7 (`white_circle_table.json`) | `20261207-wc-control` | `arm-cc-code-only.jsonl.gz` (the rescored rows), `penalty-analysis.json`, `train-s42/`, `train-s7/`, `eval-s42/`, `eval-s7/` |
 | 24 GB GPU feasibility: L4, BF16 and FP8 | `20261207-local-feasibility` | `l4-bf16/`, `l4-fp8/` (`feasibility.json`, logs) |
 | The -final recipe trained from the Hub dataset and merged (smoke run) | `20261207-final-smoke` | logs |
+| The released recipe retrained with training seed 7 (not the released checkpoint), evaluated on seeds 1-4 and the 22 real documents | `20261207-sft-seed7` | `train.log`, `modal.log`; `eval/` (`summary.json`, per set `metrics-*.json`, `replies-*.jsonl.gz`, `scored-*.jsonl.gz`) |
 
 The other folders hold the logs of the remaining runs in `EXPERIMENTS.md`: pilots, smoke tests, SFT v1 and v2, the
 White Circle calibration, and the GRPO arms that drifted or collapsed. Durations in `EXPERIMENTS.md` are the training
