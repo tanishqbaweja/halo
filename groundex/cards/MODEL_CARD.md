@@ -27,12 +27,13 @@ You extract information from documents. You answer with one JSON object and noth
 
 The user turn holds fixed instructions (`_INSTRUCTIONS` in `prompt.py`: reply with exactly the listed keys in order;
 `{"value", "evidence"}` with the shortest verbatim passage, or `null`; formats for dates, numbers and enums), then
-`Fields:` with one line per field (`- name (type): description`), then the document between triple quotes. An
-illustration of the reply format (written for this card, not a logged model output), for the fields `invoice_number`,
-`invoice_date`, `total_due` and `po_number` on a short invoice:
+`Fields:` with one line per field (`- name (type): description`), then the document between triple quotes. A
+logged reply (part of it), on the EPA's public-domain sample leave and earnings statement from the real-document
+evaluation (`results/runs/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl`, item real-0006). The base model
+read 44.00 and 75.00 from the ADJUSTED column instead of CURRENT; this model quotes the whole table row:
 
 ```json
-{"invoice_number": {"value": "INV-20417", "evidence": "INVOICE No. INV-20417"}, "invoice_date": {"value": "2025-03-14", "evidence": "Date: 14 March 2025"}, "total_due": {"value": 1284.5, "evidence": "Total due: $1,284.50"}, "po_number": null}
+{"income_tax": {"value": 201.12, "evidence": "| Federal Taxes |  |  | 44.00 | 201.12 | 3,013.34 |"}, "social_security": {"value": 106.2, "evidence": "| OASDI Tax | 6.2 |  | 75.00 | 106.20 | 1,832.79 |"}, "job_title": null}
 ```
 
 Serve with vLLM:

@@ -8,7 +8,7 @@ app_port: 7860
 suggested_hardware: l4x1
 models:
 - trebell/ministral3-8b-groundex
-short_description: Fill a field list from a document, each value with a verbatim quote
+short_description: Document fields as JSON, each value with a verbatim quote
 ---
 
 A live demo of [trebell/ministral3-8b-groundex](https://huggingface.co/trebell/ministral3-8b-groundex) (writeup:

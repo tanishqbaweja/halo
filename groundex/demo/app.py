@@ -17,6 +17,8 @@ import gradio as gr
 
 MODEL = os.environ.get("GROUNDEX_MODEL", "trebell/ministral3-8b-groundex")
 MAX_DOC_CHARS = 30_000
+MAX_MODEL_LEN = int(os.environ.get("GROUNDEX_MAX_MODEL_LEN", "16384"))
+GPU_MEMORY = float(os.environ.get("GROUNDEX_GPU_MEMORY", "0.92"))
 
 SYSTEM_PROMPT = (
     "You extract information from documents. You answer with one JSON object and nothing else, and you never state "
@@ -43,11 +45,11 @@ def llm():
 
         _llm = LLM(
             model=MODEL,
-            max_model_len=16384,
+            max_model_len=MAX_MODEL_LEN,
             config_format="hf",
             load_format="hf",
             tokenizer_mode="hf",
-            gpu_memory_utilization=0.92,
+            gpu_memory_utilization=GPU_MEMORY,
         )
     return _llm
 
