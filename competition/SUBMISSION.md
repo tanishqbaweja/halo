@@ -46,7 +46,8 @@ model length 16,384; training seed 42.
 bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500
 ```
 
-One H100, about 6.3 minutes from an empty cache. `--seed` picks the eval items: seeds 1, 2 and 3 are the reported
+One H100, about 4.6 minutes from an empty cache (measured 2026-12-07 with this exact command; outputs go
+to ${TMPDIR:-/tmp}/groundex-eval, outside the repository). `--seed` picks the eval items: seeds 1, 2 and 3 are the reported
 runs (seed 1 was the development set; seeds 2 and 3 were first used for the final comparison), seed 4 was run once
 after the model was chosen, and any other seed generates fresh items.
 `--model mistralai/Ministral-3-8B-Instruct-2512-BF16` scores the base.

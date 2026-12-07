@@ -362,7 +362,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </ul>
 <h2>9. Reproduction</h2>
 <h3>9.1 Evaluation</h3>
-<p>Evaluation requires one H100 and takes about 6 minutes from an empty cache, model download included. The evaluation script accepts a generator seed, allowing fresh evaluation sets to be generated.</p>
+<p>Evaluation requires one H100 and takes about 5 minutes from an empty cache, model download included (4.6 minutes measured on 2026-12-07). Outputs go outside the repository, to <code>${TMPDIR:-/tmp}/groundex-eval</code>. The evaluation script accepts a generator seed, allowing fresh evaluation sets to be generated.</p>
 <p>Evaluate groundex:</p>
 <pre><code class="language-bash">bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500
 </code></pre>

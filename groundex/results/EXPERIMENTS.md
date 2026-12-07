@@ -598,3 +598,21 @@ Entry template:
 - Code comments: groundex/real.py no longer says the labels were written "by hand".
 - This log: the three entries that said "by hand" (20261204-sft-v2, 20261205-real-sources, 20261206-publish) are
   corrected in place and marked with the date.
+
+## 20261207-repro-exact: the exact run.command after the eval.sh output fix (ffbf75f9)
+- Source: modal_jobs/repro_eval.py, run from a `git archive` of ffbf75f9. Setup: CUDA 13.0.2 image, vLLM 0.32.0,
+  1x H100, no token. The job now runs the command exactly as the manifest gives it, with no --out, so eval.sh's
+  default output folder is used, and it lists every file the run creates or changes inside the export.
+- Published model, `bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500`, empty HF
+  cache:
+  - exit 0 in 4.6 minutes, the 17.85 GB download included;
+  - no file created or changed in the repository tree;
+  - strict F1 0.9935, doc exact 0.920, hallucination 1.37%, JSON 100%: the reported numbers exactly.
+- Base model, the same command with the base's id, warm cache:
+  - exit 0 in 3.9 minutes, no file changed in the tree;
+  - strict F1 0.9189, doc exact 0.506, hallucination 3.89%, JSON 99.4%;
+  - reported 0.9193 / 0.506 / 3.79% / 99.6%. The base's greedy replies vary slightly between vLLM runs, and doc exact
+    is unchanged.
+- run.minutes is now 4.6, measured on this commit's command. It was 6.3 on 12-06; the download speed varies.
+- The Halo vLLM image itself was not tried again. It does not start under Modal's runtime (20261204-modal-setup), and
+  Hugging Face Jobs need a Pro plan, which is a payment and was not made.

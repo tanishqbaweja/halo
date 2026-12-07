@@ -20,7 +20,7 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | SFT v3 training: 6,613 training rows (6,748 in the file, 2% held out), 828 steps, 3,066 s | `20261205-sft-v3` | `log/train.log`, `modal.log` |
 | Contamination check (`contamination.json`) | `20261205-dedup-final` (all 22 real texts), `20261205-dedup-published` (the published files) | `report.json` |
 | Real documents: the 24 scraped URLs; the rebuild of the pointer rows | `20261205-real-sources`, `20261205-real-rebuild` | `urls.txt`; `rebuild.log` |
-| Reproduce checks of the eval command | `20261205-repro`, `20261205-repro-cold` | `base.log`, `modal.log` |
+| Reproduce checks of the eval command (`20261207-repro-exact`: the manifest's exact command, cold, after the output-folder fix; it gives run.minutes 4.6) | `20261205-repro`, `20261205-repro-cold`, `20261206-repro-published`, `20261207-repro-exact` | `base.log`, `modal.log`, `modal-published.log`, `modal-base.log` |
 | Probe, SFT v2 | `20261204-eval-probe-sft-v2` | `modal.log`, `replies.jsonl.gz` |
 | White Circle study: start (SFT v2) | `20261204-eval-sft-v2`, `20261204-eval-probe-sft-v2`, `20261205-eval-real` | `replies.jsonl`, `replies.jsonl.gz`, `replies-sft-v2.jsonl` |
 | Study, arm A (citation reward), training seed 42 | `20261205-grpo-ab-r1k` (training), `20261205-eval-ab-r1k` (eval) | `a/train.log`; `a/` |
