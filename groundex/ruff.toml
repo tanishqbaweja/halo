@@ -1,4 +1,4 @@
-# groundex: command-line tools and Modal jobs beside Halo. Halo's lint and format settings apply, with two exceptions.
+# groundex: command-line tools and Modal jobs beside Halo. Halo's lint and format settings apply, with these exceptions.
 extend = "../pyproject.toml"
 
 [lint.extend-per-file-ignores]
@@ -6,5 +6,6 @@ extend = "../pyproject.toml"
 "**/*.py" = ["T201"]
 # A Modal function imports what only its container image holds, inside the function body.
 "modal_jobs/*.py" = ["PLC0415"]
+"demo/*.py" = ["PLC0415"]                 # vLLM exists only inside the demo Space's image: imported lazily
 # Tests: the exemptions Halo's tests/ get.
 "tests/*.py" = ["E402", "E741", "B007", "B023", "SIM117"]
