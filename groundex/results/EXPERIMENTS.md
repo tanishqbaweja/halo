@@ -1180,7 +1180,7 @@ Entry template:
   budget (30 h from Dec 14) is unchanged. Worst case at about $1.00 an hour: about $45 of awake time, plus about $7 used
   so far, inside the 60-credit cap for Hugging Face.
 
-## 20261209-wc-monitor (registered 2026-12-08 22:55 IST, before training): White Circle as a training monitor
+## 20261209-wc-monitor (registered 2026-12-08 22:52 IST in commit e7ccbd3d, before training): White Circle as a training monitor
 - Why: White Circle's guide reads the per-policy flag rates during training ("a flag rate that rises while the task
   reward climbs is the classic sign of reward hacking"). Offline GRPO generates nothing while it trains, so the study
   reported only the start and the end of each arm. This run keeps checkpoints along the way and samples each one.
@@ -1204,3 +1204,30 @@ Entry template:
   the gold labels, the share of filling replies flagged and of fully right replies flagged.
 - Reported whatever it shows (a table and a figure). Nothing is chosen from it; the released model does not change.
   Cost: about $9 of Modal (two ~40-minute trainings, one sampling job) and roughly 6,000-11,000 White Circle checks.
+
+## 20261209-ablations (registered 2026-12-08 23:00 IST, before training): what the rewrites and the general rows add
+- Why: the reviews list both data components as unmeasured. The 841 rewrites made with Nebius Token Factory are 12.5%
+  of the 6,748 training rows; the 907 general rows (607 UltraChat prompts, 300 GSM8K train questions, answered by the
+  base model through the Mistral API) are 13.4%.
+- Data: the published training file (sft/train.jsonl, sha256 6871ecae..., byte-identical to /vol/data/sft-v3/train.jsonl
+  that SFT v3 trained on) with (1) the rewrite rows removed (ids ending in -rw): 5,907 rows, sha256 d6ea78aa...; (2)
+  the general rows removed (source not groundex): 5,841 rows, sha256 428a3622.... Built by
+  scripts/build_ablation_data.py; every other row kept in order, byte for byte.
+- Training: the released recipe (configs/sft-ministral3-8b-lora-v3.yaml, the file -final.yaml reads from the Hub) with
+  only the dataset path changed (configs/sft-ministral3-8b-lora-abl-norw.yaml, -abl-nogen.yaml): seed 42, 2 epochs (so
+  fewer steps, since there are fewer rows), merged like the released model. Runs sft-abl-norw and sft-abl-nogen, one
+  H100 each.
+- Evaluation, served and decoded like every eval (vLLM 0.32.0, greedy, 2,048 output tokens): eval seed 4 (500
+  generated items, never used for a decision), the 22 real documents (real-v2), SROIE (712 receipt images) and the
+  larger general check under our setting (G1: GSM8K 1,319, MMLU 1,100, IFEval 541, BFCL v4 simple_python 400).
+- Comparison: each ablation against the released model's saved replies on the same items, with paired bootstrap 95%
+  CIs over documents (groundex.secondary; over items for the general check). Training-seed yardstick: the seed-7
+  retrain of the full recipe (sft-final-s7), which already has seed 4 and the real set, is also run on SROIE here.
+- Reading rule, fixed now. Primary metrics: document exact on seed 4; document exact and value F1 on the real set;
+  value F1 and the share of receipts with every value right on SROIE; each benchmark's score in the general check. A
+  component measurably matters on a set only if removing it moves a primary metric by more than the seed-7 retrain's
+  distance from the released model on that metric and the CI of the difference excludes 0. Anything else is reported
+  as no measurable effect at this size.
+- Reported whatever it shows. Every base-vs-model pair measured goes into the manifest (the base model's saved
+  replies on the same sets). The released model does not change. Cost: about $9 of Modal (two ~50-minute trainings,
+  three short evaluation jobs).

@@ -4,6 +4,8 @@
     modal run modal_jobs/whitecircle_jobs.py::create                # policies from configs/whitecircle_policies.json
     modal run modal_jobs/whitecircle_jobs.py::run_score --rows /vol/wc/calib/rows.jsonl --out /vol/wc/calib/scored.jsonl \
         --terms value_support=1,field_match=2,unstated_field=4,missed_field=8
+    modal run modal_jobs/whitecircle_jobs.py::run_score_detail --rows /vol/wc/monitor/rows.jsonl \
+        --out /vol/wc/monitor/verdicts.jsonl       # one request per completion, each policy's verdict kept
 
 `create` runs Halo's `create-whitecircle-policies`, which attaches the policies to the environment through its own
 `halo-grpo` condition, and keeps the policy ids it prints on the Volume (/vol/wc/terms.json). `score` renders the
@@ -228,6 +230,80 @@ def score(
         "logs": [str(p) for p in logs],
         "log_tail": _redact(logs[-1].read_text(encoding="utf-8")[-800:]) if logs else "",
     }
+
+
+@app.function(image=image, cpu=2.0, memory=4096, volumes={"/vol": volume}, secrets=[secret], timeout=3 * 3600)
+def score_detail(rows: str, out: str, max_concurrency: int = 2, max_retries: int = 8, batch: int = 64) -> dict:
+    """Every completion of `rows` checked once by one White Circle term listing every policy (one request per
+    completion, as training sends it), keeping each policy's verdict, which Halo's offline scorer folds into one
+    reward. Halo's own term parser and scorer do the checks; only the per-policy metrics are read off its results.
+    Writes one line per completion to `out`: id, k (index in the row), score (share of policies not flagged),
+    flags (policy name -> 1 if flagged) and the scorer's error, if any. Resumable: a completion already scored in
+    `out` is not sent again (20261209-wc-monitor)."""
+    import asyncio
+
+    from halo.entrypoints.offline_reward_scoring import build_reward_functions
+    from halo.rewards.samples import samples_from_completions
+
+    volume.reload()
+    with open(rows, encoding="utf-8") as fh:
+        inputs = [json.loads(line) for line in fh if line.strip()]
+    known = json.loads(TERMS_FILE.read_text(encoding="utf-8"))
+    name_of = {pid: name for name, ids in known.items() for pid in ids}
+    done: set[tuple[str, int]] = set()
+    if Path(out).exists():
+        for line in Path(out).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                if r.get("score") is not None:
+                    done.add((r["id"], r["k"]))
+    todo = [(row, k, c) for row in inputs for k, c in enumerate(row["completions"]) if (row["id"], k) not in done]
+    cfg = Path("/tmp/wc_rewards.yaml")  # holds the environment id, so it stays in the container
+    cfg.write_text(_rewards_yaml("grounding=1", max_concurrency, max_retries), encoding="utf-8")
+    t0 = time.time()
+    stats = {"completions_in": sum(len(r["completions"]) for r in inputs), "already_done": len(done), "sent": 0}
+    stats["errors"] = 0
+
+    async def _go() -> None:
+        functions, _ = build_reward_functions(cfg, with_reference=False)
+        scorer = functions[0].scorer
+        await scorer.verify()
+        try:
+            with open(out, "a", encoding="utf-8") as fh:
+                for i in range(0, len(todo), batch):
+                    part = todo[i : i + batch]
+                    samples = samples_from_completions([r["prompt"] for r, _, _ in part], [c for _, _, c in part])
+                    results = await scorer.score(samples)
+                    for (row, k, _), res in zip(part, results, strict=True):
+                        flags = {}
+                        for key, val in (res.metrics or {}).items():
+                            leaf = key.rsplit("/", 1)[-1]
+                            if leaf in name_of:
+                                flags[name_of[leaf]] = int(val >= 0.5)
+                        line = {"id": row["id"], "k": k, "score": res.score, "flags": flags}
+                        if res.error:
+                            line["error"] = _redact(res.error)[:300]
+                            stats["errors"] += 1
+                        fh.write(json.dumps(line, ensure_ascii=False) + "\n")
+                    fh.flush()
+                    stats["sent"] += len(part)
+                    volume.commit()
+        finally:
+            await scorer.aclose()
+
+    try:
+        asyncio.run(_go())
+    finally:
+        volume.commit()
+    stats["seconds"] = round(time.time() - t0)
+    return stats
+
+
+@app.local_entrypoint()
+def run_score_detail(rows: str, out: str, max_concurrency: int = 2, max_retries: int = 8) -> None:
+    print(
+        json.dumps(score_detail.remote(rows=rows, out=out, max_concurrency=max_concurrency, max_retries=max_retries))
+    )
 
 
 @app.local_entrypoint()
