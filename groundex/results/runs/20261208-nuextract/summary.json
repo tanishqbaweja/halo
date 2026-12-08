@@ -1,0 +1,26 @@
+{
+ "model": "numind/NuExtract-2.0-8B",
+ "revision": "a470f0b5dd0b42fa7182cdbe7c6113a232f671e4",
+ "vllm_cmd": "vllm serve numind/NuExtract-2.0-8B --revision a470f0b5dd0b42fa7182cdbe7c6113a232f671e4 --trust-remote-code --chat-template-content-format openai --limit-mm-per-prompt {\"image\": 0} --max-model-len 16384 --gpu-memory-utilization 0.90 --port 8000",
+ "vllm_startup_s": 265,
+ "sets": {
+  "sroie-v1": {
+   "items": 712,
+   "errors": 0,
+   "length_stops": 0,
+   "eval_s": 18
+  },
+  "real-v2": {
+   "items": 22,
+   "errors": 0,
+   "length_stops": 0,
+   "eval_s": 2
+  },
+  "eval-s4-n500": {
+   "items": 500,
+   "errors": 0,
+   "length_stops": 0,
+   "eval_s": 22
+  }
+ }
+}

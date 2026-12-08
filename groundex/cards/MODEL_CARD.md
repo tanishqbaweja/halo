@@ -67,6 +67,7 @@ name); keep `--model trebell/ministral3-8b-groundex`, which keys the eval's outp
 | Reworded field names and descriptions (2026-12-07) | document exact, seed 4 / 22 real documents | 0.526 / 0.1818 | 0.902 / 0.2727 |
 | 14 new public documents, 168 fields judged blind (2026-12-07; no gold labels) | share of fields right | 0.7202 | 0.9702 |
 | SROIE: 712 scanned receipts, labels by the ICDAR 2019 organisers (2026-12-08; a third-party benchmark) | value F1 / receipts with every value right / strict F1 | 0.8558 / 0.559 / 0.6931 | 0.9123 / 0.7065 / 0.797 |
+| NuExtract 2.0 8B, an open extraction model, values only (2026-12-08): SROIE / seed 4 / 22 real documents | documents with every value right | NuExtract: 0.7458 / 0.5 / 0.1818 | 0.7065 / 0.95 / 0.6364 |
 | The manifest's run.command (`bash groundex/scripts/train.sh`, seed 42) retrained twice in the public Halo image (2026-12-08; not this checkpoint) | document exact, seeds 1 / 2 / 3 | - | 0.924 / 0.93 / 0.914; 0.926 / 0.934 / 0.918 |
 | The same recipe retrained with training seed 7 (2026-12-07; not this checkpoint) | document exact, seeds 1 / 2 / 3, seed 4, real | - | 0.904 / 0.928 / 0.918, 0.94, 0.3636 |
 
@@ -80,7 +81,7 @@ not state counts as a false positive. Every model score traces to saved replies 
 repository (`results/runs/README.md` maps each number to its files), except the first, smaller
 general check (base model and this model), whose per-item answers were not saved (totals in the run folders); the 2026-12-07 rows come from
 `groundex/results/evidence.json` and `public_docs.json` (the seed-7 row from
-`results/runs/20261207-sft-seed7/eval/summary.json`, the L4 numbers from `results/runs/20261207-local-feasibility`, the SROIE row from `groundex/results/sroie.json`),
+`results/runs/20261207-sft-seed7/eval/summary.json`, the L4 numbers from `results/runs/20261207-local-feasibility`, the SROIE row from `groundex/results/sroie.json`, the NuExtract row from `groundex/results/nuextract.json`),
 and the manifest's points hold every base-vs-model pair in `groundex/results/*.json`. Besides eval seeds 2 and 3, the 4,000-item probe and the
 22 real documents helped choose this model over SFT v2 (real: 0.45 against 0.32); seeds 4-6, the reworded-field
 sets and the 14 new public documents were never used for a decision.

@@ -197,6 +197,66 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>Accuracy improved on every field, with the largest gain on dates. Of the 706 dates, the base model got 75 wrong, including 29 two-digit years interpreted as 19xx and 16 dates with the day and month swapped. groundex got 13 wrong.</p>
 <p>Strict F1, requiring both the correct value and a verbatim quote covering the labelled location, rose from 0.6931 to 0.797. The evidence location is assigned to the first occurrence of the label's text in the document. A correct total quoted from a later TOTAL line therefore fails the evidence check, lowering both models' strict scores.</p>
 <p>Two of groundex's 712 replies were not valid JSON. Every base model reply was valid JSON.</p>
+<h3>An open extraction model as a baseline</h3>
+<p>NuExtract 2.0 8B (<code>numind/NuExtract-2.0-8B</code>, MIT licence) is an open model trained for structured extraction. It takes a document and a JSON template containing field names and types, and returns values without evidence. Its template does not accept the field descriptions included in groundex's prompt.</p>
+<p>NuExtract was evaluated once on SROIE, the 22 real documents and evaluation seed 4. The evaluation was registered before it ran. All three models were scored on values only, using the same documents and requested fields.</p>
+<table>
+<thead>
+<tr>
+<th>Evaluation set</th>
+<th>Metric</th>
+<th style="text-align: right;">NuExtract</th>
+<th style="text-align: right;">groundex</th>
+<th style="text-align: right;">Base model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SROIE</td>
+<td>Value F1</td>
+<td style="text-align: right;">0.9188</td>
+<td style="text-align: right;">0.9123</td>
+<td style="text-align: right;">0.8558</td>
+</tr>
+<tr>
+<td>SROIE</td>
+<td>Every value right</td>
+<td style="text-align: right;">0.7458</td>
+<td style="text-align: right;">0.7065</td>
+<td style="text-align: right;">0.559</td>
+</tr>
+<tr>
+<td>22 real documents</td>
+<td>Value F1</td>
+<td style="text-align: right;">0.8505</td>
+<td style="text-align: right;">0.9293</td>
+<td style="text-align: right;">0.8797</td>
+</tr>
+<tr>
+<td>22 real documents</td>
+<td>Every value right</td>
+<td style="text-align: right;">0.1818</td>
+<td style="text-align: right;">0.6364</td>
+<td style="text-align: right;">0.3182</td>
+</tr>
+<tr>
+<td>Seed 4</td>
+<td>Value F1</td>
+<td style="text-align: right;">0.9523</td>
+<td style="text-align: right;">0.9962</td>
+<td style="text-align: right;">0.9761</td>
+</tr>
+<tr>
+<td>Seed 4</td>
+<td>Every value right</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">0.702</td>
+</tr>
+</tbody>
+</table>
+<p>On SROIE, the difference in value F1 between groundex and NuExtract is within noise, with a 95% interval for groundex minus NuExtract of -0.0173 to 0.0038. NuExtract gets more receipts fully right: 71 receipts were fully correct only for NuExtract, and 43 only for groundex.</p>
+<p>On the 22 real documents and seed 4, NuExtract returned values for 14.86% and 10.08% of unstated fields, respectively, against 2.7% and 0.62% for groundex. SROIE contains no unstated fields.</p>
 <h2>Real applications tried</h2>
 <p>A further check examined new documents, most of them of new kinds, without gold labels. Firecrawl was used to find and scrape 18 additional public US federal specimen documents. Of these, 14 were usable: two scrapes contained only images, one was a download page and one was a reading guide with no filled values.</p>
 <p>The documents include a Social Security Statement; electricity, water and natural-gas bills; a federal student-loan billing statement; two mortgage loan estimates and three closing disclosures; two FDIC deposit-insurance assessment invoices; a Department of Defense civilian leave and earnings statement; and a Medicare premium bill.</p>
@@ -488,6 +548,16 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <td>Claude Sonnet 5.5</td>
 <td><code>anthropic/claude-sonnet-5.5</code></td>
 <td>Reference scores on real documents (OpenRouter)</td>
+</tr>
+<tr>
+<td>Ministral 3 14B</td>
+<td><code>mistralai/Ministral-3-14B-Instruct-2512-BF16</code></td>
+<td>Baseline: zero-shot on seed 4 and the real documents</td>
+</tr>
+<tr>
+<td>NuExtract 2.0 8B</td>
+<td><code>numind/NuExtract-2.0-8B</code> (revision <code>a470f0b5</code>, MIT)</td>
+<td>Open-extractor baseline on SROIE, seed 4 and the real documents (values only)</td>
 </tr>
 <tr>
 <td>Mistral Large 4.0</td>

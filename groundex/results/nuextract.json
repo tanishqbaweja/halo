@@ -1,0 +1,230 @@
+{
+ "what": "NuExtract 2.0 8B (numind/NuExtract-2.0-8B, revision a470f0b5, MIT), an open extraction model that returns values without evidence, against groundex and the base model on the same items; value-level metrics",
+ "sets": {
+  "sroie": {
+   "items_sha256": "504622650edc2a646688c65979650e40b04fa8cf0efec87aec074252001e014c",
+   "models": {
+    "nuextract": {
+     "value_f1": 0.9188,
+     "value_doc_exact": 0.7458,
+     "hallucination": 0.0,
+     "documents": 712,
+     "json_ok": 1.0
+    },
+    "groundex": {
+     "value_f1": 0.9123,
+     "value_doc_exact": 0.7065,
+     "hallucination": 0.0,
+     "documents": 712,
+     "json_ok": 0.9972
+    },
+    "base": {
+     "value_f1": 0.8558,
+     "value_doc_exact": 0.559,
+     "hallucination": 0.0,
+     "documents": 712,
+     "json_ok": 1.0
+    }
+   },
+   "differences": {
+    "groundex - nuextract": {
+     "value_f1": {
+      "diff": -0.0065,
+      "ci95": [
+       -0.0173,
+       0.0038
+      ]
+     },
+     "value_doc_exact": {
+      "diff": -0.0393,
+      "ci95": [
+       -0.0688,
+       -0.0112
+      ]
+     },
+     "mcnemar_value_doc_exact": {
+      "only_first": 43,
+      "only_second": 71,
+      "p_two_sided": 0.0111
+     }
+    },
+    "nuextract - base": {
+     "value_f1": {
+      "diff": 0.063,
+      "ci95": [
+       0.0497,
+       0.0764
+      ]
+     },
+     "value_doc_exact": {
+      "diff": 0.1868,
+      "ci95": [
+       0.1503,
+       0.2233
+      ]
+     },
+     "mcnemar_value_doc_exact": {
+      "only_first": 167,
+      "only_second": 34,
+      "p_two_sided": 0.0
+     }
+    }
+   },
+   "replies": {
+    "nuextract": "replies.jsonl",
+    "groundex": "replies-46975c48adf4.jsonl",
+    "base": "replies-30c8acedc450.jsonl"
+   }
+  },
+  "real": {
+   "items_sha256": "0ad7c186de8456c8d258ea542c03d2b46990d9e09926b49f1ec1102199aac723",
+   "models": {
+    "nuextract": {
+     "value_f1": 0.8505,
+     "value_doc_exact": 0.1818,
+     "hallucination": 0.1486,
+     "documents": 22,
+     "json_ok": 1.0
+    },
+    "groundex": {
+     "value_f1": 0.9293,
+     "value_doc_exact": 0.6364,
+     "hallucination": 0.027,
+     "documents": 22,
+     "json_ok": 1.0
+    },
+    "base": {
+     "value_f1": 0.8797,
+     "value_doc_exact": 0.3182,
+     "hallucination": 0.0405,
+     "documents": 22,
+     "json_ok": 1.0
+    }
+   },
+   "differences": {
+    "groundex - nuextract": {
+     "value_f1": {
+      "diff": 0.0788,
+      "ci95": [
+       0.0259,
+       0.1365
+      ]
+     },
+     "value_doc_exact": {
+      "diff": 0.4546,
+      "ci95": [
+       0.2273,
+       0.6818
+      ]
+     },
+     "mcnemar_value_doc_exact": {
+      "only_first": 10,
+      "only_second": 0,
+      "p_two_sided": 0.002
+     }
+    },
+    "nuextract - base": {
+     "value_f1": {
+      "diff": -0.0292,
+      "ci95": [
+       -0.0764,
+       0.0246
+      ]
+     },
+     "value_doc_exact": {
+      "diff": -0.1364,
+      "ci95": [
+       -0.3636,
+       0.0909
+      ]
+     },
+     "mcnemar_value_doc_exact": {
+      "only_first": 2,
+      "only_second": 5,
+      "p_two_sided": 0.4531
+     }
+    }
+   },
+   "replies": {
+    "nuextract": "replies.jsonl",
+    "groundex": "replies-real-v2.jsonl",
+    "base": "replies-base.jsonl"
+   }
+  },
+  "seed4": {
+   "items_sha256": "ed74305a338b2afe3571627a483d9cbe9c4c9cda0525774b32b5ec5e6ae78d39",
+   "models": {
+    "nuextract": {
+     "value_f1": 0.9523,
+     "value_doc_exact": 0.5,
+     "hallucination": 0.1008,
+     "documents": 500,
+     "json_ok": 1.0
+    },
+    "groundex": {
+     "value_f1": 0.9962,
+     "value_doc_exact": 0.95,
+     "hallucination": 0.0062,
+     "documents": 500,
+     "json_ok": 1.0
+    },
+    "base": {
+     "value_f1": 0.9761,
+     "value_doc_exact": 0.702,
+     "hallucination": 0.0401,
+     "documents": 500,
+     "json_ok": 0.998
+    }
+   },
+   "differences": {
+    "groundex - nuextract": {
+     "value_f1": {
+      "diff": 0.0439,
+      "ci95": [
+       0.0385,
+       0.0497
+      ]
+     },
+     "value_doc_exact": {
+      "diff": 0.45,
+      "ci95": [
+       0.404,
+       0.496
+      ]
+     },
+     "mcnemar_value_doc_exact": {
+      "only_first": 231,
+      "only_second": 6,
+      "p_two_sided": 0.0
+     }
+    },
+    "nuextract - base": {
+     "value_f1": {
+      "diff": -0.0238,
+      "ci95": [
+       -0.0306,
+       -0.0171
+      ]
+     },
+     "value_doc_exact": {
+      "diff": -0.202,
+      "ci95": [
+       -0.258,
+       -0.148
+      ]
+     },
+     "mcnemar_value_doc_exact": {
+      "only_first": 60,
+      "only_second": 161,
+      "p_two_sided": 0.0
+     }
+    }
+   },
+   "replies": {
+    "nuextract": "replies.jsonl",
+    "groundex": "replies-55533f0b2453.jsonl",
+    "base": "replies-55533f0b2453.jsonl"
+   }
+  }
+ }
+}

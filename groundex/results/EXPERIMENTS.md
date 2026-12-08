@@ -1098,3 +1098,32 @@ Entry template:
 - Repeat runs are not bit-for-bit identical: groundex on seed 1 gave 0.922 in the first run in this image and 0.920 in
   the second; vLLM's batched greedy decoding can differ by a token between runs, and the base model moves more (seed 2:
   0.622 here against 0.614 reported). 12 manifest points added (224 in all).
+
+## 20261208-nuextract (registered 2026-12-08 11:14 IST, before running): an open extraction model as a baseline
+- Why: the review asked how groundex compares with an existing open extractor, not only with prompted general models.
+  NuExtract 2.0 8B (numind/NuExtract-2.0-8B, MIT, revision a470f0b5; built on Qwen2.5-VL) is trained for structured
+  extraction and returns values from a JSON template, without evidence.
+- Items: SROIE (sroie-v1, 712 receipts, organisers' labels), the 22 real documents (real-v2) and eval seed 4 (500
+  generated items). Each item's fields become NuExtract's template (string -> "verbatim-string", date -> "date-time",
+  number -> "number", integer -> "integer", enum -> its options); its reply becomes the eval's format with an empty
+  evidence and a date-time value cut to YYYY-MM-DD; an unparseable reply scores 0 (modal_jobs/eval_nuextract.py).
+- Serving: vLLM 0.32.0 as the model card says (--trust-remote-code, --chat-template-content-format openai), images off,
+  greedy, at most 2,048 output tokens, max model length 16,384, one run.
+- Scored on value-level metrics only (value F1, documents with every value right), against groundex's and the base
+  model's saved replies on the same items; strict metrics do not apply (no evidence). Reported whatever it shows, as
+  manifest points (NuExtract as the baseline, groundex as the value).
+
+## 20261208-nuextract results (11:22 IST)
+- NuExtract 2.0 8B served without errors or length stops on all three sets (vLLM start 265 s). Value-level metrics,
+  NuExtract / groundex / base, on the same items and the saved groundex and base replies (results/nuextract.json):
+  - SROIE (712 receipts): value F1 NuExtract 0.9188, groundex 0.9123, base 0.8558 (groundex - NuExtract -0.0065, 95% interval -0.0173 to 0.0038); documents with every value right 0.7458, 0.7065, 0.559 (-0.0393, -0.0688 to -0.0112; only groundex fully right 43, only NuExtract 71, p = 0.0111).
+  - 22 real documents: value F1 NuExtract 0.8505, groundex 0.9293, base 0.8797 (groundex - NuExtract +0.0788, 95% interval 0.0259 to 0.1365); documents with every value right 0.1818, 0.6364, 0.3182 (+0.4546, 0.2273 to 0.6818; only groundex fully right 10, only NuExtract 0, p = 0.002).
+  - eval seed 4: value F1 NuExtract 0.9523, groundex 0.9962, base 0.9761 (groundex - NuExtract +0.0439, 95% interval 0.0385 to 0.0497); documents with every value right 0.5, 0.95, 0.702 (+0.45, 0.404 to 0.496; only groundex fully right 231, only NuExtract 6, p < 0.0001).
+- Answers for fields the document does not state: NuExtract 0.1486 on the real documents and 0.1008 on seed 4 (groundex
+  0.027 and 0.0062); SROIE has no such fields. All replies of NuExtract parse as JSON.
+- Reading: on SROIE, whose four field names explain themselves and where every field is stated, the open extractor is
+  level with groundex on value F1 and gets more receipts fully right (0.7458 against 0.7065). On the real documents and
+  seed 4 it is far behind, below the base model on the real documents: it answers many fields the document does not
+  state, and its template carries field names and types but not the eval's field descriptions (NuExtract 2.0's
+  template format has no place for them), which tell, for example, current-period from year-to-date amounts apart.
+  It gives no evidence, so groundex's verbatim quotes have no counterpart here. 12 manifest points added (236 in all).
