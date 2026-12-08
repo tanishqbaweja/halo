@@ -52,7 +52,8 @@ SFT v3 against 0.32 for SFT v2). Seed 4 was generated after the model was chosen
 fresh items from the eval-only layouts.
 
 With your own server, start it the way the measured runs did: `vllm serve <hub id> --served-model-name model
---max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf`. A server started without
+--max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice
+--tool-call-parser mistral` (the tool flags do not affect the extraction requests). A server started without
 `--served-model-name` serves the model under its hub id: then set `SERVED_MODEL_NAME` to that id. Keep `--model` the
 hub id either way: it keys the output folder and the reply cache, so two models never share cached replies. The
 measured runs used a CUDA 13.0.2 image with vLLM 0.32.0 installed by pip, not Halo's vLLM image.
@@ -77,17 +78,17 @@ from 7 to 14 of 22 (Mistral Large 3: 18), and more than half of the strict-F1 ga
 quoting table markup verbatim. On the two eval families never trained on, document exact rises 0.413 -> 0.833 but
 answers for absent fields barely drop (0.0516 -> 0.0435). The training data has
 no exact or near duplicate of any eval document (`results/contamination.json`). Every run's logs, and the replies behind
-these numbers, are in `results/runs/`: `results/runs/README.md` maps each number to its files and shows how to recompute
+these numbers (the first, smaller general check kept totals only, for the base model and SFT v3), are in `results/runs/`: `results/runs/README.md` maps each number to its files and shows how to recompute
 it, and `results/EXPERIMENTS.md` describes every run of the build, failed ones included.
 
-Later checks (2026-12-07; `results/evidence.json`, `results/public_docs.json`; every base-vs-model point is in the
-manifest): the untouched eval seeds 5 and 6 give 0.524 -> 0.926 and 0.528 -> 0.932 document exact. On seed 4 the base
+Later checks (2026-12-07 and 2026-12-08; `results/evidence.json`, `results/public_docs.json`; the manifest's points
+hold every base-vs-model pair in `results/*.json`): the untouched eval seeds 5 and 6 give 0.524 -> 0.926 and 0.528 -> 0.932 document exact. On seed 4 the base
 model with 3 worked examples scores 0.624, with schema-constrained decoding 0.550, and Ministral 3 14B zero-shot
 0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
 0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right goes 0.7202 ->
 0.9702. The larger general check (1,319 / 1,100 / 541 / 400 items, two system prompts) shows no drop beyond 0.6
-points. The manifest's run.command (`bash scripts/train.sh`), rerun from scratch in the public Halo image, gives
-0.924 / 0.93 / 0.914 on seeds 1-3 (the released checkpoint: 0.920 / 0.934 / 0.926). On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
+points. The manifest's run.command (`bash groundex/scripts/train.sh`, from the repository root; 52.0 minutes on one H100
+from empty caches), retrained in the public Halo image, gives 0.924 / 0.93 / 0.914 on seeds 1-3 (the released checkpoint: 0.920 / 0.934 / 0.926). On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
 (H100: 10; `results/EXPERIMENTS.md`, 20261207-local-feasibility).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)

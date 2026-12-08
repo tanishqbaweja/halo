@@ -5855,3 +5855,15 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 }
 
 2026-12-08 00:44:58,270 WARNING cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+2026-12-08 00:45:30,366 INFO Saving merged model to /vol/ckpt/train-sh-check/merged...
+[INFO|configuration_utils.py:786] 2026-12-08 00:45:30,371 >> Configuration saved in /vol/ckpt/train-sh-check/merged/config.json
+[INFO|configuration_utils.py:941] 2026-12-08 00:45:30,372 >> Configuration saved in /vol/ckpt/train-sh-check/merged/generation_config.json
+Writing model shards:   0%|          | 0/4 [00:00<?, ?it/s]Writing model shards:  25%|██▌       | 1/4 [00:05<00:15,  5.02s/it]Writing model shards:  50%|█████     | 2/4 [00:07<00:07,  3.64s/it]Writing model shards:  75%|███████▌  | 3/4 [00:13<00:04,  4.43s/it]Writing model shards: 100%|██████████| 4/4 [00:18<00:00,  4.87s/it]Writing model shards: 100%|██████████| 4/4 [00:18<00:00,  4.65s/it]
+[INFO|modeling_utils.py:3646] 2026-12-08 00:45:49,031 >> The model is bigger than the maximum size per checkpoint (5GB) and is going to be split in 4 checkpoint shards. You can find where each parameters has been saved in the index located at /vol/ckpt/train-sh-check/merged/model.safetensors.index.json.
+[INFO|tokenization_utils_base.py:3417] 2026-12-08 00:45:49,047 >> chat template saved in /vol/ckpt/train-sh-check/merged/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-08 00:45:49,051 >> tokenizer config file saved in /vol/ckpt/train-sh-check/merged/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-08 00:45:49,198 >> chat template saved in /vol/ckpt/train-sh-check/merged/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-08 00:45:49,201 >> processor saved in /vol/ckpt/train-sh-check/merged/processor_config.json
+2026-12-08 00:45:51,666 INFO Merged model saved to: /vol/ckpt/train-sh-check/merged
+2026-12-08 00:45:51,666 INFO Total parameters: 8,918,026,240
+merged model: /vol/ckpt/train-sh-check/merged (from /vol/ckpt/train-sh-check/model/checkpoint-828)

@@ -1,0 +1,9 @@
+{
+ "run": "train-sh-cold",
+ "command": "bash groundex/scripts/train.sh ",
+ "cold_caches": true,
+ "returncode": 0,
+ "minutes": 52.0,
+ "merged": "/vol/ckpt/train-sh-cold/merged",
+ "merged_exists": true
+}

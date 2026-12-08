@@ -27,7 +27,7 @@ halo launch sft "$CONFIG" -n 1 --output_dir="$OUT/model" --report_to=none "$@"
 if [ -f "$OUT/model/adapter_config.json" ]; then
   ADAPTER="$OUT/model"
 else
-  ADAPTER=$(for d in "$OUT"/model/checkpoint-*; do [ -d "$d" ] && echo "${d##*checkpoint-} $d"; done | sort -n | tail -1 | cut -d' ' -f2-)
+  ADAPTER=$(for d in "$OUT"/model/checkpoint-*; do [ -d "$d" ] || continue; echo "${d##*checkpoint-} $d"; done | sort -n | tail -1 | cut -d' ' -f2-)
 fi
 [ -n "${ADAPTER:-}" ] && [ -f "$ADAPTER/adapter_config.json" ] || { echo "no saved adapter under $OUT/model" >&2; exit 1; }
 

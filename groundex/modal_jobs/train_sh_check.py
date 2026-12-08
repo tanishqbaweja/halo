@@ -1,8 +1,9 @@
-"""Cold check of the manifest's run.command (`bash groundex/scripts/train.sh`) inside the public Halo image on one H100.
+"""Check of the manifest's run.command (`bash groundex/scripts/train.sh`) inside the public Halo image on one H100.
 
 The image's /workspace is Halo's own tree; groundex/configs and groundex/scripts/train.sh are placed under
 /workspace/groundex, so the command runs from the repository root exactly as written. Outputs go to the Volume
-(OUT=/vol/ckpt/<run>), with the wall time of the whole command in /vol/ckpt/<run>/time.json.
+(OUT=/vol/ckpt/<run>), with the wall time of the whole command in /vol/ckpt/<run>/time.json. With --cold the Hugging
+Face, dataset, Halo-data and temp caches are fresh empty folders in the container, so the downloads are timed too.
 
     modal run --detach modal_jobs/train_sh_check.py::spawn --run train-sh-check
 """
@@ -45,23 +46,35 @@ image = (
 
 
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=3 * 3600)
-def check(run: str, extra: str = "") -> dict:
+def check(run: str, extra: str = "", cold: bool = False) -> dict:
     for d in ("hf/datasets", "tmp", "halo", "ckpt"):
         Path("/vol", d).mkdir(parents=True, exist_ok=True)
     out = Path("/vol/ckpt") / run
     out.mkdir(parents=True, exist_ok=True)
     log = out / "train-sh.log"
     cmd = ["bash", "groundex/scripts/train.sh", *[x for x in extra.split() if x]]
+    env = {**os.environ, "OUT": str(out)}
+    if cold:  # empty caches inside the container: the base model and the dataset are downloaded, as on a fresh machine
+        cache = Path("/root/coldcache")
+        env.update(
+            {
+                "HF_HOME": str(cache / "hf"),
+                "HF_DATASETS_CACHE": str(cache / "hf/datasets"),
+                "HALO_DATA_ROOT": str(cache / "halo"),
+                "TMPDIR": str(cache / "tmp"),
+            }
+        )
+        for k in ("hf/datasets", "halo", "tmp"):
+            (cache / k).mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     with open(log, "w", encoding="utf-8") as fh:
         fh.write(f"$ OUT={out} {' '.join(cmd)}  (cwd /workspace)\n")
         fh.flush()
-        proc = subprocess.run(
-            cmd, cwd="/workspace", env={**os.environ, "OUT": str(out)}, stdout=fh, stderr=subprocess.STDOUT
-        )
+        proc = subprocess.run(cmd, cwd="/workspace", env=env, stdout=fh, stderr=subprocess.STDOUT)
     res = {
         "run": run,
         "command": "bash groundex/scripts/train.sh " + extra,
+        "cold_caches": cold,
         "returncode": proc.returncode,
         "minutes": round((time.time() - t0) / 60, 1),
         "merged": str(out / "merged"),
@@ -73,6 +86,6 @@ def check(run: str, extra: str = "") -> dict:
 
 
 @app.local_entrypoint()
-def spawn(run: str, extra: str = "") -> None:
-    check.spawn(run=run, extra=extra)
+def spawn(run: str, extra: str = "", cold: bool = False) -> None:
+    check.spawn(run=run, extra=extra, cold=cold)
     print(json.dumps({"spawned": True, "run": run}))

@@ -1,0 +1,57 @@
+{
+ "what": "real-document labels, v1 -> v2 (made before any fine-tuned model was scored on them); field names and counts only, no document text",
+ "documents": 22,
+ "requested_fields": {
+  "v1": 229,
+  "v2": 224
+ },
+ "fields_removed": [
+  {
+   "document": "real-0009",
+   "field": "merchant_phone"
+  },
+  {
+   "document": "real-0012",
+   "field": "account_number"
+  },
+  {
+   "document": "real-0013",
+   "field": "policy_number"
+  },
+  {
+   "document": "real-0015",
+   "field": "specimen_type"
+  },
+  {
+   "document": "real-0021",
+   "field": "merchant_phone"
+  }
+ ],
+ "fields_with_changed_evidence_spans": [
+  {
+   "document": "real-0000",
+   "field": "closing_balance",
+   "evidence_spans_v1": 1,
+   "evidence_spans_v2": 5
+  },
+  {
+   "document": "real-0001",
+   "field": "claimant_name",
+   "evidence_spans_v1": 7,
+   "evidence_spans_v2": 9
+  },
+  {
+   "document": "real-0002",
+   "field": "claimant_name",
+   "evidence_spans_v1": 7,
+   "evidence_spans_v2": 9
+  },
+  {
+   "document": "real-0013",
+   "field": "claimant_name",
+   "evidence_spans_v1": 7,
+   "evidence_spans_v2": 9
+  }
+ ],
+ "fields_with_changed_values": []
+}

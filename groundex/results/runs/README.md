@@ -4,7 +4,7 @@ The logs of the runs in [`../EXPERIMENTS.md`](../EXPERIMENTS.md), one folder per
 failed Modal setup attempts left none here), and the model replies behind every reported number. They are copies of
 the build's run folders. In the logs, local paths, the Modal workspace name and one e-mail address in a generated
 document were replaced by placeholders; nothing else was changed. Replies are unchanged apart from line endings. The
-4,000-item probe replies are gzip-compressed (`.jsonl.gz`). The one reported result without saved per-item answers is the first, smaller general check of SFT v3 (totals in its run log; the larger general check of 2026-12-07 kept every answer).
+4,000-item probe replies are gzip-compressed (`.jsonl.gz`). The one reported result without saved per-item answers is the first, smaller general check, of the base model and SFT v3 (totals only, in their run folders; the larger general check of 2026-12-07 kept every answer).
 
 ## Where each reported number comes from
 
@@ -19,8 +19,8 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | Mistral Large 3 and Claude Sonnet 5.5, 22 real documents | `20261205-ref-real` | `mistral-large-v2/`, `sonnet-v2/` (the folders without `-v2` were scored on the first labels, since superseded) |
 | SFT v3 training: 6,613 training rows (6,748 in the file, 2% held out), 828 steps, 3,066 s | `20261205-sft-v3` | `log/train.log`, `modal.log` |
 | Contamination check (`contamination.json`) | `20261205-dedup-final` (all 22 real texts), `20261205-dedup-published` (the published files) | `report.json` |
-| Real documents: the 24 scraped URLs; the rebuild of the pointer rows | `20261205-real-sources`, `20261205-real-rebuild` | `urls.txt`; `rebuild.log` |
-| Reproduce checks of the eval command (`20261207-repro-exact`: the manifest's exact command, cold, after the output-folder fix; it gives run.minutes 4.6) | `20261205-repro`, `20261205-repro-cold`, `20261206-repro-published`, `20261207-repro-exact` | `base.log`, `modal.log`, `modal-published.log`, `modal-base.log` |
+| Real documents: the 24 scraped URLs; the labels' change from v1 to v2 (fields removed, evidence spans added; no document text); the rebuild of the pointer rows | `20261205-real-sources`, `20261205-real-rebuild` | `urls.txt`, `label-changes.json`; `rebuild.log` |
+| Reproduce checks of the eval command (`20261207-repro-exact`: the manifest's exact eval command, finetune.eval_command, cold, after the output-folder fix: 4.6 minutes per seed) | `20261205-repro`, `20261205-repro-cold`, `20261206-repro-published`, `20261207-repro-exact` | `base.log`, `modal.log`, `modal-published.log`, `modal-base.log` |
 | Probe, SFT v2 | `20261204-eval-probe-sft-v2` | `modal.log`, `replies.jsonl.gz` |
 | White Circle study: start (SFT v2) | `20261204-eval-sft-v2`, `20261204-eval-probe-sft-v2`, `20261205-eval-real` | `replies.jsonl`, `replies.jsonl.gz`, `replies-sft-v2.jsonl` |
 | Study, arm A (citation reward), training seed 42 | `20261205-grpo-ab-r1k` (training), `20261205-eval-ab-r1k` (eval) | `a/train.log`; `a/` |
@@ -42,7 +42,8 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | Study, the quantile_norm run that collapsed to strict F1 0.0 | `20261204-grpo-c-r1` (training), `20261204-eval-grpo-c-r1` (eval) | `grpo-c-r1-s42/` (seed 1 and probe replies and scores) |
 | The -final recipe trained from the Hub dataset and merged (smoke run) | `20261207-final-smoke` | logs |
 | The released recipe retrained with training seed 7 (not the released checkpoint), evaluated on seeds 1-4 and the 22 real documents | `20261207-sft-seed7` | `train.log`, `modal.log`; `eval/` (`summary.json`, per set `metrics-*.json`, `replies-*.jsonl.gz`, `scored-*.jsonl.gz`) |
-| The manifest's run.command, `bash groundex/scripts/train.sh`, checked in the public Halo image (hopper-1.3.0) on one H100: a 20-step smoke run and the full run (51.0 minutes, run.minutes); the full run's merged model is evaluated on seeds 1-3 | `20261208-train-sh` | `full-time.json`, `full-train-sh.log`, `smoke-time.json`, `smoke-train-sh.log`, `modal-*.log` |
+| The manifest's run.command, `bash groundex/scripts/train.sh`, checked in the public Halo image (hopper-1.3.0, on Modal) on one H100 with the base model and the dataset already cached: a 20-step smoke run and the full run (51.0 minutes); the full run's merged model is evaluated on seeds 1-3 | `20261208-train-sh` | `full-time.json`, `full-train-sh.log`, `smoke-time.json`, `smoke-train-sh.log`, `modal-*.log`; `eval/` (`summary.json`, `vllm.log`, per seed `metrics-*.json`, `replies-*.jsonl.gz`, `scored-*.jsonl.gz`) |
+| run.minutes: the same command from empty caches (the base model and the dataset downloaded without a token): 52.0 minutes | `20261208-train-sh-cold` | `time.json`, `train-sh.log`, `modal.log` |
 | Contamination check of the sets first reported on 2026-12-07 (eval seeds 5 and 6, the 14 real-applications documents) | `20261208-dedup-new-sets` | `report.json` |
 
 The other folders hold the logs of the remaining runs in `EXPERIMENTS.md`: pilots, smoke tests, SFT v1 and v2, the

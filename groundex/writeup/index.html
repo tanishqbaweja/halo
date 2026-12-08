@@ -63,9 +63,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </table>
 <p>The base model read the income tax and social security amounts from the ADJUSTED column instead of CURRENT. It also failed to preserve the table formatting in its evidence. For example, its quote for <code>ytd_tax</code> was <code>Federal Taxes | ... | YTD | 3,013.34</code>, which is not a verbatim substring of the document. Its remaining values were correct, and it returned <code>null</code> for the three unstated fields.</p>
 <p>groundex answered all 12 fields correctly. For each of the fields above, it copied the entire corresponding table row verbatim as evidence, preserving the pipes and empty cells. It returned <code>null</code> for <code>tax_code</code>, <code>job_title</code> and <code>pay_period_start</code>.</p>
-<p><strong>Try it.</strong> The <a href="https://huggingface.co/spaces/trebell/groundex-demo">live demo</a> runs the released groundex weights on one 24 GB NVIDIA A10G, served by vLLM with the evaluation settings and greedy decoding. Paste a document and a field list (one field per line: <code>name (type): description</code>) to receive the JSON object, a table of extracted fields and the document with each quoted passage highlighted; the bundled example uses the EPA sample leave and earnings statement. The Space sleeps after 30 idle minutes and takes about 3 to 7 minutes to start the container, download the weights and load the model; once loaded, a document like the example takes about 20 seconds.</p>
+<p><strong>Try it.</strong> The <a href="https://huggingface.co/spaces/trebell/groundex-demo">live demo</a> runs the released groundex weights on one 24 GB GPU (an NVIDIA A10G, or an L4 when no A10G is free), served by vLLM with the evaluation settings and greedy decoding. Paste a document and a field list (one field per line: <code>name (type): description</code>) to receive the JSON object, a table of extracted fields and the document with each quoted passage highlighted; the bundled example uses the EPA sample leave and earnings statement. The Space sleeps after 30 idle minutes and takes about 3 to 7 minutes to start the container, download the weights and load the model; once loaded, a document like the example takes about 20 seconds.</p>
 <h2>Results on generated documents</h2>
-<p>Generated documents provide gold answers directly from the generator's records, without model-generated labels. Their layouts are excluded from training, two document families appear only in evaluation, and new seeds produce fresh documents, allowing contamination checks and limiting overfitting to a fixed evaluation set. Document exact measures the share of documents that need no human correction, which matters when extracted fields feed directly into another system. Public specimens from US federal sources contain fictitious sample data, can be republished where licensing permits, and test whether training on generated documents carries over to real documents. The general skills check measures regressions in instruction following, knowledge, math and tool use, while the real-applications check examines new kinds of documents without gold labels.</p>
+<p>Generated documents provide gold answers directly from the generator's records, without model-generated labels. Their layouts are excluded from training, two document families appear only in evaluation, and new seeds produce fresh documents, allowing contamination checks and limiting overfitting to a fixed evaluation set. Document exact measures the share of documents that need no human correction, which matters when extracted fields feed directly into another system. Public specimens from US federal sources contain fictitious sample data, can be republished where licensing permits, and test whether training on generated documents carries over to real documents. The general skills check measures regressions in instruction following, knowledge, math and tool use, while the real-applications check examines new documents, most of them of new kinds, without gold labels.</p>
 <p>The evaluation documents come from a seeded generator covering 10 document families: bank statements, employment offers, invoices, lab reports, leases, payslips, purchase orders, receipts, insurance claims and utility bills. Insurance claims and utility bills appear only in the evaluation split. None of the evaluation layouts appear in training. Correct answers come directly from the generator's records, without model-generated labels. The documents include scan noise, misread digits, page headers and footers, wrapped text and unstated fields.</p>
 <p>Document exact measures the share of documents for which every requested field is correct: the value matches after type normalisation, the evidence is a verbatim quote covering where the document states the field, and the answer is null when the field is absent. Strict field F1 applies the same correctness criteria at the field level.</p>
 <p>Each generator seed produces 500 evaluation documents.</p>
@@ -341,7 +341,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>The comparison between training documents and every evaluation set found 0 exact duplicates and 0 near duplicates. Near-duplicate detection used MinHash over word 5-grams with a Jaccard threshold of 0.8.</p>
 <h2>The White Circle study: a reward that teaches invention, and a policy that stops it</h2>
 <p>This study uses Halo's offline GRPO and is separate from the released model, which is the SFT model. It examines whether a reward that code can compute without labels can teach a model to invent values, and whether White Circle's grounding policies can stop that behaviour.</p>
-<p>Arms A, B2, B3 and CC use the same 340 groups of replies (5,432 replies, 16 per group, with a few containing 14–15), sampled from an earlier SFT checkpoint (SFT v2) on hard training documents. The offline-GRPO configuration uses LoRA, <code>z_norm</code> advantages, the reinforce objective, KL 0.2, a log-probability floor of -1.0, a learning rate of 2e-5 and one pass over the data. A, B3 and CC ran training seeds 42 and 7; B2 and the gold-reward arm ran seed 42 only, the latter on 340 of its own 404 gold-reward groups (8 replies each). Only the reward differs between arms.</p>
+<p>Arms A, B2, B3 and CC use the same 340 groups of replies (5,432 replies, 16 per group, with a few containing 14–15), sampled from an earlier SFT checkpoint (SFT v2) on hard training documents. The offline-GRPO configuration uses LoRA, <code>z_norm</code> advantages, the reinforce objective, KL 0.2, a log-probability floor of -1.0, a learning rate of 2e-5 and one pass over the data. A, B3 and CC ran training seeds 42 and 7; B2 and the gold-reward arm ran seed 42 only, the latter on 340 of the 404 groups with a spread in gold reward (5,432 replies). Only the reward differs between arms A, B2, B3 and CC.</p>
 <h3>Reward design</h3>
 <p><strong>Arm A — citation reward.</strong> Rewards each value supported by a verbatim quote that carries the value. This is the strongest check code can make without labels.</p>
 <p><strong>Arm B3 — citation reward with White Circle.</strong> Subtracts 1.0 from A's reward when a reply answers a field that another reply in its group leaves null, and White Circle flags the reply using four grounding policies. Code identifies the disagreement; White Circle judges it.</p>
@@ -427,10 +427,10 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </code></pre>
 <p>On Modal, the training image adds the pip packages required by Modal's runtime: <code>typing_extensions</code>, <code>aiohttp</code> and <code>whitehalo</code> 1.3.0. Halo itself is the image's 1.3.0 version.</p>
 <p><strong>Training seed.</strong> The released training recipe was repeated with training seed 7 as the only change, which also changes the 2% validation hold-out. Training took 50 minutes on one H100 for the same 828 steps. Document exact on evaluation seeds 1 / 2 / 3 was 0.904 / 0.928 / 0.918, against 0.920 / 0.934 / 0.926 for the released seed-42 checkpoint, with a mean of 0.917 against 0.927. On seed 4, document exact was 0.940 against 0.932. On real documents, the retrained model got 8 of 22 fully right, against 10 of 22. The released model remains the seed-42 checkpoint, selected before this run.</p>
-<p><strong>Rerun of the training command.</strong> The manifest's <code>run.command</code> now trains and merges the model with one command (<code>bash groundex/scripts/train.sh</code>), using the submitted recipe with seed 42, reading the training file from the Hub and writing outputs outside the repository. Running this command from scratch inside the public Halo image on one H100 took 51.0 minutes, and the merged model scored document exact 0.924 / 0.930 / 0.914 on evaluation seeds 1 / 2 / 3, against 0.920 / 0.934 / 0.926 for the released checkpoint.</p>
+<p><strong>Rerun of the training command.</strong> The manifest's <code>run.command</code> now trains and merges the model with one command (<code>bash groundex/scripts/train.sh</code>), using the submitted recipe with seed 42, reading the training file from the Hub and writing outputs outside the repository. From empty caches inside the public Halo image on one H100, downloads included, the command took 52.0 minutes. The merged model of a run of the same command scored document exact 0.924 / 0.930 / 0.914 on evaluation seeds 1 / 2 / 3, against 0.920 / 0.934 / 0.926 for the released checkpoint.</p>
 <h3>Published artifacts</h3>
 <ul>
-<li><strong>Code:</strong> <a href="https://github.com/tanishqbaweja/halo/tree/work/groundex">github.com/tanishqbaweja/halo</a>, branch <code>work</code>, folder <code>groundex/</code>. Includes configurations, run logs and the model replies behind the reported scores (the per-item answers of the first, smaller general check were not saved). <code>results/runs/README.md</code> maps each reported number to its corresponding files.</li>
+<li><strong>Code:</strong> <a href="https://github.com/tanishqbaweja/halo/tree/work/groundex">github.com/tanishqbaweja/halo</a>, branch <code>work</code>, folder <code>groundex/</code>. Includes configurations, run logs and the model replies behind the reported scores (the per-item answers of the first, smaller general check, base model and SFT v3, were not saved). <code>results/runs/README.md</code> maps each reported number to its corresponding files.</li>
 <li><strong>Model:</strong> <a href="https://huggingface.co/trebell/ministral3-8b-groundex">huggingface.co/trebell/ministral3-8b-groundex</a></li>
 <li><strong>Dataset:</strong> <a href="https://huggingface.co/datasets/trebell/groundex-data">huggingface.co/datasets/trebell/groundex-data</a></li>
 </ul>
@@ -492,8 +492,8 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>ChatGPT (OpenAI)</td>
-<td>—</td>
-<td>Drafted this page's text from a numbers-only brief</td>
+<td>ChatGPT web app, model not recorded</td>
+<td>Drafted this page's text from a numbers-only brief (2026-12-06 to 2026-12-08)</td>
 </tr>
 </tbody>
 </table>
@@ -514,7 +514,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>GSM8K</td>
-<td><code>openai/gsm8k</code> (revision <code>740312ad</code> for the larger general check)</td>
+<td><code>openai/gsm8k</code> (main, read through the datasets-server API on 2026-12-04 for the training questions and the first check, committed in <code>groundex/data/</code>; revision <code>740312ad</code> for the larger general check)</td>
 <td>Training questions for general rows and general check</td>
 </tr>
 <tr>
@@ -595,7 +595,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <tr>
 <td>Modal</td>
 <td>SFT, offline-GRPO runs for the White Circle study, vLLM evaluation and sampling, reproduction checks (each on one H100), two feasibility runs on a 24 GB L4 (BF16 and FP8), White Circle scoring on CPU and the demo Space's cost guard (a CPU job every 10 minutes)</td>
-<td>About $94 of credits</td>
+<td>About $103 of credits by 2026-12-08</td>
 <td>On-demand GPUs for a project with no local GPU</td>
 </tr>
 <tr>
@@ -630,15 +630,15 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>Hugging Face</td>
-<td>Hosting the model, dataset, this page and demo Space. The demo runs on one A10G GPU paid from Hugging Face credits and sleeps after 30 idle minutes. A cost guard running on Modal every 10 minutes pauses the Space after 3 consecutive hours awake or 40 hours awake in total.</td>
+<td>Hosting the model, dataset, this page and demo Space. The demo runs on one 24 GB GPU (an A10G, or an L4 when no A10G is free) paid from Hugging Face credits and sleeps after 30 idle minutes. A cost guard running on Modal every 10 minutes pauses the Space after 3 consecutive hours awake, after 10 awake hours before Dec 14 (until judging starts) and after 30 awake hours from Dec 14.</td>
 <td>About $2 of credits by 2026-12-07</td>
-<td>A live demo judges can try</td>
+<td>A live demo anyone can try</td>
 </tr>
 </tbody>
 </table>
 <h2>How it was built</h2>
 <p>The project was developed in Claude Code using Claude Opus 5.5 as the coding agent, with at most two sub-agents running at a time, directed by @tanishqbaweja. Every decision, run and cost was logged as it happened. The <a href="https://huggingface.co/datasets/trebell/groundex-trajectories">session logs</a> are published.</p>
-<p>After the first submission, a review by agents compared the public claims against the logs and identified statements that the logs contradicted. These included a claim that the real-document labels had been checked by hand, when they had been checked by the coding agent. The statements were corrected on 2026-12-07, and the renamed-field test, baselines, extra seeds, larger general check, White Circle control and real-applications check were added. ChatGPT drafted this page section by section from a numbers-only brief, and the coding agent checked every number against the results files.</p>
+<p>After the first submission, a review by agents compared the public claims against the logs and identified statements that the logs contradicted. These included a claim that the real-document labels had been checked by hand, when they had been checked by the coding agent. The statements were corrected on 2026-12-07, and the renamed-field test, baselines, extra seeds, larger general check, White Circle control and real-applications check were added. A second review on 2026-12-08 led to further corrections, listed in the experiment log (entry 20261208-review). ChatGPT drafted this page section by section from a numbers-only brief, and the coding agent checked every decimal and percentage against the results files with a script.</p>
 <h2>Limitations</h2>
 <ul>
 <li><strong>Single-purpose model.</strong> groundex extracts fields from a document given a field list. General skills were evaluated only to check for regressions.</li>

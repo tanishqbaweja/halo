@@ -770,7 +770,7 @@ Entry template:
   - 22 real documents: 0.591 / 0.920 / 0.136 / 6.76% / 100% (base 8B 0.639 / 0.880 / 0.18; groundex 0.882 / 0.929 /
     0.45).
   - The larger model of the same family closes little of the gap on generated documents. On real documents its values
-    are close to groundex's (value F1 0.920 against 0.929), but its quotes are rarely verbatim (strict F1 0.591).
+    are close to groundex's (value F1 0.920 against 0.929), but its quotes are rarely verbatim (strict F1 0.591). [corrected 2026-12-08: 49 of its 137 right values fail the evidence check (evidence ok 0.6423); most of its quotes are verbatim]
 - G3 (mistral tokenizer mode) could not be run: vLLM 0.32.0 does not serve the HF-format checkpoint in that mode.
   - First, its image-processor profiling failed ("Expected 1 prompt placeholder ... found 0").
   - With images disabled (--limit-mm-per-prompt image 0), every chat request returned HTTP 400, for the base model as
@@ -926,21 +926,21 @@ Entry template:
   The corrections, each checked against the files:
   - Replies behind every reported number: the L4 runs, arm B2, the gold-reward arm C (seeds 1-3, probe, real, general
     check, fetched from the Volume) and the quantile_norm collapse run are now in results/runs. The one result without
-    saved per-item answers is the first, smaller general check of SFT v3.
+    saved per-item answers is the first, smaller general check (base model and SFT v3; totals only).
   - Arm C's valid replies: 86% (keys valid 0.86) on the generated evaluation and 50% (0.50) on the real documents;
     its JSON-parse rates are 89.4% and 59% (results/runs/20261205-eval-c/grpo-c-r1k-s42/summary.json). It trained on
-    340 of its own 404 gold-reward groups (8 replies each), seed 42 only.
+    340 of the 404 groups with a spread in gold reward (5,432 replies), seed 42 only.
   - Real-document labels v1 -> v2: 5 fields removed and alternative evidence anchors added on 4 fields (values
-    unchanged), before any fine-tuned model was scored (items-v1 vs items-v2 in runs/20261205-real-sources).
+    unchanged), before any fine-tuned model was scored (runs/20261205-real-sources/label-changes.json: field names and counts only, no document text).
   - Model choice: seeds 2 and 3, the 4,000-item probe and the 22 real documents chose SFT v3 over SFT v2 (real 0.45
     against 0.32) and rejected the gold-reward run; only seeds 4-6, the reworded-field sets and the 14
     real-applications documents were never used for a decision.
   - Ministral 3 14B on the real documents: 49 of its 137 right values fail the evidence check (evidence ok 0.6423);
     "rarely verbatim" was wrong.
   - MMLU in the general checks: 55 of the 57 subjects (two downloads failed; 1,100 and 275 items).
-  - The manifest's points gained 28 measured pairs (absent-field rates and JSON validity per seed, baseline strict
+  - The manifest's points gained 32 measured pairs (absent-field rates and JSON validity per seed, baseline strict
     F1 and absent-field rates, the 14B's strict and value F1, value F1 on reworded fields, the seed-7 retrain's real
-    F1s): 81 in all.
+    F1s, documents with every value right on seeds 1-4): 85 in all, 89 with the run.command rerun's four.
   - Contamination check extended to seeds 5-6 and the 14 public documents (20261208-dedup-new-sets).
   - Smaller text fixes: two judging sub-agents with 7 documents each; one seed of each penalty arm ended with broken
     replies; Halo 1.3.0 for SFT and our checkout (base f08583f6) for offline GRPO; the eval server's served name; the
@@ -957,9 +957,71 @@ Entry template:
   sft/train.jsonl is byte-identical (SHA-256 6871ecae...).
 - train-sh full run (06:16 IST): bash groundex/scripts/train.sh (no extra flags) in the Halo image (hopper-1.3.0)
   on one H100, from the repository root: exit 0, 51.0 minutes for the whole command (training 828 steps from the Hub
-  dataset, then the merge), merged model written. run.minutes = 51.0. The merged model's eval on seeds 1-3 was spawned
+  dataset, then the merge), merged model written. run.minutes = 51.0. [corrected 2026-12-08: the base model and the dataset were already in the Volume's cache, so 51.0 minutes leaves out the downloads; run.minutes is 52.0, from empty caches, 20261208-train-sh-cold] The merged model's eval on seeds 1-3 was spawned
   right after (tag train-sh-check).
 - train-sh-check eval (06:24 IST): the merged model of the exact run.command (bash groundex/scripts/train.sh,
   seed 42, Halo image) on eval seeds 1 / 2 / 3: document exact 0.924 / 0.930 / 0.914 (mean 0.9227; the released
   checkpoint 0.920 / 0.934 / 0.926, mean 0.927), strict F1 0.9943 / 0.9936 / 0.9922 (mean 0.9934), answers for absent
-  fields 0.95% / 0.21% / 1.46%. A judge's retrain with run.command lands within half a point of the reported mean.
+  fields 0.95% / 0.21% / 1.46%. A judge's retrain with run.command lands within half a point of the reported mean. [corrected 2026-12-08: one rerun guarantees nothing; this one landed 0.4 points below the reported mean (0.9227 against 0.927), per seed from -1.2 to +0.4 points]
+
+## 20261208-train-sh-cold (registered 2026-12-08 08:23 IST, before running): run.minutes measured from empty caches
+- Why: the verification pass of 12-08 found that the 51.0-minute run used the Modal Volume's Hugging Face cache (the
+  base model and the dataset were already there), so it left out the downloads a fresh machine makes. train.sh also
+  gained a fix: its checkpoint fallback no longer stops under set -e when a stray file sorts last.
+- Check: modal_jobs/train_sh_check.py --cold: bash groundex/scripts/train.sh in the Halo image (hopper-1.3.0), one H100,
+  with fresh empty HF_HOME, HF_DATASETS_CACHE, HALO_DATA_ROOT and TMPDIR; its wall time becomes run.minutes. Reported
+  whatever it shows.
+
+## 20261208-train-sh-cold results (09:16 IST)
+- bash groundex/scripts/train.sh in the Halo image (hopper-1.3.0, on Modal), one H100, empty caches, no Hugging Face
+  token: exit 0, 52.0 minutes for the whole command, merged model written. The 18 base-model files came from the Hub in
+  62 s and the training split was built from trebell/groundex-data (6,748 rows); training 828 steps (2,920 s), then the
+  merge. run.minutes = 52.0 (it was 51.0 with warm caches).
+
+## 20261208-review2: a verification of the second review's fixes, and the corrections (registered 10:30 IST)
+- A workflow (groundex-fix-verification; 2 sub-agents at a time, every finding verified by a skeptic) checked that the
+  34 findings of 20261208-review were fixed in the published entry and that the 12-08 changes added no new errors. It
+  confirmed 39 issues and rejected 2 (6 medium, some of them the same issue found twice: a wrong reply count for
+  the gold-reward arm, warm-cache timing for run.minutes, manifest points that did not cover every measured pair,
+  the demo guard's stale public description, and other participants' names the trajectory export missed; 33 low). The corrections, each checked against the
+  files:
+  - The gold-reward arm trained on 340 of the 404 groups with a spread in gold reward (5,432 replies), not "8 replies
+    each" (the arm's training file and train log); only arms A, B2, B3 and CC share the same groups.
+  - run.minutes re-measured from empty caches (20261208-train-sh-cold): 52.0.
+  - The manifest's points now hold every base-vs-model pair in results/*.json, plus the stated-fields-left-empty and
+    JSON rates of the same runs, the per-seed strict F1 and absent-field rates of the run.command rerun and the seed-7
+    retrain, and the verdict counts of the real-applications check: 96 added, 185 in all. Every number was read from
+    the results files and run logs by a script, none typed. Two of the new points show one unparseable reply on seed 3
+    (JSON 0.998) for both the run.command rerun and the seed-7 retrain.
+  - Public texts: the demo's guard (10 awake hours before Dec 14, 30 from Dec 14) and hardware (an A10G, or an L4 when
+    no A10G is free); "new documents, most of them of new kinds" for the real-applications check; the first, smaller
+    general check has totals only for the base model and SFT v3; check_numbers covers decimals and percentages only;
+    GSM8K and ChatGPT sources; the own-server command with the measured tool flags; the run.command path; the dataset
+    configs' dates; SUBMISSION.md cut to about one page with every number in the manifest; the Modal amount re-read
+    (about $103 of credits by 2026-12-08); the probe in eval_data; a LoRA of rank 32 and the eval image in the notes.
+  - The log: point counts of 20261208-review (32 added, 85; 89 with the rerun), the 14B's quotes (corrected in place),
+    the 51.0-minute warm timing, and a rerun-margin sentence that generalised from one rerun.
+  - Published runs: the complete train.sh logs (the copies had been taken during the merge) and the real-document
+    labels' change v1 -> v2 without document text (runs/20261205-real-sources/label-changes.json: 229 -> 224 fields,
+    5 removed, evidence spans changed on 4, no value changed).
+  - Code: train.sh's checkpoint fallback (set -e); eval.sh's header (the served name comes from SERVED_MODEL_NAME); the
+    demo guard drops its pause record once the Space is seen un-paused, so an owner's later pause is never undone
+    (simulated with stand-ins for Modal and the Hugging Face API, then redeployed); the demo's Dockerfile pins
+    gradio 6.33.0 and hf_xet 1.8.0, the versions the running Space reported; the trajectory exporter replaces every
+    other Hugging Face or GitHub user named in
+    the logs (90, collected from URL forms at export time), labels the sub-agents of review and evaluation workflows,
+    and leaves out the sub-agent logs of the verification run that sampled other participants' names.
+
+## 20261208-eval-halo-image (registered 2026-12-08 10:30 IST, before running): the eval command in Halo's own vLLM image
+- Why: every eval so far ran in a CUDA 13.0.2 image with vLLM 0.32.0 from pip; Halo's vLLM image
+  (public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0) carries the same vLLM but was never tried with eval.sh. If the
+  judges run finetune.eval_command there, this is the check that it works.
+- Check: modal_jobs/repro_eval.py with REPRO_IMAGE=halo: that image on Modal (its entrypoint `vllm serve` cleared;
+  Modal adds its own Python for its runtime), a clean git archive of the commit, an empty Hugging Face cache and no
+  token, exactly `bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500`. Reported
+  whatever it shows: exit code, minutes, document exact (the released model's seed-1 score is 0.920).
+
+## 20261208-train-sh-cold-eval (registered 2026-12-08 10:30 IST, before running): the cold run's model on seeds 1-3
+- The merged model of 20261208-train-sh-cold (the same command and seed as 20261208-train-sh, run again) evaluated on
+  eval seeds 1-3 with the usual settings (modal_jobs/eval_vllm.py). Reported whatever it shows, as manifest points
+  beside the first rerun's; a second rerun shows how far two seed-42 trainings of the same command differ.

@@ -34,7 +34,7 @@ partner_tracks: ["modal", "nebius", "openrouter", "firecrawl", "white-circle"]
 title: "Grounded extraction on Ministral 3 8B: every extracted value quoted verbatim from its document"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A Halo SFT LoRA teaches Ministral 3 8B to fill a requested field list from a document as JSON, each value with a verbatim quote of where the document states it, and null where it does not. Data come from a seeded generator (10 document families, eval-only layouts and two eval-only families), LLM rewrites kept only when every value survives, and the base model's own general answers. On three generator seeds of eval items (1,500 items; seed 1 was the development set) document exact match rises from 0.543 to 0.927 and strict field F1 from 0.925 to 0.994; on seeds 4-6, never used for any decision, from 0.510 / 0.524 / 0.528 to 0.932 / 0.926 / 0.932. The base model with 3 worked examples (0.624), with schema-constrained decoding (0.550) and Ministral 3 14B (0.634) stay far below on seed 4; a retrain with training seed 7 gives 0.904 / 0.928 / 0.918 on seeds 1-3. On 22 real US federal specimen documents strict F1 rises from 0.639 to 0.882. A study with Halo's offline GRPO shows a label-free citation reward teaching the model to fill unstated fields from related lines, a White Circle policy term judging contested fills preventing it, and a code-only control preventing it too but leaving more stated fields empty."
+description: "A Halo SFT LoRA teaches Ministral 3 8B to fill a requested field list from a document as JSON, each value with a verbatim quote of where the document states it, and null where it does not. Data come from a seeded generator (10 document families, eval-only layouts and two eval-only families), LLM rewrites kept only when every value survives, and the base model's own general answers. On three generator seeds of eval items (1,500 items; seed 1 was the development set) document exact match rises from 0.543 to 0.927 and strict field F1 from 0.9255 to 0.9937; on seeds 4-6, never used for any decision, from 0.510 / 0.524 / 0.528 to 0.932 / 0.926 / 0.932. The base model with 3 worked examples (0.624), with schema-constrained decoding (0.550) and Ministral 3 14B (0.634) stay far below on seed 4; a retrain with training seed 7 gives 0.904 / 0.928 / 0.918 on seeds 1-3. On 22 real US federal specimen documents strict F1 rises from 0.639 to 0.882. A study with Halo's offline GRPO shows a label-free citation reward teaching the model to fill unstated fields from related lines, a White Circle policy term judging contested fills preventing it, and a code-only control preventing it too but leaving more stated fields empty."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -58,7 +58,7 @@ run:
   config: "groundex/configs/sft-ministral3-8b-lora-final.yaml"  # path of the configuration it uses, if any
   gpus: 1  # GPUs it needs, 1 to 8, on one node
   hardware: "H100"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 51.0  # how long the command takes on that hardware
+  minutes: 52.0  # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -169,6 +169,102 @@ result:
     - {label: "run.command rerun (train.sh, seed 42, Halo image, 2026-12-08; not the released checkpoint): eval seed 2, document exact", baseline: 0.614, value: 0.93}
     - {label: "run.command rerun (train.sh, seed 42, Halo image, 2026-12-08; not the released checkpoint): eval seed 3, document exact", baseline: 0.508, value: 0.914}
     - {label: "run.command rerun: eval seeds 1-3, mean strict field F1", baseline: 0.9255, value: 0.9934}
+    - {label: "eval seeds 1-3, mean strict field F1", baseline: 0.9255, value: 0.9937}
+    - {label: "eval seed 5, value F1", baseline: 0.9765, value: 0.9965}
+    - {label: "eval seed 5, stated fields left empty (lower is better)", baseline: 0.0163, value: 0.0015}
+    - {label: "eval seed 6, value F1", baseline: 0.9787, value: 0.9973}
+    - {label: "eval seed 6, stated fields left empty (lower is better)", baseline: 0.0144, value: 0.0019}
+    - {label: "eval seed 4 with reworded fields, answers for absent fields (lower is better)", baseline: 0.0432, value: 0.0144}
+    - {label: "eval seed 4 with reworded fields, stated fields left empty (lower is better)", baseline: 0.0121, value: 0.0017}
+    - {label: "eval seed 4 with reworded fields, replies that parse as JSON", baseline: 0.998, value: 1.0}
+    - {label: "22 real documents with reworded fields, answers for absent fields (lower is better)", baseline: 0.0676, value: 0.0541}
+    - {label: "22 real documents with reworded fields, stated fields left empty (lower is better)", baseline: 0.1, value: 0.0333}
+    - {label: "22 real documents with reworded fields, replies that parse as JSON", baseline: 1.0, value: 1.0}
+    - {label: "eval seed 4: base with 3 worked examples vs groundex, value F1", baseline: 0.981, value: 0.9962}
+    - {label: "eval seed 4: base with 3 worked examples vs groundex, stated fields left empty (lower is better)", baseline: 0.0119, value: 0.0015}
+    - {label: "eval seed 4: base with 3 worked examples vs groundex, replies that parse as JSON", baseline: 0.992, value: 1.0}
+    - {label: "22 real documents: base with 3 worked examples vs groundex, value F1", baseline: 0.862, value: 0.9293}
+    - {label: "22 real documents: base with 3 worked examples vs groundex, stated fields left empty (lower is better)", baseline: 0.06, value: 0.0333}
+    - {label: "22 real documents: base with 3 worked examples vs groundex, replies that parse as JSON", baseline: 1.0, value: 1.0}
+    - {label: "eval seed 4: base with schema-constrained decoding vs groundex, value F1", baseline: 0.9777, value: 0.9962}
+    - {label: "eval seed 4: base with schema-constrained decoding vs groundex, stated fields left empty (lower is better)", baseline: 0.0115, value: 0.0015}
+    - {label: "eval seed 4: base with schema-constrained decoding vs groundex, replies that parse as JSON", baseline: 1.0, value: 1.0}
+    - {label: "22 real documents: base with schema-constrained decoding vs groundex, value F1", baseline: 0.866, value: 0.9293}
+    - {label: "22 real documents: base with schema-constrained decoding vs groundex, stated fields left empty (lower is better)", baseline: 0.08, value: 0.0333}
+    - {label: "22 real documents: base with schema-constrained decoding vs groundex, replies that parse as JSON", baseline: 1.0, value: 1.0}
+    - {label: "eval seed 4: Ministral 3 14B zero-shot vs groundex, value F1", baseline: 0.9789, value: 0.9962}
+    - {label: "eval seed 4: Ministral 3 14B zero-shot vs groundex, answers for absent fields (lower is better)", baseline: 0.0278, value: 0.0062}
+    - {label: "eval seed 4: Ministral 3 14B zero-shot vs groundex, stated fields left empty (lower is better)", baseline: 0.0164, value: 0.0015}
+    - {label: "eval seed 4: Ministral 3 14B zero-shot vs groundex, replies that parse as JSON", baseline: 0.992, value: 1.0}
+    - {label: "22 real documents: Ministral 3 14B zero-shot vs groundex, answers for absent fields (lower is better)", baseline: 0.0676, value: 0.027}
+    - {label: "22 real documents: Ministral 3 14B zero-shot vs groundex, stated fields left empty (lower is better)", baseline: 0.0467, value: 0.0333}
+    - {label: "22 real documents: Ministral 3 14B zero-shot vs groundex, replies that parse as JSON", baseline: 1.0, value: 1.0}
+    - {label: "4,000 fresh train-split items, strict field F1", baseline: 0.8887, value: 0.9983}
+    - {label: "4,000 fresh train-split items, value F1", baseline: 0.9713, value: 0.9994}
+    - {label: "4,000 fresh train-split items, stated fields left empty (lower is better)", baseline: 0.0155, value: 0.0003}
+    - {label: "4,000 fresh train-split items, replies that parse as JSON", baseline: 0.9962, value: 1.0}
+    - {label: "eval seed 1, stated fields left empty (lower is better)", baseline: 0.0148, value: 0.0007}
+    - {label: "eval seed 2, stated fields left empty (lower is better)", baseline: 0.0153, value: 0.0017}
+    - {label: "eval seed 3, stated fields left empty (lower is better)", baseline: 0.0117, value: 0.0006}
+    - {label: "eval seed 4, stated fields left empty (lower is better)", baseline: 0.0149, value: 0.0015}
+    - {label: "22 real public documents, stated fields left empty (lower is better)", baseline: 0.08, value: 0.0333}
+    - {label: "22 real public documents, replies that parse as JSON", baseline: 1.0, value: 1.0}
+    - {label: "22 real public documents, document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.2273, value: 0.4545}
+    - {label: "21 rebuildable real documents (real-0010 left out), document exact (post-hoc; results/secondary.json)", baseline: 0.1905, value: 0.4286}
+    - {label: "21 rebuildable real documents (real-0010 left out), strict field F1 with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.7709, value: 0.8754}
+    - {label: "21 rebuildable real documents (real-0010 left out), document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.2381, value: 0.4286}
+    - {label: "21 rebuildable real documents (real-0010 left out), value F1 (post-hoc; results/secondary.json)", baseline: 0.88, value: 0.9253}
+    - {label: "21 rebuildable real documents (real-0010 left out), documents with every value right whatever the evidence (post-hoc; results/secondary.json)", baseline: 0.3333, value: 0.619}
+    - {label: "21 rebuildable real documents (real-0010 left out), answers for absent fields (post-hoc; results/secondary.json; lower is better)", baseline: 0.0429, value: 0.0286}
+    - {label: "eval seed 1, strict field F1 with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.923, value: 0.9935}
+    - {label: "eval seed 1, document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.508, value: 0.92}
+    - {label: "eval seed 1, value F1 (post-hoc; results/secondary.json)", baseline: 0.9789, value: 0.9971}
+    - {label: "eval seed 2, strict field F1 with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.9341, value: 0.9939}
+    - {label: "eval seed 2, document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.614, value: 0.934}
+    - {label: "eval seed 2, value F1 (post-hoc; results/secondary.json)", baseline: 0.9812, value: 0.9977}
+    - {label: "eval seed 3, strict field F1 with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.928, value: 0.9938}
+    - {label: "eval seed 3, document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.508, value: 0.926}
+    - {label: "eval seed 3, value F1 (post-hoc; results/secondary.json)", baseline: 0.9771, value: 0.9977}
+    - {label: "eval seed 4, strict field F1 with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.9235, value: 0.9932}
+    - {label: "eval seed 4, document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.51, value: 0.932}
+    - {label: "eval seed 4, value F1 (post-hoc; results/secondary.json)", baseline: 0.9761, value: 0.9962}
+    - {label: "eval seeds 1-4, the 8 training families, strict field F1 (post-hoc; results/secondary.json)", baseline: 0.9297, value: 0.9957}
+    - {label: "eval seeds 1-4, the 8 training families, strict field F1 with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.9326, value: 0.9957}
+    - {label: "eval seeds 1-4, the 8 training families, document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.5668, value: 0.9527}
+    - {label: "eval seeds 1-4, the 8 training families, value F1 (post-hoc; results/secondary.json)", baseline: 0.9788, value: 0.9986}
+    - {label: "eval seeds 1-4, the 8 training families, documents with every value right whatever the evidence (post-hoc; results/secondary.json)", baseline: 0.744, value: 0.9786}
+    - {label: "eval seeds 1-4, the 2 eval-only families, strict field F1 (post-hoc; results/secondary.json)", baseline: 0.9066, value: 0.9859}
+    - {label: "eval seeds 1-4, the 2 eval-only families, strict field F1 with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.9068, value: 0.9859}
+    - {label: "eval seeds 1-4, the 2 eval-only families, document exact with table markup ignored in the evidence check (post-hoc; results/secondary.json)", baseline: 0.413, value: 0.8333}
+    - {label: "eval seeds 1-4, the 2 eval-only families, value F1 (post-hoc; results/secondary.json)", baseline: 0.9765, value: 0.992}
+    - {label: "eval seeds 1-4, the 2 eval-only families, documents with every value right whatever the evidence (post-hoc; results/secondary.json)", baseline: 0.7053, value: 0.8816}
+    - {label: "run.command rerun: eval seed 1, strict field F1", baseline: 0.9193, value: 0.9943}
+    - {label: "run.command rerun: eval seed 1, answers for absent fields (lower is better)", baseline: 0.0379, value: 0.0095}
+    - {label: "run.command rerun: eval seed 1, replies that parse as JSON", baseline: 0.996, value: 1.0}
+    - {label: "run.command rerun: eval seed 2, strict field F1", baseline: 0.9318, value: 0.9936}
+    - {label: "run.command rerun: eval seed 2, answers for absent fields (lower is better)", baseline: 0.0267, value: 0.0021}
+    - {label: "run.command rerun: eval seed 2, replies that parse as JSON", baseline: 0.994, value: 1.0}
+    - {label: "run.command rerun: eval seed 3, strict field F1", baseline: 0.9254, value: 0.9922}
+    - {label: "run.command rerun: eval seed 3, answers for absent fields (lower is better)", baseline: 0.051, value: 0.0146}
+    - {label: "run.command rerun: eval seed 3, replies that parse as JSON", baseline: 1.0, value: 0.998}
+    - {label: "training seed 7 retrain: eval seed 1, strict field F1", baseline: 0.9193, value: 0.9926}
+    - {label: "training seed 7 retrain: eval seed 1, answers for absent fields (lower is better)", baseline: 0.0379, value: 0.0158}
+    - {label: "training seed 7 retrain: eval seed 1, replies that parse as JSON", baseline: 0.996, value: 1.0}
+    - {label: "training seed 7 retrain: eval seed 2, strict field F1", baseline: 0.9318, value: 0.9943}
+    - {label: "training seed 7 retrain: eval seed 2, answers for absent fields (lower is better)", baseline: 0.0267, value: 0.0031}
+    - {label: "training seed 7 retrain: eval seed 2, replies that parse as JSON", baseline: 0.994, value: 1.0}
+    - {label: "training seed 7 retrain: eval seed 3, strict field F1", baseline: 0.9254, value: 0.9925}
+    - {label: "training seed 7 retrain: eval seed 3, answers for absent fields (lower is better)", baseline: 0.051, value: 0.0135}
+    - {label: "training seed 7 retrain: eval seed 3, replies that parse as JSON", baseline: 1.0, value: 0.998}
+    - {label: "training seed 7 retrain: eval seed 4, strict field F1", baseline: 0.9229, value: 0.9948}
+    - {label: "training seed 7 retrain: eval seed 4, answers for absent fields (lower is better)", baseline: 0.0401, value: 0.0041}
+    - {label: "training seed 7 retrain: eval seed 4, replies that parse as JSON", baseline: 0.998, value: 1.0}
+    - {label: "training seed 7 retrain: 22 real public documents, answers for absent fields (lower is better)", baseline: 0.0405, value: 0.027}
+    - {label: "training seed 7 retrain: 22 real public documents, replies that parse as JSON", baseline: 1.0, value: 1.0}
+    - {label: "14 new public documents, fields correctly left empty (of 168)", baseline: 27, value: 28}
+    - {label: "14 new public documents, fields whose quote is not in the document (of 168) (lower is better)", baseline: 44, value: 4}
+    - {label: "14 new public documents, fields with a wrong value (of 168) (lower is better)", baseline: 2, value: 1}
+    - {label: "14 new public documents, fields answered though the document does not state them (of 168) (lower is better)", baseline: 1, value: 0}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -199,7 +295,7 @@ finetune:
   dataset_code: "groundex/groundex/generate.py"  # path of the code that generated it
   generated_with: ["nebius: openai/gpt-oss-120b", "nebius: Qwen/Qwen3.8-27B", "nebius: deepseek-ai/DeepSeek-V4.1-Flash-1017", "mistral: ministral-8b-2512"]  # models that generated the data, each as "<service>: <model>"
   eval_command: "bash groundex/scripts/eval.sh --model <model> --seed <seed> --n 500"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: "generated by groundex/groundex/generate.py (eval split; each seed generates its own items: seeds 1-3 are the reported runs, seeds 4-6 later checks never used for a decision, any other seed gives fresh items); copies in trebell/groundex-data: seeds 1-6 (configs eval_s1 to eval_s6), the reworded-field sets (eval_renamed, real_renamed), the 22 real documents (real) and the 14 real-applications documents (public_docs)"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_data: "generated by groundex/groundex/generate.py (eval split; each seed generates its own items: seeds 1-3 are the reported runs, seeds 4-6 later checks never used for a decision, any other seed gives fresh items); copies in trebell/groundex-data: seeds 1-6 (configs eval_s1 to eval_s6), the reworded-field sets (eval_renamed, real_renamed), the 22 real documents (real), the 4,000-item probe of fresh train-split items, generator seeds 900-901 (probe) and the 14 real-applications documents (public_docs)"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: "https://x.com/trebellstudio/status/2129420472433659930"  # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -209,7 +305,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: every training and evaluation GPU job (SFT, offline GRPO, vLLM evals and sampling, reproduction checks, two feasibility runs on a 24 GB L4; about $94 of compute credits by 2026-12-08), White Circle scoring jobs and the demo's cost-guard cron; the demo Space's GPU is paid from Hugging Face credits. Nebius Token Factory: LLM rewrites of training documents and reworded field definitions; White Circle: grounding policies as an offline-GRPO reward term and as a detector (2,186 checks); OpenRouter: frontier reference scores; Firecrawl: scraping the real-document eval set (24 US federal specimen documents, 22 kept) and 18 more public documents for the real-applications check (438 credits in all)"  # which partner platforms you used, and for what
+  used: "Modal: every training and evaluation GPU job (SFT, offline GRPO, vLLM evals and sampling, reproduction checks, two feasibility runs on a 24 GB L4; about $103 of compute credits by 2026-12-08), White Circle scoring jobs and the demo's cost-guard cron; the demo Space's GPU is paid from Hugging Face credits. Nebius Token Factory: LLM rewrites of training documents and reworded field definitions; White Circle: grounding policies as an offline-GRPO reward term and as a detector (2,186 checks); OpenRouter: frontier reference scores; Firecrawl: scraping the real-document eval set (24 US federal specimen documents, 22 kept) and 18 more public documents for the real-applications check (438 credits in all)"  # which partner platforms you used, and for what
   url: "https://huggingface.co/spaces/trebell/groundex"  # where to look at what you built, for example a demo
   video: ""
 
@@ -246,8 +342,8 @@ writeup: "https://huggingface.co/spaces/trebell/groundex"  # address of your wri
                     # a "Platforms used" section.
 artifacts: ["groundex/results/final.json", "groundex/results/contamination.json", "groundex/results/white_circle_study.json", "groundex/results/white_circle_table.json", "groundex/results/secondary.json", "groundex/results/evidence.json", "groundex/results/public_docs.json", "groundex/results/runs/", "groundex/results/EXPERIMENTS.md"]  # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Single-purpose model: an extractor for documents and field lists, meant to run locally (measured on one 24 GB L4); the general check is reported for regressions only. Offline GRPO (citation reward, White Circle term, code-only control, gold reward) did not beat the SFT model on every eval set, so the submitted model is the SFT model and the GRPO work is a study. Live demo: https://huggingface.co/spaces/trebell/groundex-demo (one A10G; it sleeps when idle and takes a few minutes to wake). The agent trajectories cover the build sessions from the goal message on; the earlier part of the first session (competition research, the choice of track and task, and account set-up, which holds personal data) is left out, as are screenshots, thinking-block signatures and API request ids, and a non-build account task on 2026-12-08 is blanked (trufflehog-scanned). Internal reviews were run as sub-agents with mock-judge rubrics; they are marked as internal. run.command is the training run (organizers' answer for ft-* tracks, Dec 7): it trains the submitted recipe and merges the adapter, 51.0 minutes on one H100 in the public Halo image; finetune.eval_command takes 4.6 minutes per seed on one H100 from an empty cache."  # free form: anything else the judges should know
-limitations: "English documents from the generator's 10 families plus 22 real public documents (US federal specimens); results on real documents rest on those 22, whose labels were drafted and reviewed by Claude agents and checked by no person. The 22 real documents and the 4,000-item probe, besides seeds 2 and 3, helped choose SFT v3 over SFT v2 (real: 0.45 against 0.32) and reject the gold-reward GRPO run; only seeds 4-6, the reworded-field sets and the 14 real-applications documents were never used for a decision. Frontier models are still ahead on whole-document exactness on real documents, and Mistral Large 3 is more accurate on values. With reworded field names the real-document gain shrinks (document exact 0.18 to 0.27, against 0.45 with the training wording). Leaving unstated fields empty did not carry over to the two families never trained on. Evidence must be a verbatim quote, so a value the document restates differently is judged against the places labelled in the eval. General check: a first, smaller check showed GSM8K 0.930 to 0.910; on the larger rerun (1,319 GSM8K / 1,100 MMLU / 541 IFEval / 400 BFCL items) the largest drop under either system prompt is 0.6 points (IFEval with the generic prompt, 0.6137 to 0.6081). Penalty rewards in the offline GRPO study were fragile: one training seed of each penalty arm (White Circle and the code-only control) ended with broken replies."  # free form: where it does not help, what it costs, what you did not test
+notes: "Single-purpose model: an extractor for documents and field lists, meant to run locally (measured on one 24 GB L4); the general check is reported for regressions only. Offline GRPO (citation reward, White Circle term, code-only control, gold reward) did not beat the SFT model on every eval set, so the submitted model is the SFT model and the GRPO work is a study. Live demo: https://huggingface.co/spaces/trebell/groundex-demo (one 24 GB GPU: an A10G, or an L4 when no A10G is free; it sleeps when idle and takes a few minutes to wake). The agent trajectories (trufflehog-scanned) cover the build sessions from the goal message on; the earlier part of the first session (competition research, the choice of track and task, and account set-up, which holds personal data) is left out, as are screenshots, thinking-block signatures and API request ids, and two windows on 2026-12-08 are blanked: a non-build credits check, and the reading of the competition Discord (other participants' messages), whose organizer answer is in groundex/results/EXPERIMENTS.md (20261208-train-sh). Internal reviews were run as sub-agents with mock-judge rubrics; they are marked as internal. run.command is the training run (organizers' answer for ft-* tracks, Dec 7): it trains the submitted recipe (a LoRA of rank 32) and merges the adapter, 52.0 minutes on one H100 in the public Halo image from empty caches (downloads included); finetune.eval_command takes 4.6 minutes per seed on one H100 from an empty cache (measured in a CUDA 13.0.2 image with vLLM 0.32.0 installed by pip)."  # free form: anything else the judges should know
+limitations: "English documents from the generator's 10 families plus 22 real public documents (US federal specimens); results on real documents rest on those 22, whose labels were drafted and reviewed by Claude agents and checked by no person. The 22 real documents and the 4,000-item probe, besides seeds 2 and 3, helped choose SFT v3 over SFT v2 (real: 0.45 against 0.32) and reject the gold-reward GRPO run; only seeds 4-6, the reworded-field sets and the 14 real-applications documents were never used for a decision. Frontier models are still ahead on whole-document exactness on real documents, and Mistral Large 3 is more accurate on values. With reworded field names the real-document gain shrinks (document exact 0.1818 to 0.2727, against 0.4545 with the training wording). Leaving unstated fields empty did not carry over to the two families never trained on. Evidence must be a verbatim quote, so a value the document restates differently is judged against the places labelled in the eval. General check: a first, smaller check showed GSM8K 0.930 to 0.910; on the larger rerun (1,319 GSM8K / 1,100 MMLU / 541 IFEval / 400 BFCL items) the largest drop under either system prompt is 0.6 points (IFEval with the generic prompt, 0.6137 to 0.6081). Penalty rewards in the offline GRPO study were fragile: one training seed of each penalty arm (White Circle and the code-only control) ended with broken replies."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

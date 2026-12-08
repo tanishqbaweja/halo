@@ -5164,3 +5164,15 @@ Training completed. Do not forget to share your model on huggingface.co/models =
 }
 
 2026-12-07 23:53:16,783 WARNING cuDNN SDPA is off on this SM 9.0 GPU: cuDNN 9.19.0 returns NaN in the query gradient of a masked call at a key length 64 mod 128 (pytorch/pytorch#196678), which a padded batch hits as a skipped optimizer step. Masked SDPA calls run the mem-efficient kernel instead. cuDNN 9.26.0 lifts this.
+2026-12-07 23:53:53,370 INFO Saving merged model to /vol/ckpt/train-sh-smoke/merged...
+[INFO|configuration_utils.py:786] 2026-12-07 23:53:53,378 >> Configuration saved in /vol/ckpt/train-sh-smoke/merged/config.json
+[INFO|configuration_utils.py:941] 2026-12-07 23:53:53,379 >> Configuration saved in /vol/ckpt/train-sh-smoke/merged/generation_config.json
+Writing model shards:   0%|          | 0/4 [00:00<?, ?it/s]Writing model shards:  25%|██▌       | 1/4 [00:04<00:12,  4.23s/it]Writing model shards:  50%|█████     | 2/4 [00:06<00:06,  3.23s/it]Writing model shards:  75%|███████▌  | 3/4 [00:12<00:04,  4.16s/it]Writing model shards: 100%|██████████| 4/4 [00:21<00:00,  6.40s/it]Writing model shards: 100%|██████████| 4/4 [00:21<00:00,  5.47s/it]
+[INFO|modeling_utils.py:3646] 2026-12-07 23:54:15,294 >> The model is bigger than the maximum size per checkpoint (5GB) and is going to be split in 4 checkpoint shards. You can find where each parameters has been saved in the index located at /vol/ckpt/train-sh-smoke/merged/model.safetensors.index.json.
+[INFO|tokenization_utils_base.py:3417] 2026-12-07 23:54:15,316 >> chat template saved in /vol/ckpt/train-sh-smoke/merged/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-07 23:54:15,320 >> tokenizer config file saved in /vol/ckpt/train-sh-smoke/merged/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-07 23:54:15,467 >> chat template saved in /vol/ckpt/train-sh-smoke/merged/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-07 23:54:15,472 >> processor saved in /vol/ckpt/train-sh-smoke/merged/processor_config.json
+2026-12-07 23:54:15,671 INFO Merged model saved to: /vol/ckpt/train-sh-smoke/merged
+2026-12-07 23:54:15,672 INFO Total parameters: 8,918,026,240
+merged model: /vol/ckpt/train-sh-smoke/merged (from /vol/ckpt/train-sh-smoke/model/checkpoint-20)

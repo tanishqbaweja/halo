@@ -1,7 +1,7 @@
 """Cost guard for the demo Space (trebell/groundex-demo): a Modal cron job on CPU, every 10 minutes.
 
-The Space runs on one A10G (a10g-small, about $1.00 an hour) paid from Hugging Face credits and sleeps after 30 idle
-minutes, so a visit costs about half an hour of GPU time. Nothing on Hugging Face caps a Space that is kept awake on
+The Space runs on one 24 GB GPU (a10g-small, about $1.00 an hour, or l4x1, about $0.80, when no A10G is free) paid
+from Hugging Face credits and sleeps after 30 idle minutes, so a visit costs about half an hour of GPU time. Nothing on Hugging Face caps a Space that is kept awake on
 purpose, so this job does:
 - it counts the minutes the Space is awake (running or starting with a GPU attached), per period: before
   JUDGING_START and from then on;
@@ -13,7 +13,8 @@ purpose, so this job does:
   judging week keeps its own budget;
 - from JUDGING_START it allows JUDGING_LIMIT_MIN awake minutes, and after that, or after END_DATE, it pauses the Space
   for good. At about $1.00 an hour the two budgets come to at most about $40.
-A Space paused by its owner is left alone. The Hugging Face token comes from the Modal secret groundex-hf and is never
+A Space paused by its owner is left alone: the record of a pause made by this job is dropped as soon as the Space is
+seen un-paused, so a later pause by the owner is never undone. The Hugging Face token comes from the Modal secret groundex-hf and is never
 printed; the counters live in a Modal Dict.
 
     modal deploy modal_jobs/demo_guard.py           # start the guard
@@ -109,6 +110,8 @@ def check() -> dict:
         nxt = HARDWARE[(HARDWARE.index(cur) + 1) % len(HARDWARE)] if cur in HARDWARE else HARDWARE[0]
         api.request_space_hardware(SPACE, nxt, sleep_time=1800)
         action = f"no {cur} capacity: retried on {nxt}"
+    if stage != "PAUSED" and not (action or "").startswith("paused"):
+        s["paused"] = None  # un-paused since (by the owner or by this job): an old record must not restart it later
     s["last"] = {
         "utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "stage": stage,

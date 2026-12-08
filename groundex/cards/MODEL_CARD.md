@@ -76,11 +76,11 @@ more accurate on values (value F1 0.983, every value right on 18 of 22 documents
 Strict field F1 counts a field right only when the value is right (after type normalisation) and the evidence is a
 verbatim quote that covers a place where the document states that field; an answer for a field the document does
 not state counts as a false positive. Every model score traces to saved replies in `groundex/results/runs/` of the code
-repository (`results/runs/README.md` maps each number to its files), except this model's scores in the first, smaller
-general check, whose per-item answers were not saved (totals in the run log); the 2026-12-07 rows come from
+repository (`results/runs/README.md` maps each number to its files), except the first, smaller
+general check (base model and this model), whose per-item answers were not saved (totals in the run folders); the 2026-12-07 rows come from
 `groundex/results/evidence.json` and `public_docs.json` (the seed-7 row from
 `results/runs/20261207-sft-seed7/eval/summary.json`, the L4 numbers from `results/runs/20261207-local-feasibility`),
-and every base-vs-model pair is a point in the manifest. Besides eval seeds 2 and 3, the 4,000-item probe and the
+and the manifest's points hold every base-vs-model pair in `groundex/results/*.json`. Besides eval seeds 2 and 3, the 4,000-item probe and the
 22 real documents helped choose this model over SFT v2 (real: 0.45 against 0.32); seeds 4-6, the reworded-field
 sets and the 14 new public documents were never used for a decision.
 

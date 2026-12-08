@@ -3,9 +3,10 @@
 #
 #   bash scripts/eval.sh --model <hub id or local path> --seed <n> [--n 500] [--gen-seed <n>] [--data items.jsonl]
 #
-# If VLLM_SERVER_URL is set (e.g. http://host:8000/v1) the model must already be served there under the name given
-# in --model or as "model"; otherwise this script starts vLLM itself on this machine (the Halo 1.3.0 vLLM image has
-# it) with the settings every reported number used, and stops it at the end. Prints the metrics as JSON; replies,
+# If VLLM_SERVER_URL is set (e.g. http://host:8000/v1) the model must already be served there under the name in
+# SERVED_MODEL_NAME (default "model", as `vllm serve <model> --served-model-name model`); --model still names the
+# model for the output folder and the reply cache. Otherwise this script starts vLLM itself on this machine (the
+# Halo 1.3.0 vLLM image has it) with the settings every reported number used, and stops it at the end. Prints the metrics as JSON; replies,
 # per-item scores and metrics are written under --out (default: ${TMPDIR:-/tmp}/groundex-eval/<model>-seed<seed>,
 # outside the repository tree). The eval items come from the generator (--n items of the eval split) or from --data.
 # --seed also picks the generator seed unless --gen-seed is given: decoding is greedy, so the seed's job is to choose
