@@ -114,3 +114,12 @@ more stated fields empty (69 against 24 on the generated eval at seed 42). Numbe
 `results/white_circle_study.json`; every arm and seed with its costs in `results/white_circle_table.json`.
 
 ![Answers for absent fields: start, citation reward, with White Circle, and the code-only control](results/white_circle_study.png)
+
+White Circle as a training monitor (`results/wc_monitor.json`): arms A and B3 retrained at seed 42 with a checkpoint
+every 34 steps, each checkpoint answering 500 of the fresh documents (`modal_jobs/wc_monitor.py`,
+`scripts/wc_monitor_report.py`). Without the policy, replies filling an unstated field go from 7 to 55 by step 68 and
+stay at 23-31 to step 340, and White Circle's unstated-field flags rise with them (12.4% to 19.4%, then about 16%); with
+it (B3) they stay at 1-8 and 11.6-12.8%. The B3 retrain drifted after step 238 (valid replies down to 78%), which the
+missed-field policy picks up (about 4% to 20%).
+
+![Arms A and B3 at every checkpoint: fills of absent fields, White Circle's unstated-field and missed-field flags, valid replies](results/wc_monitor.png)

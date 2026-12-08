@@ -1,0 +1,45 @@
+{
+  "items": 500,
+  "strict_f1": 0.998,
+  "value_f1": 0.9991,
+  "hallucination_rate": 0.0032,
+  "miss_rate": 0.001,
+  "evidence_ok_rate": 0.9988,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.974,
+  "outcomes": {
+    "bad_evidence": 6,
+    "correct": 5203,
+    "correct_null": 1236,
+    "hallucinated": 4,
+    "missed": 5,
+    "wrong_value": 0
+  },
+  "by_family": {
+    "bank_statement": 0.9975,
+    "employment_offer": 0.9971,
+    "invoice": 0.9993,
+    "lab_report": 0.9966,
+    "lease": 1.0,
+    "payslip": 0.9979,
+    "purchase_order": 0.9971,
+    "receipt": 0.999
+  },
+  "model": "b3-170",
+  "seed": 0,
+  "settings": {
+    "model": "b3-170",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "/vol/ckpt/grpo-b3-mon-s42/model/checkpoint-170"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 522750,
+  "completion_tokens": 222969,
+  "truncated": 0
+}

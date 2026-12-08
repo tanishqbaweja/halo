@@ -1,0 +1,26 @@
+{
+ "from": "2026-11-09",
+ "to": "2026-12-08",
+ "message": {
+  "count": 3153,
+  "cost_usd": 0.0
+ },
+ "tool": {
+  "count": 0,
+  "cost_usd": 0.0
+ },
+ "agent": {
+  "count": 0,
+  "cost_usd": 0.0
+ },
+ "function": {
+  "count": 0,
+  "cost_usd": 0.0
+ },
+ "reasoning": {
+  "count": 0,
+  "cost_usd": 0.0
+ },
+ "total_usd": 0.0,
+ "read_at": "2026-12-09 00:23 IST, after the monitor's White Circle checks (modal_jobs/whitecircle_jobs.py::usage)"
+}

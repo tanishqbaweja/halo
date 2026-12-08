@@ -299,6 +299,32 @@ def score_detail(rows: str, out: str, max_concurrency: int = 2, max_retries: int
     return stats
 
 
+@app.function(image=image, cpu=1.0, memory=1024, secrets=[secret], timeout=300)
+def usage_report(period: int = 30) -> dict:
+    """The account's White Circle usage over the trailing `period` days (UTC), from the SDK's billing endpoint: event
+    counts and cost by kind, in USD (the endpoint gives millionths). Prints no key or environment id."""
+    from whitecircle import WhiteCircle
+
+    client = WhiteCircle()
+    rep = client.billing.usage(period=period).model_dump(by_alias=True, mode="json")
+
+    def usd(x: dict) -> dict:
+        return {"count": x["count"], "cost_usd": round(x["cost_micros"] / 1e6, 4)}
+
+    kinds = ("message", "tool", "agent", "function", "reasoning")
+    return {
+        "from": rep["from"],
+        "to": rep["to"],
+        **{k: usd(rep[k]) for k in kinds},
+        "total_usd": round(rep["total_micros"] / 1e6, 4),
+    }
+
+
+@app.local_entrypoint()
+def usage(period: int = 30) -> None:
+    print(json.dumps(usage_report.remote(period=period), indent=1))
+
+
 @app.local_entrypoint()
 def run_score_detail(rows: str, out: str, max_concurrency: int = 2, max_retries: int = 8) -> None:
     print(

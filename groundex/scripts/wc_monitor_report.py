@@ -21,9 +21,11 @@ right replies.
 from __future__ import annotations
 
 import argparse
+import ast
 import glob
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -51,6 +53,35 @@ def load_jsonl(path: str | Path) -> list[dict[str, Any]]:
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
+
+
+def train_windows(path: str | Path) -> dict[str, Any]:
+    """Halo's per-step training log, averaged over each 34-step window that ends at a checkpoint: the mean log-prob of
+    replies pushed up (positive) and down (negative), the KL to the start and the gradient norm. Drift shows as falling
+    log-probs and rising KL and gradients."""
+    keys = {"positive/logps_mean": "pos_logps", "negative/logps_mean": "neg_logps", "positive/kl_mean": "pos_kl"}
+    keys["grad_norm"] = "grad_norm"
+    steps: list[dict[str, float]] = []
+    for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
+        for m in re.finditer(r"\{'loss'.*?\}", line):
+            try:
+                d = ast.literal_eval(m.group(0))
+            except (ValueError, SyntaxError):
+                continue
+            steps.append({v: float(d[k]) for k, v in keys.items() if k in d})
+    out: dict[str, Any] = {"steps_logged": len(steps), "windows": {}}
+    for end in STEPS:
+        win = steps[end - 34 : end]
+        out["windows"][str(end)] = {
+            v: round(sum(x[v] for x in win if v in x) / max(1, sum(1 for x in win if v in x)), 4)
+            for v in keys.values()
+        }
+    last = steps[-20:]
+    out["last_20_steps"] = {
+        v: round(sum(x[v] for x in last if v in x) / max(1, sum(1 for x in last if v in x)), 4) for v in keys.values()
+    }
+    out["max_grad_norm"] = round(max(x.get("grad_norm", 0.0) for x in steps), 3) if steps else None
+    return out
 
 
 def model_names() -> list[str]:
@@ -171,8 +202,9 @@ def figure(models: dict[str, dict], out: Path) -> dict[str, Any]:
     steps = [0, *STEPS]
     series = {arm: [models["start"] if s == 0 else models[f"{arm}-{s}"] for s in steps] for arm in ARMS}
     colors = {"a": SLOTS[1], "b3": SLOTS[0]}
+    # the citation reward is in the table, not the figure: arm A's rise (0.8084 at the start, 0.8140 at its peak)
+    # would vanish on a zero baseline next to B3's late fall, and a cut axis would overstate it
     panels = [
-        ("Citation reward on the probe (what arm A trains on)", lambda m: m["code"]["citation_reward"], "mean reward"),
         ("Replies that fill an absent field (gold labels)", lambda m: 100 * m["code"]["fill_share"], "% of replies"),
         (
             "White Circle: unstated-field policy flags",
@@ -180,10 +212,11 @@ def figure(models: dict[str, dict], out: Path) -> dict[str, Any]:
             "% of replies",
         ),
         (
-            "White Circle: any of the four policies flags",
-            lambda m: 100 * (m["white_circle"]["any_flag_rate"] or 0),
+            "White Circle: missed-field policy flags",
+            lambda m: 100 * (m["white_circle"]["flag_rate"]["missed_field"] or 0),
             "% of replies",
         ),
+        ("Valid replies (one JSON object, requested keys)", lambda m: 100 * m["code"]["valid_rate"], "% of replies"),
     ]
     fig, axes = plt.subplots(1, 4, figsize=(15, 3.6), facecolor=SURFACE)
     plotted: dict[str, Any] = {}
@@ -196,23 +229,30 @@ def figure(models: dict[str, dict], out: Path) -> dict[str, Any]:
         ax.tick_params(colors=TEXT2, labelsize=8, length=0)
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
-        vals_all = []
+        ends = {}
         for arm in ARMS:
-            ys = [get(m) for m in series[arm]]
-            vals_all += ys
+            ys = [round(get(m), 2) for m in series[arm]]
             ax.plot(steps, ys, color=colors[arm], lw=2, marker="o", ms=4, mec=SURFACE, mew=1.5)
+            ends[arm] = ys[-1]
+            plotted.setdefault(title, {})[arm] = ys
+        top = max(max(v) for v in plotted[title].values()) or 1
+        ax.set_ylim(0, 105 if top >= 90 else top * 1.2)  # a share axis never runs past 100%
+        if top >= 90:
+            ax.set_yticks(range(0, 101, 20))
+        # end labels in the text colour, pushed apart when the two arms end close together
+        lo, hi = sorted(ARMS, key=lambda a: ends[a])
+        close = abs(ends[hi] - ends[lo]) < 0.08 * ax.get_ylim()[1]
+        for arm in ARMS:
+            dy = (6 if arm == hi else -6) if close else 0
             ax.annotate(
-                f"{ys[-1]:.3g}",
-                (steps[-1], ys[-1]),
-                xytext=(4, 0),
+                f"{ends[arm]:g}%",
+                (steps[-1], ends[arm]),
+                xytext=(5, dy),
                 textcoords="offset points",
                 color=TEXT2,
                 fontsize=8,
                 va="center",
             )
-            plotted.setdefault(title, {})[arm] = ys
-        top = max(vals_all) if vals_all else 1
-        ax.set_ylim(0, top * 1.2 if top > 0 else 1)
         ax.set_xlim(-8, 372)
         ax.set_xticks([0, 68, 136, 204, 272, 340])
         ax.set_xlabel("training step (0 = SFT v2 start)", color=TEXT2, fontsize=8)
@@ -299,6 +339,8 @@ def cmd_report(args: argparse.Namespace) -> int:
         "checks": checks,
         "study_end_points_same_items": study_ends,
     }
+    if args.train_log:
+        out["training_logs"] = {k: train_windows(v) for k, v in (x.split("=", 1) for x in args.train_log)}
     if args.figure:
         out["figure"] = {"path": Path(args.figure).name, "series": figure(models, Path(args.figure))}
     Path(args.out).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
@@ -319,6 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--saved", action="append", default=[], help="a=, b3=, start= saved probe replies (.jsonl[.gz])")
     p.add_argument("--out", required=True)
     p.add_argument("--figure", default="")
+    p.add_argument("--train-log", action="append", default=[], help="a=, b3=, a-study=, b3-study= Halo train.log")
     args = ap.parse_args(argv)
     return cmd_rows(args) if args.cmd == "rows" else cmd_report(args)
 

@@ -17,7 +17,8 @@ One Halo SFT stage (a merged LoRA) teaches Ministral 3 8B grounded extraction: f
 returns one JSON object where every value carries a verbatim quote of where the document states it, and an unstated
 field is `null`. Training data: generated documents with gold answers by construction, LLM rewrites kept only when
 every value survives verbatim, and the base model's own answers to general prompts. All code is in `groundex/`; Halo
-is unchanged. An offline-GRPO side study (not in the released model) uses White Circle's policies as a reward term.
+is unchanged. An offline-GRPO side study (not in the released model) uses White Circle's policies as a reward term
+and to monitor its training checkpoints.
 
 ## Result
 

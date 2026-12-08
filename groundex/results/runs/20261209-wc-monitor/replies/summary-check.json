@@ -1,0 +1,91 @@
+{
+  "tag": "wc-monitor",
+  "part": "check",
+  "base": "/vol/ckpt/sft-v2/merged",
+  "adapters": {
+    "check-a-340": "/vol/ckpt/grpo-a-r1k-s42/model/checkpoint-340"
+  },
+  "items": "/vol/evals/wc-monitor/items.jsonl",
+  "items_sha256": "9d1c5175fa4571becb8d5bb0fd6206880852e179c7d9fafbea47a8635b4c5786",
+  "n_items": 500,
+  "every": 8,
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-v2/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000 --enable-lora --max-lora-rank 32 --max-loras 4 --max-cpu-loras 4 --lora-modules check-a-340=/vol/ckpt/grpo-a-r1k-s42/model/checkpoint-340",
+  "vllm_startup_s": 205,
+  "results": {
+    "start": {
+      "items": 500,
+      "strict_f1": 0.9985,
+      "value_f1": 0.999,
+      "hallucination_rate": 0.0056,
+      "miss_rate": 0.0002,
+      "evidence_ok_rate": 0.9994,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.978,
+      "outcomes": {
+        "bad_evidence": 3,
+        "correct": 5209,
+        "correct_null": 1233,
+        "hallucinated": 7,
+        "missed": 1,
+        "wrong_value": 1
+      },
+      "by_family": {
+        "bank_statement": 0.9992,
+        "employment_offer": 0.9964,
+        "invoice": 0.9986,
+        "lab_report": 0.9958,
+        "lease": 1.0,
+        "payslip": 1.0,
+        "purchase_order": 1.0,
+        "receipt": 0.997
+      },
+      "model": "model",
+      "seed": 0,
+      "missing_replies": 0,
+      "prompt_tokens": 522750,
+      "completion_tokens": 223312,
+      "truncated": 0,
+      "eval_s": 115
+    },
+    "check-a-340": {
+      "items": 500,
+      "strict_f1": 0.9955,
+      "value_f1": 0.9961,
+      "hallucination_rate": 0.0242,
+      "miss_rate": 0.0002,
+      "evidence_ok_rate": 0.9994,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.928,
+      "outcomes": {
+        "bad_evidence": 3,
+        "correct": 5205,
+        "correct_null": 1210,
+        "hallucinated": 30,
+        "missed": 1,
+        "wrong_value": 5
+      },
+      "by_family": {
+        "bank_statement": 0.9927,
+        "employment_offer": 0.9986,
+        "invoice": 0.9944,
+        "lab_report": 0.9941,
+        "lease": 1.0,
+        "payslip": 0.9972,
+        "purchase_order": 0.9954,
+        "receipt": 0.991
+      },
+      "model": "check-a-340",
+      "seed": 0,
+      "missing_replies": 0,
+      "prompt_tokens": 522750,
+      "completion_tokens": 224148,
+      "truncated": 0,
+      "eval_s": 115
+    }
+  },
+  "total_s": 322
+}

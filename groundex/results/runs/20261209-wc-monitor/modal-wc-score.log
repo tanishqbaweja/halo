@@ -1,0 +1,956 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+- Initializing...✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A
+- Initializing...- Initializing...
+- Creating objects...\ Creating objects.../ Creating objects...
+├── -
+├── -
+└── -\ Creating objects...
+├── | Creating mount 
+│   groundex\modal_jobs\whitecircle_jobs.py:
+│   Finalizing index of 1 files
+├── |
+├── |
+└── -/ Creating objects...
+├── - Creating mount 
+│   groundex\modal_jobs\whitecircle_jobs.py:
+│   Finalizing index of 1 files
+├── - Creating mount groundex\configs: 
+│   Finalizing index of 10 files
+├── - Creating mount scripts: Uploaded 63/64
+│   missing files
+└── | Creating mount halo: Uploaded 63/64 
+    missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── | Creating mount groundex\configs: 
+│   Finalizing index of 10 files
+├── | Creating mount scripts: Uploaded 
+│   127/128 missing files
+└── - Creating mount halo: Uploaded 63/64 
+    missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── - Creating mount scripts: Uploaded 
+│   127/128 missing files
+└── | Creating mount halo: Uploaded 127/128 
+    missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── | Creating mount scripts: Finalizing 
+│   index of 186 files
+└── - Creating mount halo: Uploaded 191/192 
+    missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── | Creating mount halo: Uploaded 255/256 
+    missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── - Creating mount halo: Uploaded 319/320 
+    missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── | Creating mount halo: Uploaded 383/384 
+    missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── - Creating mount halo: Uploaded 383/384 
+    missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── | Creating mount halo: Uploaded 447/448 
+    missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── - Creating mount halo: Uploaded 511/512 
+    missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── | Creating mount halo: Uploaded 575/576 
+    missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── - Creating mount halo: Finalizing index 
+    of 597 files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── | Creating mount halo: Finalizing index 
+    of 597 files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+└── - Creating mount halo: Finalizing index 
+    of 597 files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+├── - Creating Function create_policies...
+├── - Creating Function score...
+├── - Creating Function score_detail...
+└── - Creating Function usage_report...\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+├── \ Creating Function create_policies...
+├── \ Creating Function score...
+├── \ Creating Function score_detail...
+└── \ Creating Function usage_report...| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+├── ✓ Created Function create_policies.
+├── ✓ Created Function score.
+├── ✓ Created Function score_detail.
+└── ✓ Created Function usage_report.
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\whitecircle_jobs.py
+├── ✓ Uploaded groundex\configs
+├── ✓ Uploaded scripts
+├── ✓ Uploaded halo
+├── ✓ Created Function create_policies.
+├── ✓ Created Function score.
+├── ✓ Created Function score_detail.
+└── ✓ Created Function usage_report.
+- Running app...| Running app...- Running app...| Running app...- Running app...| Running app...- Running app...| Running app...- Running app...| Running app...- Worker assigned... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+- Running (1/1 containers active)... View app at https://modal.com/apps/tanishq- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+- Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/root/whitecircle_jobs.py:290: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  await volume.commit.aio()
+
+Original line:
+  volume.commit()
+- Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A{"completions_in": 959, "already_done": 0, "sent": 959, "errors": 0, "seconds":
+134}
+- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A

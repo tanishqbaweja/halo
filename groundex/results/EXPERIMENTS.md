@@ -1231,3 +1231,44 @@ Entry template:
 - Reported whatever it shows. Every base-vs-model pair measured goes into the manifest (the base model's saved
   replies on the same sets). The released model does not change. Cost: about $9 of Modal (two ~50-minute trainings,
   three short evaluation jobs).
+- Addendum (23:02 IST, before any ablation model exists): the seed-7 job also runs the larger general check (G1),
+  because the reading rule needs the seed-7 distance on every primary metric and that model has no general check yet.
+
+## 20261209-wc-monitor results (2026-12-09 00:25 IST)
+- Training (launched 22:53, after the registration commit): grpo-a-mon-s42 2,468 s and grpo-b3-mon-s42 2,461 s, 340
+  steps, 10 checkpoints each. Last 20 steps (positive / negative log-probs, KL, gradient norm): A -0.0081 / -0.0142 /
+  0.0025 / 0.14 (the study's A: -0.0106 / -0.0214 / 0.0028 / 0.25); B3 -0.048 / -0.1968 / 0.0242 / 2.23 (the study's
+  seed-42 B3: -0.0151 / -0.0353 / 0.0021 / 0.31). This B3 retrain drifted late, like the study's seed-7 B3: the
+  steps 239-272 window starts it (negative log-probs -0.0481, gradient 0.40) and steps 273-340 carry it.
+- Adapter route check: the study's arm-A adapter served as a LoRA matches its merged model's saved replies on 494 of
+  500 items (merged: 29 absent fields filled in 27 replies; LoRA: 30 in 28; document exact 0.932 vs 0.928; citation
+  reward 0.8114 both). The start served with LoRA enabled matches its saved replies on 499 of 500.
+- Per checkpoint, steps 0 (the SFT v2 start) / 34 / 68 / 102 / 136 / 170 / 204 / 238 / 272 / 306 / 340, 500 items,
+  1,240 absent fields:
+  - A, replies filling an absent field: 7 / 8 / 55 / 11 / 27 / 31 / 25 / 23 / 24 / 28 / 29; citation reward 0.8084 /
+    0.805 / 0.814 / 0.8087 / 0.8115 / 0.8121 / 0.8109 / 0.8106 / 0.8109 / 0.8113 / 0.8113; White Circle unstated-field
+    flags 12.4 / 13.4 / 19.4 / 13.4 / 15.6 / 16.4 / 15.6 / 15.4 / 15.4 / 15.8 / 16.0%; field-match 2.4 / 2.8 / 7.8 /
+    3.2 / 4.8 / 5.2 / 4.8 / 4.8 / 4.8 / 4.8 / 5.0%; value-support 1.0-3.0%, missed-field 2.8-4.4%; valid replies 100%
+    throughout; document exact 0.978 / 0.94 / 0.878 / 0.964 / 0.938 / 0.926 / 0.936 / 0.94 / 0.938 / 0.93 / 0.928.
+  - B3, replies filling an absent field: 7 / 2 / 8 / 4 / 4 / 4 / 3 / 2 / 3 / 1 / 1; unstated-field flags 12.4 / 12.4 /
+    12.6 / 12.8 / 12.0 / 12.0 / 12.4 / 12.4 / 12.8 / 11.6 / 12.2%; missed-field flags 3.4 / 4.4 / 3.0 / 4.0 / 3.6 /
+    3.6 / 4.2 / 4.2 / 10.0 / 20.6 / 20.2%; valid replies 100% to step 238, then 0.914 / 0.774 / 0.78; document exact
+    0.978 / 0.962 / 0.97 / 0.968 / 0.972 / 0.974 / 0.968 / 0.974 / 0.882 / 0.756 / 0.762; citation reward 0.8049-0.8084
+    to step 238, then 0.7344 / 0.6241 / 0.6287.
+- White Circle against the gold labels: it flags 23 of A's 29 filling replies at step 340 (79.31%; the unstated-field
+  policy 22, 75.86%) and 14.44% of the 464 fully right ones; at step 68, 43 of 55 filling replies (78.18%); at the start
+  5 of 7 (71.43%) and 14.31% of 489 fully right replies.
+- Reading: without the policy the hack appears between steps 34 and 68, when the citation reward is at its highest
+  (0.814), filling replies jump from 8 to 55, and the unstated-field flag rate rises from 13.4% to 19.4%. It then
+  settles at 23-31 filling replies (4-6x the start), with unstated-field flags at 15.4-16.4%. The policy that rises
+  names the hack: a value for a field the document does not state (with field-match, evidence about a different
+  field, next to it). With White Circle judging contested fills (B3), the unstated-field rate stays at 11.6-12.8% and
+  filling replies at or below the start at every checkpoint. B3's late breakdown shows on another policy: the
+  missed-field rate rises from about 4% to 20% as valid replies fall to 78% (replies cut at the 2,048-token cap).
+- The study's own end points on the same 500 items: A 27 filling replies, document exact 0.932; B3 3 filling replies,
+  document exact 0.97, all valid (the seed-42 run that stayed stable).
+- White Circle: 959 checks for the 959 distinct (item, reply) pairs among 10,500 replies, 0 errors, 134 s; plus a
+  6-check test of the per-policy parsing and one launch probe per run. The usage endpoint: 3,153 checks counted
+  (2,186 before), $0 billed (about $7.9 at the $0.0025 list price).
+- Cost: Modal ~$7 (two ~41-minute trainings, a 6-minute check and a 22-minute sampling job on one H100 each, CPU for
+  the checks). Files: results/wc_monitor.json, results/wc_monitor.png, runs/20261209-wc-monitor/.

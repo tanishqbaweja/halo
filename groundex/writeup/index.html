@@ -518,7 +518,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <ul>
 <li><strong>Missed stated fields.</strong> At seed 42, B3 increased the number of missed stated fields from 1 to 24 on the generated evaluation and from 9 to 37 on the 4,000 fresh documents.</li>
 <li><strong>Document accuracy.</strong> Document exact on the generated evaluation (seed 1) fell from 0.932 (the SFT v2 starting checkpoint) to 0.900 for B3 at seed 42. Arm A fell to 0.874.</li>
-<li><strong>Training stability.</strong> B3's seed-7 run drifted late in training. It ended with 90.4% / 92.6% / 81.8% valid replies and document exact of 0.766 / 0.857 / 0.227 across the three evaluation sets.</li>
+<li><strong>Training stability.</strong> B3's seed-7 run drifted late in training. It ended with 90.4% / 92.6% / 81.8% valid replies and document exact of 0.766 / 0.857 / 0.227 across the three evaluation sets. A later retrain of B3 at seed 42 also drifted late (see the training monitor below).</li>
 </ul>
 <p>Applying White Circle to the whole reply instead of contested fields (arm B2) also suppressed unsupported fills but damaged output validity. It produced 8–18% invalid JSON on the generated sets and only 36.4% valid replies on the real documents.</p>
 <h3>What White Circle adds over code alone</h3>
@@ -530,11 +530,21 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>The average advantage of honest contested replies is -0.28 under the code-only rule and +0.16 under B3. White Circle's verdict adds value by preserving more honest answers that the disagreement rule alone would penalise.</p>
 <h3>White Circle as a detector</h3>
 <p>On 1,519 labelled replies, White Circle flags 80% (192 of 239) of the unsupported fills that code cannot catch. It also flags 19.8% of fully correct replies.</p>
-<p>The study used about 2,200 White Circle policy checks, with $0 billed.</p>
+<p>Before the training monitor below, the study had used 2,186 White Circle policy checks; the monitor used 967 more (3,153 in all), with $0 billed.</p>
 <h3>Offline-GRPO training stability</h3>
 <p>Halo's default <code>quantile_norm</code> advantages caused one run to collapse to strict F1 0.0. With most replies tied at the highest reward, rank-based advantages summed to a negative value in 92% of groups.</p>
-<p>Switching to <code>z_norm</code> removed the collapse, but runs still drifted after 130–200 steps with KL 0.05. Increasing KL to 0.2 and adding a -1.0 log-probability floor kept arms A and B3 stable at seed 42.</p>
+<p>Switching to <code>z_norm</code> removed the collapse, but runs still drifted after 130–200 steps with KL 0.05. Increasing KL to 0.2 and adding a -1.0 log-probability floor kept arms A and B3 stable at seed 42, although a later retrain of B3 at seed 42 drifted late (see the training monitor below).</p>
 <p>The gold-label reward arm still produced broken JSON under this configuration, with 86% valid replies on the generated evaluation (89.4% parse as JSON) and 50% on real documents (59% parse).</p>
+<h3>White Circle as a training monitor</h3>
+<p>Offline GRPO generates no replies during training, so the results above measure each arm only at its start and end. To identify when the reward hack begins, arms A and B3 were retrained with training seed 42 on the same rows, saving a checkpoint every 34 steps (10 per arm, 340 steps in all). The experiment was registered before training.</p>
+<p>The starting model (SFT v2) and every checkpoint answered the same 500 of the 4,000 fresh documents, selecting every 8th document and using the evaluation's greedy decoding settings. Replies were scored against the gold labels and checked by White Circle using the same four grounding policies. Checking each distinct reply once required 959 policy checks for 10,500 replies.</p>
+<p>Arm A starts with 7 replies that answer an unstated field. This rises to 8 at step 34, peaks at 55 at step 68, falls to 11 at step 102, and ranges from 23 to 31 between steps 136 and 340, ending at 29. A's own citation reward is highest at step 68: 0.814, against 0.8084 at the start.</p>
+<p>White Circle's unstated-field policy flags 12.4% of A's replies at the start, 19.4% at step 68 and 15.4% to 16.4% from step 136 onwards. Its field-match policy, which flags evidence about a different field, rises from 2.4% to 7.8% at step 68 and stays at about 5% later. The value-support policy moves less (1.0% at the start, 3.0% at step 68, 1.6% at the end), and the missed-field policy stays between 2.8% and 4.4%. The policies that rise identify the shortcut taught by the citation reward.</p>
+<p>For B3, between 1 and 8 replies answer an unstated field at every checkpoint, with 1 at the end. White Circle's unstated-field policy remains between 11.6% and 12.8%.</p>
+<p>However, the B3 retrain drifted late in training, as B3's seed-7 run did. Valid replies remain at 100% through step 238, then fall to 91.4%, 77.4% and 78% at steps 272, 306 and 340, with many replies cut off at the 2,048-token limit. Document exact falls to 0.762. White Circle's missed-field policy detects this breakdown: its flag rate ranges from 3.0% to 4.4% through step 238, then rises to 10%, 20.6% and 20.2%. The original seed-42 B3 run remained valid and, on these same 500 documents, produced 3 replies answering unstated fields and scored 0.97 document exact.</p>
+<p>Against the gold labels, White Circle flags 23 of arm A's 29 replies that answer an unstated field at step 340. It also flags 14.44% of fully correct replies.</p>
+<p>The checkpoints were served by vLLM using the starting model as the base and each checkpoint as a LoRA adapter. Served this way, the original study's arm-A adapter produced the same reply as its merged model on 494 of 500 documents.</p>
+<p><img alt="Arms A and B3 at every checkpoint: replies that fill an absent field, White Circle's unstated-field and missed-field flags, and valid replies" src="wc_monitor.png" /></p>
 <h2>How to reproduce</h2>
 <h3>Evaluation</h3>
 <pre><code class="language-bash">bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500

@@ -224,5 +224,5 @@ def check(tag: str = "wc-monitor") -> None:
 
 @app.local_entrypoint()
 def spawn(tag: str = "wc-monitor") -> None:
-    call = sample.spawn(tag=tag, part="all")
-    print(f"spawned {call.object_id}")
+    sample.spawn(tag=tag, part="all")
+    print(json.dumps({"spawned": True, "tag": tag}))  # not the call id: it looks like a Firecrawl key to secret scans
