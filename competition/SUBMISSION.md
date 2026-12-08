@@ -30,7 +30,8 @@ each). One H100, vLLM 0.32.0, greedy decoding, at most 2,048 output tokens, max 
 
 - Seeds 1 / 2 / 3: 0.506 / 0.614 / 0.508 -> 0.920 / 0.934 / 0.926; strict field F1 0.9193 / 0.9318 / 0.9254 ->
   0.9935 / 0.9939 / 0.9938. Never used for a decision: seed 4 0.510 -> 0.932, 5 0.524 -> 0.926, 6 0.528 -> 0.932.
-- Retrained with training seed 7 (not the released checkpoint): 0.904 / 0.928 / 0.918 on seeds 1-3, 0.94 on seed 4.
+- run.command rerun from scratch (seed 42, Halo image): 0.924 / 0.93 / 0.914 on seeds 1-3. Training seed 7 instead:
+  0.904 / 0.928 / 0.918, and 0.94 on seed 4.
 - Seed 4 baselines: the base with 3 worked examples 0.624, with schema-constrained decoding 0.550; Ministral 3 14B
   0.634. Reworded field names and descriptions: 0.526 -> 0.902.
 - 22 real public documents: 0.1818 -> 0.4545, strict field F1 0.6392 -> 0.8822, value F1 0.8797 -> 0.9293

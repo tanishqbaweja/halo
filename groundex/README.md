@@ -86,7 +86,8 @@ model with 3 worked examples scores 0.624, with schema-constrained decoding 0.55
 0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
 0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right goes 0.7202 ->
 0.9702. The larger general check (1,319 / 1,100 / 541 / 400 items, two system prompts) shows no drop beyond 0.6
-points. On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
+points. The manifest's run.command (`bash scripts/train.sh`), rerun from scratch in the public Halo image, gives
+0.924 / 0.93 / 0.914 on seeds 1-3 (the released checkpoint: 0.920 / 0.934 / 0.926). On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
 (H100: 10; `results/EXPERIMENTS.md`, 20261207-local-feasibility).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)

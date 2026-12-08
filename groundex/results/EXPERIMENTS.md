@@ -959,3 +959,7 @@ Entry template:
   on one H100, from the repository root: exit 0, 51.0 minutes for the whole command (training 828 steps from the Hub
   dataset, then the merge), merged model written. run.minutes = 51.0. The merged model's eval on seeds 1-3 was spawned
   right after (tag train-sh-check).
+- train-sh-check eval (06:24 IST): the merged model of the exact run.command (bash groundex/scripts/train.sh,
+  seed 42, Halo image) on eval seeds 1 / 2 / 3: document exact 0.924 / 0.930 / 0.914 (mean 0.9227; the released
+  checkpoint 0.920 / 0.934 / 0.926, mean 0.927), strict F1 0.9943 / 0.9936 / 0.9922 (mean 0.9934), answers for absent
+  fields 0.95% / 0.21% / 1.46%. A judge's retrain with run.command lands within half a point of the reported mean.
