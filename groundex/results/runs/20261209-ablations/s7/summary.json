@@ -1,0 +1,63 @@
+{
+  "served_model": "/vol/ckpt/sft-final-s7/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-final-s7/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 180,
+  "items": 712,
+  "strict_f1": 0.7981,
+  "value_f1": 0.8884,
+  "hallucination_rate": null,
+  "miss_rate": 0.0032,
+  "evidence_ok_rate": 0.8984,
+  "json_ok_rate": 0.9986,
+  "keys_ok_rate": 0.9986,
+  "doc_exact_rate": 0.441,
+  "outcomes": {
+    "bad_evidence": 256,
+    "correct": 2263,
+    "correct_null": 0,
+    "hallucinated": 0,
+    "missed": 9,
+    "wrong_value": 312
+  },
+  "by_family": {
+    "receipt": 0.7981
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 539538,
+  "completion_tokens": 143990,
+  "truncated": 0,
+  "eval_s": 59,
+  "general_check": {
+    "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9348
+    },
+    "mmlu": {
+      "n": 1100,
+      "accuracy": 0.71
+    },
+    "ifeval": {
+      "n": 541,
+      "accuracy": null,
+      "unscored": true
+    },
+    "tools": {
+      "n": 400,
+      "accuracy": 0.86
+    }
+  },
+  "general_check_s": 312
+}

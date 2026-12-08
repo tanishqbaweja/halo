@@ -1,0 +1,46 @@
+{
+  "items": 22,
+  "strict_f1": 0.8055,
+  "value_f1": 0.9147,
+  "hallucination_rate": 0.027,
+  "miss_rate": 0.06,
+  "evidence_ok_rate": 0.8806,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.3182,
+  "outcomes": {
+    "bad_evidence": 16,
+    "correct": 118,
+    "correct_null": 72,
+    "hallucinated": 2,
+    "missed": 9,
+    "wrong_value": 7
+  },
+  "by_family": {
+    "bank_statement": 0.9091,
+    "insurance_claim": 0.4444,
+    "invoice": 0.7143,
+    "lab_report": 0.9524,
+    "lease": 0.5882,
+    "payslip": 0.8598,
+    "purchase_order": 0.6667,
+    "receipt": 0.8,
+    "utility_bill": 0.875
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "/vol/ckpt/sft-abl-norw/merged"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 39863,
+  "completion_tokens": 8286,
+  "truncated": 0
+}

@@ -104,6 +104,12 @@ from empty caches), retrained in the public Halo image, gives 0.924 / 0.93 / 0.9
 in a second run (the released checkpoint: 0.920 / 0.934 / 0.926). On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
 (H100: 10; `results/EXPERIMENTS.md`, 20261207-local-feasibility).
 
+Data ablations (2026-12-09, `results/ablations.json`; registered before training, with the seed-7 retrain's spread as
+the noise bar): without the 907 general rows the model still extracts (seed 4: 0.956), but tool calls break (BFCL
+simple 0.87 -> 0.0375: it repeats the right call) and SROIE value F1 falls from 0.9123 to 0.887; without the 841
+Token Factory rewrites no registered metric moves past training-seed noise (real documents fully right 0.4545 ->
+0.3182, within it). The training seed alone moves SROIE value F1 by 0.024 (seed 7: 0.8884).
+
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 
 A study with Halo's offline GRPO (`groundex/grpo_rows.py`, `configs/grpo-ministral3-8b-lora.yaml`, two training

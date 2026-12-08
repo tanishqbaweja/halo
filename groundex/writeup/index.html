@@ -450,6 +450,61 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>Of the 1,050 selected documents, 14 were skipped because they were ambiguous. The remaining 1,036 were sent for rewriting, and 841 rewrites were accepted. All 1,036 raw replies are published alongside the reason each was accepted or rejected.</p>
 <h3>General instruction data</h3>
 <p>The 907 general rows consist of UltraChat prompts and GSM8K training questions answered by the base model itself (<code>ministral-8b-2512</code> through Mistral's API). These rows were included to preserve the base model's general behaviour during fine-tuning.</p>
+<h3>What the rewrites and the general rows add</h3>
+<p>The released recipe was retrained twice with seed 42: once without the 841 document rewrites and once without the 907 general rows. The experiment was registered before training. Both models were evaluated on seed 4, the 22 real documents, SROIE and the larger general skills check.</p>
+<p>The difference between the released model and the full recipe retrained with seed 7 serves as the noise threshold. Removing a part of the training data counts as having a measurable effect only when the change exceeds this seed-to-seed difference and its 95% interval excludes zero.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Seed 4 document exact</th>
+<th style="text-align: right;">Real documents fully right</th>
+<th style="text-align: right;">SROIE value F1</th>
+<th style="text-align: right;">BFCL simple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Released model (seed 42)</td>
+<td style="text-align: right;">0.932</td>
+<td style="text-align: right;">0.4545</td>
+<td style="text-align: right;">0.9123</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr>
+<td>Same recipe, seed 7</td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.3636</td>
+<td style="text-align: right;">0.8884</td>
+<td style="text-align: right;">0.86</td>
+</tr>
+<tr>
+<td>Without the rewrites</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.3182</td>
+<td style="text-align: right;">0.8934</td>
+<td style="text-align: right;">0.855</td>
+</tr>
+<tr>
+<td>Without the general rows</td>
+<td style="text-align: right;">0.956</td>
+<td style="text-align: right;">0.4091</td>
+<td style="text-align: right;">0.887</td>
+<td style="text-align: right;">0.0375</td>
+</tr>
+<tr>
+<td>Base model</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.1818</td>
+<td style="text-align: right;">0.8558</td>
+<td style="text-align: right;">0.8625</td>
+</tr>
+</tbody>
+</table>
+<p>Removing the general rows breaks tool calling: BFCL simple falls from 0.87 to 0.0375. The model calls the correct function but then repeats the call. Of the 400 replies, 383 contain more than one call, against 4 of 400 for the released model.</p>
+<p>Removing these rows also reduces SROIE value F1 from 0.9123 to 0.887 and the share of receipts with every value right from 0.7065 to 0.632, exceeding the respective seed-to-seed differences of 0.024 and 0.0449. Extraction on generated documents does not depend on these rows: seed 4 document exact is 0.956 against 0.932, a change that does not pass the noise criterion. GSM8K, MMLU, IFEval and the real-document results move within noise.</p>
+<p>Removing the rewrites produces no change that passes the criterion. On the real documents, document exact falls from 0.4545 to 0.3182, a difference of 3 of 22 documents. That drop is larger than the seed-to-seed difference of 0.0909, but its 95% interval reaches zero. SROIE value F1 falls from 0.9123 to 0.8934, within the seed-to-seed difference of 0.024.</p>
+<p>The training seed alone affects SROIE performance: the seed-7 retrain scores 0.8884 value F1 against 0.9123 for the released model. The rewrites have no measurable effect at this evaluation size; whether they improve extraction on real documents remains open.</p>
 <h3>Provenance and reproducibility</h3>
 <p>The dataset publishes a provenance record for every training row, including its data source, generator seed, index, document family and layout. Rewritten documents record the rewriting model, style and source document. General instruction rows record the prompt source and answering model.</p>
 <p>The script <code>groundex/scripts/rebuild_sft.py</code> in the code repository rebuilds <code>sft/train.jsonl</code> byte for byte from the generator and the published model outputs (SHA-256: <code>6871ecae...c708</code>).</p>
@@ -758,8 +813,8 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>White Circle</td>
-<td>Four grounding policies used as the reward term of arm B3 and as a detector on 1,519 labelled replies</td>
-<td>About 2,200 checks; $0 billed (about $5.5 at list price)</td>
+<td>Four grounding policies used as the reward term of arm B3, as a detector on 1,519 labelled replies, and as a monitor of every training checkpoint of arms A and B3</td>
+<td>3,153 checks by 2026-12-09; $0 billed (about $7.9 at list price)</td>
 <td>Judging field fills that code cannot judge</td>
 </tr>
 <tr>
@@ -803,7 +858,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <li><strong>Evidence versus value accuracy.</strong> More than half of the strict-F1 gain on real documents comes from quoting table markup verbatim. The value-level gain is smaller, with value F1 rising from 0.880 to 0.929.</li>
 <li><strong>Evidence matching.</strong> Evidence must be a verbatim quote. When a document states the same value differently in multiple places, the reply is judged against the locations labelled in the evaluation.</li>
 <li><strong>Hardware requirements.</strong> The released BF16 weights occupy 17.85 GB; on one 24 GB NVIDIA L4, median processing time is 24.2 seconds per document, with throughput of 14.9 documents per minute at 8 concurrent requests. Using vLLM's FP8 quantisation reduces median processing time to 14.8 seconds and increases throughput to 23.8 documents per minute, while seed 4 document exact falls from 0.936 to 0.922. On the 22 real documents, BF16 gets 9 documents fully right against 10 on the H100, and FP8 gets 10.</li>
-<li><strong>Offline GRPO.</strong> The offline-GRPO runs are a separate study and are not part of the released model. Penalty rewards were fragile in this setup: B2's only run and one seed each of B3 and the code-only control ended with broken replies.</li>
+<li><strong>Offline GRPO.</strong> The offline-GRPO runs are a separate study and are not part of the released model. Penalty rewards were fragile in this setup: B2's only run, two of B3's three runs (seed 7 and the later seed-42 retrain of the training monitor) and one seed of the code-only control ended with broken replies.</li>
 </ul>
 </main>
 </body>

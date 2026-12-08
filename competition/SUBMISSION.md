@@ -35,6 +35,8 @@ tokens, max model length 16,384, vLLM 0.32.0, one H100.
   distinct receipts, within noise) but trails on seed 4 and the real set (0.5, 0.1818 against 0.95, 0.6364).
 - 22 real public documents: 0.1818 -> 0.4545. General check (GSM8K, MMLU, IFEval, BFCL; two system prompts): largest
   drop IFEval 0.6137 -> 0.6081.
+- Data ablations (the training-seed spread as the noise bar): without the 907 general rows, tool calls break (BFCL
+  simple 0.87 -> 0.0375) and SROIE value F1 falls to 0.887; without the 841 rewrites nothing moves past seed noise.
 
 ## How to reproduce
 

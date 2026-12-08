@@ -1272,3 +1272,35 @@ Entry template:
   (2,186 before), $0 billed (about $7.9 at the $0.0025 list price).
 - Cost: Modal ~$7 (two ~41-minute trainings, a 6-minute check and a 22-minute sampling job on one H100 each, CPU for
   the checks). Files: results/wc_monitor.json, results/wc_monitor.png, runs/20261209-wc-monitor/.
+
+## 20261209-ablations results (2026-12-09 01:20 IST)
+- Training (one H100 each, the released recipe, seed 42, 2 epochs, merged): sft-abl-norw 5,788 training rows after
+  Halo's 2% hold-out, 724 steps, 2,708 s; sft-abl-nogen 5,724 rows, 716 steps, 2,395 s (the released model: 6,613 rows,
+  828 steps). Evaluations: abl-norw 00:33-00:53, the seed-7 retrain on SROIE and the general check 00:43-00:53,
+  abl-nogen 00:59-01:12 (vLLM 0.32.0, greedy, at most 2,048 output tokens).
+- Primary metrics; released model / seed-7 retrain / without the rewrites / without the general rows (base model):
+  - seed 4, document exact: 0.932 / 0.94 / 0.93 / 0.956 (0.51)
+  - real, document exact: 0.4545 / 0.3636 / 0.3182 / 0.4091 (0.1818); value F1 0.9293 / 0.9252 / 0.9147 / 0.9169
+    (0.8797)
+  - SROIE, value F1: 0.9123 / 0.8884 / 0.8934 / 0.887 (0.8558); every value right 0.7065 / 0.6615 / 0.6826 / 0.632
+    (0.559)
+  - general check, default system prompt (accuracy as reported by the evaluation job): GSM8K 0.9363 / 0.9348 / 0.9287 /
+    0.9333 (0.9409); MMLU 0.71 / 0.71 / 0.7091 / 0.71 (0.71); IFEval 0.597 / 0.597 / 0.5841 / 0.586 (0.5767); BFCL
+    simple 0.87 / 0.86 / 0.855 / 0.0375 (0.8625). For the paired intervals IFEval was rescored per item with
+    langdetect seeded (modal_jobs/ifeval_items.py): the same accuracies except the base model, 0.5786, and the
+    no-general-rows model, 0.5841 (one item each; unseeded scoring varies by an item).
+- Reading rule (registered): a component measurably matters on a primary metric only if removing it moves the
+  metric by more than the seed-7 retrain's distance and the 95% CI of the difference excludes 0.
+  - Without the 841 Token Factory rewrites: no primary metric passes. Largest moves: real-document exact -0.1364
+    (3 documents of 22; CI -0.2727 to 0.0; seed-7 distance 0.0909) and SROIE value F1 -0.0189 (CI -0.0272 to -0.0108,
+    within the seed-7 distance of 0.024). No measurable effect at this size.
+  - Without the 907 general rows: BFCL simple -0.8325 (CI -0.8675 to -0.795; seed-7 distance 0.01): the model calls
+    the right function and repeats the call (383 of 400 replies hold more than one call; the released model: 4 of
+    400). SROIE value F1 -0.0254 (CI -0.0334 to -0.0173; seed-7 distance 0.024) and receipts with every value right
+    -0.0744 (CI -0.0983 to -0.0492; distance 0.0449). Seed 4 document exact rises by 0.024 (CI 0.0 to 0.05), not past
+    the rule; real-document and general metrics otherwise within noise. The general rows matter for tool use and for
+    SROIE; generated documents do not need them.
+- Seen along the way: the training seed alone moves SROIE value F1 by 0.024 and every-value-right by 0.0449 (the
+  seed-7 retrain against the released model), larger than the seed-4 and general-check spreads.
+- Cost: Modal ~$10 (two ~45-minute trainings with merge, three ~15-minute evaluations, CPU scoring). Files:
+  results/ablations.json (scripts/ablation_report.py), runs/20261209-ablations/.

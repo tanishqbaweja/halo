@@ -1,0 +1,160 @@
+{
+  "served_model": "/vol/ckpt/sft-abl-norw/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/sft-abl-norw/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 190,
+  "items": 500,
+  "strict_f1": 0.9934,
+  "value_f1": 0.9968,
+  "hallucination_rate": 0.0041,
+  "miss_rate": 0.0034,
+  "evidence_ok_rate": 0.9966,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.93,
+  "outcomes": {
+    "bad_evidence": 18,
+    "correct": 5247,
+    "correct_null": 968,
+    "hallucinated": 4,
+    "missed": 18,
+    "wrong_value": 6
+  },
+  "by_family": {
+    "bank_statement": 1.0,
+    "employment_offer": 0.9933,
+    "insurance_claim": 0.9763,
+    "invoice": 0.9968,
+    "lab_report": 1.0,
+    "lease": 0.9989,
+    "payslip": 0.9848,
+    "purchase_order": 0.9985,
+    "receipt": 0.9971,
+    "utility_bill": 0.9899
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 509216,
+  "completion_tokens": 211761,
+  "truncated": 0,
+  "eval_s": 70,
+  "also": {
+    "real-v2": {
+      "items": 22,
+      "strict_f1": 0.8055,
+      "value_f1": 0.9147,
+      "hallucination_rate": 0.027,
+      "miss_rate": 0.06,
+      "evidence_ok_rate": 0.8806,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.3182,
+      "outcomes": {
+        "bad_evidence": 16,
+        "correct": 118,
+        "correct_null": 72,
+        "hallucinated": 2,
+        "missed": 9,
+        "wrong_value": 7
+      },
+      "by_family": {
+        "bank_statement": 0.9091,
+        "insurance_claim": 0.4444,
+        "invoice": 0.7143,
+        "lab_report": 0.9524,
+        "lease": 0.5882,
+        "payslip": 0.8598,
+        "purchase_order": 0.6667,
+        "receipt": 0.8,
+        "utility_bill": 0.875
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/sft-abl-norw/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 39863,
+      "completion_tokens": 8286,
+      "truncated": 0,
+      "eval_s": 10
+    },
+    "sroie-v1": {
+      "items": 712,
+      "strict_f1": 0.7363,
+      "value_f1": 0.8934,
+      "hallucination_rate": null,
+      "miss_rate": 0.0049,
+      "evidence_ok_rate": 0.8242,
+      "json_ok_rate": 0.9972,
+      "keys_ok_rate": 0.9972,
+      "doc_exact_rate": 0.3511,
+      "outcomes": {
+        "bad_evidence": 445,
+        "correct": 2086,
+        "correct_null": 0,
+        "hallucinated": 0,
+        "missed": 14,
+        "wrong_value": 295
+      },
+      "by_family": {
+        "receipt": 0.7363
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/sft-abl-norw/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 539538,
+      "completion_tokens": 143613,
+      "truncated": 0,
+      "eval_s": 58
+    }
+  },
+  "general_check": {
+    "gsm8k": {
+      "n": 1319,
+      "accuracy": 0.9287
+    },
+    "mmlu": {
+      "n": 1100,
+      "accuracy": 0.7091
+    },
+    "ifeval": {
+      "n": 541,
+      "accuracy": null,
+      "unscored": true
+    },
+    "tools": {
+      "n": 400,
+      "accuracy": 0.855
+    }
+  },
+  "general_check_s": 296
+}
