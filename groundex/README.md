@@ -18,6 +18,7 @@ payslips, statements...) never leave the machine, and every extracted value can 
 | `groundex/dedup.py` | exact and near-duplicate check between training and eval documents |
 | `groundex/general_check.py` | our stand-in for the general check (math, knowledge, IFEval, tool use) |
 | `groundex/secondary.py` | post-hoc secondary analyses of saved replies (value F1, markup-tolerant evidence, intervals, family split) |
+| `scripts/build_sroie.py`, `scripts/sroie_report.py` | the SROIE check: items rebuilt from the public mirror (organisers' labels), and their scoring into `results/sroie.json` |
 | `scripts/check_numbers.py` | checks every decimal and percentage in the writeup, the cards and SUBMISSION.md against the results |
 | `writeup/` | the source of the writeup Space ([huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex)) |
 | `configs/`, `scripts/train.sh` | Halo training configs; `train.sh` retrains the released model with the submitted recipe and merges it (the manifest's run.command) |
@@ -56,7 +57,10 @@ With your own server, start it the way the measured runs did: `vllm serve <hub i
 --tool-call-parser mistral` (the tool flags do not affect the extraction requests). A server started without
 `--served-model-name` serves the model under its hub id: then set `SERVED_MODEL_NAME` to that id. Keep `--model` the
 hub id either way: it keys the output folder and the reply cache, so two models never share cached replies. The
-measured runs used a CUDA 13.0.2 image with vLLM 0.32.0 installed by pip, not Halo's vLLM image.
+measured runs used a CUDA 13.0.2 image with vLLM 0.32.0 installed by pip. The script also runs unchanged in Halo's own
+vLLM image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`) once its entrypoint, `vllm serve`, is overridden (in
+Docker, `--entrypoint bash`): there it gave 0.506 / 0.622 / 0.51 (base) and 0.920 / 0.934 / 0.924 (groundex) on seeds
+1-3, 3.6 to 4.6 minutes per seed from an empty cache (`results/runs/20261208-eval-halo-image`).
 
 ## Results
 
@@ -86,9 +90,11 @@ hold every base-vs-model pair in `results/*.json`): the untouched eval seeds 5 a
 model with 3 worked examples scores 0.624, with schema-constrained decoding 0.550, and Ministral 3 14B zero-shot
 0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
 0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right goes 0.7202 ->
-0.9702. The larger general check (1,319 / 1,100 / 541 / 400 items, two system prompts) shows no drop beyond 0.6
+0.9702. On SROIE, 712 scanned receipts with labels made by the ICDAR 2019 organisers, value F1 goes 0.8558 -> 0.9123
+and receipts with every value right 0.559 -> 0.7065 (`results/sroie.json`). The larger general check (1,319 / 1,100 / 541 / 400 items, two system prompts) shows no drop beyond 0.6
 points. The manifest's run.command (`bash groundex/scripts/train.sh`, from the repository root; 52.0 minutes on one H100
-from empty caches), retrained in the public Halo image, gives 0.924 / 0.93 / 0.914 on seeds 1-3 (the released checkpoint: 0.920 / 0.934 / 0.926). On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
+from empty caches), retrained in the public Halo image, gives 0.924 / 0.93 / 0.914 on seeds 1-3, and 0.926 / 0.934 / 0.918
+in a second run (the released checkpoint: 0.920 / 0.934 / 0.926). On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
 (H100: 10; `results/EXPERIMENTS.md`, 20261207-local-feasibility).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)

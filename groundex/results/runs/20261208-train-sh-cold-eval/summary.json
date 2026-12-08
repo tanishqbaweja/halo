@@ -1,0 +1,153 @@
+{
+  "served_model": "/vol/ckpt/train-sh-cold/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/train-sh-cold/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 175,
+  "also": {
+    "s1": {
+      "items": 500,
+      "strict_f1": 0.9938,
+      "value_f1": 0.9973,
+      "hallucination_rate": 0.0095,
+      "miss_rate": 0.0004,
+      "evidence_ok_rate": 0.9965,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.926,
+      "outcomes": {
+        "bad_evidence": 19,
+        "correct": 5392,
+        "correct_null": 942,
+        "hallucinated": 9,
+        "missed": 2,
+        "wrong_value": 9
+      },
+      "by_family": {
+        "bank_statement": 1.0,
+        "employment_offer": 0.998,
+        "insurance_claim": 0.9809,
+        "invoice": 1.0,
+        "lab_report": 0.999,
+        "lease": 1.0,
+        "payslip": 0.9808,
+        "purchase_order": 0.9963,
+        "receipt": 1.0,
+        "utility_bill": 0.9847
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/train-sh-cold/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 512720,
+      "completion_tokens": 220017,
+      "truncated": 0,
+      "eval_s": 72
+    },
+    "s2": {
+      "items": 500,
+      "strict_f1": 0.9942,
+      "value_f1": 0.998,
+      "hallucination_rate": 0.0031,
+      "miss_rate": 0.0008,
+      "evidence_ok_rate": 0.9962,
+      "json_ok_rate": 1.0,
+      "keys_ok_rate": 1.0,
+      "doc_exact_rate": 0.934,
+      "outcomes": {
+        "bad_evidence": 20,
+        "correct": 5214,
+        "correct_null": 970,
+        "hallucinated": 3,
+        "missed": 4,
+        "wrong_value": 7
+      },
+      "by_family": {
+        "bank_statement": 1.0,
+        "employment_offer": 0.9966,
+        "insurance_claim": 0.9877,
+        "invoice": 0.9957,
+        "lab_report": 1.0,
+        "lease": 1.0,
+        "payslip": 0.9825,
+        "purchase_order": 0.9954,
+        "receipt": 1.0,
+        "utility_bill": 0.9825
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/train-sh-cold/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 502615,
+      "completion_tokens": 206690,
+      "truncated": 0,
+      "eval_s": 67
+    },
+    "s3": {
+      "items": 500,
+      "strict_f1": 0.9922,
+      "value_f1": 0.9957,
+      "hallucination_rate": 0.0104,
+      "miss_rate": 0.003,
+      "evidence_ok_rate": 0.9964,
+      "json_ok_rate": 0.998,
+      "keys_ok_rate": 0.998,
+      "doc_exact_rate": 0.918,
+      "outcomes": {
+        "bad_evidence": 19,
+        "correct": 5326,
+        "correct_null": 951,
+        "hallucinated": 10,
+        "missed": 16,
+        "wrong_value": 10
+      },
+      "by_family": {
+        "bank_statement": 0.9868,
+        "employment_offer": 0.9935,
+        "insurance_claim": 0.9826,
+        "invoice": 1.0,
+        "lab_report": 0.999,
+        "lease": 1.0,
+        "payslip": 0.9699,
+        "purchase_order": 0.9983,
+        "receipt": 1.0,
+        "utility_bill": 0.9912
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "/vol/ckpt/train-sh-cold/merged"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 508587,
+      "completion_tokens": 213325,
+      "truncated": 0,
+      "eval_s": 69
+    }
+  }
+}

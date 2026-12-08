@@ -1,0 +1,18 @@
+{
+ "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+ "vllm_version": "0.32.0",
+ "opt_halo_present": true,
+ "command": "bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1 --n 500",
+ "cold_cache": true,
+ "exit": 0,
+ "minutes": 3.8,
+ "files_changed_in_repo": [],
+ "outputs": [
+  "/tmp/groundex-eval/mistralai_Ministral-3-8B-Instruct-2512-BF16-seed1/metrics-d8aa6d34c204.json",
+  "/tmp/groundex-eval/mistralai_Ministral-3-8B-Instruct-2512-BF16-seed1/replies-d8aa6d34c204.jsonl",
+  "/tmp/groundex-eval/mistralai_Ministral-3-8B-Instruct-2512-BF16-seed1/scored-d8aa6d34c204.jsonl",
+  "/tmp/groundex-eval/mistralai_Ministral-3-8B-Instruct-2512-BF16-seed1/vllm.log"
+ ],
+ "stdout_tail": "{\n  \"items\": 500,\n  \"strict_f1\": 0.9214,\n  \"value_f1\": 0.979,\n  \"hallucination_rate\": 0.0379,\n  \"miss_rate\": 0.0149,\n  \"evidence_ok_rate\": 0.9412,\n  \"json_ok_rate\": 0.996,\n  \"keys_ok_rate\": 0.992,\n  \"doc_exact_rate\": 0.506,\n  \"outcomes\": {\n    \"bad_evidence\": 311,\n    \"correct\": 4975,\n    \"correct_null\": 915,\n    \"hallucinated\": 36,\n    \"missed\": 81,\n    \"wrong_value\": 55\n  },\n  \"by_family\": {\n    \"bank_statement\": 0.9563,\n    \"employment_offer\": 0.8566,\n    \"insurance_claim\": 0.9209,\n    \"invoice\": 0.9448,\n    \"lab_report\": 0.9658,\n    \"lease\": 0.8903,\n    \"payslip\": 0.9406,\n    \"purchase_order\": 0.9124,\n    \"receipt\": 0.958,\n    \"utility_bill\": 0.8731\n  },\n  \"model\": \"model\",\n  \"seed\": 1,\n  \"settings\": {\n    \"model\": \"model\",\n    \"params\": {\n      \"temperature\": 0.0,\n      \"top_p\": 1.0,\n      \"max_tokens\": 2048,\n      \"seed\": 1\n    },\n    \"model_id\": \"mistralai/Ministral-3-8B-Instruct-2512-BF16\"\n  },\n  \"missing_replies\": 0,\n  \"prompt_tokens\": 512720,\n  \"completion_tokens\": 216601,\n  \"truncated\": 0\n}\n",
+ "stderr_tail": ""
+}

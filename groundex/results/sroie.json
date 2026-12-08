@@ -1,0 +1,130 @@
+{
+ "what": "SROIE (ICDAR 2019 scanned receipts; labels by the competition's organisers), 712 receipts of the Hugging Face mirror Voxel51/scanned_receipts, built by groundex/scripts/build_sroie.py",
+ "items": {
+  "receipts": 712,
+  "fields": 2840,
+  "fields_without_anchor": 134,
+  "sha256": "504622650edc2a646688c65979650e40b04fa8cf0efec87aec074252001e014c"
+ },
+ "primary": [
+  "value_f1",
+  "value_doc_exact"
+ ],
+ "models": {
+  "base": {
+   "strict_f1": 0.6931,
+   "strict_doc_exact": 0.1966,
+   "value_f1": 0.8558,
+   "value_doc_exact": 0.559,
+   "hallucination": 0.0,
+   "documents": 712,
+   "json_ok": 1.0,
+   "per_field": {
+    "company": {
+     "fields": 712,
+     "value_right": 0.7978,
+     "strict_right": 0.7935
+    },
+    "address": {
+     "fields": 711,
+     "value_right": 0.8129,
+     "strict_right": 0.7018
+    },
+    "date": {
+     "fields": 706,
+     "value_right": 0.8938,
+     "strict_right": 0.8527
+    },
+    "total": {
+     "fields": 711,
+     "value_right": 0.9114,
+     "strict_right": 0.4191
+    }
+   }
+  },
+  "groundex": {
+   "strict_f1": 0.797,
+   "strict_doc_exact": 0.4143,
+   "value_f1": 0.9123,
+   "value_doc_exact": 0.7065,
+   "hallucination": 0.0,
+   "documents": 712,
+   "json_ok": 0.9972,
+   "per_field": {
+    "company": {
+     "fields": 712,
+     "value_right": 0.8778,
+     "strict_right": 0.8666
+    },
+    "address": {
+     "fields": 711,
+     "value_right": 0.8481,
+     "strict_right": 0.7482
+    },
+    "date": {
+     "fields": 706,
+     "value_right": 0.9816,
+     "strict_right": 0.966
+    },
+    "total": {
+     "fields": 711,
+     "value_right": 0.9353,
+     "strict_right": 0.602
+    }
+   }
+  }
+ },
+ "differences": {
+  "groundex - base": {
+   "strict_f1": {
+    "diff": 0.1039,
+    "ci95": [
+     0.089,
+     0.1188
+    ]
+   },
+   "strict_doc_exact": {
+    "diff": 0.2177,
+    "ci95": [
+     0.1784,
+     0.2556
+    ]
+   },
+   "value_f1": {
+    "diff": 0.0565,
+    "ci95": [
+     0.0453,
+     0.068
+    ]
+   },
+   "value_doc_exact": {
+    "diff": 0.1475,
+    "ci95": [
+     0.1166,
+     0.1798
+    ]
+   },
+   "hallucination": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "mcnemar_strict_doc_exact": {
+    "only_first": 190,
+    "only_second": 35,
+    "p_two_sided": 0.0
+   },
+   "mcnemar_value_doc_exact": {
+    "only_first": 127,
+    "only_second": 22,
+    "p_two_sided": 0.0
+   }
+  }
+ },
+ "replies": {
+  "base": "replies-30c8acedc450.jsonl",
+  "groundex": "replies-46975c48adf4.jsonl"
+ }
+}

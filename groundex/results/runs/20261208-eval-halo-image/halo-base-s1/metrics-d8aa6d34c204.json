@@ -1,0 +1,47 @@
+{
+  "items": 500,
+  "strict_f1": 0.9214,
+  "value_f1": 0.979,
+  "hallucination_rate": 0.0379,
+  "miss_rate": 0.0149,
+  "evidence_ok_rate": 0.9412,
+  "json_ok_rate": 0.996,
+  "keys_ok_rate": 0.992,
+  "doc_exact_rate": 0.506,
+  "outcomes": {
+    "bad_evidence": 311,
+    "correct": 4975,
+    "correct_null": 915,
+    "hallucinated": 36,
+    "missed": 81,
+    "wrong_value": 55
+  },
+  "by_family": {
+    "bank_statement": 0.9563,
+    "employment_offer": 0.8566,
+    "insurance_claim": 0.9209,
+    "invoice": 0.9448,
+    "lab_report": 0.9658,
+    "lease": 0.8903,
+    "payslip": 0.9406,
+    "purchase_order": 0.9124,
+    "receipt": 0.958,
+    "utility_bill": 0.8731
+  },
+  "model": "model",
+  "seed": 1,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 1
+    },
+    "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 512720,
+  "completion_tokens": 216601,
+  "truncated": 0
+}

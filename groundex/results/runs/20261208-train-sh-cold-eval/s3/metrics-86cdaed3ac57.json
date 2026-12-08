@@ -1,0 +1,47 @@
+{
+  "items": 500,
+  "strict_f1": 0.9922,
+  "value_f1": 0.9957,
+  "hallucination_rate": 0.0104,
+  "miss_rate": 0.003,
+  "evidence_ok_rate": 0.9964,
+  "json_ok_rate": 0.998,
+  "keys_ok_rate": 0.998,
+  "doc_exact_rate": 0.918,
+  "outcomes": {
+    "bad_evidence": 19,
+    "correct": 5326,
+    "correct_null": 951,
+    "hallucinated": 10,
+    "missed": 16,
+    "wrong_value": 10
+  },
+  "by_family": {
+    "bank_statement": 0.9868,
+    "employment_offer": 0.9935,
+    "insurance_claim": 0.9826,
+    "invoice": 1.0,
+    "lab_report": 0.999,
+    "lease": 1.0,
+    "payslip": 0.9699,
+    "purchase_order": 0.9983,
+    "receipt": 1.0,
+    "utility_bill": 0.9912
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "/vol/ckpt/train-sh-cold/merged"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 508587,
+  "completion_tokens": 213325,
+  "truncated": 0
+}

@@ -1,0 +1,38 @@
+{
+  "items": 712,
+  "strict_f1": 0.6931,
+  "value_f1": 0.8558,
+  "hallucination_rate": null,
+  "miss_rate": 0.0046,
+  "evidence_ok_rate": 0.8099,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.1966,
+  "outcomes": {
+    "bad_evidence": 461,
+    "correct": 1964,
+    "correct_null": 0,
+    "hallucinated": 0,
+    "missed": 13,
+    "wrong_value": 402
+  },
+  "by_family": {
+    "receipt": 0.6931
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 539538,
+  "completion_tokens": 154009,
+  "truncated": 0
+}

@@ -1020,8 +1020,81 @@ Entry template:
   Modal adds its own Python for its runtime), a clean git archive of the commit, an empty Hugging Face cache and no
   token, exactly `bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500`. Reported
   whatever it shows: exit code, minutes, document exact (the released model's seed-1 score is 0.920).
+- Extension (registered 2026-12-08 10:55 IST, after the first run): the first run (groundex, seed 1) ended with exit 0
+  in 4.8 minutes and document exact 0.922 (0.920 in the CUDA image), but its result file named the CUDA image: the
+  label was computed inside the container, where the client's image selector was not set (the build log shows the
+  Halo image's steps). The job now carries the selector in the image's environment and records `vllm --version` and
+  whether /opt/halo (Halo's vLLM patches) is present. Runs: the base model and groundex on eval seeds 1, 2 and 3, each
+  with an empty cache, from the same export (f970af9f). Reported whatever they show, beside the reported numbers.
 
 ## 20261208-train-sh-cold-eval (registered 2026-12-08 10:30 IST, before running): the cold run's model on seeds 1-3
 - The merged model of 20261208-train-sh-cold (the same command and seed as 20261208-train-sh, run again) evaluated on
   eval seeds 1-3 with the usual settings (modal_jobs/eval_vllm.py). Reported whatever it shows, as manifest points
   beside the first rerun's; a second rerun shows how far two seed-42 trainings of the same command differ.
+
+## 20261208-sroie (registered 2026-12-08 10:44 IST, before any model saw these documents): a third-party benchmark
+- Why: every real-document number so far rests on labels drafted by the coding agent's sub-agents; SROIE (ICDAR 2019,
+  scanned receipts) has labels made by its organisers. It also has its own schema (four fields) and real OCR text.
+- Items: the 712 receipts of the Hugging Face mirror Voxel51/scanned_receipts (CC-BY-4.0 as the mirror declares; the
+  SROIE training split as packaged there; none of it was ever in our training data). Document = the mirror's OCR
+  transcripts, one per line, in its order. Fields, with the descriptions fixed now: company (string) "Name of the
+  company or shop that issued the receipt."; address (string) "Address of that company or shop as printed on the
+  receipt."; date (date) "Date of the receipt."; total (number) "Total amount of the receipt (the final amount to
+  pay)."
+- Gold: company and address are the labels as given; date is the label read day-first into YYYY-MM-DD (two-digit
+  years are 20YY); total is the label as a number (currency signs and thousands separators dropped). A label that is
+  empty or does not parse drops that field from that receipt (the counts are reported). Evidence anchors: where the
+  label stands in the text, matched with any run of spaces, commas and line breaks allowed between its words; a field
+  whose label is not found keeps its gold value but has no anchor (counted).
+- Scoring: groundex.score as for every set. Primary, because only the values are the third party's: value F1 and the
+  share of receipts with every value right. Secondary: strict field F1 and document exact (these also need our
+  anchors), per-field value accuracy, and answers for absent fields (none expected: every field is stated).
+- Models: base and groundex, the usual settings (vLLM 0.32.0, greedy, at most 2,048 output tokens), one run each.
+  Reported whatever it shows, with every base-vs-groundex pair as a manifest point. The item file is rebuilt from the
+  mirror by a committed script (groundex/scripts/build_sroie.py); its SHA-256 is recorded.
+
+## 20261208-train-sh-cold-eval results (10:45 IST)
+- The cold run's merged model (20261208-train-sh-cold: the same command and seed 42 as 20261208-train-sh, run again)
+  on eval seeds 1 / 2 / 3: document exact 0.926 / 0.934 / 0.918 (mean 0.926; the released checkpoint 0.920 / 0.934 /
+  0.926, mean 0.927; the first rerun 0.924 / 0.930 / 0.914, mean 0.9227), strict F1 0.9938 / 0.9942 / 0.9922 (mean
+  0.9934), answers for absent fields 0.95% / 0.31% / 1.04%, JSON valid 1.0 / 1.0 / 0.998.
+- Reading: the two trainings of the same command and seed differ by at most 0.4 points per seed on document exact
+  (seed 2: 0.934 against 0.930; seed 3: 0.918 against 0.914); their means are 0.4 and 0.1 points below the released
+  checkpoint's. 13 manifest
+  points added (198 in all).
+
+## 20261208-sroie results (10:52 IST)
+- Items: 712 receipts, 2,840 fields (8 dropped: 6 dates and 1 total that did not parse, 1 empty address); 134 fields
+  have no anchor (company 18, address 112, date 3, total 1), so their evidence check cannot pass. SHA-256 of the item
+  file 504622650edc2a64... (rebuilt by groundex/scripts/build_sroie.py from the mirror at revision 3ddf1bed).
+- Base -> groundex (primary): value F1 0.8558 -> 0.9123 (difference +0.0565, paired document
+  bootstrap 95% interval 0.0453 to 0.068); receipts with every value right 0.559 -> 0.7065 (398 -> 503
+  of 712; +0.1475, 0.1166 to 0.1798; exact McNemar: 127 receipts only groundex gets
+  fully right, 22 only the base, p < 0.0001).
+- Secondary: strict field F1 0.6931 -> 0.797 (+0.1039, 0.089 to 0.1188); document exact 0.1966 -> 0.4143;
+  value right per field: company 0.7978 -> 0.8778, address 0.8129 -> 0.8481, date 0.8938 -> 0.9816, total
+  0.9114 -> 0.9353; with verbatim evidence, total 0.4191 -> 0.602 (the anchor is the first place the label's text appears,
+  so a total quoted from the TOTAL line fails when the same amount appears earlier, as an item price or subtotal;
+  this lowers both models' strict numbers). Replies that parse as JSON: base 1.0, groundex 0.9972 (710 of 712:
+  one reply with an invalid escape, one missing its closing brace).
+- Reading: on a benchmark with labels made by a third party, on receipts the generator never produced, groundex is
+  more accurate on values than the base model and quotes its evidence verbatim more often. Every field improves, the
+  date most: of 706 dates the base got 75 wrong (29 two-digit years read as 19xx, 16 with day and month swapped, 30
+  others), groundex 13 (9 swapped, 4 others). Of the totals with the right value but failing the evidence check, 259
+  (base) and 180 (groundex) quote the amount verbatim from a later line than the anchor. 14 manifest points added
+  (212 in all).
+
+## 20261208-eval-halo-image results (11:06 IST)
+- All six runs in Halo's own vLLM image (public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0; each result records
+  `vllm --version` 0.32.0 and /opt/halo present), exactly `bash groundex/scripts/eval.sh --model <model> --seed <n>
+  --n 500`, empty cache, no token, from the clean export of f970af9f: exit 0, nothing written inside the export, 3.6 to
+  4.6 minutes per run including the model download.
+- Document exact, base / groundex: seed 1 0.506 / 0.920, seed 2 0.622 / 0.934, seed 3 0.510 / 0.924 (reported, in the
+  CUDA image: 0.506 / 0.920, 0.614 / 0.934, 0.508 / 0.926). Strict F1, base / groundex: 0.9214 / 0.9935, 0.9337 /
+  0.9939, 0.9236 / 0.9936. The gap between the means is 0.380 (reported 0.384).
+- The image needed only its entrypoint overridden (it is `vllm serve`); in Docker that is `--entrypoint bash`. On Modal
+  the job also added a `python` link and Modal's client package for Modal's own runtime (two failed starts before
+  that, attempt logs kept); vLLM, eval.sh and the eval code were untouched.
+- Repeat runs are not bit-for-bit identical: groundex on seed 1 gave 0.922 in the first run in this image and 0.920 in
+  the second; vLLM's batched greedy decoding can differ by a token between runs, and the base model moves more (seed 2:
+  0.622 here against 0.614 reported). 12 manifest points added (224 in all).

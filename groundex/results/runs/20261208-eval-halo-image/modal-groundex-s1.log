@@ -1,0 +1,485 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+- Initializing...✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-gzbHGJy5G1fOXgHtb5SA4x
+- Initializing...- Initializing...
+- Creating objects...\ Creating objects.../ Creating objects...
+└── -| Creating objects...
+└── |- Creating objects...
+└── -\ Creating objects...
+├── | Creating mount 
+│   groundex\modal_jobs\repro_eval.py: 
+│   Uploaded 0/1 missing files
+└── -- Creating objects...
+├── - Creating mount 
+│   groundex\modal_jobs\repro_eval.py: 
+│   Uploaded 0/1 missing files
+└── || Creating objects...
+├── | Creating mount 
+│   groundex\modal_jobs\repro_eval.py: 
+│   Finalizing index of 1 files
+└── -- Creating objects...
+├── - Creating mount 
+│   groundex\modal_jobs\repro_eval.py: 
+│   Finalizing index of 1 files
+└── || Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── -- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── || Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 63/64 missing filesBuilding image im-E0ZL1edidqmFw4amUpoQo1
+| Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── - Creating mount <tmp> Uplo- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 127/128 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 127/128 missing files
+=> Step 0: FROM base
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── | Creating mount <tmp> Uplo- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 191/192 missing files
+=> Step 1: RUN python -m pip install 'modal==1.7.0' 2>&1 | grep -E '^(Successfully|ERROR)'
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── | Creating mount <tmp> Uplo| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 255/256 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 319/320 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 319/320 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 383/384 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 447/448 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 511/512 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 511/512 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 575/576 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 639/640 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 703/704 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 703/704 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 767/768 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 831/832 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 895/896 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 895/896 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 959/960 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1023/1024 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1087/1088 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1087/1088 missing filesSuccessfully installed grpclib-0.4.9 h2-4.4.1 hpack-4.2.0 hyperframe-6.1.0 modal-1.7.0 synchronicity-0.12.7 toml-0.10.2 types-certifi-2021.10.8.3 types-toml-0.10.8.20260518
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── | Creating mount <tmp> Uplo- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1151/1152 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1215/1216 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1279/1280 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1343/1344 missing filesSaving image...
+/ Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── \ Creating mount <tmp> Uplo- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1343/1344 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1407/1408 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1471/1472 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1478/1479 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1535/1536 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1599/1600 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1663/1664 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1727/1728 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── | Creating mount <tmp> 
+    Uploaded 1727/1728 missing files| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── - Creating mount <tmp> 
+    Uploaded 1791/1792 missing files- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 1855/1856 missing filesImage saved, took 2.84s
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── / Creating mount <tmp> Uplo
+Built image im-E0ZL1edidqmFw4amUpoQo1 in 9.66s
+
+
+\ Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── / Creating mount <tmp> Uplo/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 1919/1920 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 1919/1920 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 1983/1984 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2047/2048 missing filesBuilding image im-WFQTfQ5S7ixKR7ZvKjXD8M
+| Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── - Creating mount <tmp> Uplo/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2111/2112 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2111/2112 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2175/2176 missing files
+=> Step 0: FROM base
+/ Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── \ Creating mount <tmp> Uplo
+=> Step 1: ENV HF_HOME=/vol/hf
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── | Creating mount <tmp> Uplo
+=> Step 2: ENV VLLM_LOGGING_LEVEL=WARNING
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── | Creating mount <tmp> Uplo
+=> Step 3: ENV REPRO_IMAGE=halo
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── | Creating mount <tmp> Uplo\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2239/2240 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2303/2304 missing filesSaving image...
+- Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── | Creating mount <tmp> Uplo\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2367/2368 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2367/2368 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2431/2432 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2495/2496 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2559/2560 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2559/2560 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2597/2598 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2623/2624 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2687/2688 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2751/2752 missing filesImage saved, took 2.46s
+/ Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── \ Creating mount <tmp> Uplo
+Built image im-WFQTfQ5S7ixKR7ZvKjXD8M in 3.80s
+
+
+/ Creating objects...
+├── [green]✓[/green] Uploaded groundex\modal
+└── \ Creating mount <tmp> Uplo\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2815/2816 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2815/2816 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 2879/2880 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 2943/2944 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3007/3008 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3007/3008 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3071/3072 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3135/3136 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3149/3150 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3199/3200 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3263/3264 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3327/3328 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3391/3392 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3455/3456 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3455/3456 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3519/3520 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3583/3584 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3647/3648 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3647/3648 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Uploaded 3711/3712 missing files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Uploaded 3775/3776 missing files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Finalizing index of 3837 files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Finalizing index of 3837 files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Finalizing index of 3837 files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Finalizing index of 3837 files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Finalizing index of 3837 files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Finalizing index of 3837 files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── / Creating mount <tmp> 
+    Finalizing index of 3837 files/ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+└── \ Creating mount <tmp> 
+    Finalizing index of 3837 files\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+├── ✓ Uploaded <tmp>
+└── - Creating Function repro.../ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+├── ✓ Uploaded <tmp>
+└── | Creating Function repro...\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+├── ✓ Uploaded <tmp>
+└── - Creating Function repro...| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+├── ✓ Uploaded <tmp>
+└── ✓ Created Function repro.
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\repro_eval.py
+├── ✓ Uploaded <tmp>
+└── ✓ Created Function repro.
+- Running app...| Running app...- Running app...{"spawned": true, "tag": "halo-groundex-s1"}
+- Running app...- Running app...
+[modal-client] 2026-12-08T10:56:13+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-gzbHGJy5G1fOXgHtb5SA4x

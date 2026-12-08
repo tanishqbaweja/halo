@@ -10,7 +10,7 @@ script starts and stops vLLM itself, and reports any file the run created or cha
 With --cold the run gets an empty Hugging Face cache, so it downloads the model from the Hub without a token, as the
 judges' rerun does: its minutes are the eval command's cold time (the model repository must be public by then).
 With REPRO_IMAGE=halo the job runs in Halo's own vLLM image instead (public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0;
-its entrypoint, `vllm serve`, is cleared, and Modal adds a Python of its own for its runtime). `::spawn --tag <tag>`
+its entrypoint, `vllm serve`, is cleared; Modal's runtime gets a `python` link and Modal's client package). `::spawn --tag <tag>`
 starts the job detached and writes its result to /vol/evals/repro/<tag>.json on the Volume.
 """
 
@@ -29,10 +29,16 @@ app = modal.App("groundex-repro")
 volume = modal.Volume.from_name("groundex", create_if_missing=True, version=2)
 HALO_VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
 if os.environ.get("REPRO_IMAGE") == "halo":
+    # Modal's runtime runs on the image's own Python (which already carries vLLM and its dependencies): the image has
+    # `python3` but no `python`, and Modal's client and its dependencies are installed for the runtime (pip prints what
+    # it added or changed in the build log); vLLM, eval.sh and the eval code are untouched
     image = (
-        modal.Image.from_registry(HALO_VLLM_IMAGE, add_python="3.12")
+        modal.Image.from_registry(
+            HALO_VLLM_IMAGE, setup_dockerfile_commands=['RUN ln -sf "$(command -v python3)" /usr/local/bin/python']
+        )
         .entrypoint([])
-        .env({"HF_HOME": "/vol/hf", "VLLM_LOGGING_LEVEL": "WARNING"})
+        .run_commands(f"python -m pip install 'modal=={modal.__version__}' 2>&1 | grep -E '^(Successfully|ERROR)'")
+        .env({"HF_HOME": "/vol/hf", "VLLM_LOGGING_LEVEL": "WARNING", "REPRO_IMAGE": "halo"})
         .add_local_dir(EXPORT, "/root/repo")
     )
 else:
@@ -79,10 +85,14 @@ def repro(model: str, seed: int = 0, n: int = 50, cold: bool = False, tag: str =
     outputs = sorted(str(p) for p in Path(env.get("TMPDIR", "/tmp"), "groundex-eval").glob("*/*"))
     tail = (proc.stdout or "")[-3000:]
     err = (proc.stderr or "")[-2000:]
+    ver = subprocess.run(["vllm", "--version"], capture_output=True, text=True, env=env)
     res = {
         "image": HALO_VLLM_IMAGE
         if os.environ.get("REPRO_IMAGE") == "halo"
         else "nvidia/cuda:13.0.2 + pip vllm 0.32.0",
+        # a fingerprint of the image the job ran in: Halo's vLLM image carries /opt/halo (its vLLM patches)
+        "vllm_version": (ver.stdout or ver.stderr).strip()[-80:],
+        "opt_halo_present": Path("/opt/halo").is_dir(),
         "command": " ".join(cmd),
         "cold_cache": cold,
         "exit": proc.returncode,
@@ -94,10 +104,15 @@ def repro(model: str, seed: int = 0, n: int = 50, cold: bool = False, tag: str =
     }
     if tag:
         import json
+        import shutil
 
         out = Path("/vol/evals/repro")
         out.mkdir(parents=True, exist_ok=True)
         (out / f"{tag}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+        for f in outputs:  # the run's replies, per-item scores, metrics and vLLM log
+            dest = out / tag / Path(f).name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, dest)
         volume.commit()
     return res
 

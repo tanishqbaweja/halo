@@ -1,0 +1,48 @@
+{
+  "served_model": "trebell/ministral3-8b-groundex",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 235,
+  "also": {
+    "sroie": {
+      "items": 712,
+      "strict_f1": 0.797,
+      "value_f1": 0.9123,
+      "hallucination_rate": null,
+      "miss_rate": 0.0039,
+      "evidence_ok_rate": 0.8735,
+      "json_ok_rate": 0.9972,
+      "keys_ok_rate": 0.9972,
+      "doc_exact_rate": 0.4143,
+      "outcomes": {
+        "bad_evidence": 327,
+        "correct": 2259,
+        "correct_null": 0,
+        "hallucinated": 0,
+        "missed": 11,
+        "wrong_value": 243
+      },
+      "by_family": {
+        "receipt": 0.797
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        },
+        "model_id": "trebell/ministral3-8b-groundex"
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 539538,
+      "completion_tokens": 144131,
+      "truncated": 0,
+      "eval_s": 61
+    }
+  }
+}

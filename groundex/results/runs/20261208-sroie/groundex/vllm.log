@@ -1,0 +1,742 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  30%|███       | 3/10 [00:00<00:00, 10.51it/s]Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 22.52it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 17.99it/s]
+(EngineCore pid=48) WARNING 12-08 05:19:02 [flashinfer.py:143] FlashInfer's precompiled kernels are missing or do not match flashinfer-python 0.7.0.post1 (flashinfer-cubin not installed, flashinfer-jit-cache not installed). FlashInfer then downloads and compiles kernels at startup, which can take several minutes, or fails to import mismatched ones. Run `vllm download-kernels` in this Python environment to install them.
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:02<00:08,  2.79s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:08<00:08,  4.35s/it]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:11<00:03,  3.82s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:14<00:00,  3.41s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:14<00:00,  3.55s/it]
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 942.31it/s]
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:07,  6.25it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:06,  7.59it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:07,  6.42it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:06,  7.26it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:08,  5.43it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:08,  5.20it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:07,  5.69it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:06,  6.14it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:06,  6.59it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:05,  7.31it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  7.57it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:04,  7.93it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:02<00:06,  5.76it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:05,  6.47it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:05,  6.95it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:05,  6.63it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:04,  7.11it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:05,  6.45it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:02<00:04,  6.69it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:03<00:04,  6.74it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:03<00:04,  7.32it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:03<00:03,  7.79it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:03<00:03,  8.21it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:03<00:03,  8.39it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:03<00:03,  8.18it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:03<00:03,  8.04it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:04<00:04,  5.50it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:04<00:04,  5.45it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:04<00:03,  5.66it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:04<00:03,  6.22it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:04<00:03,  5.31it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:04<00:03,  5.40it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:05<00:03,  5.63it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:05<00:02,  6.27it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:05<00:02,  6.50it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:05<00:02,  6.85it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:05<00:01,  7.33it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:05<00:01,  7.75it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:06<00:02,  4.92it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:06<00:02,  5.30it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:06<00:01,  5.23it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:06<00:01,  5.94it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:06<00:01,  4.89it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:07<00:01,  4.83it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:07<00:01,  5.68it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:07<00:00,  6.47it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:07<00:00,  7.12it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:07<00:00,  8.45it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:07<00:00,  9.06it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:07<00:00,  6.56it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  8.40it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  8.49it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  8.47it/s]
+2026-12-08 05:20:08,028 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-08 05:20:08,078 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-08 05:20:10,181 - INFO - core.py:564 - flashinfer.jit: Building JIT module sampling; this can take several minutes on first use.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:16,  3.00it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:11,  4.37it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:08,  5.63it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:08,  5.78it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:07,  5.78it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:07,  6.16it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:06,  6.85it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:06,  6.59it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:05,  7.17it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  7.84it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:04,  7.94it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:02<00:05,  7.02it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:07,  5.16it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:06,  5.23it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:06,  5.18it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:02<00:05,  5.87it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:03<00:05,  5.85it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:03<00:04,  6.77it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:03<00:04,  6.95it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:03<00:03,  7.34it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:03<00:03,  7.49it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:03<00:03,  7.84it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:03<00:03,  8.03it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:04<00:03,  7.54it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:04<00:04,  5.53it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:04<00:04,  5.67it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:04<00:03,  5.85it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:04<00:03,  5.60it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:04<00:03,  5.77it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:05<00:02,  6.44it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:05<00:02,  6.75it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:05<00:02,  7.30it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:05<00:01,  7.71it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:05<00:01,  8.05it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:05<00:01,  9.19it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:06<00:01,  8.60it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:06<00:01,  7.68it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:06<00:01,  6.01it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:06<00:00,  7.46it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:06<00:00,  7.73it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:06<00:00,  8.23it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:07<00:00,  9.28it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:07<00:00,  9.02it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:07<00:00,  6.93it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   4%|▍         | 2/51 [00:00<00:02, 18.61it/s]Capturing CUDA graphs (FULL):   8%|▊         | 4/51 [00:00<00:03, 15.66it/s]Capturing CUDA graphs (FULL):  14%|█▎        | 7/51 [00:00<00:02, 18.09it/s]Capturing CUDA graphs (FULL):  20%|█▉        | 10/51 [00:00<00:02, 18.96it/s]Capturing CUDA graphs (FULL):  24%|██▎       | 12/51 [00:00<00:02, 16.98it/s]Capturing CUDA graphs (FULL):  27%|██▋       | 14/51 [00:00<00:02, 16.96it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 16/51 [00:00<00:02, 15.66it/s]Capturing CUDA graphs (FULL):  35%|███▌      | 18/51 [00:01<00:02, 16.17it/s]Capturing CUDA graphs (FULL):  41%|████      | 21/51 [00:01<00:01, 17.78it/s]Capturing CUDA graphs (FULL):  45%|████▌     | 23/51 [00:01<00:01, 18.12it/s]Capturing CUDA graphs (FULL):  49%|████▉     | 25/51 [00:01<00:01, 18.53it/s]Capturing CUDA graphs (FULL):  55%|█████▍    | 28/51 [00:01<00:01, 18.87it/s]Capturing CUDA graphs (FULL):  61%|██████    | 31/51 [00:01<00:00, 20.07it/s]Capturing CUDA graphs (FULL):  67%|██████▋   | 34/51 [00:01<00:00, 20.83it/s]Capturing CUDA graphs (FULL):  73%|███████▎  | 37/51 [00:02<00:00, 19.91it/s]Capturing CUDA graphs (FULL):  78%|███████▊  | 40/51 [00:02<00:00, 20.37it/s]Capturing CUDA graphs (FULL):  84%|████████▍ | 43/51 [00:02<00:00, 20.54it/s]Capturing CUDA graphs (FULL):  90%|█████████ | 46/51 [00:02<00:00, 21.17it/s]Capturing CUDA graphs (FULL):  96%|█████████▌| 49/51 [00:02<00:00, 21.66it/s]Capturing CUDA graphs (FULL): 100%|██████████| 51/51 [00:02<00:00, 19.17it/s]
+(APIServer pid=4) WARNING 12-08 05:21:46 [serving.py:262] The chat template requires system-first ordering, so inline system messages in /v1/messages requests (e.g. Claude Code's per-turn reminders) are merged into the leading system prompt. Each new one changes the prompt prefix, so the rest of the conversation misses the prefix cache. Pass a --chat-template that accepts non-leading system messages to avoid this.
+INFO:     Started server process [4]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:58293 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55841 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44125 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47723 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52370 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34587 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46570 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43395 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48054 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38221 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28233 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63940 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22875 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54707 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51985 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37406 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62571 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16931 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48790 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33330 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58107 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63435 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29863 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44936 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23314 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50503 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20656 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38713 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49554 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60727 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16957 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25153 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28870 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39313 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36185 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42943 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44709 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42556 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58877 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47507 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25561 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43640 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27581 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36358 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52415 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34906 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52121 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39093 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38179 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25195 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43553 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20889 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49688 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57972 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24113 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34759 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21765 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59989 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64668 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46579 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17389 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43759 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58196 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45825 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42733 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37104 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33540 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31503 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33255 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55719 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44894 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59846 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51836 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28529 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53343 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43097 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42197 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50473 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44093 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30818 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23773 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34282 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16681 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39301 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20611 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34907 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27103 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40147 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60456 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53449 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34561 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19999 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33005 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22883 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39789 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51001 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51797 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61666 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62008 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27810 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64497 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54233 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19213 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17809 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64368 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48257 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17753 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28871 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61657 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17546 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54179 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61015 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20352 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30852 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34117 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51239 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29379 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36260 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19985 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40527 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35311 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60716 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55878 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51099 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65423 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26399 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34497 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33659 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39014 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59965 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24043 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29743 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23300 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57989 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48738 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27045 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16493 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24293 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25873 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32901 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53629 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64064 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28497 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53363 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17891 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25055 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47687 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52517 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41645 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43581 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59755 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30178 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43931 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26620 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25723 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40803 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40071 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63967 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22127 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55761 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35986 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56508 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51009 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33831 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64459 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53229 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37609 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54097 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21823 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59009 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29189 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37875 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16658 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51346 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65354 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42138 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17834 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31107 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65367 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36841 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63683 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49344 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31779 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35957 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65403 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63263 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58231 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31478 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19746 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30339 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23533 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35321 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21586 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22542 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38935 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22701 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42467 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50652 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54536 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20492 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16917 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57565 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17595 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44392 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61619 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20891 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32607 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40904 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16587 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28257 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27419 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47932 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49173 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16057 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53321 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46915 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30943 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40601 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38664 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55692 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58658 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24791 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45043 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34950 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56663 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18395 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27988 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33165 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32235 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27606 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54309 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19562 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19886 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54673 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57216 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31178 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30091 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44376 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34930 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17350 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20330 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57885 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62383 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20560 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33967 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49756 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54455 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42678 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30365 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53279 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43038 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35354 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27303 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39443 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64615 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36468 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42317 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32813 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25245 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22327 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24364 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31684 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26081 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33345 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62562 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37008 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63715 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21856 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55646 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51805 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61502 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60718 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22123 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34838 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32078 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47999 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54067 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35997 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64808 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24787 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36269 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19279 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46840 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22104 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30475 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43479 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49033 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43769 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59927 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46177 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23334 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26235 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27299 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30047 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64768 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19563 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47785 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53091 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17379 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42754 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57457 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26329 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22692 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21319 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38766 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35722 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64749 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37170 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39980 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53615 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35635 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46589 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37053 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62684 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17157 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65198 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46689 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53702 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45770 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30431 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38865 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28722 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39945 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50561 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48135 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39649 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29591 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39411 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31451 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19387 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61566 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35071 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64321 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57973 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23840 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45891 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56470 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29227 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25494 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50823 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25244 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37403 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36699 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20979 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38720 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38519 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23041 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47149 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37656 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25781 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57738 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20181 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23911 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36358 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61021 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53410 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30907 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26931 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51632 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46598 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22399 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48571 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63948 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60311 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29724 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17379 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17231 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46917 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49671 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43055 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48363 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64002 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16352 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56874 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55881 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17769 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60745 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16653 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62685 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19846 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52341 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36350 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50993 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24720 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31184 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33759 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17149 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39222 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54415 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49131 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29967 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45867 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60691 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23902 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32811 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23948 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32312 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43935 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57961 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29097 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64418 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58272 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22884 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34835 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39881 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40707 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41811 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46388 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52410 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51659 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51961 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52701 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62804 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57603 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43961 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50904 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64161 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62561 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52749 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:17565 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39253 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50671 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52141 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36219 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45705 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22565 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26847 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45391 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19673 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55437 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59353 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43571 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22199 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50596 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47881 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62364 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18037 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30753 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45692 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30961 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27239 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64226 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18508 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22274 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62817 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25514 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20639 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47068 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29137 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34469 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61575 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42391 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25247 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65529 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47604 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39167 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40015 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51451 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26209 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24781 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48100 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40509 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32072 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:24013 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42329 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25509 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54237 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30680 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26659 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41072 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21485 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37137 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23475 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63505 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23027 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39284 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22869 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61558 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16539 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18871 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33331 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27042 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39859 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31107 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41741 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61079 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26069 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40499 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16170 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40801 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54964 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27309 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44483 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30670 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20732 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31446 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52423 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:16223 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65286 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29755 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45982 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52989 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:25863 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41558 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42654 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39348 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:29500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55893 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46992 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:28212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:20258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:26541 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19830 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35524 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:22310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:23380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59651 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38913 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27025 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43040 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31482 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54401 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:31725 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65221 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:21804 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39718 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40059 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:27077 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:18858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=4) WARNING 12-08 05:22:53 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=4) WARNING 12-08 05:22:53 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 48
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/local/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
