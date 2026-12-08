@@ -20,8 +20,9 @@ payslips, statements...) never leave the machine, and every extracted value can 
 | `groundex/secondary.py` | post-hoc secondary analyses of saved replies (value F1, markup-tolerant evidence, intervals, family split) |
 | `scripts/check_numbers.py` | checks every decimal and percentage in the writeup, the cards and SUBMISSION.md against the results |
 | `writeup/` | the source of the writeup Space ([huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex)) |
-| `configs/` | Halo training configs |
-| `modal_jobs/` | the Modal jobs behind the GPU runs (training, sampling, vLLM evals) |
+| `configs/`, `scripts/train.sh` | Halo training configs; `train.sh` retrains the released model with the submitted recipe and merges it (the manifest's run.command) |
+| `demo/` | the live demo Space ([huggingface.co/spaces/trebell/groundex-demo](https://huggingface.co/spaces/trebell/groundex-demo)): vllm serve with the eval's flags behind a Gradio page |
+| `modal_jobs/` | the Modal jobs behind the GPU runs (training, sampling, vLLM evals, the train.sh check) and the demo's cost guard |
 
 ## The task and the metric
 
@@ -39,14 +40,22 @@ hallucination rate (non-null answers for absent fields), miss rate, evidence val
 
 ```bash
 bash scripts/eval.sh --model <hub id or path> --seed 1            # starts vLLM, generates 500 eval items, scores
-VLLM_SERVER_URL=http://host:8000/v1 bash scripts/eval.sh --model model --seed 1   # against a running server
+SERVED_MODEL_NAME=model VLLM_SERVER_URL=http://host:8000/v1 bash scripts/eval.sh --model <hub id> --seed 1   # against a running server
 bash scripts/eval.sh --model <hub id> --seed 1 --data items.jsonl  # items from a file instead of the generator
 ```
 
 Decoding is greedy, so `--seed` chooses the eval items: it is also the generator seed unless `--gen-seed` is given.
 Seeds 1, 2 and 3 are the reported runs: seed 1 was the development eval set, and seeds 2 and 3 were first used for the
-final comparison (base, SFT v2, SFT v3). Seed 4 was run once, after the model was chosen. Any other seed generates
+final comparison (base, SFT v2, SFT v3), together with the 4,000-item probe and the 22 real documents (real: 0.45 for
+SFT v3 against 0.32 for SFT v2). Seed 4 was generated after the model was chosen and never used for a decision; seeds
+5 and 6 were added on 2026-12-07. Any other seed generates
 fresh items from the eval-only layouts.
+
+With your own server, start it the way the measured runs did: `vllm serve <hub id> --served-model-name model
+--max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf`. A server started without
+`--served-model-name` serves the model under its hub id: then set `SERVED_MODEL_NAME` to that id. Keep `--model` the
+hub id either way: it keys the output folder and the reply cache, so two models never share cached replies. The
+measured runs used a CUDA 13.0.2 image with vLLM 0.32.0 installed by pip, not Halo's vLLM image.
 
 ## Results
 
@@ -77,8 +86,8 @@ model with 3 worked examples scores 0.624, with schema-constrained decoding 0.55
 0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
 0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right goes 0.7202 ->
 0.9702. The larger general check (1,319 / 1,100 / 541 / 400 items, two system prompts) shows no drop beyond 0.6
-points. On one 24 GB L4 the model keeps its H100 results (seed 4: 0.936; `results/EXPERIMENTS.md`,
-20261207-local-feasibility).
+points. On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
+(H100: 10; `results/EXPERIMENTS.md`, 20261207-local-feasibility).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 

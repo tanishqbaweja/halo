@@ -1,11 +1,18 @@
 """Cost guard for the demo Space (trebell/groundex-demo): a Modal cron job on CPU, every 10 minutes.
 
-The Space runs on one L4 paid from Hugging Face credits and sleeps after 30 idle minutes, so a visit costs about half
-an hour of GPU time. Nothing on Hugging Face caps a Space that is kept awake on purpose, so this job does:
-- it counts the minutes the Space is awake (running or starting on its GPU);
+The Space runs on one A10G (a10g-small, about $1.00 an hour) paid from Hugging Face credits and sleeps after 30 idle
+minutes, so a visit costs about half an hour of GPU time. Nothing on Hugging Face caps a Space that is kept awake on
+purpose, so this job does:
+- it counts the minutes the Space is awake (running or starting with a GPU attached), per period: before
+  JUDGING_START and from then on;
+- when a wake-up failed for lack of GPU capacity (the Space then stays in an error state until restarted), it
+  retries on the other 24 GB GPU type in HARDWARE;
 - after 3 hours awake in a row (a normal visit never comes close) it pauses the Space, and restarts it on a later UTC
   day so that it can sleep and wake on visits again;
-- after 40 hours awake in all, or after END_DATE, it pauses the Space for good.
+- before JUDGING_START it allows PRE_LIMIT_MIN awake minutes; past that it pauses the Space until JUDGING_START, so the
+  judging week keeps its own budget;
+- from JUDGING_START it allows JUDGING_LIMIT_MIN awake minutes, and after that, or after END_DATE, it pauses the Space
+  for good. At about $1.00 an hour the two budgets come to at most about $40.
 A Space paused by its owner is left alone. The Hugging Face token comes from the Modal secret groundex-hf and is never
 printed; the counters live in a Modal Dict.
 
@@ -23,9 +30,14 @@ import modal
 SPACE = "trebell/groundex-demo"
 PERIOD_MIN = 10
 STREAK_LIMIT_MIN = 180
-TOTAL_LIMIT_MIN = 40 * 60
+JUDGING_START = "2026-12-14"  # UTC date; the competition's cutoff is Dec 14, 07:59 UTC
+PRE_LIMIT_MIN = 10 * 60
+JUDGING_LIMIT_MIN = 30 * 60
 END_DATE = "2027-01-31"
 AWAKE = {"RUNNING", "RUNNING_BUILDING", "RUNNING_APP_STARTING", "APP_STARTING"}
+HARDWARE = ["a10g-small", "l4x1"]  # 24 GB GPUs that hold the model; tried in turn when one has no capacity
+STREAK = "awake 3 hours in a row"
+PRE = "pre-judging budget used"
 
 app = modal.App("groundex-demo-guard")
 image = modal.Image.debian_slim(python_version="3.12").pip_install("huggingface_hub>=0.34,<2")
@@ -49,33 +61,54 @@ def _api():
 )
 def check() -> dict:
     api = _api()
-    stage = api.get_space_runtime(SPACE).stage
+    rt = api.get_space_runtime(SPACE)
+    stage = rt.stage
+    error = (getattr(rt, "raw", None) or {}).get("errorMessage") or ""
     today = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")
-    s = dict(state.get("s", {"total_min": 0, "streak_min": 0, "paused": None}))
-    if stage in AWAKE:
+    judging = today >= JUDGING_START
+    s = dict(state.get("s", {}))
+    s.setdefault("total_min", 0)
+    s.setdefault("streak_min", 0)
+    s.setdefault("paused", None)
+    s.setdefault("pre_min", s["total_min"])  # minutes counted before this version all fall before JUDGING_START
+    s.setdefault("judging_min", 0)
+    if stage in AWAKE and rt.hardware:  # a GPU is attached (waiting for capacity is not billed)
         s["total_min"] += PERIOD_MIN
         s["streak_min"] += PERIOD_MIN
+        s["judging_min" if judging else "pre_min"] += PERIOD_MIN
     else:
         s["streak_min"] = 0
     reason = None
     if today > END_DATE:
         reason = "end date"
-    elif s["total_min"] >= TOTAL_LIMIT_MIN:
-        reason = "total limit"
+    elif judging and s["judging_min"] >= JUDGING_LIMIT_MIN:
+        reason = "judging budget used"
+    elif not judging and s["pre_min"] >= PRE_LIMIT_MIN:
+        reason = PRE
     elif s["streak_min"] >= STREAK_LIMIT_MIN:
-        reason = "awake 3 hours in a row"
+        reason = STREAK
     action = None
+    paused = s.get("paused") or {}
     if reason and stage != "PAUSED":
         api.pause_space(SPACE)
         s["paused"], s["streak_min"], action = {"reason": reason, "day": today}, 0, f"paused ({reason})"
     elif (
         stage == "PAUSED"
-        and s.get("paused")
-        and s["paused"]["reason"] == "awake 3 hours in a row"
-        and s["paused"]["day"] < today
+        and not reason
+        and (
+            (paused.get("reason") == STREAK and paused.get("day", today) < today)
+            or (paused.get("reason") == PRE and judging)
+        )
     ):
         api.restart_space(SPACE)  # it sleeps again after 30 idle minutes
-        s["paused"], action = None, "restarted after a day paused"
+        s["paused"], action = None, f"restarted (was: {paused.get('reason')})"
+    elif stage == "RUNTIME_ERROR" and "capacity" in error.lower() and not reason:
+        # a wake-up found no GPU free: the Space stays in this state until it is restarted, so retry it, on the other
+        # GPU type (it costs nothing if it fails again; if it starts, it sleeps again after 30 idle minutes)
+        cur = rt.requested_hardware or HARDWARE[0]
+        nxt = HARDWARE[(HARDWARE.index(cur) + 1) % len(HARDWARE)] if cur in HARDWARE else HARDWARE[0]
+        api.request_space_hardware(SPACE, nxt, sleep_time=1800)
+        action = f"no {cur} capacity: retried on {nxt}"
     s["last"] = {
         "utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "stage": stage,

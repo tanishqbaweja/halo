@@ -1,0 +1,8 @@
+{
+ "run": "train-sh-smoke",
+ "command": "bash groundex/scripts/train.sh --max_steps=20 --save_steps=20",
+ "returncode": 0,
+ "minutes": 3.8,
+ "merged": "/vol/ckpt/train-sh-smoke/merged",
+ "merged_exists": true
+}

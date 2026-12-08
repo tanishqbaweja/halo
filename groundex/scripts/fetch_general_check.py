@@ -3,7 +3,8 @@
     python scripts/fetch_general_check.py --out data/general_check
 
 - gsm8k.jsonl: 200 GSM8K test questions (MIT), fixed spread of offsets.
-- mmlu.jsonl: 285 MMLU test questions (MIT), 5 from each of the 57 subjects.
+- mmlu.jsonl: MMLU test questions (MIT), 5 per subject (20 with --large). A subject whose fetch fails is skipped and
+  printed: the committed files hold 55 of the 57 subjects (275 and 1,100 items).
 - ifeval.jsonl: all 541 IFEval prompts (Apache-2.0).
 - tools.jsonl: 200 BFCL v4 "simple_python" function-calling items with their possible answers (Apache-2.0).
 These are the stand-ins for the judges' private general check; the judges' exact sets are not public.

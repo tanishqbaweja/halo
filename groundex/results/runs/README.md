@@ -4,7 +4,7 @@ The logs of the runs in [`../EXPERIMENTS.md`](../EXPERIMENTS.md), one folder per
 failed Modal setup attempts left none here), and the model replies behind every reported number. They are copies of
 the build's run folders. In the logs, local paths, the Modal workspace name and one e-mail address in a generated
 document were replaced by placeholders; nothing else was changed. Replies are unchanged apart from line endings. The
-4,000-item probe replies are gzip-compressed (`.jsonl.gz`).
+4,000-item probe replies are gzip-compressed (`.jsonl.gz`). The one reported result without saved per-item answers is the first, smaller general check of SFT v3 (totals in its run log; the larger general check of 2026-12-07 kept every answer).
 
 ## Where each reported number comes from
 
@@ -36,9 +36,14 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | Base model on the 4,000-item probe (`evidence.json`) | `20261207-probe-base` | `replies-55533f0b2453.jsonl.gz`, `modal.log` |
 | Real-applications check: 14 new public documents, blind verdicts (`public_docs.json`) | `20261207-public-docs` | `public-items-published.jsonl.gz` (the items; one document is a pointer with its text's SHA-256), `fields.json`, `judge-workflow.js` (the judges' instructions), `judge-key.json` (which reply was which model), `verdicts.jsonl.gz`, `base-public/`, `groundex-public/` |
 | White Circle study, arm CC (code-only control), training seeds 42 and 7 (`white_circle_table.json`) | `20261207-wc-control` | `arm-cc-code-only.jsonl.gz` (the rescored rows), `penalty-analysis.json`, `train-s42/`, `train-s7/`, `eval-s42/`, `eval-s7/` |
-| 24 GB GPU feasibility: L4, BF16 and FP8 | `20261207-local-feasibility` | `l4-bf16/`, `l4-fp8/` (`feasibility.json`, logs) |
+| 24 GB GPU feasibility: L4, BF16 and FP8 | `20261207-local-feasibility` | `l4-bf16/`, `l4-fp8/` (`feasibility.json`, logs; per set `metrics-*.json`, `replies-*.jsonl.gz`, `scored-*.jsonl.gz`) |
+| Study, arm B2 (White Circle on the whole reply), seed 42: invalid-JSON and valid-reply rates | `20261205-grpo-b2c-r1` (training), `20261205-eval-ab-r1k` (eval) | `b2/` (`replies.jsonl.gz`, `replies-probe-s900-s901-n4000.jsonl.gz`, `replies-real-v2.jsonl.gz`), `modal-b2.log` |
+| Study, the gold-reward arm C (z_norm, KL 0.2), seed 42: valid replies and scores | `20261205-eval-c` | `grpo-c-r1k-s42/` (seeds 1-3, probe, real, general check: `summary.json`, per set metrics, replies and scores) |
+| Study, the quantile_norm run that collapsed to strict F1 0.0 | `20261204-grpo-c-r1` (training), `20261204-eval-grpo-c-r1` (eval) | `grpo-c-r1-s42/` (seed 1 and probe replies and scores) |
 | The -final recipe trained from the Hub dataset and merged (smoke run) | `20261207-final-smoke` | logs |
 | The released recipe retrained with training seed 7 (not the released checkpoint), evaluated on seeds 1-4 and the 22 real documents | `20261207-sft-seed7` | `train.log`, `modal.log`; `eval/` (`summary.json`, per set `metrics-*.json`, `replies-*.jsonl.gz`, `scored-*.jsonl.gz`) |
+| The manifest's run.command, `bash groundex/scripts/train.sh`, checked in the public Halo image (hopper-1.3.0) on one H100: a 20-step smoke run and the full run (51.0 minutes, run.minutes); the full run's merged model is evaluated on seeds 1-3 | `20261208-train-sh` | `full-time.json`, `full-train-sh.log`, `smoke-time.json`, `smoke-train-sh.log`, `modal-*.log` |
+| Contamination check of the sets first reported on 2026-12-07 (eval seeds 5 and 6, the 14 real-applications documents) | `20261208-dedup-new-sets` | `report.json` |
 
 The other folders hold the logs of the remaining runs in `EXPERIMENTS.md`: pilots, smoke tests, SFT v1 and v2, the
 White Circle calibration, and the GRPO arms that drifted or collapsed. Durations in `EXPERIMENTS.md` are the training

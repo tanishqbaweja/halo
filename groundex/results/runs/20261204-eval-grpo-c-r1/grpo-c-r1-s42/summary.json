@@ -1,0 +1,99 @@
+{
+  "served_model": "/vol/ckpt/grpo-c-r1-s42/merged",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve /vol/ckpt/grpo-c-r1-s42/merged --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral --gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 195,
+  "items": 500,
+  "strict_f1": 0.0,
+  "value_f1": 0.0,
+  "hallucination_rate": 0.0,
+  "miss_rate": 1.0,
+  "evidence_ok_rate": null,
+  "json_ok_rate": 0.55,
+  "keys_ok_rate": 0.0,
+  "doc_exact_rate": 0.0,
+  "outcomes": {
+    "bad_evidence": 0,
+    "correct": 0,
+    "correct_null": 951,
+    "hallucinated": 0,
+    "missed": 5422,
+    "wrong_value": 0
+  },
+  "by_family": {
+    "bank_statement": 0.0,
+    "employment_offer": 0.0,
+    "insurance_claim": 0.0,
+    "invoice": 0.0,
+    "lab_report": 0.0,
+    "lease": 0.0,
+    "payslip": 0.0,
+    "purchase_order": 0.0,
+    "receipt": 0.0,
+    "utility_bill": 0.0
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 512720,
+  "completion_tokens": 172429,
+  "truncated": 79,
+  "eval_s": 73,
+  "also": {
+    "probe-s900-s901-n4000": {
+      "items": 4000,
+      "strict_f1": 0.0,
+      "value_f1": 0.0001,
+      "hallucination_rate": 0.0,
+      "miss_rate": 0.9999,
+      "evidence_ok_rate": 0.0,
+      "json_ok_rate": 0.6272,
+      "keys_ok_rate": 0.0,
+      "doc_exact_rate": 0.0,
+      "outcomes": {
+        "bad_evidence": 3,
+        "correct": 0,
+        "correct_null": 9928,
+        "hallucinated": 0,
+        "missed": 40791,
+        "wrong_value": 0
+      },
+      "by_family": {
+        "bank_statement": 0.0,
+        "employment_offer": 0.0,
+        "invoice": 0.0,
+        "lab_report": 0.0,
+        "lease": 0.0,
+        "payslip": 0.0,
+        "purchase_order": 0.0,
+        "receipt": 0.0
+      },
+      "model": "model",
+      "seed": 0,
+      "settings": {
+        "model": "model",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_tokens": 2048,
+          "seed": 0
+        }
+      },
+      "missing_replies": 0,
+      "prompt_tokens": 4093413,
+      "completion_tokens": 1077876,
+      "truncated": 494,
+      "eval_s": 420
+    }
+  }
+}

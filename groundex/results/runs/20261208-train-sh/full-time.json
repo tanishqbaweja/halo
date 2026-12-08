@@ -1,0 +1,8 @@
+{
+ "run": "train-sh-check",
+ "command": "bash groundex/scripts/train.sh ",
+ "returncode": 0,
+ "minutes": 51.0,
+ "merged": "/vol/ckpt/train-sh-check/merged",
+ "merged_exists": true
+}

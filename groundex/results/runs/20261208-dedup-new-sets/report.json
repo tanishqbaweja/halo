@@ -1,0 +1,24 @@
+{
+  "train_documents": 5841,
+  "threshold": 0.8,
+  "eval": {
+    "../20261207-evidence/eval-s5-n500.jsonl": {
+      "documents": 500,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.0
+    },
+    "../20261207-evidence/eval-s6-n500.jsonl": {
+      "documents": 500,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.0
+    },
+    "../20261207-public-docs/public-items.jsonl": {
+      "documents": 14,
+      "exact_duplicates": 0,
+      "near_duplicates_at_0.8": 0,
+      "max_jaccard_among_lsh_candidates": 0.0
+    }
+  }
+}

@@ -44,6 +44,10 @@ Serve with vLLM:
 vllm serve trebell/ministral3-8b-groundex --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf
 ```
 
+To score that server with the repository's eval, set `SERVED_MODEL_NAME=trebell/ministral3-8b-groundex` and
+`VLLM_SERVER_URL=http://<host>:<port>/v1`, or start the server with `--served-model-name model` (the eval's default
+name); keep `--model trebell/ministral3-8b-groundex`, which keys the eval's output folder and reply cache.
+
 ## Results
 
 | Set | Metric | Base | This model |
@@ -73,7 +77,11 @@ verbatim quote that covers a place where the document states that field; an answ
 not state counts as a false positive. Every model score traces to saved replies in `groundex/results/runs/` of the code
 repository (`results/runs/README.md` maps each number to its files), except this model's scores in the first, smaller
 general check, whose per-item answers were not saved (totals in the run log); the 2026-12-07 rows come from
-`groundex/results/evidence.json` and `public_docs.json`, and every base-vs-model pair is a point in the manifest.
+`groundex/results/evidence.json` and `public_docs.json` (the seed-7 row from
+`results/runs/20261207-sft-seed7/eval/summary.json`, the L4 numbers from `results/runs/20261207-local-feasibility`),
+and every base-vs-model pair is a point in the manifest. Besides eval seeds 2 and 3, the 4,000-item probe and the
+22 real documents helped choose this model over SFT v2 (real: 0.45 against 0.32); seeds 4-6, the reworded-field
+sets and the 14 new public documents were never used for a decision.
 
 ## Training data
 

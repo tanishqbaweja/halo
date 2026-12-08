@@ -43,6 +43,24 @@
    "near_duplicates_at_0.8": 0,
    "max_jaccard_among_lsh_candidates": 0.0,
    "rows_without_text": 2
+  },
+  "eval seed 5 (code repository: groundex/results/runs/20261207-evidence/eval-s5-n500.jsonl.gz)": {
+   "documents": 500,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
+  },
+  "eval seed 6 (code repository: groundex/results/runs/20261207-evidence/eval-s6-n500.jsonl.gz)": {
+   "documents": 500,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
+  },
+  "the 14 real-applications documents (full texts; the published file keeps one as a pointer: groundex/results/runs/20261207-public-docs/public-items-published.jsonl.gz)": {
+   "documents": 14,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
   }
  },
  "real_documents_with_all_texts": {
@@ -51,5 +69,6 @@
   "exact_duplicates": 0,
   "near_duplicates_at_0.8": 0,
   "max_jaccard_among_lsh_candidates": 0.0
- }
+ },
+ "added_2026_12_08": "the sets first reported on 2026-12-07 (eval seeds 5 and 6, the 14 real-applications documents), checked against the same training file with the same command (run 20261208-dedup-new-sets; report: groundex/results/runs/20261208-dedup-new-sets/report.json)"
 }

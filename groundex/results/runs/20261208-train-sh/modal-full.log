@@ -1,0 +1,67 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+- Initializing...✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-eHI1zyT3lLg7NecEwbSmRz
+- Initializing...- Initializing...
+- Creating objects...| Creating objects...- Creating objects...| Creating objects...
+├── -
+├── -
+└── -- Creating objects...
+├── |
+├── | Creating mount 
+│   groundex\scripts\train.sh: Finalizing 
+│   index of 1 files
+└── | Creating mount groundex\configs: 
+    Finalizing index of 8 files| Creating objects...
+├── - Creating mount 
+│   groundex\modal_jobs\train_sh_check.py: 
+│   Finalizing index of 1 files
+├── ✓ Uploaded groundex\scripts\train.sh
+└── ✓ Uploaded groundex\configs- Creating objects...
+├── | Creating mount 
+│   groundex\modal_jobs\train_sh_check.py: 
+│   Finalizing index of 1 files
+├── ✓ Uploaded groundex\scripts\train.sh
+└── ✓ Uploaded groundex\configs| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+└── ✓ Uploaded groundex\configs- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+└── ✓ Uploaded groundex\configs| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+└── ✓ Uploaded groundex\configs- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+├── ✓ Uploaded groundex\configs
+└── - Creating Function check...| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+├── ✓ Uploaded groundex\configs
+└── | Creating Function check...- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+├── ✓ Uploaded groundex\configs
+└── - Creating Function check...\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+├── ✓ Uploaded groundex\configs
+└── ✓ Created Function check.
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\train_sh_check.py
+├── ✓ Uploaded groundex\scripts\train.sh
+├── ✓ Uploaded groundex\configs
+└── ✓ Created Function check.
+- Running app...| Running app.../ Running app...{"spawned": true, "run": "train-sh-check"}
+- Running app...- Running app...
+[modal-client] 2026-12-08T05:24:46+0530 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-eHI1zyT3lLg7NecEwbSmRz

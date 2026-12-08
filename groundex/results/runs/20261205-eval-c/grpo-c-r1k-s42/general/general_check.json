@@ -1,0 +1,18 @@
+{
+  "gsm8k": {
+    "n": 200,
+    "accuracy": 0.93
+  },
+  "mmlu": {
+    "n": 275,
+    "accuracy": 0.72
+  },
+  "ifeval": {
+    "n": 541,
+    "accuracy": 0.6266
+  },
+  "tools": {
+    "n": 200,
+    "accuracy": 0.92
+  }
+}

@@ -896,3 +896,66 @@ Entry template:
   - The Space was made public at 20:16 and slept 30 minutes later. Hardware stays a10g-small (about $1.00 an hour
     awake): L4 failed to schedule twice in three tries today. HF credits used so far: about $2 (estimate from running
     times). Guard counters at 21:40: 110 awake minutes in all (the starting stage counted as awake, a safe overcount).
+- 2026-12-07 21:49-21:53, a real wake from sleep (an anonymous visit to the sleeping Space): container up in 1 min 35 s,
+  weights 25 s, engine 65 s; ready 3 min 15 s after the visit. The EPA example then returned in 19.8 s with
+  income_tax 201.12 (anonymous API call). Waking takes about 3 to 7 minutes in the starts measured today.
+
+## 20261208-dedup-new-sets: the contamination check on the sets added on 12-07 (2026-12-08 04:58 IST)
+- Why: the review of 12-08 (finding R3/C4) noted that eval seeds 5 and 6 and the 14 real-applications documents,
+  reported on 12-07, never went through the train/eval duplicate check, while the writeup says every evaluation set
+  was compared.
+- Command (CPU, local): python -m groundex.dedup --train sft/train.jsonl (data v3, the published file) --eval
+  eval-s5-n500.jsonl eval-s6-n500.jsonl public-items.jsonl (the 14 full texts).
+- Result: 0 exact and 0 near duplicates (Jaccard 0.8) in all three; the highest Jaccard among LSH candidates is 0.0
+  for each. 5,841 training documents. Added to results/contamination.json; report in runs/20261208-dedup-new-sets/.
+
+## 20261208-train-sh (registered 2026-12-08 05:19 IST, before running): run.command becomes the training run
+- Why: an organizer clarified on Discord (Dec 7, 21:09 UTC) that for ft-* tracks "run.command is the training run,
+  eval_command is the eval". Ours held the eval command.
+- groundex/scripts/train.sh runs the submitted recipe (halo launch sft groundex/configs/sft-ministral3-8b-lora-final.yaml
+  -n 1 --report_to=none, seed 42) and merges the adapter (halo run merge-peft-adapters), with outputs outside the
+  repository. Nothing about the recipe, data, decoding or scoring changes.
+- Check: modal_jobs/train_sh_check.py runs the exact command inside the public Halo image (hopper-1.3.0) from the
+  repository root on one H100; its wall time becomes run.minutes. The merged model is then scored with eval.sh on eval
+  seeds 1-3 (the reported sets), as a rerun of the full chain. Reported whatever it shows; the released model does
+  not change.
+
+## 20261208-review: a second independent review of the public entry, and the corrections (2026-12-08 05:22 IST)
+- A workflow (2 sub-agents at a time: a claims auditor and a rules/judging auditor, skeptics verifying every finding
+  in pairs, then a completeness critic) confirmed 34 findings (1 high, 6 medium, 27 low), rejected 4, and named 7 gaps.
+  The corrections, each checked against the files:
+  - Replies behind every reported number: the L4 runs, arm B2, the gold-reward arm C (seeds 1-3, probe, real, general
+    check, fetched from the Volume) and the quantile_norm collapse run are now in results/runs. The one result without
+    saved per-item answers is the first, smaller general check of SFT v3.
+  - Arm C's valid replies: 86% (keys valid 0.86) on the generated evaluation and 50% (0.50) on the real documents;
+    its JSON-parse rates are 89.4% and 59% (results/runs/20261205-eval-c/grpo-c-r1k-s42/summary.json). It trained on
+    340 of its own 404 gold-reward groups (8 replies each), seed 42 only.
+  - Real-document labels v1 -> v2: 5 fields removed and alternative evidence anchors added on 4 fields (values
+    unchanged), before any fine-tuned model was scored (items-v1 vs items-v2 in runs/20261205-real-sources).
+  - Model choice: seeds 2 and 3, the 4,000-item probe and the 22 real documents chose SFT v3 over SFT v2 (real 0.45
+    against 0.32) and rejected the gold-reward run; only seeds 4-6, the reworded-field sets and the 14
+    real-applications documents were never used for a decision.
+  - Ministral 3 14B on the real documents: 49 of its 137 right values fail the evidence check (evidence ok 0.6423);
+    "rarely verbatim" was wrong.
+  - MMLU in the general checks: 55 of the 57 subjects (two downloads failed; 1,100 and 275 items).
+  - The manifest's points gained 28 measured pairs (absent-field rates and JSON validity per seed, baseline strict
+    F1 and absent-field rates, the 14B's strict and value F1, value F1 on reworded fields, the seed-7 retrain's real
+    F1s): 81 in all.
+  - Contamination check extended to seeds 5-6 and the 14 public documents (20261208-dedup-new-sets).
+  - Smaller text fixes: two judging sub-agents with 7 documents each; one seed of each penalty arm ended with broken
+    replies; Halo 1.3.0 for SFT and our checkout (base f08583f6) for offline GRPO; the eval server's served name; the
+    measured eval image (CUDA 13.0.2 + pip vLLM 0.32.0, not Halo's vLLM image); UltraChat's fetch; L4 real-document
+    results (BF16 9 of 22, FP8 10).
+- train-sh smoke (05:24 IST): bash groundex/scripts/train.sh --max_steps=20 --save_steps=20 in the Halo image
+  (hopper-1.3.0), from the repository root: training from the Hub dataset, then the merge; exit 0, 3.8 minutes, merged
+  model written. The full run of the exact command (no extra flags) started right after (train-sh-check).
+- Dataset (trebell/groundex-data, 05:37 IST): the 12-07 eval sets were added as new configs (eval_s5,
+  eval_s6, eval_renamed, real_renamed, public_docs; commits 31a3f54b, 3b2a0d1c). Loading every config with datasets
+  3.6.0 showed that the published multi-file 'eval' config and the 21 MB 'probe' config had never loaded (the gold
+  keys differ by document family, so files or read blocks disagree on the schema). Fixed in the card only: one config
+  per eval seed (eval_s1-eval_s6) and chunksize 67108864 for the probe. All 12 checked configs now load anonymously;
+  sft/train.jsonl is byte-identical (SHA-256 6871ecae...).
+- train-sh full run (06:16 IST): bash groundex/scripts/train.sh (no extra flags) in the Halo image (hopper-1.3.0)
+  on one H100, from the repository root: exit 0, 51.0 minutes for the whole command (training 828 steps from the Hub
+  dataset, then the merge), merged model written. run.minutes = 51.0. The merged model's eval on seeds 1-3 was spawned
+  right after (tag train-sh-check).

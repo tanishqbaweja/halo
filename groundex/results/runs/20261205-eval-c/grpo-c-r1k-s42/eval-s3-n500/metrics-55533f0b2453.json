@@ -1,0 +1,46 @@
+{
+  "items": 500,
+  "strict_f1": 0.922,
+  "value_f1": 0.9273,
+  "hallucination_rate": 0.0021,
+  "miss_rate": 0.1324,
+  "evidence_ok_rate": 0.9942,
+  "json_ok_rate": 0.914,
+  "keys_ok_rate": 0.864,
+  "doc_exact_rate": 0.76,
+  "outcomes": {
+    "bad_evidence": 27,
+    "correct": 4625,
+    "correct_null": 959,
+    "hallucinated": 2,
+    "missed": 711,
+    "wrong_value": 8
+  },
+  "by_family": {
+    "bank_statement": 0.8899,
+    "employment_offer": 0.9575,
+    "insurance_claim": 0.9478,
+    "invoice": 0.9271,
+    "lab_report": 0.7553,
+    "lease": 0.9982,
+    "payslip": 0.879,
+    "purchase_order": 0.9553,
+    "receipt": 0.9048,
+    "utility_bill": 0.9493
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 508587,
+  "completion_tokens": 200295,
+  "truncated": 1
+}
