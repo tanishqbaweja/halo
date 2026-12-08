@@ -1174,3 +1174,8 @@ Entry template:
   - SUBMISSION.md cut to one page again, with the headline's length conditions back; the SROIE duplicate check
     (20261208-dedup-sroie); repro_eval.py's docstring commands; log corrections marked in place.
 
+## 2026-12-08 20:25 IST: the demo guard's pre-judging budget raised to 15 hours
+- Visits used 360 of the 600 pre-judging awake minutes in two days (about 110 minutes since 11:24 IST), so the Space
+  would have been paused from about Dec 10 until judging starts. PRE_LIMIT_MIN 10 h -> 15 h (redeployed); the judging
+  budget (30 h from Dec 14) is unchanged. Worst case at about $1.00 an hour: about $45 of awake time, plus about $7 used
+  so far, inside the 60-credit cap for Hugging Face.

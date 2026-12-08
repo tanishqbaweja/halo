@@ -12,7 +12,7 @@ purpose, so this job does:
 - before JUDGING_START it allows PRE_LIMIT_MIN awake minutes; past that it pauses the Space until JUDGING_START, so the
   judging week keeps its own budget;
 - from JUDGING_START it allows JUDGING_LIMIT_MIN awake minutes, and after that, or after END_DATE, it pauses the Space
-  for good. At about $1.00 an hour the two budgets come to at most about $40.
+  for good. At about $1.00 an hour the two budgets come to at most about $45.
 A Space paused by its owner is left alone: the record of a pause made by this job is dropped as soon as the Space is
 seen un-paused, so a later pause by the owner is never undone. The Hugging Face token comes from the Modal secret groundex-hf and is never
 printed; the counters live in a Modal Dict.
@@ -32,7 +32,7 @@ SPACE = "trebell/groundex-demo"
 PERIOD_MIN = 10
 STREAK_LIMIT_MIN = 180
 JUDGING_START = "2026-12-14"  # UTC date; the competition's cutoff is Dec 14, 07:59 UTC
-PRE_LIMIT_MIN = 10 * 60
+PRE_LIMIT_MIN = 15 * 60  # raised from 10 h on 12-08 evening: visits used 6 h in two days
 JUDGING_LIMIT_MIN = 30 * 60
 END_DATE = "2027-01-31"
 AWAKE = {"RUNNING", "RUNNING_BUILDING", "RUNNING_APP_STARTING", "APP_STARTING"}

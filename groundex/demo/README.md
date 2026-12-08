@@ -17,7 +17,7 @@ prompt and greedy settings as the evaluation (in vLLM's eager mode, for a shorte
 idle minutes; when it wakes it loads the model again, shows the progress, and the first request waits for it.
 
 Its GPU is paid from Hugging Face credits. A cost guard (`groundex/modal_jobs/demo_guard.py`, a Modal job every 10
-minutes) pauses the Space after 3 hours awake in a row, after 10 awake hours before December 14 (until judging starts) and
+minutes) pauses the Space after 3 hours awake in a row, after 15 awake hours before December 14 (until judging starts) and
 after 30 awake hours from December 14. It runs on an A10G, or on an L4 when no A10G is free.
 
 The example document is the EPA's sample leave and earnings statement, a public-domain specimen with fictitious data:
