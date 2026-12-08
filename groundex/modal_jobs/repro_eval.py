@@ -1,7 +1,7 @@
 """Run the submission's eval command from a clean export of the committed code, as the judges will.
 
     rm -rf <export> && mkdir -p <export> && git -C <repo> archive HEAD | tar -x -C <export>
-    REPRO_EXPORT_DIR=<export> modal run modal_jobs/repro_eval.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --n 50
+    REPRO_EXPORT_DIR=<export> modal run modal_jobs/repro_eval.py::main --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --n 50
 
 The export holds only what git tracks at HEAD (no local files, no caches). The job runs exactly
 `bash groundex/scripts/eval.sh --model <model> --seed <seed> --n <n>` (no --out: the script's default output folder is
@@ -10,8 +10,9 @@ script starts and stops vLLM itself, and reports any file the run created or cha
 With --cold the run gets an empty Hugging Face cache, so it downloads the model from the Hub without a token, as the
 judges' rerun does: its minutes are the eval command's cold time (the model repository must be public by then).
 With REPRO_IMAGE=halo the job runs in Halo's own vLLM image instead (public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0;
-its entrypoint, `vllm serve`, is cleared; Modal's runtime gets a `python` link and Modal's client package). `::spawn --tag <tag>`
-starts the job detached and writes its result to /vol/evals/repro/<tag>.json on the Volume.
+its entrypoint, `vllm serve`, is cleared; Modal's runtime gets a `python` link and Modal's client package). `modal run --detach
+modal_jobs/repro_eval.py::spawn --model <model> --tag <tag>` starts the job detached and writes its result to
+/vol/evals/repro/<tag>.json on the Volume (without --detach the spawned call ends with the entrypoint).
 """
 
 from __future__ import annotations

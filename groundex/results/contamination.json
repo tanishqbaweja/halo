@@ -61,6 +61,12 @@
    "exact_duplicates": 0,
    "near_duplicates_at_0.8": 0,
    "max_jaccard_among_lsh_candidates": 0.0
+  },
+  "SROIE, 712 items (rebuilt by groundex/scripts/build_sroie.py from Voxel51/scanned_receipts at revision 3ddf1bed; SHA-256 504622650edc2a64...)": {
+   "documents": 712,
+   "exact_duplicates": 0,
+   "near_duplicates_at_0.8": 0,
+   "max_jaccard_among_lsh_candidates": 0.0
   }
  },
  "real_documents_with_all_texts": {
@@ -70,5 +76,5 @@
   "near_duplicates_at_0.8": 0,
   "max_jaccard_among_lsh_candidates": 0.0
  },
- "added_2026_12_08": "the sets first reported on 2026-12-07 (eval seeds 5 and 6, the 14 real-applications documents), checked against the same training file with the same command (run 20261208-dedup-new-sets; report: groundex/results/runs/20261208-dedup-new-sets/report.json)"
+ "added_2026_12_08": "the sets first reported on 2026-12-07 (eval seeds 5 and 6, the 14 real-applications documents), checked against the same training file with the same command (run 20261208-dedup-new-sets; report: groundex/results/runs/20261208-dedup-new-sets/report.json); later the same day the SROIE items (run 20261208-dedup-sroie): 0 exact, 0 near."
 }

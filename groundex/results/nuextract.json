@@ -111,7 +111,7 @@
       ]
      },
      "value_doc_exact": {
-      "diff": 0.4546,
+      "diff": 0.4545,
       "ci95": [
        0.2273,
        0.6818
@@ -179,7 +179,7 @@
    "differences": {
     "groundex - nuextract": {
      "value_f1": {
-      "diff": 0.0439,
+      "diff": 0.044,
       "ci95": [
        0.0385,
        0.0497

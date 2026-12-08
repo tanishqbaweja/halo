@@ -66,8 +66,8 @@ name); keep `--model trebell/ministral3-8b-groundex`, which keys the eval's outp
 | Seed 4, other ways to get there (2026-12-07) | document exact | base with 3 worked examples 0.624; with schema-constrained decoding 0.550; Ministral 3 14B zero-shot 0.634 | 0.932 |
 | Reworded field names and descriptions (2026-12-07) | document exact, seed 4 / 22 real documents | 0.526 / 0.1818 | 0.902 / 0.2727 |
 | 14 new public documents, 168 fields judged blind (2026-12-07; no gold labels) | share of fields right | 0.7202 | 0.9702 |
-| SROIE: 712 scanned receipts, labels by the ICDAR 2019 organisers (2026-12-08; a third-party benchmark) | value F1 / receipts with every value right / strict F1 | 0.8558 / 0.559 / 0.6931 | 0.9123 / 0.7065 / 0.797 |
-| NuExtract 2.0 8B, an open extraction model, values only (2026-12-08): SROIE / seed 4 / 22 real documents | documents with every value right | NuExtract: 0.7458 / 0.5 / 0.1818 | 0.7065 / 0.95 / 0.6364 |
+| SROIE: 712 receipt images (626 distinct receipts and 86 duplicate copies), labels by the ICDAR 2019 organisers (2026-12-08; a third-party benchmark; on the distinct receipts, post-hoc: value F1 0.8568 -> 0.9115, every value right 0.5607 -> 0.7029) | value F1 / receipts with every value right / strict F1 | 0.8558 / 0.559 / 0.6931 | 0.9123 / 0.7065 / 0.797 |
+| NuExtract 2.0 8B, an open extraction model, values only (2026-12-08): SROIE / seed 4 / 22 real documents (on the 626 distinct SROIE receipts, post-hoc: 0.7348 against 0.7029, within noise) | documents with every value right | NuExtract: 0.7458 / 0.5 / 0.1818 | 0.7065 / 0.95 / 0.6364 |
 | The manifest's run.command (`bash groundex/scripts/train.sh`, seed 42) retrained twice in the public Halo image (2026-12-08; not this checkpoint) | document exact, seeds 1 / 2 / 3 | - | 0.924 / 0.93 / 0.914; 0.926 / 0.934 / 0.918 |
 | The same recipe retrained with training seed 7 (2026-12-07; not this checkpoint) | document exact, seeds 1 / 2 / 3, seed 4, real | - | 0.904 / 0.928 / 0.918, 0.94, 0.3636 |
 

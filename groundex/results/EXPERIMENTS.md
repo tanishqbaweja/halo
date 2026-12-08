@@ -1064,14 +1064,14 @@ Entry template:
   points added (198 in all).
 
 ## 20261208-sroie results (10:52 IST)
-- Items: 712 receipts, 2,840 fields (8 dropped: 6 dates and 1 total that did not parse, 1 empty address); 134 fields
+- Items: 712 receipts, 2,840 fields (8 dropped: 6 dates and 1 total that did not parse, 1 empty address) [corrected 2026-12-08, after the evening review: 6 dates that did not parse, 1 empty total, 1 empty address; and the 712 items are 626 distinct receipts plus 86 duplicate copies of 61 of them (same image, OCR text and labels), so every count, interval and test in this entry counts the copies; 20261208-sroie-posthoc rescores the 626]; 134 fields
   have no anchor (company 18, address 112, date 3, total 1), so their evidence check cannot pass. SHA-256 of the item
   file 504622650edc2a64... (rebuilt by groundex/scripts/build_sroie.py from the mirror at revision 3ddf1bed).
 - Base -> groundex (primary): value F1 0.8558 -> 0.9123 (difference +0.0565, paired document
   bootstrap 95% interval 0.0453 to 0.068); receipts with every value right 0.559 -> 0.7065 (398 -> 503
   of 712; +0.1475, 0.1166 to 0.1798; exact McNemar: 127 receipts only groundex gets
   fully right, 22 only the base, p < 0.0001).
-- Secondary: strict field F1 0.6931 -> 0.797 (+0.1039, 0.089 to 0.1188); document exact 0.1966 -> 0.4143;
+- Secondary: strict field F1 0.6931 -> 0.797 (+0.1038 [corrected 2026-12-08, after the evening review: it read +0.1039, the difference of two rounded rates], 0.089 to 0.1188); document exact 0.1966 -> 0.4143;
   value right per field: company 0.7978 -> 0.8778, address 0.8129 -> 0.8481, date 0.8938 -> 0.9816, total
   0.9114 -> 0.9353; with verbatim evidence, total 0.4191 -> 0.602 (the anchor is the first place the label's text appears,
   so a total quoted from the TOTAL line fails when the same amount appears earlier, as an item price or subtotal;
@@ -1081,7 +1081,7 @@ Entry template:
   more accurate on values than the base model and quotes its evidence verbatim more often. Every field improves, the
   date most: of 706 dates the base got 75 wrong (29 two-digit years read as 19xx, 16 with day and month swapped, 30
   others), groundex 13 (9 swapped, 4 others). Of the totals with the right value but failing the evidence check, 259
-  (base) and 180 (groundex) quote the amount verbatim from a later line than the anchor. 14 manifest points added
+  (base) and 180 (groundex) quote the amount verbatim from a later line than the anchor. [corrected 2026-12-08, after the evening review: 258 (base) and 113 (groundex) quote the amount from a later line; 1 and 67 quote a later label line without the amount, and groundex 54 more without the amount elsewhere] 14 manifest points added
   (212 in all).
 
 ## 20261208-eval-halo-image results (11:06 IST)
@@ -1092,7 +1092,7 @@ Entry template:
 - Document exact, base / groundex: seed 1 0.506 / 0.920, seed 2 0.622 / 0.934, seed 3 0.510 / 0.924 (reported, in the
   CUDA image: 0.506 / 0.920, 0.614 / 0.934, 0.508 / 0.926). Strict F1, base / groundex: 0.9214 / 0.9935, 0.9337 /
   0.9939, 0.9236 / 0.9936. The gap between the means is 0.380 (reported 0.384).
-- The image needed only its entrypoint overridden (it is `vllm serve`); in Docker that is `--entrypoint bash`. On Modal
+- The image needed only its entrypoint overridden (it is `vllm serve`); in Docker that is `--entrypoint bash`. [corrected 2026-12-08, after the evening review: inferred, not run: the runs were on Modal, which cleared the entrypoint and also added a `python` link and Modal's client package to the image's Python (two starts failed without them)] On Modal
   the job also added a `python` link and Modal's client package for Modal's own runtime (two failed starts before
   that, attempt logs kept); vLLM, eval.sh and the eval code were untouched.
 - Repeat runs are not bit-for-bit identical: groundex on seed 1 gave 0.922 in the first run in this image and 0.920 in
@@ -1117,13 +1117,60 @@ Entry template:
 - NuExtract 2.0 8B served without errors or length stops on all three sets (vLLM start 265 s). Value-level metrics,
   NuExtract / groundex / base, on the same items and the saved groundex and base replies (results/nuextract.json):
   - SROIE (712 receipts): value F1 NuExtract 0.9188, groundex 0.9123, base 0.8558 (groundex - NuExtract -0.0065, 95% interval -0.0173 to 0.0038); documents with every value right 0.7458, 0.7065, 0.559 (-0.0393, -0.0688 to -0.0112; only groundex fully right 43, only NuExtract 71, p = 0.0111).
-  - 22 real documents: value F1 NuExtract 0.8505, groundex 0.9293, base 0.8797 (groundex - NuExtract +0.0788, 95% interval 0.0259 to 0.1365); documents with every value right 0.1818, 0.6364, 0.3182 (+0.4546, 0.2273 to 0.6818; only groundex fully right 10, only NuExtract 0, p = 0.002).
-  - eval seed 4: value F1 NuExtract 0.9523, groundex 0.9962, base 0.9761 (groundex - NuExtract +0.0439, 95% interval 0.0385 to 0.0497); documents with every value right 0.5, 0.95, 0.702 (+0.45, 0.404 to 0.496; only groundex fully right 231, only NuExtract 6, p < 0.0001).
+  - 22 real documents: value F1 NuExtract 0.8505, groundex 0.9293, base 0.8797 (groundex - NuExtract +0.0788, 95% interval 0.0259 to 0.1365); documents with every value right 0.1818, 0.6364, 0.3182 (+0.4545 [corrected 2026-12-08, after the evening review: it read +0.4546], 0.2273 to 0.6818; only groundex fully right 10, only NuExtract 0, p = 0.002).
+  - eval seed 4: value F1 NuExtract 0.9523, groundex 0.9962, base 0.9761 (groundex - NuExtract +0.044 [corrected 2026-12-08, after the evening review: it read +0.0439], 95% interval 0.0385 to 0.0497); documents with every value right 0.5, 0.95, 0.702 (+0.45, 0.404 to 0.496; only groundex fully right 231, only NuExtract 6, p < 0.0001).
 - Answers for fields the document does not state: NuExtract 0.1486 on the real documents and 0.1008 on seed 4 (groundex
   0.027 and 0.0062); SROIE has no such fields. All replies of NuExtract parse as JSON.
 - Reading: on SROIE, whose four field names explain themselves and where every field is stated, the open extractor is
-  level with groundex on value F1 and gets more receipts fully right (0.7458 against 0.7065). On the real documents and
+  level with groundex on value F1 and gets more receipts fully right (0.7458 against 0.7065). [corrected 2026-12-08, after the evening review: on the 626 distinct receipts it is 0.7348 against 0.7029, 62 receipts fully right only for NuExtract and 42 only for groundex, p = 0.0619: within noise; 20261208-sroie-posthoc] On the real documents and
   seed 4 it is far behind, below the base model on the real documents: it answers many fields the document does not
   state, and its template carries field names and types but not the eval's field descriptions (NuExtract 2.0's
   template format has no place for them), which tell, for example, current-period from year-to-date amounts apart.
   It gives no evidence, so groundex's verbatim quotes have no counterpart here. 12 manifest points added (236 in all).
+
+## 20261208-sroie-posthoc: two post-hoc checks of the SROIE results (2026-12-08 19:45 IST; found after the results)
+- Found by the evening review (20261208-review3), not registered; the registered numbers above stay as reported.
+- Duplicates: the mirror's 712 items are 626 distinct receipts (SROIE's training split; the mirror's metadata names it
+  icdar-sroie-train) plus 86 copies of 61 of them, ids ending in "(n)", each with the same image size, OCR text and
+  labels as its original. Every model gives each copy the same every-value-right outcome as its original.
+- The 626 distinct receipts (scripts/sroie_posthoc.py, results/sroie_posthoc.json): base -> groundex value F1
+  0.8568 -> 0.9115 (+0.0547, 0.0428 to 0.0669); receipts with every value right 0.5607 -> 0.7029
+  (351 -> 440 of 626; +0.1422, 0.1086 to 0.1773; McNemar 110 vs 21); strict F1 0.6969 -> 0.7962;
+  document exact 0.1965 -> 0.4058. NuExtract vs groundex: value F1 0.9144 vs 0.9115 (-0.0029, -0.0145
+  to 0.0089); receipts with every value right 0.7348 vs 0.7029 (-0.0319, -0.0639 to 0.0; only groundex fully right
+  42, only NuExtract 62, p = 0.0619). Counting the copies made groundex's gain over the base slightly larger
+  (+0.1475 against +0.1422 on every value right) and made NuExtract's lead look significant; on distinct receipts it is
+  within noise.
+- The evidence check against every place the label's text appears (the registered check takes the first place only):
+  value right with a verbatim quote, base -> groundex, on the 712 items: company 0.7935 -> 0.8666, address 0.7018 ->
+  0.7482, date 0.8555 -> 0.9688, total 0.782 -> 0.7609 (the base ahead on the total; first place only: 0.4191 -> 0.602).
+  The 626 distinct receipts give the same picture (results/sroie_posthoc.json).
+- Dates: the day-first rule meets month-first labels in the mirror. Two of the six dates that did not parse are
+  month-first (12/28/2017, 12/13/2016); one scored receipt, X51007846326, prints 6/1/2018 beside JUN/2018, so its
+  day-first gold (2018-01-06) is wrong. Both models answered 2018-06-01: it is one of the base model's 16 swapped dates
+  and one of groundex's 9. The other swaps are model errors or cannot be told from the receipt. Scores stay as
+  registered.
+
+## 20261208-dedup-sroie: the contamination check on the SROIE items (2026-12-08 19:43 IST)
+- Command (CPU, local): python -m groundex.dedup --train sft/train.jsonl (data v3, the published file) --eval
+  sroie-v1.jsonl (rebuilt by groundex/scripts/build_sroie.py; SHA-256 504622650edc2a64...).
+- Result: 0 exact and 0 near duplicates (Jaccard 0.8) among the 712 items; the highest Jaccard among LSH candidates is
+  0.0. 5,841 training documents. Added to results/contamination.json; report in runs/20261208-dedup-sroie/.
+
+## 20261208-review3: a verification of the day's additions (2026-12-08 19:45 IST)
+- A workflow (2 auditors, then a skeptic per finding, at most 2 sub-agents at a time) checked fd3489af..f2e477ae. It
+  confirmed 16 findings (3 medium, 13 low) and rejected 1. The corrections:
+  - SROIE: the 712 items hold 626 distinct receipts (above); every text now says so, and the post-hoc rescoring of the
+    626 is reported beside the registered results. The per-field evidence points are relabelled (the registered check
+    takes the first place the label appears), with the every-place rescoring added post-hoc; the date caveat added.
+  - Differences in results/secondary.json, sroie.json and nuextract.json are now taken between unrounded rates (13 + 3
+    values moved by 0.0001; groundex.secondary.compare).
+  - eval.sh in Halo's vLLM image: the runs were on Modal with a `python` link and Modal's client added (the Docker
+    `--entrypoint bash` route is untested); the time range covers the seven runs (3.6 to 4.8 minutes); the first run's
+    0.922 has no saved replies (totals only), named as a second exception.
+  - Missing points added (value F1 and stated fields left empty of the reruns, the seed-7 retrain and the Halo-image
+    runs; SROIE's stated fields left empty; the public documents' remaining verdict counts) with the post-hoc SROIE
+    points: 46 added, 282 in all.
+  - SUBMISSION.md cut to one page again, with the headline's length conditions back; the SROIE duplicate check
+    (20261208-dedup-sroie); repro_eval.py's docstring commands; log corrections marked in place.
+

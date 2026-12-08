@@ -1,5 +1,5 @@
 {
- "what": "SROIE (ICDAR 2019 scanned receipts; labels by the competition's organisers), 712 receipts of the Hugging Face mirror Voxel51/scanned_receipts, built by groundex/scripts/build_sroie.py",
+ "what": "SROIE (ICDAR 2019 scanned receipts; labels by the competition's organisers), 712 receipt images (626 distinct receipts and 86 duplicate copies) of the Hugging Face mirror Voxel51/scanned_receipts, built by groundex/scripts/build_sroie.py",
  "items": {
   "receipts": 712,
   "fields": 2840,
@@ -77,7 +77,7 @@
  "differences": {
   "groundex - base": {
    "strict_f1": {
-    "diff": 0.1039,
+    "diff": 0.1038,
     "ci95": [
      0.089,
      0.1188

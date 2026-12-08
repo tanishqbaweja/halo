@@ -90,14 +90,14 @@
       ]
      },
      "tolerant_f1": {
-      "diff": 0.1056,
+      "diff": 0.1055,
       "ci95": [
        0.0462,
        0.171
       ]
      },
      "tolerant_doc_exact": {
-      "diff": 0.2272,
+      "diff": 0.2273,
       "ci95": [
        0.0,
        0.4545
@@ -288,7 +288,7 @@
       ]
      },
      "tolerant_f1": {
-      "diff": 0.0347,
+      "diff": 0.0348,
       "ci95": [
        -0.0393,
        0.1136
@@ -340,7 +340,7 @@
     },
     "claude-sonnet-5.5 - sft-v3": {
      "strict_f1": {
-      "diff": 0.0695,
+      "diff": 0.0696,
       "ci95": [
        0.0097,
        0.126
@@ -354,7 +354,7 @@
       ]
      },
      "tolerant_f1": {
-      "diff": 0.0695,
+      "diff": 0.0696,
       "ci95": [
        0.0097,
        0.126
@@ -375,7 +375,7 @@
       ]
      },
      "value_doc_exact": {
-      "diff": 0.0454,
+      "diff": 0.0455,
       "ci95": [
        -0.2273,
        0.3182
@@ -456,7 +456,7 @@
    "differences": {
     "sft-v3 - base": {
      "strict_f1": {
-      "diff": 0.2499,
+      "diff": 0.25,
       "ci95": [
        0.1328,
        0.3749
@@ -543,7 +543,7 @@
       ]
      },
      "tolerant_doc_exact": {
-      "diff": 0.3809,
+      "diff": 0.381,
       "ci95": [
        0.1429,
        0.619
@@ -654,7 +654,7 @@
     },
     "mistral-large-3 - sft-v3": {
      "strict_f1": {
-      "diff": 0.0299,
+      "diff": 0.0298,
       "ci95": [
        -0.0387,
        0.1076
@@ -675,7 +675,7 @@
       ]
      },
      "tolerant_doc_exact": {
-      "diff": 0.1904,
+      "diff": 0.1905,
       "ci95": [
        -0.0476,
        0.4286
@@ -755,7 +755,7 @@
       ]
      },
      "value_doc_exact": {
-      "diff": 0.0953,
+      "diff": 0.0952,
       "ci95": [
        -0.1905,
        0.3333
@@ -912,7 +912,7 @@
     "differences": {
      "sft-v3 - base": {
       "strict_f1": {
-       "diff": 0.066,
+       "diff": 0.0659,
        "ci95": [
         0.0596,
         0.0726
@@ -954,7 +954,7 @@
        ]
       },
       "hallucination": {
-       "diff": -0.035,
+       "diff": -0.0349,
        "ci95": [
         -0.0414,
         -0.0289
@@ -1125,5 +1125,6 @@
    "in_training_prompts": 0,
    "share": 0.0
   }
- }
+ },
+ "recomputed": "2026-12-08: the differences are now taken between unrounded rates (they were taken between the rounded summaries, which moved 13 of them by 0.0001); every other number is unchanged"
 }

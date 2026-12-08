@@ -11,6 +11,9 @@ declares) at a pinned revision. One item per receipt, in the eval's format:
 - anchors: where the label stands in the text, any run of spaces, commas and line breaks allowed between its words;
   a field whose label is not found keeps its value but has no anchor (its evidence check cannot pass).
 Prints the counts of dropped fields and of fields without an anchor, and the SHA-256 of the written file.
+The mirror holds 712 receipt images: 626 distinct receipts (SROIE's training split) and 86 copies of 61 of them (ids
+ending in "(n)", same text and labels). All 712 are kept, as the check was registered; scripts/sroie_posthoc.py
+rescores the 626.
 Run it with `python -I` when samples.json comes from elsewhere: it only reads JSON.
 """
 

@@ -58,7 +58,7 @@ def main() -> int:
     scored = {name: score_run(items, path, ids) for name, path in runs.items()}
     names = list(runs)
     out = {
-        "what": "SROIE (ICDAR 2019 scanned receipts; labels by the competition's organisers), 712 receipts of the "
+        "what": "SROIE (ICDAR 2019 scanned receipts; labels by the competition's organisers), 712 receipt images (626 distinct receipts and 86 duplicate copies) of the "
         "Hugging Face mirror Voxel51/scanned_receipts, built by groundex/scripts/build_sroie.py",
         "items": {
             "receipts": len(ids),

@@ -1,0 +1,147 @@
+{
+ "what": "post-hoc checks of the SROIE results (20261208-sroie-posthoc); the registered results are results/sroie.json and results/nuextract.json",
+ "items_sha256": "504622650edc2a646688c65979650e40b04fa8cf0efec87aec074252001e014c",
+ "items": 712,
+ "distinct_receipts": 626,
+ "copies": 86,
+ "receipts_with_copies": 61,
+ "distinct": {
+  "models": {
+   "base": {
+    "strict_f1": 0.6969,
+    "strict_doc_exact": 0.1965,
+    "value_f1": 0.8568,
+    "value_doc_exact": 0.5607,
+    "documents": 626
+   },
+   "groundex": {
+    "strict_f1": 0.7962,
+    "strict_doc_exact": 0.4058,
+    "value_f1": 0.9115,
+    "value_doc_exact": 0.7029,
+    "documents": 626
+   },
+   "nuextract": {
+    "value_f1": 0.9144,
+    "value_doc_exact": 0.7348,
+    "documents": 626
+   }
+  },
+  "differences": {
+   "groundex - base": {
+    "strict_f1": {
+     "diff": 0.0993,
+     "ci95": [
+      0.0837,
+      0.115
+     ]
+    },
+    "strict_doc_exact": {
+     "diff": 0.2093,
+     "ci95": [
+      0.1693,
+      0.2508
+     ]
+    },
+    "value_f1": {
+     "diff": 0.0547,
+     "ci95": [
+      0.0428,
+      0.0669
+     ]
+    },
+    "value_doc_exact": {
+     "diff": 0.1422,
+     "ci95": [
+      0.1086,
+      0.1773
+     ]
+    },
+    "mcnemar_strict_doc_exact": {
+     "only_first": 163,
+     "only_second": 32,
+     "p_two_sided": 0.0
+    },
+    "mcnemar_value_doc_exact": {
+     "only_first": 110,
+     "only_second": 21,
+     "p_two_sided": 0.0
+    }
+   },
+   "groundex - nuextract": {
+    "value_f1": {
+     "diff": -0.0029,
+     "ci95": [
+      -0.0145,
+      0.0089
+     ]
+    },
+    "value_doc_exact": {
+     "diff": -0.0319,
+     "ci95": [
+      -0.0639,
+      0.0
+     ]
+    },
+    "mcnemar_value_doc_exact": {
+     "only_first": 42,
+     "only_second": 62,
+     "p_two_sided": 0.0619
+    }
+   }
+  }
+ },
+ "evidence_right_per_field": {
+  "first place only (registered)": {
+   "712 items": {
+    "base": {
+     "company": 0.7935,
+     "address": 0.7018,
+     "date": 0.8527,
+     "total": 0.4191
+    },
+    "groundex": {
+     "company": 0.8666,
+     "address": 0.7482,
+     "date": 0.966,
+     "total": 0.602
+    }
+   }
+  },
+  "every place": {
+   "712 items": {
+    "base": {
+     "company": 0.7935,
+     "address": 0.7018,
+     "date": 0.8555,
+     "total": 0.782
+    },
+    "groundex": {
+     "company": 0.8666,
+     "address": 0.7482,
+     "date": 0.9688,
+     "total": 0.7609
+    }
+   },
+   "626 distinct receipts": {
+    "base": {
+     "company": 0.7923,
+     "address": 0.712,
+     "date": 0.8613,
+     "total": 0.7808
+    },
+    "groundex": {
+     "company": 0.8642,
+     "address": 0.7536,
+     "date": 0.9677,
+     "total": 0.7552
+    }
+   }
+  }
+ },
+ "replies": {
+  "base": "replies-30c8acedc450.jsonl",
+  "groundex": "replies-46975c48adf4.jsonl",
+  "nuextract": "replies.jsonl"
+ }
+}

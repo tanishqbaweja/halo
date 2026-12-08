@@ -160,9 +160,11 @@ def mcnemar(a: np.ndarray, b: np.ndarray, rule: str) -> dict[str, Any]:
 def compare(runs: dict[str, np.ndarray], pairs: list[tuple[str, str]], rng: np.random.Generator) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for a, b in pairs:
-        sa, sb = summarise(runs[a]), summarise(runs[b])
+        # differences of the unrounded rates (subtracting the rounded summaries could move a difference by one unit)
+        ra = metrics(runs[a].sum(axis=0), len(runs[a]))
+        rb = metrics(runs[b].sum(axis=0), len(runs[b]))
         ci = bootstrap(runs[a], runs[b], rng)
-        res: dict[str, Any] = {k: {"diff": round(sa[k] - sb[k], 4), "ci95": ci[k]} for k in KEYS}
+        res: dict[str, Any] = {k: {"diff": round(float(ra[k] - rb[k]), 4), "ci95": ci[k]} for k in KEYS}
         for rule in RULES:
             res[f"mcnemar_{rule}_doc_exact"] = mcnemar(runs[a], runs[b], rule)
         out[f"{a} - {b}"] = res
