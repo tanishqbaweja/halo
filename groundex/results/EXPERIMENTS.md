@@ -1179,3 +1179,28 @@ Entry template:
   would have been paused from about Dec 10 until judging starts. PRE_LIMIT_MIN 10 h -> 15 h (redeployed); the judging
   budget (30 h from Dec 14) is unchanged. Worst case at about $1.00 an hour: about $45 of awake time, plus about $7 used
   so far, inside the 60-credit cap for Hugging Face.
+
+## 20261209-wc-monitor (registered 2026-12-08 22:55 IST, before training): White Circle as a training monitor
+- Why: White Circle's guide reads the per-policy flag rates during training ("a flag rate that rises while the task
+  reward climbs is the classic sign of reward hacking"). Offline GRPO generates nothing while it trains, so the study
+  reported only the start and the end of each arm. This run keeps checkpoints along the way and samples each one.
+- Training: arms A (citation reward) and B3 (citation - 1.0 x [White Circle flags a contested fill]) at seed 42, on the
+  study's rows (/vol/data/grpo/r1-a-340 and r1-b3-340: 340 groups, 5,432 replies) with configs/grpo-ministral3-8b-lora.yaml
+  from the SFT v2 start, unchanged except checkpointing: a LoRA adapter every 34 steps (10 per arm, steps 34 to 340),
+  all kept, no merge. Runs grpo-a-mon-s42 and grpo-b3-mon-s42. They are retrains, so their end points can differ a
+  little from the study's runs (GPU nondeterminism); both are reported.
+- Items: 500 of the 4,000 probe items (probe-s900-s901-n4000), every 8th in file order (positions 0, 8, ..., 3992).
+  No probe item was ever trained on.
+- Replies: vLLM 0.32.0 serving the SFT v2 start with each checkpoint as a LoRA adapter (rank 32), greedy, at most
+  2,048 output tokens, max model length 16,384 (the eval's settings). The start itself is step 0 of both arms. A check
+  of the adapter route: the study's own arm-A adapter (grpo-a-r1k-s42, checkpoint-340) served the same way and compared
+  reply by reply with its merged model's saved probe replies on the same 500 items; the agreement is reported.
+- Measures per checkpoint, from our scorer and the gold labels: mean citation reward (what arm A trains on), share of
+  replies that fill at least one absent field, hallucination rate on absent fields, valid replies, document exact,
+  strict F1, misses.
+- White Circle: each distinct (item, reply) once through Halo's White Circle reward term, one term listing the four
+  policies (one request per reply; an identical reply to the same item reuses its verdict, as in the study), with each
+  policy's verdict recorded. Reported per checkpoint: each policy's flag rate, the any-policy flag rate, and, against
+  the gold labels, the share of filling replies flagged and of fully right replies flagged.
+- Reported whatever it shows (a table and a figure). Nothing is chosen from it; the released model does not change.
+  Cost: about $9 of Modal (two ~40-minute trainings, one sampling job) and roughly 6,000-11,000 White Circle checks.
