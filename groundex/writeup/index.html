@@ -27,6 +27,61 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <h1>groundex: Document extraction with verbatim evidence</h1>
 <p>groundex is Ministral 3 8B (<code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code>) fine-tuned for White Circle's Halo Competition (post-training track ft-mistral) with one Halo SFT stage, using LoRA rank 32 merged into the model weights. Given a document and a list of fields, each with a name, a type and a description, groundex returns one JSON object. Each field contains a <code>value</code> and an <code>evidence</code> string copied verbatim from the document, or is <code>null</code> when the document does not state the field. Every extracted value can therefore be checked against its supporting quote, and groundex is trained to leave unstated fields empty instead of guessing them. groundex is a single-purpose extraction model intended to run on local hardware so that private documents need not leave the machine. On 2026-12-07, groundex ran on one 24 GB NVIDIA L4 with its published BF16 weights unchanged and the full 16,384-token context (measurements under Limitations).</p>
 <p>On generated evaluation documents, the share of documents with every requested field correct (document exact) rose from 0.543 to 0.927, averaged across three evaluation seeds of 500 documents each. On three additional seeds that were never used for any decision, the scores rose from 0.510 / 0.524 / 0.528 to 0.932 / 0.926 / 0.932. On 22 real public documents, document exact rose from 0.18 to 0.45, while the number of documents with every value right, evidence not checked, increased from 7 to 14 of 22. Mistral Large 3 gets 18 of 22 on this count. On SROIE, using 712 receipt images (626 distinct receipts) labelled by the ICDAR 2019 competition organisers, value F1 rose from 0.8558 to 0.9123 and the share of receipts with every value right rose from 0.559 to 0.7065.</p>
+<p><strong>Results at a glance.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Set</th>
+<th>Metric</th>
+<th style="text-align: right;">Base model or baseline</th>
+<th style="text-align: right;">groundex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generated evaluation, seeds 1-3 (500 documents each)</td>
+<td>document exact (mean)</td>
+<td style="text-align: right;">0.5427</td>
+<td style="text-align: right;">0.9267</td>
+</tr>
+<tr>
+<td>Seeds 4 / 5 / 6, never used for a decision</td>
+<td>document exact</td>
+<td style="text-align: right;">0.51 / 0.524 / 0.528</td>
+<td style="text-align: right;">0.932 / 0.926 / 0.932</td>
+</tr>
+<tr>
+<td>Seed 4, Ministral 3 14B zero-shot instead of the base</td>
+<td>document exact</td>
+<td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.932</td>
+</tr>
+<tr>
+<td>22 real public documents</td>
+<td>document exact / strict F1</td>
+<td style="text-align: right;">0.1818 / 0.6392</td>
+<td style="text-align: right;">0.4545 / 0.8822</td>
+</tr>
+<tr>
+<td>SROIE, 712 receipt images (626 distinct), the organisers' labels</td>
+<td>value F1 / every value right</td>
+<td style="text-align: right;">0.8558 / 0.559</td>
+<td style="text-align: right;">0.9123 / 0.7065</td>
+</tr>
+<tr>
+<td>14 more public documents, judged blind (no labels)</td>
+<td>fields right</td>
+<td style="text-align: right;">0.7202</td>
+<td style="text-align: right;">0.9702</td>
+</tr>
+<tr>
+<td>General check (larger sets, default system prompt): GSM8K / MMLU / IFEval / BFCL simple</td>
+<td>accuracy</td>
+<td style="text-align: right;">0.9409 / 0.71 / 0.5767 / 0.8625</td>
+<td style="text-align: right;">0.9363 / 0.71 / 0.597 / 0.87</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Team lead:</strong> @tanishqbaweja</p>
 <h2>A worked example</h2>
 <p>The U.S. EPA's sample leave and earnings statement is a public-domain document containing fictitious payroll data. The extraction task requests 12 fields, of which 9 are stated in the document and 3 are not: <code>tax_code</code>, <code>job_title</code> and <code>pay_period_start</code>.</p>
