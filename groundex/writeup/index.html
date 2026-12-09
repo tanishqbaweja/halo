@@ -501,8 +501,8 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 </tbody>
 </table>
-<p>Removing the general rows breaks tool calling: BFCL simple falls from 0.87 to 0.0375. The model calls the correct function but then repeats the call. Of the 400 replies, 383 contain more than one call, against 4 of 400 for the released model.</p>
-<p>Removing these rows also reduces SROIE value F1 from 0.9123 to 0.887 and the share of receipts with every value right from 0.7065 to 0.632, exceeding the respective seed-to-seed differences of 0.024 and 0.0449. Extraction on generated documents does not depend on these rows: seed 4 document exact is 0.956 against 0.932, a change that does not pass the noise criterion. GSM8K, MMLU, IFEval and the real-document results move within noise.</p>
+<p>Removing the general rows breaks tool calling: BFCL simple falls from 0.87 to 0.0375. The model calls the correct function but then repeats the call or makes up the tool's result. Of the 400 replies, 383 contain more than one call, against 4 of 400 for the released model.</p>
+<p>Removing these rows also reduces SROIE value F1 from 0.9123 to 0.887 and the share of receipts with every value right from 0.7065 to 0.632, exceeding the respective seed-to-seed differences of 0.024 and 0.0449. On the 626 distinct receipts (post hoc, the 86 duplicate copies left out) only the second passes: value F1 falls by 0.0228 against a seed-to-seed difference of 0.0244, every value right by 0.0639 against 0.0415. Extraction on generated documents does not depend on these rows: seed 4 document exact is 0.956 against 0.932, a change that does not pass the noise criterion. GSM8K, MMLU, IFEval and the real-document results do not pass the criterion either (their 95% intervals include zero).</p>
 <p>Removing the rewrites produces no change that passes the criterion. On the real documents, document exact falls from 0.4545 to 0.3182, a difference of 3 of 22 documents. That drop is larger than the seed-to-seed difference of 0.0909, but its 95% interval reaches zero. SROIE value F1 falls from 0.9123 to 0.8934, within the seed-to-seed difference of 0.024.</p>
 <p>The training seed alone affects SROIE performance: the seed-7 retrain scores 0.8884 value F1 against 0.9123 for the released model. The rewrites have no measurable effect at this evaluation size; whether they improve extraction on real documents remains open.</p>
 <h3>Provenance and reproducibility</h3>
@@ -695,7 +695,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <tr>
 <td>ChatGPT (OpenAI)</td>
 <td>ChatGPT web app, model not recorded</td>
-<td>Drafted this page's text from a numbers-only brief (2026-12-06 to 2026-12-08)</td>
+<td>Drafted this page's text from a numbers-only brief (2026-12-06 to 2026-12-09)</td>
 </tr>
 </tbody>
 </table>
@@ -802,7 +802,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <tr>
 <td>Modal</td>
 <td>SFT, offline-GRPO runs for the White Circle study, vLLM evaluation and sampling, reproduction checks (each on one H100), two feasibility runs on a 24 GB L4 (BF16 and FP8), White Circle scoring on CPU and the demo Space's cost guard (a CPU job every 10 minutes)</td>
-<td>About $103 of credits by 2026-12-08</td>
+<td>About $125 of credits by 2026-12-09</td>
 <td>On-demand GPUs for a project with no local GPU</td>
 </tr>
 <tr>

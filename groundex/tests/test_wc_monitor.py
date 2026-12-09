@@ -1,6 +1,7 @@
 """The training-monitor report (scripts/wc_monitor_report.py): White Circle rows hold each distinct reply once, and
 verdicts map back to every model that gave the same reply."""
 
+import gzip
 import importlib.util
 import json
 from pathlib import Path
@@ -69,3 +70,16 @@ def test_a_reply_without_a_verdict_is_left_out_of_the_rates():
     _, scored = mon.code_measures([ITEM], {"x-1": FILL})
     wc = mon.wc_measures([ITEM], {"x-1": FILL}, scored, index)
     assert wc["replies_with_verdict"] == 0 and wc["any_flag_rate"] is None
+
+
+def test_published_gz_copies_are_read(tmp_path):
+    folder = tmp_path / "a-34"
+    folder.mkdir()
+    with gzip.open(folder / "replies-abc.jsonl.gz", "wt", encoding="utf-8") as fh:
+        fh.write(json.dumps({"id": "x-1", "text": "{}"}) + "\n")
+    with gzip.open(tmp_path / "items.jsonl.gz", "wt", encoding="utf-8") as fh:
+        fh.write(json.dumps(ITEM) + "\n")
+    assert mon.replies_of(folder) == {"x-1": "{}"}
+    assert mon.load_jsonl(tmp_path / "items.jsonl")[0]["id"] == "x-1"
+    assert mon._where(folder / "replies-abc.jsonl.gz", str(tmp_path)) == "a-34/replies-abc.jsonl.gz"
+    assert mon._where(folder / "replies-abc.jsonl.gz", None) == "replies-abc.jsonl.gz"

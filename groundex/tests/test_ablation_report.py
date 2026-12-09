@@ -29,3 +29,17 @@ def test_paired_bootstrap_interval():
     assert lo > 0 and hi < 1 and lo < 0.4 < hi
     same = abl.paired_bootstrap(a, a, np.random.default_rng(7))
     assert same == [0.0, 0.0]
+
+
+def test_copies_and_recorded_paths(tmp_path):
+    assert abl.COPY.search("sroie-X51005230616(1)") and not abl.COPY.search("sroie-X51005230616")
+    f = tmp_path / "run" / "replies-1.jsonl.gz"
+    f.parent.mkdir()
+    f.write_bytes(b"")
+    assert abl._where(str(f), str(tmp_path)) == "run/replies-1.jsonl.gz"
+    assert abl._where(str(f), None) == "replies-1.jsonl.gz"
+    assert abl._pairs(["base", "groundex", "seed7"]) == [
+        ("seed7", "groundex"),
+        ("groundex", "base"),
+        ("seed7", "base"),
+    ]

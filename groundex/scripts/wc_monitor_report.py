@@ -4,10 +4,13 @@ checkpoints' replies, then the per-checkpoint table and figure.
     python scripts/wc_monitor_report.py rows --dir <wc-monitor folder> --out <rows.jsonl>
     python scripts/wc_monitor_report.py report --dir <wc-monitor folder> --rows <rows.jsonl> --verdicts <verdicts.jsonl> \
         --saved a=<merged arm A probe replies> --saved b3=<merged arm B3 probe replies> \
-        --saved start=<SFT v2 probe replies> --out results/wc_monitor.json --figure writeup/wc_monitor.png
+        --saved start=<SFT v2 probe replies> [--train-log a=<Halo train.log> ...] [--runs-root results/runs] \
+        --out results/wc_monitor.json --figure results/wc_monitor.png
 
 <wc-monitor folder> is /vol/evals/<tag> of modal_jobs/wc_monitor.py: items.jsonl (the 500 probe items) and one folder
-per model (start, a-34 ... a-340, b3-34 ... b3-340, check-a-340) holding its replies-*.jsonl. White Circle sees each
+per model (start, a-34 ... a-340, b3-34 ... b3-340, check-a-340) holding its replies-*.jsonl; the published copy,
+results/runs/20261209-wc-monitor/replies, keeps them as .jsonl.gz, which are read too (results/runs/README.md gives
+the full command; --runs-root records every input's path under that folder in the output). White Circle sees each
 distinct (item, reply) once, the system text opening the user turn (2 events per check, as in the study); the
 verdicts come from modal_jobs/whitecircle_jobs.py::score_detail (one term listing the four policies).
 
@@ -50,6 +53,8 @@ POLICIES = ["value_support", "field_match", "unstated_field", "missed_field"]
 
 def load_jsonl(path: str | Path) -> list[dict[str, Any]]:
     path = Path(path)
+    if not path.exists() and path.with_name(path.name + ".gz").exists():
+        path = path.with_name(path.name + ".gz")  # the published run folder keeps .jsonl.gz
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
@@ -84,12 +89,22 @@ def train_windows(path: str | Path) -> dict[str, Any]:
     return out
 
 
+def _where(path: str | Path, root: str | None) -> str:
+    """An input's path under the runs folder (forward slashes), or its bare name without --runs-root."""
+    if root:
+        try:
+            return Path(path).resolve().relative_to(Path(root).resolve()).as_posix()
+        except ValueError:
+            pass
+    return Path(path).name
+
+
 def model_names() -> list[str]:
     return ["start"] + [f"{arm}-{s}" for arm in ARMS for s in STEPS]
 
 
 def replies_of(folder: Path) -> dict[str, str]:
-    files = sorted(glob.glob(str(folder / "replies-*.jsonl")))
+    files = sorted(glob.glob(str(folder / "replies-*.jsonl"))) or sorted(glob.glob(str(folder / "replies-*.jsonl.gz")))
     if len(files) != 1:
         raise SystemExit(f"expected one replies-*.jsonl in {folder}, found {len(files)}")
     return {r["id"]: r.get("text") or "" for r in load_jsonl(files[0])}
@@ -339,8 +354,16 @@ def cmd_report(args: argparse.Namespace) -> int:
         "checks": checks,
         "study_end_points_same_items": study_ends,
     }
-    if args.train_log:
-        out["training_logs"] = {k: train_windows(v) for k, v in (x.split("=", 1) for x in args.train_log)}
+    logs = dict(x.split("=", 1) for x in args.train_log)
+    if logs:
+        out["training_logs"] = {k: train_windows(v) for k, v in logs.items()}
+    out["inputs"] = {
+        "dir": _where(d, args.runs_root),
+        "rows": _where(args.rows, args.runs_root),
+        "verdicts": _where(args.verdicts, args.runs_root),
+        "saved": {k: _where(p, args.runs_root) for k, p in saved.items()},
+        "train_logs": {k: _where(p, args.runs_root) for k, p in logs.items()},
+    }
     if args.figure:
         out["figure"] = {"path": Path(args.figure).name, "series": figure(models, Path(args.figure))}
     Path(args.out).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
@@ -362,6 +385,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", required=True)
     p.add_argument("--figure", default="")
     p.add_argument("--train-log", action="append", default=[], help="a=, b3=, a-study=, b3-study= Halo train.log")
+    p.add_argument("--runs-root", help="record the input paths under this folder (results/runs)")
     args = ap.parse_args(argv)
     return cmd_rows(args) if args.cmd == "rows" else cmd_report(args)
 

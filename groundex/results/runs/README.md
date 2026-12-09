@@ -49,8 +49,8 @@ document were replaced by placeholders; nothing else was changed. Replies are un
 | SROIE (`sroie.json`): 712 receipt images (626 distinct receipts and 86 duplicate copies) of the ICDAR 2019 SROIE mirror Voxel51/scanned_receipts, labels by the competition's organisers; base and groundex (items rebuilt by `scripts/build_sroie.py`, scored by `scripts/sroie_report.py`) | `20261208-sroie` | `sroie.json`; per model `summary.json`, `vllm.log`, `sroie/metrics-*.json`, `sroie/replies-*.jsonl.gz`, `sroie/scored-*.jsonl.gz` |
 | SROIE post-hoc (`sroie_posthoc.json`): the 626 distinct receipts (copies left out) and the evidence check against every place the label stands, by `scripts/sroie_posthoc.py` from the same replies | `20261208-sroie`, `20261208-nuextract` | the replies listed in those rows |
 | Contamination check of the SROIE items | `20261208-dedup-sroie` | `report.json`, `dedup.log` |
-| White Circle as a training monitor (`wc_monitor.json`, `wc_monitor.png`, by `scripts/wc_monitor_report.py`): arms A and B3 retrained at seed 42 with a checkpoint every 34 steps; the start and every checkpoint on 500 probe items (every 8th of the 4,000), served as LoRA adapters; White Circle's per-policy verdicts on the 959 distinct replies | `20261209-wc-monitor` | `a/train.log`, `b3/train.log`, `modal-*.log`; `replies/items.jsonl.gz` and one folder per model (`start`, `a-34` ... `b3-340`, `check-a-340`: the adapter-route check) with `replies-*.jsonl.gz`, `scored-*.jsonl.gz`, `metrics-*.json`; `replies/summary-*.json`, `replies/vllm-*.log`; `rows.jsonl.gz` (sent to White Circle), `verdicts.jsonl.gz`, the 6-check test (`wc-test-*.jsonl.gz`), `wc-usage-before.json`, `wc-usage-after.json` |
-| Data ablations (`ablations.json`, by `scripts/ablation_report.py`): the released recipe without the 841 Token Factory rewrites (`abl-norw`) and without the 907 general rows (`abl-nogen`), each on seed 4, the 22 real documents, SROIE and the larger general check; the seed-7 retrain on SROIE and the general check (`s7`), the training-seed yardstick; IFEval rescored per item with langdetect seeded (`ifeval-scored.jsonl`, by `modal_jobs/ifeval_items.py`; also for the base model and groundex in `20261207-evidence`) | `20261209-ablations` | `train-norw/train.log`, `train-nogen/train.log`, `modal-*.log`; per model `summary.json`, `vllm.log`, seed-4 `replies-*.jsonl.gz` with `scored-*` and `metrics-*`, `real-v2/` and `sroie-v1/` the same, `general/` (`gsm8k`, `mmlu`, `ifeval`, `tools` answers, `ifeval-scored.jsonl.gz`, `general_check.json`) |
+| White Circle as a training monitor (`wc_monitor.json`, `wc_monitor.png`, by `scripts/wc_monitor_report.py`): arms A and B3 retrained at seed 42 with a checkpoint every 34 steps; the start and every checkpoint on 500 probe items (every 8th of the 4,000), served as LoRA adapters; White Circle's per-policy verdicts on the 959 distinct replies | `20261209-wc-monitor`; compared with the study's saved probe replies in `20261205-eval-ab-r1k` (`a/`), `20261205-eval-b3-sftv3` (`b3/`) and `20261204-eval-probe-sft-v2`, and the study's training logs in `20261205-grpo-ab-r1k` and `20261205-grpo-b3-r1k` (every input is listed under `inputs` in the JSON) | `a/train.log`, `b3/train.log`, `modal-*.log`; `replies/items.jsonl.gz` and one folder per model (`start`, `a-34` ... `b3-340`, `check-a-340`: the adapter-route check) with `replies-*.jsonl.gz`, `scored-*.jsonl.gz`, `metrics-*.json`; `replies/summary-*.json`, `replies/vllm-*.log`; `rows.jsonl.gz` (sent to White Circle), `verdicts.jsonl.gz`, the 6-check test (`wc-test-*.jsonl.gz`), `wc-usage-before.json`, `wc-usage-after.json` |
+| Data ablations (`ablations.json`, by `scripts/ablation_report.py`): the released recipe without the 841 Token Factory rewrites (`abl-norw`) and without the 907 general rows (`abl-nogen`), each on seed 4, the 22 real documents, SROIE and the larger general check; the seed-7 retrain on SROIE and the general check (`s7`), the training-seed yardstick; IFEval rescored per item with langdetect seeded (`ifeval-scored.jsonl`, by `modal_jobs/ifeval_items.py`; also for the base model and groundex in `20261207-evidence`) | `20261209-ablations`; compared with the released model's and the base model's replies in `20261205-eval-fresh-s4` (seed 4), `20261205-eval-real` and `20261205-eval-b3-sftv3` (real), `20261208-sroie` and `20261207-evidence` (general check), and the seed-7 retrain's in `20261207-sft-seed7` (`eval/s4`, `eval/real`); every reply file and general-check folder is listed in the JSON | `train-norw/train.log`, `train-nogen/train.log`, `modal-*.log`; per model `summary.json`, `vllm.log`, `general/` (`gsm8k`, `mmlu`, `ifeval`, `tools` answers, `ifeval-scored.jsonl.gz`, `general_check.json`); in `abl-norw/` and `abl-nogen/` seed-4 `replies-*.jsonl.gz` with `scored-*` and `metrics-*`, `real-v2/` and `sroie-v1/` the same; in `s7/` the top-level `replies-*`, `scored-*` and `metrics-*` are SROIE, with no `real-v2/` or `sroie-v1/` (the seed-7 retrain's seed-4 and real replies are in `20261207-sft-seed7`) |
 | Contamination check of the sets first reported on 2026-12-07 (eval seeds 5 and 6, the 14 real-applications documents) | `20261208-dedup-new-sets` | `report.json` |
 
 The other folders hold the logs of the remaining runs in `EXPERIMENTS.md`: pilots, smoke tests, SFT v1 and v2, the
@@ -93,3 +93,49 @@ rate over all absent fields, where an invalid reply answers none. The two differ
 documents they come out byte-identical to the published ones. Two of the 22 real documents are published as pointers
 (see the dataset card). `python -m groundex.real rebuild` restores one of them, so recomputed real-document numbers are
 over 21 documents.
+
+`wc_monitor.json` and `wc_monitor.png` from the published files (the rows, the JSON and the figure come out identical
+to the published ones):
+
+```bash
+R=results/runs; D=$R/20261209-wc-monitor
+python scripts/wc_monitor_report.py rows --dir $D/replies --out <rows.jsonl>   # the rows in $D/rows.jsonl.gz
+python scripts/wc_monitor_report.py report --dir $D/replies --rows $D/rows.jsonl.gz --verdicts $D/verdicts.jsonl.gz \
+    --saved a=$R/20261205-eval-ab-r1k/a/replies-probe-s900-s901-n4000.jsonl.gz \
+    --saved b3=$R/20261205-eval-b3-sftv3/b3/replies-probe-s900-s901-n4000.jsonl.gz \
+    --saved start=$R/20261204-eval-probe-sft-v2/replies.jsonl.gz \
+    --train-log a=$D/a/train.log --train-log b3=$D/b3/train.log \
+    --train-log a-study=$R/20261205-grpo-ab-r1k/a/train.log --train-log b3-study=$R/20261205-grpo-b3-r1k/b3/train.log \
+    --runs-root $R --out <wc_monitor.json> --figure <wc_monitor.png>
+```
+
+`ablations.json` (each item set is recorded by its sha256; each set's bootstrap is its own numpy seed-7 stream, so the
+`--run` options of a set keep the order base, groundex, seed7, no-rw, no-gen):
+
+```bash
+R=results/runs; A=$R/20261209-ablations
+python scripts/ablation_report.py --set seed4=<dataset>/eval/eval-s4.jsonl --set real=<all 22 real items> \
+    --set sroie=<sroie.jsonl from scripts/build_sroie.py> \
+    --run base:seed4=$R/20261205-eval-fresh-s4/base/replies-55533f0b2453.jsonl \
+    --run groundex:seed4=$R/20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl \
+    --run seed7:seed4=$R/20261207-sft-seed7/eval/s4/replies-38d17baca014.jsonl.gz \
+    --run no-rw:seed4=$A/abl-norw/replies-55533f0b2453.jsonl.gz \
+    --run no-gen:seed4=$A/abl-nogen/replies-55533f0b2453.jsonl.gz \
+    --run base:real=$R/20261205-eval-real/replies-base.jsonl \
+    --run groundex:real=$R/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl \
+    --run seed7:real=$R/20261207-sft-seed7/eval/real/replies-38d17baca014.jsonl.gz \
+    --run no-rw:real=$A/abl-norw/real-v2/replies-6a37bc494dd6.jsonl.gz \
+    --run no-gen:real=$A/abl-nogen/real-v2/replies-0e26928fb423.jsonl.gz \
+    --run base:sroie=$R/20261208-sroie/base/sroie/replies-30c8acedc450.jsonl.gz \
+    --run groundex:sroie=$R/20261208-sroie/groundex/sroie/replies-46975c48adf4.jsonl.gz \
+    --run seed7:sroie=$A/s7/replies-55533f0b2453.jsonl.gz \
+    --run no-rw:sroie=$A/abl-norw/sroie-v1/replies-6a37bc494dd6.jsonl.gz \
+    --run no-gen:sroie=$A/abl-nogen/sroie-v1/replies-0e26928fb423.jsonl.gz \
+    --general base=$R/20261207-evidence/base-hf/general --general groundex=$R/20261207-evidence/groundex-hf/general \
+    --general seed7=$A/s7/general --general no-rw=$A/abl-norw/general --general no-gen=$A/abl-nogen/general \
+    --runs-root $R --distinct sroie --out <ablations.json>
+```
+
+`--distinct sroie` adds the post-hoc view on the 626 distinct receipts (`posthoc_distinct`); the registered verdicts
+are the ones under `verdicts`. With the real items rebuilt from the dataset (21 of the 22, see above), the real-set
+numbers differ.

@@ -104,11 +104,14 @@ from empty caches), retrained in the public Halo image, gives 0.924 / 0.93 / 0.9
 in a second run (the released checkpoint: 0.920 / 0.934 / 0.926). On one 24 GB L4 the model scores 0.936 on seed 4 (H100: 0.932) and gets 9 of 22 real documents fully right
 (H100: 10; `results/EXPERIMENTS.md`, 20261207-local-feasibility).
 
-Data ablations (2026-12-09, `results/ablations.json`; registered before training, with the seed-7 retrain's spread as
-the noise bar): without the 907 general rows the model still extracts (seed 4: 0.956), but tool calls break (BFCL
-simple 0.87 -> 0.0375: it repeats the right call) and SROIE value F1 falls from 0.9123 to 0.887; without the 841
-Token Factory rewrites no registered metric moves past training-seed noise (real documents fully right 0.4545 ->
-0.3182, within it). The training seed alone moves SROIE value F1 by 0.024 (seed 7: 0.8884).
+Data ablations (2026-12-09, `results/ablations.json`; registered before training: a removed component matters on a
+metric if the drop is larger than the seed-7 retrain's distance from the released model and its 95% CI excludes 0):
+without the 907 general rows the model still extracts (seed 4: 0.956), but tool calls break (BFCL simple 0.87 ->
+0.0375: it repeats the right call or makes up its result) and SROIE receipts with every value right fall from 0.7065
+to 0.632 (also on the 626 distinct receipts, post-hoc). SROIE value F1 (0.9123 -> 0.887) passes on the 712 images but
+not on the 626 distinct receipts (a drop of 0.0228 against seed 7's 0.0244). Without the 841 Token Factory rewrites no
+registered metric passes: the largest drop, real documents fully right 0.4545 -> 0.3182, is larger than seed 7's
+0.0909 but its CI reaches 0. The training seed alone moves SROIE value F1 by 0.024 (seed 7: 0.8884).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 
@@ -123,9 +126,10 @@ more stated fields empty (69 against 24 on the generated eval at seed 42). Numbe
 
 White Circle as a training monitor (`results/wc_monitor.json`): arms A and B3 retrained at seed 42 with a checkpoint
 every 34 steps, each checkpoint answering 500 of the fresh documents (`modal_jobs/wc_monitor.py`,
-`scripts/wc_monitor_report.py`). Without the policy, replies filling an unstated field go from 7 to 55 by step 68 and
-stay at 23-31 to step 340, and White Circle's unstated-field flags rise with them (12.4% to 19.4%, then about 16%); with
-it (B3) they stay at 1-8 and 11.6-12.8%. The B3 retrain drifted after step 238 (valid replies down to 78%), which the
-missed-field policy picks up (about 4% to 20%).
+`scripts/wc_monitor_report.py`). Without the policy, replies filling an unstated field go from 7 to 55 by step 68,
+fall to 11 at step 102 and stay at 23-31 from step 136 to step 340, and White Circle's unstated-field flags rise with
+them (12.4% to 19.4%, 13.4% at step 102, then about 16%); with it (B3) they stay at 1-8 and 11.6-12.8%. The B3 retrain
+drifted after step 238 (valid replies 77.4% at step 306 and 78% at step 340), which the missed-field policy picks up
+(about 4% to 20%).
 
 ![Arms A and B3 at every checkpoint: fills of absent fields, White Circle's unstated-field and missed-field flags, valid replies](results/wc_monitor.png)

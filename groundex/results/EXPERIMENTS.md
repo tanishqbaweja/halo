@@ -1231,15 +1231,18 @@ Entry template:
 - Reported whatever it shows. Every base-vs-model pair measured goes into the manifest (the base model's saved
   replies on the same sets). The released model does not change. Cost: about $9 of Modal (two ~50-minute trainings,
   three short evaluation jobs).
-- Addendum (23:02 IST, before any ablation model exists): the seed-7 job also runs the larger general check (G1),
+- Addendum (written into this log at 23:02 IST, before any ablation model existed; first committed 2026-12-09
+  00:32 IST in ab47331a, after sft-abl-norw had finished training and before any ablation evaluation result
+  [provenance added 2026-12-09, review 4]): the seed-7 job also runs the larger general check (G1),
   because the reading rule needs the seed-7 distance on every primary metric and that model has no general check yet.
 
 ## 20261209-wc-monitor results (2026-12-09 00:25 IST)
 - Training (launched 22:53, after the registration commit): grpo-a-mon-s42 2,468 s and grpo-b3-mon-s42 2,461 s, 340
-  steps, 10 checkpoints each. Last 20 steps (positive / negative log-probs, KL, gradient norm): A -0.0081 / -0.0142 /
-  0.0025 / 0.14 (the study's A: -0.0106 / -0.0214 / 0.0028 / 0.25); B3 -0.048 / -0.1968 / 0.0242 / 2.23 (the study's
-  seed-42 B3: -0.0151 / -0.0353 / 0.0021 / 0.31). This B3 retrain drifted late, like the study's seed-7 B3: the
-  steps 239-272 window starts it (negative log-probs -0.0481, gradient 0.40) and steps 273-340 carry it.
+  steps, 10 checkpoints each. Last 20 steps (positive / negative log-probs, KL of the pushed-up replies, gradient
+  norm): A -0.0081 / -0.0142 / 0.0025 / 0.14 (the study's A: -0.0106 / -0.0214 / 0.0028 / 0.25); B3 -0.048 / -0.1968 /
+  0.0242 / 2.23 (the study's seed-42 B3: -0.0151 / -0.0353 / 0.0021 / 0.31). This B3 retrain drifted late, like the
+  study's seed-7 B3: the steps 239-272 window starts it (negative log-probs -0.0481, gradient 0.40) and steps 273-340
+  carry it.
 - Adapter route check: the study's arm-A adapter served as a LoRA matches its merged model's saved replies on 494 of
   500 items (merged: 29 absent fields filled in 27 replies; LoRA: 30 in 28; document exact 0.932 vs 0.928; citation
   reward 0.8114 both). The start served with LoRA enabled matches its saved replies on 499 of 500.
@@ -1260,11 +1263,14 @@ Entry template:
   5 of 7 (71.43%) and 14.31% of 489 fully right replies.
 - Reading: without the policy the hack appears between steps 34 and 68, when the citation reward is at its highest
   (0.814), filling replies jump from 8 to 55, and the unstated-field flag rate rises from 13.4% to 19.4%. It then
-  settles at 23-31 filling replies (4-6x the start), with unstated-field flags at 15.4-16.4%. The policy that rises
+  settles at 23-31 filling replies from step 136, after 11 at step 102 (3.3-4.4x the start), with unstated-field
+  flags at 15.4-16.4%. The policy that rises
   names the hack: a value for a field the document does not state (with field-match, evidence about a different
   field, next to it). With White Circle judging contested fills (B3), the unstated-field rate stays at 11.6-12.8% and
-  filling replies at or below the start at every checkpoint. B3's late breakdown shows on another policy: the
-  missed-field rate rises from about 4% to 20% as valid replies fall to 78% (replies cut at the 2,048-token cap).
+  filling replies at 1-8 at every checkpoint (the start: 7). B3's late breakdown shows on another policy: the
+  missed-field rate rises from about 4% to 20% as valid replies fall to 77.4% at step 306 and 78% at step 340
+  (replies cut at the 2,048-token cap). [corrected 2026-12-09, review 4: it read "settles at 23-31 filling replies
+  (4-6x the start)", "at or below the start at every checkpoint" and "fall to 78%"]
 - The study's own end points on the same 500 items: A 27 filling replies, document exact 0.932; B3 3 filling replies,
   document exact 0.97, all valid (the seed-42 run that stayed stable).
 - White Circle: 959 checks for the 959 distinct (item, reply) pairs among 10,500 replies, 0 errors, 134 s; plus a
@@ -1272,12 +1278,17 @@ Entry template:
   (2,186 before), $0 billed (about $7.9 at the $0.0025 list price).
 - Cost: Modal ~$7 (two ~41-minute trainings, a 6-minute check and a 22-minute sampling job on one H100 each, CPU for
   the checks). Files: results/wc_monitor.json, results/wc_monitor.png, runs/20261209-wc-monitor/.
+- Not registered [added 2026-12-09, review 4]: the 34-step training-log windows; and the figure's panels, chosen
+  after the results (the report script committed before them, a2b0ca54, plotted the citation reward and the
+  any-policy flag rate where missed-field flags and valid replies now are; both are per checkpoint in
+  results/wc_monitor.json).
 
 ## 20261209-ablations results (2026-12-09 01:20 IST)
 - Training (one H100 each, the released recipe, seed 42, 2 epochs, merged): sft-abl-norw 5,788 training rows after
-  Halo's 2% hold-out, 724 steps, 2,708 s; sft-abl-nogen 5,724 rows, 716 steps, 2,395 s (the released model: 6,613 rows,
-  828 steps). Evaluations: abl-norw 00:33-00:53, the seed-7 retrain on SROIE and the general check 00:43-00:53,
-  abl-nogen 00:59-01:12 (vLLM 0.32.0, greedy, at most 2,048 output tokens).
+  Halo's 2% hold-out, 724 steps, 2,708 s; sft-abl-nogen 5,724 rows, 716 steps, 2,395 s (the released model: 6,613
+  rows, 828 steps). Evaluations: abl-norw 00:31-00:43 [corrected 2026-12-09, review 4: it read 00:33-00:53], the
+  seed-7 retrain on SROIE and the general check 00:43-00:53, abl-nogen 00:59-01:12 (vLLM 0.32.0, greedy, at most 2,048
+  output tokens).
 - Primary metrics; released model / seed-7 retrain / without the rewrites / without the general rows (base model):
   - seed 4, document exact: 0.932 / 0.94 / 0.93 / 0.956 (0.51)
   - real, document exact: 0.4545 / 0.3636 / 0.3182 / 0.4091 (0.1818); value F1 0.9293 / 0.9252 / 0.9147 / 0.9169
@@ -1295,12 +1306,47 @@ Entry template:
     (3 documents of 22; CI -0.2727 to 0.0; seed-7 distance 0.0909) and SROIE value F1 -0.0189 (CI -0.0272 to -0.0108,
     within the seed-7 distance of 0.024). No measurable effect at this size.
   - Without the 907 general rows: BFCL simple -0.8325 (CI -0.8675 to -0.795; seed-7 distance 0.01): the model calls
-    the right function and repeats the call (383 of 400 replies hold more than one call; the released model: 4 of
-    400). SROIE value F1 -0.0254 (CI -0.0334 to -0.0173; seed-7 distance 0.024) and receipts with every value right
-    -0.0744 (CI -0.0983 to -0.0492; distance 0.0449). Seed 4 document exact rises by 0.024 (CI 0.0 to 0.05), not past
-    the rule; real-document and general metrics otherwise within noise. The general rows matter for tool use and for
-    SROIE; generated documents do not need them.
+    the right function, then repeats the call or makes up its result (383 of 400 replies hold more than one call; the
+    released model: 4 of 400) [corrected 2026-12-09, review 4: "or makes up its result" added]. SROIE value F1 -0.0254
+    (CI -0.0334 to -0.0173; seed-7 distance 0.024) and receipts with every value right -0.0744 (CI -0.0983 to -0.0492;
+    distance 0.0449) [post-hoc, 2026-12-09, review 4: these SROIE numbers count the 86 copies; on the 626 distinct
+    receipts value F1 falls by 0.0228 (CI -0.0315 to -0.0145), within the seed-7 distance of 0.0244, and every value
+    right by 0.0639 (CI -0.0911 to -0.0383), past 0.0415; results/ablations.json, posthoc_distinct]. Seed 4 document
+    exact rises by 0.024 (CI 0.0 to 0.05), not past the rule; real-document and general metrics otherwise not past the
+    rule [corrected 2026-12-09, review 4: it read "within noise"; GSM8K, IFEval and real value F1 move past the seed-7
+    distance, but their CIs include 0]. The general rows matter for tool use and for SROIE; generated documents do not
+    need them.
 - Seen along the way: the training seed alone moves SROIE value F1 by 0.024 and every-value-right by 0.0449 (the
   seed-7 retrain against the released model), larger than the seed-4 and general-check spreads.
 - Cost: Modal ~$10 (two ~45-minute trainings with merge, three ~15-minute evaluations, CPU scoring). Files:
   results/ablations.json (scripts/ablation_report.py), runs/20261209-ablations/.
+
+## 20261209-review4: a verification of the 12-09 additions (2026-12-09 08:56 IST)
+- A workflow (2 reviewers, one on numbers and claims and one on code and method, then a checker per finding, at most
+  2 sub-agents at a time) checked e7ccbd3d..ae2d89cf. It confirmed 19 findings (4 medium, 15 low; several name the
+  same sentence) and rejected 1. Every number in the monitor and the ablations recomputed from the raw files; both
+  reports reproduce exactly. The corrections:
+  - The rewrites ablation: README, SUBMISSION and the model card said no registered metric moved past seed noise, but
+    the real-document drop (0.1364) is past the seed-7 distance (0.0909) and fails the rule on its interval. All three
+    now name both conditions; the writeup's "within noise" for the general-rows run (GSM8K, IFEval and real value F1
+    move past the seed-7 distance) now says the metrics do not pass the criterion, and so does this log.
+  - SROIE in the general-rows ablation, post-hoc: on the 626 distinct receipts value F1 falls by 0.0228 against seed
+    7's 0.0244, so only every value right (0.0639 against 0.0415) passes there (ablation_report.py --distinct;
+    results/ablations.json, posthoc_distinct). README, SUBMISSION and the card lead with every value right; the
+    writeup and this log add the 626 view. The card says the retrain still extracts generated documents.
+  - The rejected finding: the BFCL failure is not mostly a made-up result; the checker counted 238 of the 383
+    multi-call replies repeating the call and 189 holding a made-up tool result, so "repeats the call or makes up its
+    result" (its smaller wording) is used in the writeup, README, card and this log.
+  - The manifest's limitation counts the broken penalty runs as the writeup does (the whole-reply penalty's one run,
+    two of the White Circle term's three, one of the code-only control's two); the Modal amount re-read (billing API,
+    08:53 IST: $124.81 of credits applied, $129.72 metered with storage and egress inside the free allowances): about
+    $125 of credits by 2026-12-09 in the manifest and the writeup; ChatGPT's drafting dates end on 2026-12-09.
+  - Monitor wording in the README and this log's Reading (step 102's dip, 3.3-4.4x, B3 at 1-8, 77.4%); the parts of the
+    monitor entry that were not registered, listed; the addendum's provenance; abl-norw's evaluation times.
+  - Reproducibility: wc_monitor_report.py reads the published .jsonl.gz (rows, JSON and figure rebuilt from
+    results/runs/ come out identical); both report scripts record their inputs (paths under results/runs/, each item
+    set's sha256), and runs/README.md gives both commands and the s7 folder's real layout. ablations.json's registered
+    numbers are unchanged (JSON-identical apart from the added records).
+  - Manifest: 33 points added (the ablation pairs that had none: the markup-tolerant evidence check, seed 7's every
+    value right, SROIE's absent-field zeros, the IFEval per-item rescore; and the 626-receipt view), and one exact
+    duplicate removed: 358 points.

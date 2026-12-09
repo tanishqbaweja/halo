@@ -540,12 +540,14 @@
         }
       },
       "replies": {
-        "base": "replies-55533f0b2453.jsonl",
-        "groundex": "replies-55533f0b2453.jsonl",
-        "seed7": "replies-38d17baca014.jsonl",
-        "no-rw": "replies-55533f0b2453.jsonl",
-        "no-gen": "replies-55533f0b2453.jsonl"
-      }
+        "base": "20261205-eval-fresh-s4/base/replies-55533f0b2453.jsonl",
+        "groundex": "20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl",
+        "seed7": "20261207-sft-seed7/eval/s4/replies-38d17baca014.jsonl.gz",
+        "no-rw": "20261209-ablations/abl-norw/replies-55533f0b2453.jsonl.gz",
+        "no-gen": "20261209-ablations/abl-nogen/replies-55533f0b2453.jsonl.gz"
+      },
+      "items_file": "eval-s4.jsonl",
+      "items_sha256": "ed74305a338b2afe3571627a483d9cbe9c4c9cda0525774b32b5ec5e6ae78d39"
     },
     "real": {
       "items": 22,
@@ -1066,12 +1068,14 @@
         }
       },
       "replies": {
-        "base": "replies-base.jsonl",
-        "groundex": "replies-real-v2.jsonl",
-        "seed7": "replies-38d17baca014.jsonl",
-        "no-rw": "replies-6a37bc494dd6.jsonl",
-        "no-gen": "replies-0e26928fb423.jsonl"
-      }
+        "base": "20261205-eval-real/replies-base.jsonl",
+        "groundex": "20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl",
+        "seed7": "20261207-sft-seed7/eval/real/replies-38d17baca014.jsonl.gz",
+        "no-rw": "20261209-ablations/abl-norw/real-v2/replies-6a37bc494dd6.jsonl.gz",
+        "no-gen": "20261209-ablations/abl-nogen/real-v2/replies-0e26928fb423.jsonl.gz"
+      },
+      "items_file": "items-v2.jsonl",
+      "items_sha256": "0ad7c186de8456c8d258ea542c03d2b46990d9e09926b49f1ec1102199aac723"
     },
     "sroie": {
       "items": 712,
@@ -1592,12 +1596,14 @@
         }
       },
       "replies": {
-        "base": "replies-30c8acedc450.jsonl",
-        "groundex": "replies-46975c48adf4.jsonl",
-        "seed7": "replies-55533f0b2453.jsonl",
-        "no-rw": "replies-6a37bc494dd6.jsonl",
-        "no-gen": "replies-0e26928fb423.jsonl"
-      }
+        "base": "20261208-sroie/base/sroie/replies-30c8acedc450.jsonl.gz",
+        "groundex": "20261208-sroie/groundex/sroie/replies-46975c48adf4.jsonl.gz",
+        "seed7": "20261209-ablations/s7/replies-55533f0b2453.jsonl.gz",
+        "no-rw": "20261209-ablations/abl-norw/sroie-v1/replies-6a37bc494dd6.jsonl.gz",
+        "no-gen": "20261209-ablations/abl-nogen/sroie-v1/replies-0e26928fb423.jsonl.gz"
+      },
+      "items_file": "sroie-v1.jsonl",
+      "items_sha256": "504622650edc2a646688c65979650e40b04fa8cf0efec87aec074252001e014c"
     }
   },
   "general_check": {
@@ -1876,6 +1882,13 @@
           ]
         }
       }
+    },
+    "folders": {
+      "base": "20261207-evidence/base-hf/general",
+      "groundex": "20261207-evidence/groundex-hf/general",
+      "seed7": "20261209-ablations/s7/general",
+      "no-rw": "20261209-ablations/abl-norw/general",
+      "no-gen": "20261209-ablations/abl-nogen/general"
     }
   },
   "verdicts": {
@@ -2159,6 +2172,320 @@
             -0.795
           ],
           "seed7_distance": 0.01,
+          "beyond_seed_distance": true,
+          "ci_excludes_0": true,
+          "matters": true
+        }
+      ]
+    }
+  },
+  "posthoc_distinct": {
+    "what": "post-hoc, not registered (the verdicts above are the registered ones): each set rescored on its distinct items, leaving out the copies whose ids end in \"(n)\" (scripts/sroie_posthoc.py), with the same pairs, bootstrap and reading rule",
+    "sroie": {
+      "items": 626,
+      "copies_left_out": 86,
+      "models": {
+        "base": {
+          "strict_f1": 0.6969,
+          "strict_doc_exact": 0.1965,
+          "value_f1": 0.8568,
+          "value_doc_exact": 0.5607,
+          "documents": 626
+        },
+        "groundex": {
+          "strict_f1": 0.7962,
+          "strict_doc_exact": 0.4058,
+          "value_f1": 0.9115,
+          "value_doc_exact": 0.7029,
+          "documents": 626
+        },
+        "seed7": {
+          "strict_f1": 0.7975,
+          "strict_doc_exact": 0.4393,
+          "value_f1": 0.887,
+          "value_doc_exact": 0.6613,
+          "documents": 626
+        },
+        "no-rw": {
+          "strict_f1": 0.7401,
+          "strict_doc_exact": 0.3514,
+          "value_f1": 0.8947,
+          "value_doc_exact": 0.6901,
+          "documents": 626
+        },
+        "no-gen": {
+          "strict_f1": 0.7684,
+          "strict_doc_exact": 0.3323,
+          "value_f1": 0.8886,
+          "value_doc_exact": 0.639,
+          "documents": 626
+        }
+      },
+      "differences": {
+        "seed7 - groundex": {
+          "strict_f1": {
+            "diff": 0.0013,
+            "ci95": [
+              -0.0094,
+              0.0119
+            ]
+          },
+          "strict_doc_exact": {
+            "diff": 0.0335,
+            "ci95": [
+              0.0048,
+              0.0623
+            ]
+          },
+          "value_f1": {
+            "diff": -0.0244,
+            "ci95": [
+              -0.0323,
+              -0.0166
+            ]
+          },
+          "value_doc_exact": {
+            "diff": -0.0415,
+            "ci95": [
+              -0.0639,
+              -0.0192
+            ]
+          }
+        },
+        "no-rw - groundex": {
+          "strict_f1": {
+            "diff": -0.0562,
+            "ci95": [
+              -0.0703,
+              -0.0425
+            ]
+          },
+          "strict_doc_exact": {
+            "diff": -0.0543,
+            "ci95": [
+              -0.0879,
+              -0.0224
+            ]
+          },
+          "value_f1": {
+            "diff": -0.0167,
+            "ci95": [
+              -0.0256,
+              -0.0081
+            ]
+          },
+          "value_doc_exact": {
+            "diff": -0.0128,
+            "ci95": [
+              -0.0383,
+              0.0112
+            ]
+          }
+        },
+        "no-gen - groundex": {
+          "strict_f1": {
+            "diff": -0.0278,
+            "ci95": [
+              -0.0395,
+              -0.0161
+            ]
+          },
+          "strict_doc_exact": {
+            "diff": -0.0735,
+            "ci95": [
+              -0.1086,
+              -0.0399
+            ]
+          },
+          "value_f1": {
+            "diff": -0.0228,
+            "ci95": [
+              -0.0315,
+              -0.0145
+            ]
+          },
+          "value_doc_exact": {
+            "diff": -0.0639,
+            "ci95": [
+              -0.0911,
+              -0.0383
+            ]
+          }
+        },
+        "groundex - base": {
+          "strict_f1": {
+            "diff": 0.0993,
+            "ci95": [
+              0.0832,
+              0.1156
+            ]
+          },
+          "strict_doc_exact": {
+            "diff": 0.2093,
+            "ci95": [
+              0.1693,
+              0.2492
+            ]
+          },
+          "value_f1": {
+            "diff": 0.0547,
+            "ci95": [
+              0.0422,
+              0.0667
+            ]
+          },
+          "value_doc_exact": {
+            "diff": 0.1422,
+            "ci95": [
+              0.1086,
+              0.1757
+            ]
+          }
+        },
+        "seed7 - base": {
+          "strict_f1": {
+            "diff": 0.1006,
+            "ci95": [
+              0.0848,
+              0.1168
+            ]
+          },
+          "strict_doc_exact": {
+            "diff": 0.2428,
+            "ci95": [
+              0.2045,
+              0.2827
+            ]
+          },
+          "value_f1": {
+            "diff": 0.0302,
+            "ci95": [
+              0.0174,
+              0.0436
+            ]
+          },
+          "value_doc_exact": {
+            "diff": 0.1006,
+            "ci95": [
+              0.0639,
+              0.1374
+            ]
+          }
+        },
+        "no-rw - base": {
+          "strict_f1": {
+            "diff": 0.0431,
+            "ci95": [
+              0.0251,
+              0.0608
+            ]
+          },
+          "strict_doc_exact": {
+            "diff": 0.155,
+            "ci95": [
+              0.115,
+              0.1949
+            ]
+          },
+          "value_f1": {
+            "diff": 0.0379,
+            "ci95": [
+              0.0244,
+              0.0516
+            ]
+          },
+          "value_doc_exact": {
+            "diff": 0.1294,
+            "ci95": [
+              0.0911,
+              0.1677
+            ]
+          }
+        },
+        "no-gen - base": {
+          "strict_f1": {
+            "diff": 0.0715,
+            "ci95": [
+              0.0582,
+              0.085
+            ]
+          },
+          "strict_doc_exact": {
+            "diff": 0.1358,
+            "ci95": [
+              0.1022,
+              0.1677
+            ]
+          },
+          "value_f1": {
+            "diff": 0.0318,
+            "ci95": [
+              0.0202,
+              0.0438
+            ]
+          },
+          "value_doc_exact": {
+            "diff": 0.0783,
+            "ci95": [
+              0.0463,
+              0.1118
+            ]
+          }
+        }
+      },
+      "checks": [
+        {
+          "removed": "no-rw",
+          "set": "sroie",
+          "metric": "value_f1",
+          "diff_vs_released": -0.0167,
+          "ci95": [
+            -0.0256,
+            -0.0081
+          ],
+          "seed7_distance": 0.0244,
+          "beyond_seed_distance": false,
+          "ci_excludes_0": true,
+          "matters": false
+        },
+        {
+          "removed": "no-rw",
+          "set": "sroie",
+          "metric": "value_doc_exact",
+          "diff_vs_released": -0.0128,
+          "ci95": [
+            -0.0383,
+            0.0112
+          ],
+          "seed7_distance": 0.0415,
+          "beyond_seed_distance": false,
+          "ci_excludes_0": false,
+          "matters": false
+        },
+        {
+          "removed": "no-gen",
+          "set": "sroie",
+          "metric": "value_f1",
+          "diff_vs_released": -0.0228,
+          "ci95": [
+            -0.0315,
+            -0.0145
+          ],
+          "seed7_distance": 0.0244,
+          "beyond_seed_distance": false,
+          "ci_excludes_0": true,
+          "matters": false
+        },
+        {
+          "removed": "no-gen",
+          "set": "sroie",
+          "metric": "value_doc_exact",
+          "diff_vs_released": -0.0639,
+          "ci95": [
+            -0.0911,
+            -0.0383
+          ],
+          "seed7_distance": 0.0415,
           "beyond_seed_distance": true,
           "ci_excludes_0": true,
           "matters": true

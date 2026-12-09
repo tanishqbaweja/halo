@@ -93,9 +93,10 @@ sets and the 14 new public documents were never used for a decision.
 - LLM rewrites of training documents (Nebius Token Factory: gpt-oss-120b, Qwen3.8-27B, DeepSeek-V4.1-Flash), kept
   only when every stated value survives verbatim.
 - General instruction rows answered by the base model itself (UltraChat prompts, GSM8K questions) to keep general
-  skills. A retrain without them (2026-12-09, `results/ablations.json` in the code repository) still extracts but
-  breaks tool calls (BFCL simple 0.0375 against 0.87: it repeats the call); a retrain without the rewrites moved no
-  registered metric past training-seed noise.
+  skills. A retrain without them (2026-12-09, `results/ablations.json` in the code repository) still extracts
+  generated documents but breaks tool calls (BFCL simple 0.0375 against 0.87: it repeats the call or makes up its
+  result) and gets fewer SROIE receipts fully right (0.632 against 0.7065); a retrain without the rewrites showed no
+  measurable effect on any registered metric.
 - Full dataset: [trebell/groundex-data](https://huggingface.co/datasets/trebell/groundex-data).
 
 ## Limitations

@@ -1175,6 +1175,22 @@
       "max_grad_norm": 96.0
     }
   },
+  "inputs": {
+    "dir": "20261209-wc-monitor/replies",
+    "rows": "20261209-wc-monitor/rows.jsonl.gz",
+    "verdicts": "20261209-wc-monitor/verdicts.jsonl.gz",
+    "saved": {
+      "a": "20261205-eval-ab-r1k/a/replies-probe-s900-s901-n4000.jsonl.gz",
+      "b3": "20261205-eval-b3-sftv3/b3/replies-probe-s900-s901-n4000.jsonl.gz",
+      "start": "20261204-eval-probe-sft-v2/replies.jsonl.gz"
+    },
+    "train_logs": {
+      "a": "20261209-wc-monitor/a/train.log",
+      "b3": "20261209-wc-monitor/b3/train.log",
+      "a-study": "20261205-grpo-ab-r1k/a/train.log",
+      "b3-study": "20261205-grpo-b3-r1k/b3/train.log"
+    }
+  },
   "figure": {
     "path": "wc_monitor.png",
     "series": {
