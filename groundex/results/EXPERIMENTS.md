@@ -1458,3 +1458,15 @@ Entry template:
 - Check of the live app (rendered text read in the browser): 269 number tokens, every one found in data.json except
   chart axis ticks (0.25, 0.75 on the bar chart; 3/6/9/12, 5/10/15/20, 6/12/18/24 and 25/50/75 percent on the
   monitor charts).
+
+## 20261210-label-audit (registered 2026-12-10 09:11 IST, before any call): a blind second labelling by another model family
+- Question: the 22 real documents' labels were drafted and reviewed by Claude agents only. Does a model from another
+  family, labelling blind, agree with them?
+- Labeller: google/gemini-3.1-pro-preview through OpenRouter (temperature 0, at most 8,192 output tokens), given each
+  document and its v2 field list with the same prompt groundex gets (groundex.prompt.messages), never the labels. One
+  call per document; a reply that does not parse is retried once, then counted as no answer.
+- Agreement per field: both null; or both non-null and groundex.score.value_matches accepts the labeller's value
+  against the gold value. Reported: the agreement rate over all fields, agreement on stated vs not stated with Cohen's
+  kappa, value agreement on fields both call stated, and every disagreement with the gold value, the labeller's value
+  and its quote (results/label_audit.json; replies in runs/20261210-label-audit/). No label changes.
+- Reported whatever it shows. Cost: OpenRouter, about $1-2 (cap: $7.52 left). Files: scripts/label_audit.py.
