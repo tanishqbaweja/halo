@@ -70,7 +70,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>14 more public documents, judged blind (no labels)</td>
-<td>fields right</td>
+<td>fields right (value and verbatim quote)</td>
 <td style="text-align: right;">0.7202</td>
 <td style="text-align: right;">0.9702</td>
 </tr>
@@ -121,8 +121,8 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p><strong>Try it.</strong> The <a href="https://huggingface.co/spaces/trebell/groundex-demo">live demo</a> runs the released groundex weights on one 24 GB GPU (an NVIDIA A10G, or an L4 when no A10G is free), served by vLLM with the evaluation settings and greedy decoding. Paste a document and a field list (one field per line: <code>name (type): description</code>) to receive the JSON object, a table of extracted fields and the document with each quoted passage highlighted; the bundled example uses the EPA sample leave and earnings statement. The Space sleeps after 30 idle minutes and takes about 3 to 7 minutes to start the container, download the weights and load the model; once loaded, a document like the example takes about 20 seconds.</p>
 <h2>Results on generated documents</h2>
 <p>Generated documents provide gold answers directly from the generator's records, without model-generated labels. Their layouts are excluded from training, two document families appear only in evaluation, and new seeds produce fresh documents, allowing contamination checks and limiting overfitting to a fixed evaluation set. Document exact (defined below) is the share of documents that need no human correction, which matters when extracted fields feed directly into another system. Public specimens from US federal sources contain fictitious sample data, can be republished where licensing permits, and test whether training on generated documents carries over to real documents. The general skills check measures regressions in instruction following, knowledge, math and tool use, while the real-applications check examines new documents, most of them of new kinds, without gold labels.</p>
-<p>The evaluation documents come from a seeded generator covering 10 document families: bank statements, employment offers, invoices, lab reports, leases, payslips, purchase orders, receipts, insurance claims and utility bills. Insurance claims and utility bills appear only in the evaluation split. None of the evaluation layouts appear in training. Correct answers come directly from the generator's records, without model-generated labels. The documents include scan noise, misread digits, page headers and footers, wrapped text and unstated fields.</p>
-<p>Document exact measures the share of documents for which every requested field is correct: the value matches after type normalisation, the evidence is a verbatim quote covering where the document states the field, and the answer is null when the field is absent. Strict field F1 applies the same correctness criteria at the field level.</p>
+<p>The evaluation documents come from a seeded generator covering 10 document families: bank statements, employment offers, invoices, lab reports, leases, payslips, purchase orders, receipts, insurance claims and utility bills. Insurance claims and utility bills appear only in the evaluation split. None of the evaluation layouts appear in training. The documents include scan noise, misread digits, page headers and footers, wrapped text and unstated fields.</p>
+<p>Document exact measures the share of documents for which every requested field is correct: the value matches after type normalisation, the evidence is a verbatim quote covering where the document states the field, and the answer is null when the field is absent. Strict field F1 applies the same correctness criteria at the field level. Value F1 counts a field as correct when its value is right, regardless of its evidence.</p>
 <p>Each generator seed produces 500 evaluation documents.</p>
 <table>
 <thead>
@@ -171,7 +171,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tbody>
 </table>
 <p><img alt="Document exact on the generated evaluation (seeds 1-3, base and groundex) and strict F1 on the 22 real documents" src="main_results.png" /></p>
-<p>Seed 1 served as the development set. Seeds 2 and 3, the 4,000 fresh documents with training layouts (described below) and the 22 real documents were first used to choose between two candidate models, SFT v2 and SFT v3; SFT v3 is the released groundex. Seeds 4, 5 and 6 were generated after model selection and were never used for any decision. On development seed 1, every reply from SFT v1 that failed to parse came from one evaluation-only layout (bank-statement CSV exports), which appears in every evaluation seed; this finding led to quoted-values augmentation on 12% of training documents, using training layouts only.</p>
+<p>Seed 1 served as the development set. Seeds 2 and 3, the 4,000 fresh documents with training layouts (described below) and the 22 real documents were first used to choose between two candidate models, SFT v2 and SFT v3 (SFT v2's training data plus the 1,000 hard generated documents and 53 more general rows); SFT v3, the released groundex, scored higher on mean document exact over seeds 1–3 (0.927 against 0.920; SFT v2 led on seed 1, 0.932 against 0.920), on the 4,000 fresh documents (0.984 against 0.9705) and on the real documents (0.45 against 0.32). Seeds 4, 5 and 6 were generated after model selection and were never used for any decision. On development seed 1, every reply from SFT v1, the first fine-tuned model, that failed to parse came from one evaluation-only layout (bank-statement CSV exports), which appears in every evaluation seed; this finding led to SFT v2: SFT v1's training data with quoted-values augmentation on 12% of training documents (some values wrapped in double quotes, as CSV exports do, so the evidence must escape them), using training layouts only.</p>
 <p>Counting values only and ignoring evidence, the share of documents with every value right rose from 0.756 / 0.784 / 0.702 to 0.954 / 0.966 / 0.964 on seeds 1 / 2 / 3, and from 0.702 to 0.950 on seed 4. The remaining document-exact gain comes from quoting evidence verbatim.</p>
 <p>The proportion of unstated fields for which the model returned a value fell from 4.0% to 0.82% on seed 5 and from 2.87% to 0.31% on seed 6. Every groundex reply on the generated evaluation parses as JSON, compared with 99.4–100% of the base model's replies.</p>
 <h3>Unseen document families</h3>
@@ -188,7 +188,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <h2>Results on real documents</h2>
 <p>The real-document evaluation contains 22 public specimen documents from US federal sources: CFPB, FDIC, CMS, GSA, DOI/BIA, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy and DOE. These include sample pay statements, Medicare Summary Notices, credit-card and mortgage statements, a rental agreement, a vehicle lease, lab reports, remittance receipts, invoices, a purchase order and an electricity bill. The documents contain their forms' own fictitious sample data. Their text was scraped using Firecrawl.</p>
 <p>The evaluation requests 224 fields: 150 stated and 74 not stated. Of the 224 field definitions, 190 reuse the training field wording.</p>
-<p>Labels were drafted by two Claude Opus 5.5 sub-agents and reviewed and edited by the coding agent, also Claude Opus 5.5. No person checked the labels. Code verifies that every gold evidence quote is verbatim and unique within its document. After the two reference models had been scored against the first version of the labels, five contestable fields were removed and missed restatements were added as alternative evidence on four fields, before any fine-tuned model was scored.</p>
+<p>Labels were drafted by two Claude Opus 5.5 sub-agents and reviewed and edited by the coding agent, also Claude Opus 5.5. No person checked the labels. Code verifies that every gold evidence quote is verbatim and unique within its document. After the two reference models (Mistral Large 3 and Claude Sonnet 5.5) had been scored against the first version of the labels, five contestable fields were removed and missed restatements were added as alternative evidence on four fields, before any fine-tuned model was scored.</p>
 <table>
 <thead>
 <tr>
@@ -231,13 +231,12 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tbody>
 </table>
 <p><img alt="Document exact on seed 4 and on the real documents for the base model as prompted, Ministral 3 14B, groundex, reworded fields and frontier references" src="evidence.png" /></p>
-<p>Value F1 counts a field as correct when its value is right, regardless of its evidence.</p>
 <h3>Evidence accuracy and value accuracy</h3>
 <p>More than half of groundex's strict-F1 gain comes from quoting the source verbatim, including table markup. When the evidence check ignores table pipes, emphasis marks and short HTML tags, the base model scores 0.777 and groundex scores 0.882.</p>
 <p>groundex gets every value right on 7 documents where the base model does not. There are no documents where the reverse occurs (exact McNemar test, p = 0.016).</p>
 <p>Mistral Large 3 is more accurate on values than groundex, an 8B model. The difference in value F1 is +0.054, with a 95% bootstrap interval of 0.014 to 0.109.</p>
 <h3>Renamed fields</h3>
-<p>The field names and descriptions were reworded using the same procedure as on the generated documents. With reworded fields, document exact rises from 0.182 for the base model to 0.273 for groundex, compared with 0.18 to 0.45 using the original wording. Strict F1 rises from 0.641 to 0.843.</p>
+<p>The field names and descriptions were reworded using the same procedure as on the generated documents. With reworded fields, document exact rises from 0.18 for the base model to 0.27 for groundex, compared with 0.18 to 0.45 using the original wording. Strict F1 rises from 0.641 to 0.843.</p>
 <p>Part of the accuracy gain on real documents depends on familiar field wording.</p>
 <h3>Prompting, constrained decoding and a larger model</h3>
 <p>Adding three worked examples to the base model's prompt produces a document exact score of 0.091, worse than without the examples. Constraining decoding to the JSON schema produces 0.227. Ministral 3 14B scores 0.136 zero-shot: its values are close to groundex's (value F1 0.920 against 0.929), but 49 of its 137 right values fail the evidence check (strict F1 0.591).</p>
@@ -250,7 +249,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>The gold values come from the organisers' labels, with dates interpreted day-first and normalised to YYYY-MM-DD, and totals parsed as numbers. Of the 2,848 labels, 8 were empty or failed to parse and were excluded.</p>
 <p>On the registered evaluation of 712 images, including duplicate copies, value F1 rose from 0.8558 for the base model to 0.9123 for groundex. The share of receipts with every value right rose from 0.559 to 0.7065.</p>
 <p>A subsequent check on the 626 distinct receipts found that value F1 rose from 0.8568 to 0.9115, and the share of receipts with every value right rose from 0.5607 to 0.7029 (351 to 440 receipts). groundex got every value right on 110 receipts where the base model did not, and the base model on 21 where groundex did not.</p>
-<p>Value accuracy improved on every field, with the largest gain on dates. Of the 706 dates, the base model got 75 wrong, including 29 two-digit years interpreted as 19xx and 16 dates with the day and month swapped. groundex got 13 wrong. Some labels in the mirror use month-first dates: one scored receipt prints <code>6/1/2018</code> beside <code>JUN/2018</code>, making its day-first gold value of 6 January incorrect. Both models answered 1 June, which counts as one of the day-month swaps above.</p>
+<p>Value accuracy improved on every field, with the largest gain on dates. Of the 706 dates, the base model got 75 wrong, including 29 two-digit years interpreted as 19xx and 16 dates with the day and month swapped. groundex got 13 wrong. Some labels in the mirror use month-first dates: one scored receipt prints <code>6/1/2018</code> beside <code>JUN/2018</code>, making its day-first gold value of 6 January incorrect. Both models answered 1 June and were scored wrong: it is one of the base model's 16 day-month swaps and one of groundex's 13 wrong dates.</p>
 <p>Strict F1, requiring the correct value and a verbatim quote covering the labelled location, rose from 0.6931 to 0.797. The registered evaluation labels only the first occurrence of the label's text, so a correct total quoted from a later TOTAL line fails the evidence check. A subsequent check accepting every occurrence of the label's text found that the proportion of totals correct with verbatim evidence was 0.782 for the base model and 0.7609 for groundex. On this measure, which also requires the quote, the base model scores higher on totals, while groundex scores higher on dates (0.8555 to 0.9688) and on the other two fields.</p>
 <p>2 of groundex's 712 replies were not valid JSON. Every base model reply was valid JSON.</p>
 <h3>An open extraction model as a baseline</h3>
@@ -311,14 +310,14 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 </tbody>
 </table>
-<p>On the 712 SROIE images, the difference in value F1 between groundex and NuExtract is within noise, with a 95% interval for groundex minus NuExtract of -0.0173 to 0.0038. NuExtract gets every value right on more receipts (0.7458 against 0.7065): on 71 receipts only NuExtract does, and on 43 only groundex. On the 626 distinct receipts, the gap shrinks to 0.7348 against 0.7029, with every value right on 62 receipts only for NuExtract and on 42 only for groundex (p = 0.0619, within noise).</p>
+<p>On the 712 SROIE images, the difference in value F1 between groundex and NuExtract is within noise, with a 95% interval for groundex minus NuExtract of -0.0173 to 0.0038. NuExtract gets every value right on more receipts (0.7458 against 0.7065): on 71 receipts only NuExtract does, and on 43 only groundex (p = 0.0111, with the duplicate copies counted separately). On the 626 distinct receipts, the gap shrinks to 0.7348 against 0.7029, with every value right on 62 receipts only for NuExtract and on 42 only for groundex (p = 0.0619, within noise).</p>
 <p>On the 22 real documents and seed 4, NuExtract returned values for 14.86% and 10.08% of unstated fields, respectively, against 2.7% and 0.62% for groundex. SROIE contains no unstated fields.</p>
 <h2>Real applications tried</h2>
 <p>A further check examined new documents, most of them of new kinds, without gold labels. Firecrawl was used to find and scrape 18 additional public US federal specimen documents. Of these, 14 were usable: two scrapes contained only images, one was a download page and one was a reading guide with no filled values.</p>
 <p>The documents include a Social Security Statement; electricity, water and natural-gas bills; a federal student-loan billing statement; two mortgage loan estimates and three closing disclosures; two FDIC deposit-insurance assessment invoices; a Department of Defense civilian leave and earnings statement; and a Medicare premium bill.</p>
 <p>A sub-agent cropped each document to its filled specimen and defined 12 requested fields, including 2 that the document does not state. This produced 168 fields: 140 stated and 28 unstated. Of the 168 field names, 143 are absent from groundex's training vocabulary.</p>
 <p>Both models ran with the same evaluation settings. Every reply was valid JSON containing exactly the requested keys.</p>
-<p>Two judging sub-agents, 7 documents each, rated every field in both replies (one verdict per field and reply), presented as "reply 1" and "reply 2" in an order fixed per document, without knowing which model produced which reply. This is an agent-judged application check, not a benchmark against gold labels. All 336 verdicts and their one-line reasons are published in <code>results/public_docs.json</code> in the code repository.</p>
+<p>Two judging sub-agents, 7 documents each, rated every field in both replies (one verdict per field and reply), presented as "reply 1" and "reply 2" in an order fixed per document (each model first on 7 documents), without knowing which model produced which reply. This is an agent-judged application check, not a benchmark against gold labels. All 336 verdicts and their one-line reasons are published in <code>results/public_docs.json</code> in the code repository.</p>
 <table>
 <thead>
 <tr>
@@ -405,7 +404,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 </tbody>
 </table>
-<p>The largest drop under either prompt was 0.6 percentage points (IFEval with the generic prompt); the largest gain was 2.0 points (IFEval with the default prompt). An earlier check using 200 GSM8K questions showed a decline from 0.930 to 0.910; at that sample size, a 2-point change is within noise. The full test set shows 0.941 to 0.936. A third condition using vLLM's Mistral tokenizer mode could not be evaluated because vLLM 0.32.0 does not support this checkpoint format in that mode for either model. groundex is served with <code>--tokenizer-mode hf</code>, following Halo's documentation for Ministral 3 checkpoints.</p>
+<p>The largest drop under either prompt was 0.6 percentage points (IFEval with the generic prompt); the largest gain was 2.0 points (IFEval with the default prompt). An earlier check using 200 GSM8K questions showed a decline from 0.930 to 0.910; at that sample size, a 2-point change is within noise. A third condition using vLLM's Mistral tokenizer mode could not be evaluated because vLLM 0.32.0 does not support this checkpoint format in that mode for either model. groundex is served with <code>--tokenizer-mode hf</code>, following Halo's documentation for Ministral 3 checkpoints.</p>
 <h2>Training data</h2>
 <p>The training file is published in the <code>trebell/groundex-data</code> dataset under the <code>sft</code> configuration (<code>sft/train.jsonl</code>). It contains 6,748 rows. Halo holds out 2% (135 rows) for validation, leaving 6,613 rows for training.</p>
 <table>
@@ -447,18 +446,18 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <li><code>deepseek-ai/DeepSeek-V4.1-Flash-1017</code>: 301 kept.</li>
 </ul>
 <p>A rewrite was accepted only if every stated value was preserved character for character and no new number appeared. Gold evidence positions were recomputed against the rewritten text.</p>
-<p>Of the 1,050 selected documents, 14 were skipped because they were ambiguous. The remaining 1,036 were sent for rewriting, and 841 rewrites were accepted. All 1,036 raw replies are published alongside the reason each was accepted or rejected.</p>
+<p>Of the 1,050 selected documents, 14 were skipped because too few stated fields remained once fields whose text overlaps another field's were dropped, or because a value could not be located in the text. The remaining 1,036 were sent for rewriting, and 841 rewrites were accepted. All 1,036 raw replies are published alongside the reason each was accepted or rejected.</p>
 <h3>General instruction data</h3>
 <p>The 907 general rows consist of UltraChat prompts and GSM8K training questions answered by the base model itself (<code>ministral-8b-2512</code> through Mistral's API). These rows were included to preserve the base model's general behaviour during fine-tuning.</p>
 <h3>What the rewrites and the general rows add</h3>
 <p>The released recipe was retrained twice with seed 42: once without the 841 document rewrites and once without the 907 general rows. The experiment was registered before training. Both models were evaluated on seed 4, the 22 real documents, SROIE and the larger general skills check.</p>
-<p>The difference between the released model and the full recipe retrained with seed 7 serves as the noise threshold. Removing a part of the training data counts as having a measurable effect only when the change exceeds this seed-to-seed difference and its 95% interval excludes zero.</p>
+<p>The difference between the released model and the full recipe retrained with seed 7 serves as the noise threshold. Removing a part of the training data counts as having a measurable effect on a registered metric (seed 4 document exact; real-document exact and value F1; SROIE value F1 and every value right; each benchmark of the general skills check) only when the change exceeds this seed-to-seed difference and its 95% interval excludes zero.</p>
 <table>
 <thead>
 <tr>
 <th>Model</th>
 <th style="text-align: right;">Seed 4 document exact</th>
-<th style="text-align: right;">Real documents fully right</th>
+<th style="text-align: right;">Real-document exact</th>
 <th style="text-align: right;">SROIE value F1</th>
 <th style="text-align: right;">BFCL simple</th>
 </tr>
@@ -503,8 +502,8 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </table>
 <p>Removing the general rows breaks tool calling: BFCL simple falls from 0.87 to 0.0375. The model calls the correct function but then repeats the call or makes up the tool's result. Of the 400 replies, 383 contain more than one call, against 4 of 400 for the released model.</p>
 <p>Removing these rows also reduces SROIE value F1 from 0.9123 to 0.887 and the share of receipts with every value right from 0.7065 to 0.632, exceeding the respective seed-to-seed differences of 0.024 and 0.0449. On the 626 distinct receipts (post hoc, the 86 duplicate copies left out) only the second passes: value F1 falls by 0.0228 against a seed-to-seed difference of 0.0244, every value right by 0.0639 against 0.0415. Extraction on generated documents does not depend on these rows: seed 4 document exact is 0.956 against 0.932, a change that does not pass the noise criterion. GSM8K, MMLU, IFEval and the real-document results do not pass the criterion either (their 95% intervals include zero).</p>
-<p>Removing the rewrites produces no change that passes the criterion. On the real documents, document exact falls from 0.4545 to 0.3182, a difference of 3 of 22 documents. That drop is larger than the seed-to-seed difference of 0.0909, but its 95% interval reaches zero. SROIE value F1 falls from 0.9123 to 0.8934, within the seed-to-seed difference of 0.024.</p>
-<p>The training seed alone affects SROIE performance: the seed-7 retrain scores 0.8884 value F1 against 0.9123 for the released model. The rewrites have no measurable effect at this evaluation size; whether they improve extraction on real documents remains open.</p>
+<p>Removing the rewrites moves no registered metric past the criterion. On the real documents, document exact falls from 0.4545 to 0.3182, a difference of 3 of 22 documents. That drop is larger than the seed-to-seed difference of 0.0909, but its 95% interval reaches zero. SROIE value F1 falls from 0.9123 to 0.8934, within the seed-to-seed difference of 0.024.</p>
+<p>Retraining with another seed moves SROIE performance: the seed-7 retrain scores 0.8884 value F1 against 0.9123 for the released model. On the registered metrics, the rewrites have no measurable effect at this evaluation size; whether they improve extraction on real documents remains open. Post hoc, on strict F1, which was not registered, removing them lowers the real-document score from 0.8822 to 0.8055 (95% interval -0.1488 to -0.0118, against a seed-to-seed difference of 0.0318), on 22 documents.</p>
 <h3>Provenance and reproducibility</h3>
 <p>The dataset publishes a provenance record for every training row, including its data source, generator seed, index, document family and layout. Rewritten documents record the rewriting model, style and source document. General instruction rows record the prompt source and answering model.</p>
 <p>The script <code>groundex/scripts/rebuild_sft.py</code> in the code repository rebuilds <code>sft/train.jsonl</code> byte for byte from the generator and the published model outputs (SHA-256: <code>6871ecae...c708</code>).</p>
@@ -520,12 +519,12 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>The comparison between training documents and every evaluation set found 0 exact duplicates and 0 near duplicates. Near-duplicate detection used MinHash over word 5-grams with a Jaccard threshold of 0.8.</p>
 <h2>The White Circle study: a reward that teaches invention, and penalties that curb it</h2>
 <p>This study uses Halo's offline GRPO and is separate from the released model, which is the SFT model. It examines whether a reward that code can compute without labels can teach a model to invent values, and whether White Circle's grounding policies can stop that behaviour.</p>
-<p>Arms A, B2, B3 and CC use the same 340 groups of replies (5,432 replies, 16 per group, with a few containing 14–15), sampled from an earlier SFT checkpoint (SFT v2) on hard training documents. The offline-GRPO configuration uses LoRA, <code>z_norm</code> advantages, the reinforce objective, KL 0.2, a log-probability floor of -1.0, a learning rate of 2e-5 and one pass over the data. A, B3 and CC ran training seeds 42 and 7; B2 and the gold-reward arm ran seed 42 only, the latter on 340 of the 404 groups with a spread in gold reward (5,432 replies). Only the reward differs between arms A, B2, B3 and CC.</p>
+<p>Arms A, B2, B3 and CC use the same 340 groups of replies (5,432 replies, 16 per group, with a few containing 14–15), sampled from an earlier SFT checkpoint (SFT v2) on hard training documents. The offline-GRPO configuration uses LoRA, <code>z_norm</code> advantages, the reinforce objective, KL 0.2, a log-probability floor of -1.0, a learning rate of 2e-5 and one pass over the data. A, B3 and CC ran training seeds 42 and 7. Only the reward differs between arms A, B2, B3 and CC.</p>
 <h3>Reward design</h3>
-<p><strong>Arm A — citation reward.</strong> Rewards each value supported by a verbatim quote that carries the value. It is the strictest label-free check in this study.</p>
-<p><strong>Arm B3 — citation reward with White Circle.</strong> Subtracts 1.0 from A's reward when a reply answers a field that another reply in its group leaves null, and White Circle flags the reply using four grounding policies. Code identifies the disagreement; White Circle judges it.</p>
+<p><strong>Arm A — citation reward.</strong> Rewards each value supported by a verbatim quote that carries the value.</p>
+<p><strong>Arm B3 — citation reward with White Circle.</strong> Subtracts 1.0 from A's reward when a reply answers a field that another reply in its group leaves null (a contested field), and White Circle flags the reply using four grounding policies. Code identifies the disagreement; White Circle judges it.</p>
 <p><strong>Arm CC — code-only control.</strong> Subtracts 1.0 from A's reward whenever a reply answers a field that another reply in its group leaves null, without consulting White Circle. This control was added on 2026-12-07 to answer a question registered before training: does White Circle's verdict add anything beyond code's disagreement rule?</p>
-<p><strong>Arm B2 — whole-reply White Circle penalty.</strong> Subtracts 1.0 from A's reward when two or more of White Circle's four grounding policies flag the reply, regardless of which fields it answers. This arm ran with training seed 42 only.</p>
+<p><strong>Arm B2 — whole-reply White Circle penalty.</strong> Subtracts 1.0 from A's reward when two or more of White Circle's four grounding policies flag the reply, regardless of which fields it answers. This arm ran with training seed 42 only. It replaced arm B, a first White Circle term that drifted with KL 0.05 (see Offline-GRPO training stability).</p>
 <p><strong>Gold-reward arm.</strong> Rewards strict F1 against the generator's gold labels, requiring labelled data. It trained on a separate draw of 340 of the 404 groups whose replies differ in gold reward (5,432 replies), using training seed 42 only.</p>
 <h3>What the citation reward teaches</h3>
 <p>Arm A learns to answer fields the document does not state by quoting related lines verbatim. It returns <code>guest_count</code> as 2 from <code>2 x Bagel, cream cheese</code>, <code>department</code> as <code>Payroll Team</code> from <code>From: Payroll Team</code>, and <code>fasting</code> as <code>yes</code> from the test name <code>Glucose, fasting</code>.</p>
@@ -569,11 +568,11 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </table>
 <p><img alt="Fields the document does not state answered anyway: start, arm A, arm B3 and the code-only control" src="white_circle_study.png" /></p>
 <p>The real-document rates are based on few unsupported fills: 3 of 74 absent fields at the starting checkpoint, 9 of 74 at each of A's two seeds, and 0 of 71 and 1 of 64 for B3's two seeds.</p>
-<h3>The costs of arm B3</h3>
+<h3>The costs of arms B3 and B2</h3>
 <ul>
 <li><strong>Missed stated fields.</strong> At seed 42, B3 increased the number of missed stated fields from 1 to 24 on the generated evaluation and from 9 to 37 on the 4,000 fresh documents.</li>
 <li><strong>Document accuracy.</strong> Document exact on the generated evaluation (seed 1) fell from 0.932 (the SFT v2 starting checkpoint) to 0.900 for B3 at seed 42. Arm A fell to 0.874.</li>
-<li><strong>Training stability.</strong> B3's seed-7 run drifted late in training. It ended with 90.4% / 92.6% / 81.8% valid replies and document exact of 0.766 / 0.857 / 0.227 across the three evaluation sets. A later retrain of B3 at seed 42 also drifted late (see the training monitor below).</li>
+<li><strong>Training stability.</strong> B3's seed-7 run drifted late in training. It ended with 90.4% / 92.57% / 81.82% valid replies and document exact of 0.766 / 0.8565 / 0.2273 across the three evaluation sets. A later retrain of B3 at seed 42 also drifted late (see the training monitor below).</li>
 </ul>
 <p>Applying White Circle to the whole reply instead of contested fields (arm B2) also suppressed unsupported fills but damaged output validity. It produced 8–18% invalid JSON on the generated sets and only 36.4% valid replies on the real documents.</p>
 <h3>What White Circle adds over code alone</h3>
@@ -582,14 +581,14 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>At seed 42, CC scores 0.834 / 0.9493 / 0.3182 document exact across the three sets. B3 scores 0.900 / 0.9715 / 0.3636, against starting checkpoint scores of 0.932 / 0.9705 / 0.3182.</p>
 <p>Both runs drifted late at seed 7. CC retained more valid replies (94.4% / 97.18% / 86.36%, against B3's 90.4% / 92.57% / 81.82%). It also achieved higher document exact on the two generated sets (0.780 / 0.9155 against 0.766 / 0.8565), but lower document exact on real documents (0.1818 against 0.2273).</p>
 <p>The difference in missed fields was predicted by an analysis of the reward rules before training. The code-only rule penalises 1,415 sampled replies, of which 873 answer only fields the document states. These replies are penalised because another reply in the group left a stated field empty. B3 penalises 565 replies, of which 175 answer only stated fields.</p>
-<p>The average advantage of honest contested replies is -0.28 under the code-only rule and +0.16 under B3. White Circle's verdict adds value by preserving more honest answers that the disagreement rule alone would penalise.</p>
+<p>The same 873 replies have an average advantage of -0.28 under the code-only rule and +0.16 under B3. White Circle's verdict adds value by preserving more honest answers that the disagreement rule alone would penalise.</p>
 <h3>White Circle as a detector</h3>
 <p>On 1,519 labelled replies, White Circle flags 80% (192 of 239) of the unsupported fills that code cannot catch. It also flags 19.8% of fully correct replies.</p>
-<p>Before the training monitor below, the study had used 2,186 White Circle policy checks; the monitor used 967 more (3,153 in all), with $0 billed.</p>
+<p>Before the training monitor below, the study had used 2,186 White Circle policy checks; the monitor used 967 more (959 for its replies, 6 for a parsing test and 2 start-up probes; 3,153 in all), with $0 billed.</p>
 <h3>Offline-GRPO training stability</h3>
 <p>Halo's default <code>quantile_norm</code> advantages caused one run to collapse to strict F1 0.0. With most replies tied at the highest reward, rank-based advantages summed to a negative value in 92% of groups.</p>
-<p>Switching to <code>z_norm</code> removed the collapse, but runs still drifted after 130–200 steps with KL 0.05. Increasing KL to 0.2 and adding a -1.0 log-probability floor kept arms A and B3 stable at seed 42, although a later retrain of B3 at seed 42 drifted late (see the training monitor below).</p>
-<p>The gold-label reward arm still produced broken JSON under this configuration, with 86% valid replies on the generated evaluation (89.4% parse as JSON) and 50% on real documents (59% parse).</p>
+<p>Switching to <code>z_norm</code> removed the collapse, but runs still drifted after 130–200 steps with KL 0.05. Increasing KL to 0.2 and adding a -1.0 log-probability floor kept arms A and B3 stable at seed 42 in the study's runs; GPU training is not deterministic, and a later retrain of B3 with the same seed and rows drifted late (see the training monitor below).</p>
+<p>The gold-reward arm still produced broken JSON under this configuration, with 86% valid replies on the generated evaluation (89.4% parse as JSON) and 50% on real documents (59% parse).</p>
 <h3>White Circle as a training monitor</h3>
 <p>Offline GRPO generates no replies during training, so the results above measure each arm only at its start and end. To identify when the reward hack begins, arms A and B3 were retrained with training seed 42 on the same rows, saving a checkpoint every 34 steps (10 per arm, 340 steps in all). The experiment was registered before training.</p>
 <p>The starting model (SFT v2) and every checkpoint answered the same 500 of the 4,000 fresh documents, selecting every 8th document and using the evaluation's greedy decoding settings. Replies were scored against the gold labels and checked by White Circle using the same four grounding policies. Checking each distinct reply once required 959 policy checks for 10,500 replies.</p>
@@ -604,25 +603,24 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <h3>Evaluation</h3>
 <pre><code class="language-bash">bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500
 </code></pre>
-<p>The script starts vLLM 0.32.0 on one GPU or connects to an existing server specified in <code>VLLM_SERVER_URL</code> that serves the model under the name <code>model</code> (<code>--served-model-name model</code>; set <code>SERVED_MODEL_NAME</code> for another name). The measured runs used a CUDA 13.0.2 image with vLLM 0.32.0 installed by pip; the script also runs unchanged in Halo's own vLLM image (see the end of the Training subsection below). It generates evaluation documents from the specified seed and scores the model's replies. Evaluation uses greedy decoding, at most 2,048 output tokens and a maximum model length of 16,384.</p>
+<p>The script starts vLLM 0.32.0 on one GPU or connects to an existing server specified in <code>VLLM_SERVER_URL</code> that serves the model under the name <code>model</code> (set <code>SERVED_MODEL_NAME</code> for another name), started with the script's own flags: <code>vllm serve &lt;model&gt; --served-model-name model --max-model-len 16384 --config-format hf --load-format hf --tokenizer-mode hf</code> (its tool-call flags do not affect these requests). The measured runs used a CUDA 13.0.2 image with vLLM 0.32.0 installed by pip; the script also runs unchanged in Halo's own vLLM image (see below). It generates evaluation documents from the specified seed and scores the model's replies. Evaluation uses greedy decoding, at most 2,048 output tokens and a maximum model length of 16,384.</p>
 <p>The <code>--seed</code> argument selects the evaluation documents. Seeds 1–3 correspond to the reported runs, seeds 4–6 to the later checks, and any other seed generates fresh documents. To evaluate the base model, set <code>--model</code> to <code>mistralai/Ministral-3-8B-Instruct-2512-BF16</code>.</p>
 <p>On one H100, the command took 4.6 minutes from an empty cache, including the model download (measured on 2026-12-07). Outputs are written to <code>${TMPDIR:-/tmp}/groundex-eval</code>, outside the repository.</p>
+<p>The evaluation command ran unchanged inside Halo's vLLM image (<code>halo:vllm-0.32.0-1.3.0</code>) on Modal, with an empty cache and no token. Modal cleared the image's entrypoint (<code>vllm serve</code>) and added a Python link and Modal's client package, which its runtime requires. vLLM, <code>eval.sh</code> and the evaluation code were unchanged. Running the image directly in Docker should require only an entrypoint override, but that route was not tested. Seven runs took 3.6 to 4.8 minutes each, including the model download. On seeds 1 / 2 / 3, the base model scored 0.506 / 0.622 / 0.510 and groundex scored 0.920 / 0.934 / 0.924, against the reported 0.506 / 0.614 / 0.508 and 0.920 / 0.934 / 0.926, respectively. Repeated evaluations do not produce identical results: groundex scored 0.922 on seed 1 in the first run inside this image and 0.920 in a later run. The per-document replies from the first run were not saved.</p>
 <h3>Training</h3>
 <pre><code class="language-bash">halo launch sft groundex/configs/sft-ministral3-8b-lora-final.yaml -n 1 --output_dir=&lt;dir&gt; --report_to=none
 </code></pre>
 <p>Training uses one Halo SFT stage with seed 42. The configuration loads the training data from the Hub (<code>trebell/groundex-data:sft@train</code>).</p>
 <p>The configuration uses LoRA rank 32 and alpha 64 on the language model's attention and MLP projections, a learning rate of 1e-4 with cosine scheduling, 2 epochs, 16 rows per step, padding-free training and a maximum length of 8,192. Training ran for 828 steps and took 51 minutes on one H100.</p>
-<p>A 20-step run of the same configuration was repeated on 2026-12-07. It loaded all 6,748 rows from the Hub, with 6,613 used for training and 135 held out for validation. The adapter merged without errors.</p>
 <p>To merge the trained adapter into the model weights:</p>
 <pre><code class="language-bash">halo run merge-peft-adapters --adapter_dir=&lt;dir&gt;/checkpoint-828 --output_dir=&lt;merged&gt;
 </code></pre>
 <p>On Modal, the training image adds the pip packages required by Modal's runtime: <code>typing_extensions</code>, <code>aiohttp</code> and <code>whitehalo</code> 1.3.0. Halo itself is the image's 1.3.0 version.</p>
 <p><strong>Training seed.</strong> The released training recipe was repeated with training seed 7 as the only change, which also changes the 2% validation hold-out. Training took 50 minutes on one H100 for the same 828 steps. Document exact on evaluation seeds 1 / 2 / 3 was 0.904 / 0.928 / 0.918, against 0.920 / 0.934 / 0.926 for the released seed-42 checkpoint, with a mean of 0.917 against 0.927. On seed 4, document exact was 0.940 against 0.932. On real documents, the retrained model got 8 of 22 documents fully right (document exact), against 10 of 22. The released model remains the seed-42 checkpoint, selected before this run.</p>
 <p><strong>Rerun of the training command.</strong> The training command (<code>bash groundex/scripts/train.sh</code>) trains and merges the model, using the released recipe with seed 42, reading the training file from the Hub and writing outputs outside the repository. From empty caches inside the public Halo image on one H100, the command took 52.0 minutes, including downloads. The command was run twice. The two merged models scored document exact 0.924 / 0.930 / 0.914 and 0.926 / 0.934 / 0.918 on evaluation seeds 1 / 2 / 3, against 0.920 / 0.934 / 0.926 for the released checkpoint.</p>
-<p>The evaluation command ran unchanged inside Halo's vLLM image (<code>halo:vllm-0.32.0-1.3.0</code>) on Modal, with an empty cache and no token. Modal cleared the image's entrypoint (<code>vllm serve</code>) and added a Python link and Modal's client package, which its runtime requires. Two starts failed before these additions. vLLM, <code>eval.sh</code> and the evaluation code were unchanged. Running the image directly in Docker should require only an entrypoint override, but that route was not tested. Seven runs took 3.6 to 4.8 minutes each, including the model download. On seeds 1 / 2 / 3, the base model scored 0.506 / 0.622 / 0.510 and groundex scored 0.920 / 0.934 / 0.924, against the reported 0.506 / 0.614 / 0.508 and 0.920 / 0.934 / 0.926, respectively. Repeated evaluations do not produce identical results: groundex scored 0.922 on seed 1 in the first run inside this image and 0.920 in a later run. The per-document replies from the first run were not saved.</p>
 <h3>Published artifacts</h3>
 <ul>
-<li><strong>Code:</strong> <a href="https://github.com/tanishqbaweja/halo/tree/work/groundex">github.com/tanishqbaweja/halo</a>, branch <code>work</code>, folder <code>groundex/</code>. Includes configurations, run logs and the model replies behind the reported scores (the per-item answers of the first, smaller general check, base model and SFT v3, and of the first run of the evaluation command in Halo's vLLM image were not saved). <code>results/runs/README.md</code> maps each reported number to its corresponding files.</li>
+<li><strong>Code:</strong> <a href="https://github.com/tanishqbaweja/halo/tree/work/groundex">github.com/tanishqbaweja/halo</a>, branch <code>work</code>, folder <code>groundex/</code>. Includes configurations, run logs and the model replies behind the reported scores (the per-item answers of the base model and groundex on the first, smaller general check, and those of the first run of the evaluation command in Halo's vLLM image were not saved). <code>results/runs/README.md</code> maps each reported number to its corresponding files.</li>
 <li><strong>Model:</strong> <a href="https://huggingface.co/trebell/ministral3-8b-groundex">huggingface.co/trebell/ministral3-8b-groundex</a></li>
 <li><strong>Dataset:</strong> <a href="https://huggingface.co/datasets/trebell/groundex-data">huggingface.co/datasets/trebell/groundex-data</a></li>
 </ul>
@@ -658,7 +656,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <td>Training-document rewrites (Nebius Token Factory)</td>
 </tr>
 <tr>
-<td>Ministral 8B</td>
+<td>Ministral 3 8B</td>
 <td><code>ministral-8b-2512</code></td>
 <td>General-row answers and early pilots (Mistral API)</td>
 </tr>
@@ -819,7 +817,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>OpenRouter</td>
-<td>Claude Sonnet 5.5 reference scores</td>
+<td>Claude Sonnet 5.5 reference scores, and a Mistral Large 4.0 attempt that was not used because reasoning could not be disabled</td>
 <td>$2.48</td>
 <td>A frontier reference on the same documents</td>
 </tr>
@@ -837,8 +835,8 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>Hugging Face</td>
-<td>Hosting the model, dataset, this page and demo Space. The demo runs on one 24 GB GPU (an A10G, or an L4 when no A10G is free) paid from Hugging Face credits and sleeps after 30 idle minutes. A cost guard running on Modal every 10 minutes pauses the Space after 3 consecutive hours awake, after 15 awake hours before Dec 14 (until Dec 14) and after 30 awake hours from Dec 14.</td>
-<td>About $2 of credits by 2026-12-07</td>
+<td>Hosting the model, dataset, this page and demo Space. The demo runs on one 24 GB GPU (an A10G, or an L4 when no A10G is free) paid from Hugging Face credits and sleeps after 30 idle minutes. A cost guard running on Modal every 10 minutes pauses the Space after 3 consecutive hours awake, after 15 awake hours before Dec 14 (then paused until Dec 14) and after 30 awake hours from Dec 14.</td>
+<td>About $9 of credits by 2026-12-10 (estimate from awake time)</td>
 <td>A live demo anyone can try</td>
 </tr>
 </tbody>
@@ -854,11 +852,11 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <li><strong>Dependence on familiar field wording.</strong> With reworded fields, document exact on the 22 real documents rose from 0.18 to 0.27, compared with 0.45 using the original wording.</li>
 <li><strong>Unstated fields in unseen document families.</strong> Leaving unstated fields empty improved on document families seen during training but not on the two evaluation-only families, where the proportion of unstated fields answered changed from 5.16% to 4.35%, within noise.</li>
 <li><strong>Accuracy against larger reference models.</strong> Mistral Large 3 is more accurate on values (value F1 0.983 against 0.929), and Claude Sonnet 5.5 gets more real documents fully correct (document exact 0.68 against 0.45).</li>
-<li><strong>An open extractor on receipts.</strong> NuExtract 2.0 8B, an open extraction model scored on values only, gets every value right on more SROIE receipts than groundex (0.7458 against 0.7065), with comparable value F1. On the 626 distinct receipts, the difference in receipts with every value right (0.7348 against 0.7029) is within noise.</li>
+<li><strong>An open extractor on receipts.</strong> NuExtract 2.0 8B, an open extraction model scored on values only, gets every value right on more SROIE receipts than groundex (0.7458 against 0.7065 on the 712 images, p = 0.0111), with comparable value F1. On the 626 distinct receipts, the difference in receipts with every value right (0.7348 against 0.7029) is within noise.</li>
 <li><strong>Evidence versus value accuracy.</strong> More than half of the strict-F1 gain on real documents comes from quoting table markup verbatim. The value-level gain is smaller, with value F1 rising from 0.880 to 0.929.</li>
 <li><strong>Evidence matching.</strong> Evidence must be a verbatim quote. When a document states the same value differently in multiple places, the reply is judged against the locations labelled in the evaluation.</li>
-<li><strong>Hardware requirements.</strong> The released BF16 weights occupy 17.85 GB; on one 24 GB NVIDIA L4, median processing time is 24.2 seconds per document, with throughput of 14.9 documents per minute at 8 concurrent requests. Using vLLM's FP8 quantisation reduces median processing time to 14.8 seconds and increases throughput to 23.8 documents per minute, while seed 4 document exact falls from 0.936 to 0.922. On the 22 real documents, BF16 gets 9 documents fully right against 10 on the H100, and FP8 gets 10.</li>
-<li><strong>Offline GRPO.</strong> The offline-GRPO runs are a separate study and are not part of the released model. Penalty rewards were fragile in this setup: B2's only run, two of B3's three runs (seed 7 and the later seed-42 retrain of the training monitor) and one seed of the code-only control ended with broken replies.</li>
+<li><strong>Hardware requirements.</strong> The released BF16 weights occupy 17.85 GB; on one 24 GB NVIDIA L4, median processing time is 24.2 seconds per document, with throughput of 14.9 documents per minute at 8 concurrent requests. Using vLLM's FP8 quantisation reduces median processing time to 14.8 seconds and increases throughput to 23.8 documents per minute, while seed 4 document exact falls from 0.936 (0.932 on the H100) to 0.922. On the 22 real documents, BF16 gets 9 documents fully right against 10 on the H100, and FP8 gets 10.</li>
+<li><strong>Offline GRPO.</strong> The offline-GRPO runs are a separate study and are not part of the released model. Penalty rewards were fragile in this setup: B2's only run, two of B3's three runs (seed 7 and the later seed-42 retrain of the training monitor) and one seed of the code-only control ended with broken replies, as did the gold-reward arm's run.</li>
 </ul>
 </main>
 </body>

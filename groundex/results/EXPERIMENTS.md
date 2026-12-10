@@ -1278,6 +1278,10 @@ Entry template:
   (2,186 before), $0 billed (about $7.9 at the $0.0025 list price).
 - Cost: Modal ~$7 (two ~41-minute trainings, a 6-minute check and a 22-minute sampling job on one H100 each, CPU for
   the checks). Files: results/wc_monitor.json, results/wc_monitor.png, runs/20261209-wc-monitor/.
+- Why the B3 retrain differs from the study's seed-42 run [added 2026-12-10, review 5]: the same rows, config and
+  seed, the command unchanged apart from checkpointing; step 1 is identical in both train.logs (loss -9.856e-05,
+  grad norm 0.01746) and the grad norm already differs at step 2 (0.05444 against 0.05469), before the first
+  checkpoint save at step 34: GPU training is not deterministic, and the runs separate after about step 200.
 - Not registered [added 2026-12-09, review 4]: the 34-step training-log windows; and the figure's panels, chosen
   after the results (the report script committed before them, a2b0ca54, plotted the citation reward and the
   any-policy flag rate where missed-field flags and valid replies now are; both are per checkpoint in
@@ -1316,7 +1320,8 @@ Entry template:
     rule [corrected 2026-12-09, review 4: it read "within noise"; GSM8K, IFEval and real value F1 move past the seed-7
     distance, but their CIs include 0]. The general rows matter for tool use and for SROIE; generated documents do not
     need them.
-- Seen along the way: the training seed alone moves SROIE value F1 by 0.024 and every-value-right by 0.0449 (the
+- Seen along the way [corrected 2026-12-10, review 5: it read "the training seed alone"; two retrains with the
+  same seed also differ]: retraining with another seed moves SROIE value F1 by 0.024 and every-value-right by 0.0449 (the
   seed-7 retrain against the released model), larger than the seed-4 and general-check spreads.
 - Cost: Modal ~$10 (two ~45-minute trainings with merge, three ~15-minute evaluations, CPU scoring). Files:
   results/ablations.json (scripts/ablation_report.py), runs/20261209-ablations/.
@@ -1350,3 +1355,27 @@ Entry template:
   - Manifest: 33 points added (the ablation pairs that had none: the markup-tolerant evidence check, seed 7's every
     value right, SROIE's absent-field zeros, the IFEval per-item rescore; and the 626-receipt view), and one exact
     duplicate removed: 358 points.
+
+## 20261210-review5: a cold read of the writeup and a judge-style scoring (2026-12-10 06:04 IST)
+- A workflow (wf_b45a3197; a cold reader of the writeup and a judge scoring the entry on the post-training rubric,
+  then a checker per finding, at most 2 sub-agents at a time) read the entry at 658eaf24. The judge's score: 78 of
+  100 (objective result 29/35, usefulness 14/20, data and evals 17/20, writeup 18/25). 30 findings: 27 confirmed
+  (2 medium, 25 low after checking), 3 rejected. Every number the cold reader spot-checked (about 150) matched.
+- Applied (minimal factual edits through the assembler's edit list; no number, item, decoding or score changes):
+  the B3 retrain's difference explained (GPU nondeterminism; evidence above); the rewrites verdict limited to the
+  registered metrics, with the post-hoc real-document strict-F1 drop (0.8822 to 0.8055, interval -0.1488 to -0.0118,
+  seed-to-seed 0.0318) labelled as not registered (the SROIE strict-F1 drop is not cited: the checker found it does
+  not hold when the evidence check accepts every place the label stands); SFT v1 / v2 / v3 defined with the
+  selection numbers; value F1 defined with the other metrics; the H100 figure beside the L4 one; the registered
+  NuExtract test (p = 0.0111) beside the distinct-receipt one; arm B named, B2's heading, "contested" defined, the
+  873 replies named; the 967 vs 959 White Circle checks explained; the Halo-image evaluation paragraph moved under
+  Evaluation, the superseded 20-step run and duplicate sentences cut; the gold-reward arm added to the fragility
+  limitation (also in the manifest); the full vLLM launch command for an external server (writeup and eval.sh's
+  comment); OpenRouter's Mistral Large 4.0 attempt; Hugging Face credits re-estimated (guard: 450 awake minutes,
+  about $9 by 2026-12-10); one metric name per number in the README and model card ("every value right" vs
+  document exact); the first general check's item counts in the README and the manifest's labels.
+- Not applied: the size finding. The changed files are 101.9 MB raw at the tip (97.2 MiB), 107.2 MB raw with
+  history (45.6 MB as git stores them), largest file 1.48 MB, all run logs and replies. The rule counts history, so
+  compressing logs at the tip would add bytes, and rewriting history would destroy the commit times that show the
+  experiments were registered before they ran; nothing large is added from here (D26). Also not applied: an owner
+  audit of the real-document labels (needs the participant's time).

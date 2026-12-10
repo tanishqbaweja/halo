@@ -77,7 +77,7 @@ dataset from the Hub is `configs/sft-ministral3-8b-lora-final.yaml`). Every numb
 | same | strict field F1 | 0.9193 / 0.9318 / 0.9254 (mean 0.9255) | 0.9935 / 0.9939 / 0.9938 (mean 0.9937) |
 | Generated eval, seed 4, 500 items: run after the model was chosen, never used for a decision | document exact / strict field F1 | 0.510 / 0.9229 | 0.932 / 0.9932 |
 | 22 real public documents (US federal specimens) | strict field F1 / document exact | 0.639 / 0.18 | 0.882 / 0.45 |
-| General check: GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
+| General check (first, smaller sets: 200 / 275 / 541 / 200 items): GSM8K / MMLU / IFEval / BFCL simple | accuracy | 0.930 / 0.713 / 0.573 / 0.920 | 0.910 / 0.702 / 0.593 / 0.915 |
 
 On the real documents, Mistral Large 3 scores 0.890 / 0.50 and Claude Sonnet 5.5 0.952 / 0.68. A post-hoc look at the
 same replies (`results/secondary.json`, 2026-12-07) adds value-level numbers: documents with every value right go
@@ -92,11 +92,11 @@ Later checks (2026-12-07 and 2026-12-08; `results/evidence.json`, `results/publi
 hold every base-vs-model pair in `results/*.json`): the untouched eval seeds 5 and 6 give 0.524 -> 0.926 and 0.528 -> 0.932 document exact. On seed 4 the base
 model with 3 worked examples scores 0.624, with schema-constrained decoding 0.550, and Ministral 3 14B zero-shot
 0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
-0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right goes 0.7202 ->
+0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right (value and verbatim quote) goes 0.7202 ->
 0.9702. On SROIE, 712 receipt images (626 distinct receipts and 86 duplicate copies) with labels made by the ICDAR 2019
 organisers, value F1 goes 0.8558 -> 0.9123 and receipts with every value right 0.559 -> 0.7065 (`results/sroie.json`;
 on the 626 distinct receipts, post-hoc: 0.8568 -> 0.9115 and 0.5607 -> 0.7029, `results/sroie_posthoc.json`). The open
-extractor NuExtract 2.0 8B, scored on values only, gets more of those receipts fully right (0.7458; 0.7348 against
+extractor NuExtract 2.0 8B, scored on values only, gets more of those receipts with every value right (0.7458; 0.7348 against
 0.7029 on the distinct receipts, within noise) but fewer documents on seed 4 (0.5 against 0.95) and the real set
 (0.1818 against 0.6364), where it answers many fields the document does not state (`results/nuextract.json`). The larger general check (1,319 / 1,100 / 541 / 400 items, two system prompts) shows no drop beyond 0.6
 points. The manifest's run.command (`bash groundex/scripts/train.sh`, from the repository root; 52.0 minutes on one H100
@@ -111,7 +111,7 @@ without the 907 general rows the model still extracts (seed 4: 0.956), but tool 
 to 0.632 (also on the 626 distinct receipts, post-hoc). SROIE value F1 (0.9123 -> 0.887) passes on the 712 images but
 not on the 626 distinct receipts (a drop of 0.0228 against seed 7's 0.0244). Without the 841 Token Factory rewrites no
 registered metric passes: the largest drop, real documents fully right 0.4545 -> 0.3182, is larger than seed 7's
-0.0909 but its CI reaches 0. The training seed alone moves SROIE value F1 by 0.024 (seed 7: 0.8884).
+0.0909 but its CI reaches 0. Retraining with another seed moves SROIE value F1 by 0.024 (seed 7: 0.8884).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 
