@@ -1577,3 +1577,49 @@ agent. This check adds new public documents and replaces the judges with three o
     the judges' second tries were not in the registration; the GLM-5.4 call on app-40 gave no verdict; the cost is
     above the estimate; the definer's 60,000-character input cap (no scrape reached it) and the judges' 16,000-token
     limit (reached by the failed call and by every first attempt that was retried) were not registered.
+
+## 20261210-judge-calibration (registered 2026-12-10 17:28 IST, before any call): the open-judge panel where labels exist
+- Question: the three open judges on Nebius Token Factory have so far rated replies only where no labels exist (the
+  apps panel). How often do they agree with the labels where labels do exist?
+- Items: the 22 real documents with their v2 field lists and published labels, the set behind the real-document
+  results. Replies: the saved base and groundex replies the headline real-document numbers come from
+  (runs/20261205-eval-real/replies-base.jsonl, runs/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl).
+- Judges, prompt and settings unchanged from 20261210-apps-panel: DeepSeek-V4-Pro (0813), GLM-5.4 and Kimi-K3.1-Pro,
+  the same judge prompt (scripts/apps_panel.py), the field lines from the items, reply order alternating by document
+  position, temperature 0, at most 16,000 output tokens, up to 2 tries per call. The judges never see the labels.
+- Reference: groundex.score.score_item on the labels gives each field of each reply one outcome, mapped to the judge
+  verdicts as correct = correct, correct_null = correct_null, bad_evidence = quote_not_in_document, wrong_value =
+  wrong_value, missed = missed, hallucinated = answered_not_stated.
+- Primary: agreement on fully right (correct or correct_null) between the judges' majority (at least 2 of 3) and the
+  code outcome, over every field of both replies on the 22 documents: accuracy and Cohen's kappa, the share of fields
+  the code calls fully right that the majority calls fully right, and the share of the rest it calls not fully right.
+  The same per judge. Secondary: agreement on the six verdicts; each model's fully-right share by the majority and by
+  the code, with the paired bootstrap of the difference over documents (10,000 resamples, seed 7, as the apps panel).
+  Every disagreement is listed with the judges' reasons. A field with only two valid verdicts that split is counted
+  and left out of the agreement. Known difference: the code needs the quote as an exact substring.
+- Cost: Nebius, about $2-4 (cap: ~$71.6 left). Reported whatever it shows: results/judge_calibration.json, replies in
+  runs/20261210-judge-calibration/. The base-vs-groundex shares go in the manifest.
+
+## 20261210-api-references (registered 2026-12-10 17:28 IST, before any call): API models against groundex on one GPU, with cost per document
+- Question: what does calling an API model cost per document, and how accurate is it, against running groundex on
+  one GPU? Today the only references are Claude Sonnet 5.5 and Mistral Large 3.
+- Models, through OpenRouter, fixed now: openai/gpt-5.6-terra, openai/gpt-5.6-luna, google/gemini-3.8-flash,
+  anthropic/claude-haiku-5.5, deepseek/deepseek-v4.1-flash, openai/gpt-oss-120b, qwen/qwen3.5-9b,
+  google/gemma-4-31b-it, mistralai/mistral-small-2603, meta-llama/llama-4-scout.
+- Sets: the 22 real documents (labels) for all ten; the 500 seed-4 generated documents (never used for a decision)
+  for the eight priced at or under $0.25 per million input tokens and $1.25 per million output tokens (all but
+  gpt-5.6-terra and gemini-3.8-flash, for cost).
+- Settings: groundex's prompt (groundex.prompt.messages), temperature 0, top_p 1, seed 0, at most 2,048 output tokens,
+  reasoning switched off. A one-item pilot per model on a generated item of seed 9 (not an evaluation set, never
+  scored) finds the reasoning setting the model accepts, in this order: reasoning off; effort minimal; effort low with
+  at most 4,096 output tokens. The setting used is recorded per model. Replies are scored by groundex.score as every
+  evaluation (strict F1, value F1, document exact, answers to unstated fields, valid JSON).
+- Cost per document: OpenRouter's reported cost per reply (usage accounting); if absent, the tokens at the catalog
+  prices read today, recorded in the results. groundex: the measured L4 run (20261207-local-feasibility: 500 seed-4
+  documents in 1,143 s and 22 real documents in 98 s, 8 in flight, model load excluded) at Modal's listed L4 price,
+  $0.000206 per second, read today; its accuracy from that same run and from the H100 evaluation.
+- Spend: estimate $3-4; the run stops if the measured spend reaches $5.50 (the OpenRouter cap leaves $6.81). Models
+  run cheapest first, so a stop leaves the most models done. A model that returns mostly empty, cut-off or invalid
+  replies is reported as such, not rerun with other settings.
+- Reported whatever it shows: results/api_references.json, replies in runs/20261210-api-references/<model>/; the
+  numbers go in the manifest as reference points.
