@@ -438,6 +438,18 @@ result:
     - {label: "data ablation without the 907 general rows (not the released checkpoint): SROIE, 626 distinct receipts (post-hoc: the 86 duplicate copies left out; results/ablations.json): receipts with every value right", baseline: 0.5607, value: 0.639}
     - {label: "data ablation without the 907 general rows (not the released checkpoint): SROIE, 626 distinct receipts (post-hoc: the 86 duplicate copies left out; results/ablations.json): strict field F1", baseline: 0.6969, value: 0.7684}
     - {label: "data ablation without the 907 general rows (not the released checkpoint): SROIE, 626 distinct receipts (post-hoc: the 86 duplicate copies left out; results/ablations.json): document exact", baseline: 0.1965, value: 0.3323}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), eval seed 4 (500 generated items): answered fields that pass the label-free quote check (accepted without review)", baseline: 0.94, value: 0.9966}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), eval seed 4 (500 generated items): accepted values that are right against the gold labels", baseline: 0.987, value: 0.9975}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), eval seed 4 (500 generated items): wrong answered values that fail the check and go to review", baseline: 0.3962, value: 0.3158}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), 22 real public documents: answered fields that pass the label-free quote check (accepted without review)", baseline: 0.7021, value: 0.9184}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), 22 real public documents: accepted values that are right against the gold labels", baseline: 0.9192, value: 0.9481}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), 22 real public documents: wrong answered values that fail the check and go to review", baseline: 0.3846, value: 0.2222}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), SROIE (712 receipt images, organisers' labels): answered fields that pass the label-free quote check (accepted without review)", baseline: 0.9158, value: 0.9491}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), SROIE (712 receipt images, organisers' labels): accepted values that are right against the gold labels", baseline: 0.8872, value: 0.9114}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), SROIE (712 receipt images, organisers' labels): wrong answered values that fail the check and go to review", baseline: 0.2736, value: 0.0206}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), SROIE, 626 distinct receipts: answered fields that pass the label-free quote check (accepted without review)", baseline: 0.917, value: 0.9473}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), SROIE, 626 distinct receipts: accepted values that are right against the gold labels", baseline: 0.888, value: 0.9108}
+    - {label: "verify-then-trust (registered; results/verify_then_trust.json), SROIE, 626 distinct receipts: wrong answered values that fail the check and go to review", baseline: 0.2714, value: 0.0233}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

@@ -1,0 +1,336 @@
+{
+  "what": "verify-then-trust: answered fields accepted without review when arm A's label-free citation check passes (a verbatim quote of the document that carries the value), scored against the gold labels",
+  "registration": "results/EXPERIMENTS.md, 20261210-verify-then-trust (registered 2026-12-10 06:06 IST in commit ae3bbf32, before any number was computed)",
+  "sets": {
+    "seed4": {
+      "items": 500,
+      "items_file": "eval-s4.jsonl",
+      "items_sha256": "ed74305a338b2afe3571627a483d9cbe9c4c9cda0525774b32b5ec5e6ae78d39",
+      "replies": {
+        "base": "20261205-eval-fresh-s4/base/replies-55533f0b2453.jsonl",
+        "groundex": "20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl"
+      },
+      "models": {
+        "base": {
+          "answered": 5249,
+          "accepted": 4934,
+          "accepted_right": 4870,
+          "wrong": 106,
+          "caught": 42,
+          "documents": 500,
+          "wrong_accepted": 64,
+          "acceptance_rate": 0.94,
+          "precision": 0.987,
+          "catch_rate": 0.3962,
+          "wrong_accepted_by_field": {
+            "vendor_address": 4,
+            "medical_record_number": 4,
+            "authorised_by": 4,
+            "approved_by": 4,
+            "policy_no": 3,
+            "ship_to": 3,
+            "policy_number": 3,
+            "fasting_status": 3,
+            "vendor_id": 2,
+            "terms": 2,
+            "buyer_address": 2,
+            "cost_center": 2,
+            "rental_address": 1,
+            "property_address": 1,
+            "purchaser_email": 1,
+            "buyer_contact_email": 1,
+            "employee_number": 1,
+            "amount_outstanding": 1,
+            "sheet_number": 1,
+            "date_of_loss": 1,
+            "swift_code": 1,
+            "notice_weeks": 1,
+            "delivery_address": 1,
+            "ship_via": 1,
+            "shipping_cost": 1,
+            "report_date": 1,
+            "mrn": 1,
+            "delivery_charge": 1,
+            "hourly_rate": 1,
+            "notification_date": 1,
+            "po_number": 1,
+            "meter_number": 1,
+            "cost_centre": 1,
+            "premises_address": 1,
+            "job_role": 1,
+            "quote_reference": 1,
+            "issue_date": 1,
+            "domestic_bank_code": 1,
+            "cost_center_code": 1,
+            "buyer_email": 1
+          }
+        },
+        "groundex": {
+          "answered": 5287,
+          "accepted": 5269,
+          "accepted_right": 5256,
+          "wrong": 19,
+          "caught": 6,
+          "documents": 500,
+          "wrong_accepted": 13,
+          "acceptance_rate": 0.9966,
+          "precision": 0.9975,
+          "catch_rate": 0.3158,
+          "wrong_accepted_by_field": {
+            "cause_of_loss": 2,
+            "reported_on": 2,
+            "buyer_contact_email": 1,
+            "employee_number": 1,
+            "date_reported": 1,
+            "ytd_tax": 1,
+            "hourly_rate": 1,
+            "account_holder": 1,
+            "notification_date": 1,
+            "loss_adjuster": 1,
+            "issue_date": 1
+          }
+        }
+      },
+      "groundex_minus_base": {
+        "acceptance_rate": {
+          "diff": 0.0566,
+          "ci95": [
+            0.047,
+            0.0669
+          ]
+        },
+        "precision": {
+          "diff": 0.0105,
+          "ci95": [
+            0.0069,
+            0.0144
+          ]
+        },
+        "catch_rate": {
+          "diff": -0.0804,
+          "ci95": [
+            -0.2949,
+            0.1505
+          ]
+        }
+      }
+    },
+    "real": {
+      "items": 22,
+      "items_file": "items-v2.jsonl",
+      "items_sha256": "0ad7c186de8456c8d258ea542c03d2b46990d9e09926b49f1ec1102199aac723",
+      "replies": {
+        "base": "20261205-eval-real/replies-base.jsonl",
+        "groundex": "20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl"
+      },
+      "models": {
+        "base": {
+          "answered": 141,
+          "accepted": 99,
+          "accepted_right": 91,
+          "wrong": 13,
+          "caught": 5,
+          "documents": 22,
+          "wrong_accepted": 8,
+          "acceptance_rate": 0.7021,
+          "precision": 0.9192,
+          "catch_rate": 0.3846,
+          "wrong_accepted_by_field": {
+            "seller_name": 1,
+            "buyer_address": 1,
+            "pets_allowed": 1,
+            "job_title": 1,
+            "service_address": 1,
+            "employee_id": 1,
+            "supplier_name": 1,
+            "merchant_address": 1
+          }
+        },
+        "groundex": {
+          "answered": 147,
+          "accepted": 135,
+          "accepted_right": 128,
+          "wrong": 9,
+          "caught": 2,
+          "documents": 22,
+          "wrong_accepted": 7,
+          "acceptance_rate": 0.9184,
+          "precision": 0.9481,
+          "catch_rate": 0.2222,
+          "wrong_accepted_by_field": {
+            "seller_name": 1,
+            "buyer_address": 1,
+            "income_tax": 1,
+            "discount_amount": 1,
+            "interest_paid": 1,
+            "supplier_name": 1,
+            "merchant_address": 1
+          }
+        }
+      },
+      "groundex_minus_base": {
+        "acceptance_rate": {
+          "diff": 0.2162,
+          "ci95": [
+            0.1156,
+            0.328
+          ]
+        },
+        "precision": {
+          "diff": 0.029,
+          "ci95": [
+            -0.0114,
+            0.075
+          ]
+        },
+        "catch_rate": {
+          "diff": -0.1624,
+          "ci95": [
+            -0.4,
+            0.05
+          ]
+        }
+      }
+    },
+    "sroie": {
+      "items": 712,
+      "items_file": "sroie-v1.jsonl",
+      "items_sha256": "504622650edc2a646688c65979650e40b04fa8cf0efec87aec074252001e014c",
+      "replies": {
+        "base": "20261208-sroie/base/sroie/replies-30c8acedc450.jsonl.gz",
+        "groundex": "20261208-sroie/groundex/sroie/replies-46975c48adf4.jsonl.gz"
+      },
+      "models": {
+        "base": {
+          "answered": 2827,
+          "accepted": 2589,
+          "accepted_right": 2297,
+          "wrong": 402,
+          "caught": 110,
+          "documents": 712,
+          "wrong_accepted": 292,
+          "acceptance_rate": 0.9158,
+          "precision": 0.8872,
+          "catch_rate": 0.2736,
+          "wrong_accepted_by_field": {
+            "company": 136,
+            "address": 77,
+            "date": 49,
+            "total": 30
+          }
+        },
+        "groundex": {
+          "answered": 2829,
+          "accepted": 2685,
+          "accepted_right": 2447,
+          "wrong": 243,
+          "caught": 5,
+          "documents": 712,
+          "wrong_accepted": 238,
+          "acceptance_rate": 0.9491,
+          "precision": 0.9114,
+          "catch_rate": 0.0206,
+          "wrong_accepted_by_field": {
+            "address": 101,
+            "company": 84,
+            "total": 43,
+            "date": 10
+          }
+        }
+      },
+      "groundex_minus_base": {
+        "acceptance_rate": {
+          "diff": 0.0333,
+          "ci95": [
+            0.0194,
+            0.0469
+          ]
+        },
+        "precision": {
+          "diff": 0.0241,
+          "ci95": [
+            0.0146,
+            0.034
+          ]
+        },
+        "catch_rate": {
+          "diff": -0.2531,
+          "ci95": [
+            -0.3044,
+            -0.203
+          ]
+        }
+      }
+    },
+    "sroie-distinct": {
+      "items": 626,
+      "items_file": "sroie-v1.jsonl",
+      "items_sha256": "504622650edc2a646688c65979650e40b04fa8cf0efec87aec074252001e014c",
+      "replies": {
+        "base": "20261208-sroie/base/sroie/replies-30c8acedc450.jsonl.gz",
+        "groundex": "20261208-sroie/groundex/sroie/replies-46975c48adf4.jsonl.gz"
+      },
+      "models": {
+        "base": {
+          "answered": 2483,
+          "accepted": 2277,
+          "accepted_right": 2022,
+          "wrong": 350,
+          "caught": 95,
+          "documents": 626,
+          "wrong_accepted": 255,
+          "acceptance_rate": 0.917,
+          "precision": 0.888,
+          "catch_rate": 0.2714,
+          "wrong_accepted_by_field": {
+            "company": 119,
+            "address": 67,
+            "date": 44,
+            "total": 25
+          }
+        },
+        "groundex": {
+          "answered": 2485,
+          "accepted": 2354,
+          "accepted_right": 2144,
+          "wrong": 215,
+          "caught": 5,
+          "documents": 626,
+          "wrong_accepted": 210,
+          "acceptance_rate": 0.9473,
+          "precision": 0.9108,
+          "catch_rate": 0.0233,
+          "wrong_accepted_by_field": {
+            "address": 87,
+            "company": 74,
+            "total": 39,
+            "date": 10
+          }
+        }
+      },
+      "groundex_minus_base": {
+        "acceptance_rate": {
+          "diff": 0.0302,
+          "ci95": [
+            0.0157,
+            0.045
+          ]
+        },
+        "precision": {
+          "diff": 0.0228,
+          "ci95": [
+            0.0123,
+            0.0335
+          ]
+        },
+        "catch_rate": {
+          "diff": -0.2482,
+          "ci95": [
+            -0.3018,
+            -0.1938
+          ]
+        }
+      }
+    }
+  }
+}

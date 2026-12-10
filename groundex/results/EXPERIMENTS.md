@@ -1398,3 +1398,26 @@ Entry template:
   models: the base model and groundex (released). NuExtract gives no evidence and is not included.
 - Reported whatever it shows; every base-vs-model pair goes into the manifest. Cost: $0 (CPU). Files:
   scripts/verify_then_trust.py, results/verify_then_trust.json.
+
+## 20261210-verify-then-trust results (2026-12-10 06:08 IST)
+- Computed as registered, from the saved replies (results/verify_then_trust.json; scripts/verify_then_trust.py; the
+  command is in runs/README.md). Answered fields; accepted = the label-free quote check passes; base model / groundex:
+  - eval seed 4 (500): accepted 0.94 / 0.9966 (4,934 of 5,249 / 5,269 of 5,287); precision of accepted values 0.987
+    / 0.9975 (64 / 13 wrong values accepted); catch rate 0.3962 / 0.3158 (42 of 106 / 6 of 19 wrong values sent to
+    review). Differences groundex - base: +0.0566 (CI 0.047 to 0.0669), +0.0105 (0.0069 to 0.0144), -0.0804 (-0.2949
+    to 0.1505).
+  - 22 real documents: accepted 0.7021 / 0.9184 (99 of 141 / 135 of 147); precision 0.9192 / 0.9481 (8 / 7 wrong
+    accepted); catch rate 0.3846 / 0.2222 (5 of 13 / 2 of 9). Differences: +0.2162 (0.1156 to 0.328), +0.029 (-0.0114
+    to 0.075), -0.1624 (-0.4 to 0.05).
+  - SROIE, 712 images: accepted 0.9158 / 0.9491; precision 0.8872 / 0.9114 (292 / 238 wrong accepted); catch rate
+    0.2736 / 0.0206 (110 of 402 / 5 of 243). Differences: +0.0333 (0.0194 to 0.0469), +0.0241 (0.0146 to 0.034),
+    -0.2531 (-0.3044 to -0.203). The 626 distinct receipts: 0.917 / 0.9473, 0.888 / 0.9108, 0.2714 / 0.0233.
+- Reading: with groundex, code can verify more of the answered fields without labels (on the real documents 92%
+  against 70%), and the values it verifies are right more often. But the check is no safety net for groundex's
+  remaining errors, which come with a verbatim quote that carries the wrong value: on SROIE it sends 5 of groundex's
+  243 wrong values to review. Of the 238 it accepts, 101 are addresses cut at a different point than the label, 84
+  company names copied with the scan's misreadings (SDN BND for SDN BHD), 43 totals taken from another line (the cash
+  paid) and 10 dates read with day and month swapped (wrong_accepted_by_field in the JSON). What the quotes buy is
+  less review work and a place to look, not error detection; telling a wrong line or span from the right one needs a
+  reader (or a semantic judge such as White Circle's policies).
+- 12 manifest points (base vs groundex, the three measures on the four views). Cost: $0.

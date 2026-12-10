@@ -113,6 +113,13 @@ not on the 626 distinct receipts (a drop of 0.0228 against seed 7's 0.0244). Wit
 registered metric passes: the largest drop, real documents fully right 0.4545 -> 0.3182, is larger than seed 7's
 0.0909 but its CI reaches 0. Retraining with another seed moves SROIE value F1 by 0.024 (seed 7: 0.8884).
 
+Verify-then-trust (2026-12-10, registered before computing; `results/verify_then_trust.json`): if a user accepts an
+answered field without review only when its quote is verbatim and carries the value (arm A's label-free check), on
+the 22 real documents 0.9184 of groundex's answered fields pass against 0.7021 of the base model's, and the accepted
+values are right 0.9481 against 0.9192 of the time. The check is no safety net for the remaining errors, which come
+with a quote that carries them: it sends 2 of groundex's 9 wrong values on the real documents to review, and 5 of
+243 on SROIE (mostly addresses cut at another point than the label and company names copied with scan misreadings).
+
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 
 A study with Halo's offline GRPO (`groundex/grpo_rows.py`, `configs/grpo-ministral3-8b-lora.yaml`, two training
