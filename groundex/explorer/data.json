@@ -87,7 +87,7 @@
   ]
  },
  "real_documents": {
-  "metric": "22 real public documents (US federal specimens); labels drafted and reviewed by Claude agents",
+  "metric": "22 real public documents (US federal specimens); labels drafted and reviewed by Claude agents, checked blind by Gemini 3.1 Pro (220 of 224 fields agree)",
   "rows": [
    {
     "name": "Document exact",

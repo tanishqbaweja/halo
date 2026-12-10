@@ -50,6 +50,7 @@ def main() -> int:
     mon = json.loads((RES / "wc_monitor.json").read_text(encoding="utf-8"))
     abl = json.loads((RES / "ablations.json").read_text(encoding="utf-8"))
     real_refs = final["real_documents_22"]
+    audit = json.loads((RES / "label_audit.json").read_text(encoding="utf-8"))
 
     data: dict[str, Any] = {
         "title": "groundex: Ministral 3 8B fine-tuned for document extraction with verbatim evidence",
@@ -102,7 +103,8 @@ def main() -> int:
             ],
         },
         "real_documents": {
-            "metric": "22 real public documents (US federal specimens); labels drafted and reviewed by Claude agents",
+            "metric": "22 real public documents (US federal specimens); labels drafted and reviewed by Claude agents, "
+            f"checked blind by Gemini 3.1 Pro ({audit['agree']} of {audit['fields']} fields agree)",
             "rows": [
                 row("Document exact", "22 real public documents, document exact"),
                 row("Strict field F1", "22 real public documents, strict field F1"),
