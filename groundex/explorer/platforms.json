@@ -22,7 +22,7 @@
   },
   {
    "Platform": "White Circle",
-   "What ran there": "Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3.",
+   "What ran there": "Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3. The seed-42 arms A and B3 are published as study models.",
    "How much": "3,153 checks by 2026-12-09; $0 billed (about $7.9 at list price).",
    "Why": "Judges whether an answer is grounded beyond what code can check. In the study it penalised fewer honest answers than the code-only control (175 replies against 873)."
   },

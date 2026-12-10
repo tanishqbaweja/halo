@@ -88,6 +88,8 @@ and the manifest's points hold every base-vs-model pair in `groundex/results/*.j
 sets and the 14 + 27 new public documents were never used for a decision (the 27-document row is from
 `groundex/results/apps_panel.json`). On the 22 labelled real documents the three open judges of the 27-document check agree with the labels on 439 of 448 field verdicts (Cohen's kappa 0.9331) and measure nearly the same gain as the scorer (0.1696 against 0.1741; `groundex/results/judge_calibration.json`).
 
+The White Circle study's seed-42 arms are published as research checkpoints, not as this model: [arm A](https://huggingface.co/trebell/groundex-wc-study-a) (the citation reward alone) and [arm B3](https://huggingface.co/trebell/groundex-wc-study-b3) (with White Circle).
+
 API models through OpenRouter (2026-12-10, registered before any call; `groundex/results/api_references.json`): on seed 4, from groundex's own document generator, groundex (0.932) scores highest of the eight models run there, but within noise of DeepSeek-V4.1-Flash (0.902; paired difference 0.03, 95% interval -0.002 to 0.062, post hoc) and close to Gemma 4 31B (0.896), and both get more documents right on the two families groundex never trained on (92 and 91 of 103, against 88); on the 22 real documents five of ten score higher (DeepSeek-V4.1-Flash 0.7273, Gemini 3.8 Flash and Claude Haiku 5.5 0.6818, GPT-5.6 Terra 0.6364, GPT-5.6 Luna 0.5455, against 0.4545), and the cheap ones cost less per document than groundex's run on one L4 (GPU time only, model load excluded).
 
 ## Training data

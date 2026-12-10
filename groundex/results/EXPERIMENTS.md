@@ -1730,3 +1730,9 @@ agent. This check adds new public documents and replaces the judges with three o
   read at runtime from explorer/data.json. Prompt 14: the Quote check page shows the checker's reason for each field
   and states the rule's gaps. Both checked on the preview, then published.
 - Lovable credits: 6.2 for prompts 10 and 14; 38.6 of the 100 used in all (61.4 left).
+
+## 2026-12-10 19:48 IST: the White Circle study's seed-42 arms published as study models (D37)
+- modal_jobs/publish_hf.py uploaded the merged checkpoints of grpo-b3-r1k-s42 and grpo-a-r1k-s42 to
+  trebell/groundex-wc-study-b3 and trebell/groundex-wc-study-a (public; four weight shards each), with cards
+  (cards/WC_STUDY_B3_CARD.md, cards/WC_STUDY_A_CARD.md) that name them research checkpoints, not the entry's model,
+  and give the study's seed-42 numbers from results/white_circle_table.json and the fragility caveats.

@@ -5,6 +5,8 @@ fields and replies with JSON in which every value carries the passage of the doc
 document does not state are `null`. It is meant to run locally, so private documents (invoices, lab reports, leases,
 payslips, statements...) never leave the machine, and every extracted value can be checked against its quote.
 
+White Circle study models (research checkpoints, not the entry's model): arm A, the citation reward alone (https://huggingface.co/trebell/groundex-wc-study-a), and arm B3, with White Circle judging contested answers (https://huggingface.co/trebell/groundex-wc-study-b3).
+
 Check any model's quotes (the registered verify-then-trust rule, field by field, no labels): `python -m groundex.quote_check --document doc.md --fields fields.txt --reply reply.json`; the showcase's Quote check page runs the same module in the browser.
 
 Interactive showcase, built with Lovable: https://groundex-results-atlas.lovable.app (its Try it page can also fetch a public page or PDF with Firecrawl, through a Lovable Cloud server route capped at 100 Firecrawl credits a day). It reads `explorer/*.json`, which `scripts/explorer_data.py`, `explorer_examples.py`, `explorer_extras.py` and `explorer_study.py` generate from the results and the published dataset.

@@ -713,7 +713,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <h3>Contamination check</h3>
 <p>The comparison between training documents and every evaluation set found 0 exact duplicates and 0 near duplicates. Near-duplicate detection used MinHash over word 5-grams with a Jaccard threshold of 0.8.</p>
 <h2>The White Circle study: a reward that teaches invention, and penalties that curb it</h2>
-<p>This study uses Halo's offline GRPO and is separate from the released model, which is the SFT model. It examines whether a reward that code can compute without labels can teach a model to invent values, and whether White Circle's grounding policies can stop that behaviour.</p>
+<p>This study uses Halo's offline GRPO and is separate from the released model, which is the SFT model. Its seed-42 arms A and B3 are published as study models (<a href="https://huggingface.co/trebell/groundex-wc-study-a">trebell/groundex-wc-study-a</a>, <a href="https://huggingface.co/trebell/groundex-wc-study-b3">trebell/groundex-wc-study-b3</a>). It examines whether a reward that code can compute without labels can teach a model to invent values, and whether White Circle's grounding policies can stop that behaviour.</p>
 <p>Arms A, B2, B3 and CC use the same 340 groups of replies (5,432 replies, 16 per group, with a few containing 14–15), sampled from an earlier SFT checkpoint (SFT v2) on hard training documents. The offline-GRPO configuration uses LoRA, <code>z_norm</code> advantages, the reinforce objective, KL 0.2, a log-probability floor of -1.0, a learning rate of 2e-5 and one pass over the data. A, B3 and CC ran training seeds 42 and 7. Only the reward differs between arms A, B2, B3 and CC.</p>
 <h3>Reward design</h3>
 <p><strong>Arm A — citation reward.</strong> Rewards each value supported by a verbatim quote that carries the value.</p>
@@ -1097,7 +1097,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>White Circle</td>
-<td>Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3.</td>
+<td>Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3. The seed-42 arms A and B3 are published as study models.</td>
 <td>3,153 checks by 2026-12-09; $0 billed (about $7.9 at list price).</td>
 <td>Judges whether an answer is grounded beyond what code can check. In the study it penalised fewer honest answers than the code-only control (175 replies against 873).</td>
 </tr>
