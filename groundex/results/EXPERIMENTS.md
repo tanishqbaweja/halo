@@ -1423,8 +1423,20 @@ Entry template:
   2026-12-10 after verification: it described the field counts as causes. Sorted post hoc (wrong_accepted_kinds in
   the JSON): addresses 58 cut at another point than the label, 37 a few characters off, 6 another text; company
   names 43 another name than the label's (often the shop's brand where the label has the registered company), 31
-  cut, 10 a few characters off (scan misreadings such as SDN BND for SDN BHD); totals from another line (the cash
-  paid); dates 9 with day and month swapped, 1 another date]. What the quotes buy is
+  cut, 10 a few characters off (scan misreadings such as SDN BND for SDN BHD); totals from another line (such as the
+  cash paid); dates 9 with day and month swapped, 1 another date]. What the quotes buy is
   less review work and a place to look, not error detection; telling a wrong line or span from the right one needs a
   reader (or a semantic judge such as White Circle's policies).
 - 12 manifest points (base vs groundex, the three measures on the four views). Cost: $0.
+
+## 20261210-verify: a verification of the day's changes (2026-12-10 07:13 IST)
+- A workflow (wf_c4b6c621; a numbers-and-claims reviewer and a code-and-method reviewer, then a checker per finding,
+  at most 2 sub-agents at a time) checked 658eaf24..ea85cd1a. verify_then_trust.json reproduces byte for byte from
+  the published command; the assembler output and the page reproduce exactly; eval.sh's non-comment lines are
+  unchanged. 11 findings: 8 confirmed (4 medium, 4 low), and the 3 others already fixed by the time they were checked.
+  All were fixed in 6a8c5853: the lease example (it fails arm A's code check: "Dcc" is read as no month) replaced by
+  a purchase-order fill that passes it and was flagged the same way; the SROIE error causes, which had been guessed
+  from a few examples, counted post hoc (wrong_accepted_kinds) and quoted as counted; the real-document precision gain
+  marked as within noise; verify_then_trust.json added to the manifest artifacts; the demo's GPU excepted from the
+  Modal paragraph; the 657 definitions described as proposed rewordings; the blind-judged share's label includes right
+  nulls; the resamples behind each interval recorded (9,992 of 10,000 for the real-set catch rate).
