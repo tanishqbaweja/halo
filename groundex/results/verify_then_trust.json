@@ -63,6 +63,129 @@
             "domestic_bank_code": 1,
             "cost_center_code": 1,
             "buyer_email": 1
+          },
+          "wrong_accepted_kinds": {
+            "vendor_address": {
+              "cut at another point": 3,
+              "value for an unstated field": 1
+            },
+            "medical_record_number": {
+              "cut at another point": 4
+            },
+            "policy_no": {
+              "cut at another point": 3
+            },
+            "rental_address": {
+              "cut at another point": 1
+            },
+            "property_address": {
+              "cut at another point": 1
+            },
+            "purchaser_email": {
+              "value for an unstated field": 1
+            },
+            "buyer_contact_email": {
+              "value for an unstated field": 1
+            },
+            "employee_number": {
+              "value for an unstated field": 1
+            },
+            "amount_outstanding": {
+              "value for an unstated field": 1
+            },
+            "vendor_id": {
+              "value for an unstated field": 2
+            },
+            "sheet_number": {
+              "value for an unstated field": 1
+            },
+            "authorised_by": {
+              "cut at another point": 4
+            },
+            "date_of_loss": {
+              "another date": 1
+            },
+            "approved_by": {
+              "cut at another point": 4
+            },
+            "ship_to": {
+              "cut at another point": 3
+            },
+            "swift_code": {
+              "cut at another point": 1
+            },
+            "policy_number": {
+              "cut at another point": 3
+            },
+            "fasting_status": {
+              "value for an unstated field": 3
+            },
+            "terms": {
+              "value for an unstated field": 2
+            },
+            "notice_weeks": {
+              "value for an unstated field": 1
+            },
+            "delivery_address": {
+              "value for an unstated field": 1
+            },
+            "ship_via": {
+              "value for an unstated field": 1
+            },
+            "shipping_cost": {
+              "value for an unstated field": 1
+            },
+            "report_date": {
+              "value for an unstated field": 1
+            },
+            "mrn": {
+              "cut at another point": 1
+            },
+            "delivery_charge": {
+              "value for an unstated field": 1
+            },
+            "buyer_address": {
+              "cut at another point": 2
+            },
+            "hourly_rate": {
+              "another number": 1
+            },
+            "notification_date": {
+              "value for an unstated field": 1
+            },
+            "cost_center": {
+              "value for an unstated field": 2
+            },
+            "po_number": {
+              "cut at another point": 1
+            },
+            "meter_number": {
+              "value for an unstated field": 1
+            },
+            "cost_centre": {
+              "value for an unstated field": 1
+            },
+            "premises_address": {
+              "cut at another point": 1
+            },
+            "job_role": {
+              "value for an unstated field": 1
+            },
+            "quote_reference": {
+              "cut at another point": 1
+            },
+            "issue_date": {
+              "value for an unstated field": 1
+            },
+            "domestic_bank_code": {
+              "value for an unstated field": 1
+            },
+            "cost_center_code": {
+              "value for an unstated field": 1
+            },
+            "buyer_email": {
+              "value for an unstated field": 1
+            }
           }
         },
         "groundex": {
@@ -88,6 +211,41 @@
             "notification_date": 1,
             "loss_adjuster": 1,
             "issue_date": 1
+          },
+          "wrong_accepted_kinds": {
+            "buyer_contact_email": {
+              "value for an unstated field": 1
+            },
+            "employee_number": {
+              "value for an unstated field": 1
+            },
+            "cause_of_loss": {
+              "another number": 2
+            },
+            "date_reported": {
+              "another date": 1
+            },
+            "ytd_tax": {
+              "another number": 1
+            },
+            "reported_on": {
+              "another date": 2
+            },
+            "hourly_rate": {
+              "another number": 1
+            },
+            "account_holder": {
+              "cut at another point": 1
+            },
+            "notification_date": {
+              "value for an unstated field": 1
+            },
+            "loss_adjuster": {
+              "value for an unstated field": 1
+            },
+            "issue_date": {
+              "value for an unstated field": 1
+            }
           }
         }
       },
@@ -97,21 +255,24 @@
           "ci95": [
             0.047,
             0.0669
-          ]
+          ],
+          "resamples": 10000
         },
         "precision": {
           "diff": 0.0105,
           "ci95": [
             0.0069,
             0.0144
-          ]
+          ],
+          "resamples": 10000
         },
         "catch_rate": {
           "diff": -0.0804,
           "ci95": [
             -0.2949,
             0.1505
-          ]
+          ],
+          "resamples": 10000
         }
       }
     },
@@ -144,6 +305,32 @@
             "employee_id": 1,
             "supplier_name": 1,
             "merchant_address": 1
+          },
+          "wrong_accepted_kinds": {
+            "seller_name": {
+              "another text": 1
+            },
+            "buyer_address": {
+              "another text": 1
+            },
+            "pets_allowed": {
+              "another number": 1
+            },
+            "job_title": {
+              "value for an unstated field": 1
+            },
+            "service_address": {
+              "cut at another point": 1
+            },
+            "employee_id": {
+              "value for an unstated field": 1
+            },
+            "supplier_name": {
+              "another text": 1
+            },
+            "merchant_address": {
+              "another text": 1
+            }
           }
         },
         "groundex": {
@@ -165,6 +352,29 @@
             "interest_paid": 1,
             "supplier_name": 1,
             "merchant_address": 1
+          },
+          "wrong_accepted_kinds": {
+            "seller_name": {
+              "another text": 1
+            },
+            "buyer_address": {
+              "another text": 1
+            },
+            "income_tax": {
+              "another number": 1
+            },
+            "discount_amount": {
+              "value for an unstated field": 1
+            },
+            "interest_paid": {
+              "value for an unstated field": 1
+            },
+            "supplier_name": {
+              "another text": 1
+            },
+            "merchant_address": {
+              "another text": 1
+            }
           }
         }
       },
@@ -174,21 +384,24 @@
           "ci95": [
             0.1156,
             0.328
-          ]
+          ],
+          "resamples": 10000
         },
         "precision": {
           "diff": 0.029,
           "ci95": [
             -0.0114,
             0.075
-          ]
+          ],
+          "resamples": 10000
         },
         "catch_rate": {
           "diff": -0.1624,
           "ci95": [
             -0.4,
             0.05
-          ]
+          ],
+          "resamples": 9992
         }
       }
     },
@@ -217,6 +430,25 @@
             "address": 77,
             "date": 49,
             "total": 30
+          },
+          "wrong_accepted_kinds": {
+            "company": {
+              "another text": 89,
+              "cut at another point": 37,
+              "a few characters": 10
+            },
+            "date": {
+              "another date": 34,
+              "day and month swapped": 15
+            },
+            "total": {
+              "another number": 30
+            },
+            "address": {
+              "cut at another point": 41,
+              "a few characters": 31,
+              "another text": 5
+            }
           }
         },
         "groundex": {
@@ -235,6 +467,25 @@
             "company": 84,
             "total": 43,
             "date": 10
+          },
+          "wrong_accepted_kinds": {
+            "company": {
+              "another text": 43,
+              "cut at another point": 31,
+              "a few characters": 10
+            },
+            "address": {
+              "cut at another point": 58,
+              "a few characters": 37,
+              "another text": 6
+            },
+            "total": {
+              "another number": 43
+            },
+            "date": {
+              "day and month swapped": 9,
+              "another date": 1
+            }
           }
         }
       },
@@ -244,21 +495,24 @@
           "ci95": [
             0.0194,
             0.0469
-          ]
+          ],
+          "resamples": 10000
         },
         "precision": {
           "diff": 0.0241,
           "ci95": [
             0.0146,
             0.034
-          ]
+          ],
+          "resamples": 10000
         },
         "catch_rate": {
           "diff": -0.2531,
           "ci95": [
             -0.3044,
             -0.203
-          ]
+          ],
+          "resamples": 10000
         }
       }
     },
@@ -287,6 +541,25 @@
             "address": 67,
             "date": 44,
             "total": 25
+          },
+          "wrong_accepted_kinds": {
+            "company": {
+              "another text": 76,
+              "cut at another point": 35,
+              "a few characters": 8
+            },
+            "date": {
+              "another date": 29,
+              "day and month swapped": 15
+            },
+            "total": {
+              "another number": 25
+            },
+            "address": {
+              "cut at another point": 39,
+              "a few characters": 23,
+              "another text": 5
+            }
           }
         },
         "groundex": {
@@ -305,6 +578,25 @@
             "company": 74,
             "total": 39,
             "date": 10
+          },
+          "wrong_accepted_kinds": {
+            "company": {
+              "another text": 38,
+              "cut at another point": 27,
+              "a few characters": 9
+            },
+            "address": {
+              "cut at another point": 52,
+              "a few characters": 29,
+              "another text": 6
+            },
+            "total": {
+              "another number": 39
+            },
+            "date": {
+              "day and month swapped": 9,
+              "another date": 1
+            }
           }
         }
       },
@@ -314,21 +606,24 @@
           "ci95": [
             0.0157,
             0.045
-          ]
+          ],
+          "resamples": 10000
         },
         "precision": {
           "diff": 0.0228,
           "ci95": [
             0.0123,
             0.0335
-          ]
+          ],
+          "resamples": 10000
         },
         "catch_rate": {
           "diff": -0.2482,
           "ci95": [
             -0.3018,
             -0.1938
-          ]
+          ],
+          "resamples": 10000
         }
       }
     }

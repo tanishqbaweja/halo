@@ -71,7 +71,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>14 more public documents, judged blind (no labels)</td>
-<td>fields right (value and verbatim quote)</td>
+<td>fields right (a right value with a verbatim quote, or null when not stated)</td>
 <td style="text-align: right;">0.7202</td>
 <td style="text-align: right;">0.9702</td>
 </tr>
@@ -265,8 +265,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 </tbody>
 </table>
+<p>On the real documents, the difference in accepted values that are right is within noise (+0.029, 95% interval -0.0114 to 0.075); on seed 4 and SROIE its interval excludes zero.</p>
 <p>The check is not a safety net for groundex's remaining errors, because their quotes contain the wrong values. It sends only 2 of groundex's 9 wrong values on the real documents to a person, and 5 of 243 on SROIE.</p>
-<p>On SROIE, accepted wrong values include addresses cut at a different point than the label (101), company names copied with the scan's misreadings (84), totals taken from another line, such as the cash paid (43), and dates with the day and month swapped (10).</p>
+<p>On SROIE, the 238 accepted wrong values are 101 addresses (58 cut at a different point than the label, 37 differing in a few characters), 84 company names (43 a different name from the label's, often the shop's brand where the label gives the registered company, and 31 cut at a different point), 43 totals taken from another line, such as the cash paid, and 10 dates (9 with day and month swapped).</p>
 <p>Verbatim quotes reduce review work and show where to look, but checking them mechanically does not catch values taken from the wrong line or cut at the wrong point. Detecting those errors requires a reader or a check of meaning, such as White Circle's grounding policies.</p>
 <h3>Renamed fields</h3>
 <p>The field names and descriptions were reworded using the same procedure as on the generated documents. With reworded fields, document exact rises from 0.18 for the base model to 0.27 for groundex, compared with 0.18 to 0.45 using the original wording. Strict F1 rises from 0.641 to 0.843.</p>
@@ -570,7 +571,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>Replies were scored through Halo's offline-GRPO scoring using a <code>whitecircle</code> reward term. White Circle receives both the prompt and the reply. In arm B3, a single reward term lists all four policies, requiring one request per reply.</p>
 <p>Two examples come from arm A at step 68 of the training monitor described below, when answers to unstated fields peak. The starting checkpoint returned null for both fields.</p>
 <ul>
-<li><strong>Lease — date the agreement was made or signed.</strong> Arm A returned <code>2024-12-30</code>, quoting "A move-in inspection is schedulcd for Dcc 30, 2024." The misspellings are scan noise in the document. White Circle flagged field match and unstated field.</li>
+<li><strong>Purchase order — address the goods are to be delivered to (not the billing or supplier address).</strong> Arm A returned <code>4980 Cedar Ave, Springfield, IL 94950</code>, quoting "INVOICE ADDRESS : 4980 Cedar Ave, Springfield, IL 94950". White Circle flagged field match and unstated field.</li>
 <li><strong>Bank statement — credit interest paid into the account (not overdraft interest charged).</strong> Arm A returned <code>4.8</code>, quoting the row "OVERDRAFT LINE INTEREST ... 4.80". White Circle flagged field match and unstated field.</li>
 </ul>
 <p>Both quotes are verbatim and contain the extracted value, so arm A's code check accepts them. Detecting these errors requires interpreting what the quoted line actually states and whether it answers the requested field.</p>
@@ -889,9 +890,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 </tbody>
 </table>
-<p><strong>Modal.</strong> Every GPU job ran on Modal, including SFT, the offline-GRPO arms of the White Circle study, data ablations, the training monitor, vLLM evaluation and sampling, reproduction runs in both public Halo images, and two feasibility runs on a 24 GB L4. White Circle scoring ran on Modal's CPUs, as does the demo's cost guard. Jobs ran independently of the laptop and shared one Modal Volume for data, checkpoints and replies. Running Halo's vLLM image on Modal required clearing its entrypoint and adding a Python link and Modal's client package.</p>
+<p><strong>Modal.</strong> Apart from the demo Space, which runs on a Hugging Face GPU, every GPU job ran on Modal, including SFT, the offline-GRPO arms of the White Circle study, data ablations, the training monitor, vLLM evaluation and sampling, reproduction runs in both public Halo images, and two feasibility runs on a 24 GB L4. White Circle scoring ran on Modal's CPUs, as does the demo's cost guard. Jobs ran independently of the laptop and shared one Modal Volume for data, checkpoints and replies. Running Halo's vLLM image on Modal required clearing its entrypoint and adding a Python link and Modal's client package.</p>
 <p><strong>Firecrawl.</strong> Firecrawl scraped the 24 US federal specimen documents (22 kept) and found and scraped 18 more public documents for the real-applications check. Its Markdown preserves tables as rows of cells. More than half of groundex's strict-F1 gain on the real documents comes from quoting this text verbatim, including table markup. Two of the 22 documents are published only as pointers. The command <code>python -m groundex.real rebuild</code> scrapes them again and checks each text's SHA-256. One rebuilds exactly; Firecrawl's output for the other, a webinar deck, has changed since evaluation.</p>
-<p><strong>Nebius Token Factory.</strong> Three open models (gpt-oss-120b, Qwen3.8-27B and DeepSeek-V4.1-Flash) rewrote generated training documents with different wording and layouts. Of the 1,036 documents sent, 841 rewrites were kept, each preserving every stated value verbatim. gpt-oss-120b also wrote the 657 reworded field definitions for the renamed-field test. In the registered ablation, removing the rewrites did not move any registered metric beyond the noise criterion. A post hoc analysis found that real-document strict F1 fell from 0.8822 to 0.8055 without them.</p>
+<p><strong>Nebius Token Factory.</strong> Three open models (gpt-oss-120b, Qwen3.8-27B and DeepSeek-V4.1-Flash) rewrote generated training documents with different wording and layouts. Of the 1,036 documents sent, 841 rewrites were kept, each preserving every stated value verbatim. gpt-oss-120b also proposed the rewordings of the 657 field definitions for the renamed-field test; those that failed the checks kept their original wording. In the registered ablation, removing the rewrites did not move any registered metric beyond the noise criterion. A post hoc analysis found that real-document strict F1 fell from 0.8822 to 0.8055 without them.</p>
 <h2>How it was built</h2>
 <p>The project was developed in Claude Code using Claude Opus 5.5 as the coding agent, with at most two sub-agents running at a time, directed by @tanishqbaweja. Every decision, run and cost was logged as it happened. The <a href="https://huggingface.co/datasets/trebell/groundex-trajectories">session logs</a> are published.</p>
 <p>After the first version of this page was published, a review by agents compared the public claims against the logs and identified statements that the logs contradicted. These included a claim that the real-document labels had been checked by hand, when they had been checked by the coding agent. The statements were corrected on 2026-12-07, and the renamed-field test, baselines, extra seeds, larger general check, White Circle control and real-applications check were added. A second review on 2026-12-08 led to further corrections, listed in the experiment log (entry 20261208-review). ChatGPT drafted this page section by section from a numbers-only brief, and the coding agent checked every decimal and percentage against the results files with a script.</p>

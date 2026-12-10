@@ -92,7 +92,7 @@ Later checks (2026-12-07 and 2026-12-08; `results/evidence.json`, `results/publi
 hold every base-vs-model pair in `results/*.json`): the untouched eval seeds 5 and 6 give 0.524 -> 0.926 and 0.528 -> 0.932 document exact. On seed 4 the base
 model with 3 worked examples scores 0.624, with schema-constrained decoding 0.550, and Ministral 3 14B zero-shot
 0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
-0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right (value and verbatim quote) goes 0.7202 ->
+0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right (a right value with a verbatim quote, or null when not stated) goes 0.7202 ->
 0.9702. On SROIE, 712 receipt images (626 distinct receipts and 86 duplicate copies) with labels made by the ICDAR 2019
 organisers, value F1 goes 0.8558 -> 0.9123 and receipts with every value right 0.559 -> 0.7065 (`results/sroie.json`;
 on the 626 distinct receipts, post-hoc: 0.8568 -> 0.9115 and 0.5607 -> 0.7029, `results/sroie_posthoc.json`). The open
@@ -116,9 +116,11 @@ registered metric passes: the largest drop, real documents fully right 0.4545 ->
 Verify-then-trust (2026-12-10, registered before computing; `results/verify_then_trust.json`): if a user accepts an
 answered field without review only when its quote is verbatim and carries the value (arm A's label-free check), on
 the 22 real documents 0.9184 of groundex's answered fields pass against 0.7021 of the base model's, and the accepted
-values are right 0.9481 against 0.9192 of the time. The check is no safety net for the remaining errors, which come
+values are right 0.9481 against 0.9192 of the time (within noise on these 22 documents: +0.029, 95% interval
+-0.0114 to 0.075; outside noise on seed 4 and SROIE). The check is no safety net for the remaining errors, which come
 with a quote that carries them: it sends 2 of groundex's 9 wrong values on the real documents to review, and 5 of
-243 on SROIE (mostly addresses cut at another point than the label and company names copied with scan misreadings).
+243 on SROIE (of the 238 it accepts, 101 are addresses, mostly cut at another point than the label, 84 company
+names, about half of them a different name from the label's, 43 totals from another line and 10 dates).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 

@@ -15,11 +15,17 @@ Measures per model and set: acceptance rate (accepted / answered), precision of 
 accepted) and catch rate (wrong answered values that were not accepted / wrong answered values), with groundex -
 base differences and paired document-bootstrap 95% intervals (10,000 resamples, numpy seed 7, one stream per set).
 --distinct <set> adds the set's distinct items (ids without a "(n)" copy suffix) as "<set>-distinct".
+
+Post hoc (added after the results, not registered): `wrong_accepted_kinds` sorts the accepted wrong values of
+string fields by how they differ from the label (one inside the other after loose_key: cut at another point;
+difflib ratio >= 0.85: a few characters; otherwise another text) and dates by whether day and month are swapped;
+each interval records how many of the 10,000 resamples had both rates defined.
 """
 
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -33,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from groundex.rewards import _quoted_verbatim, _value_in_evidence  # noqa: E402
 from groundex.score import compact_map, parse_reply, read_prediction, value_matches  # noqa: E402
 from groundex.secondary import BOOTSTRAP, load_rows, sha256  # noqa: E402
+from groundex.text import loose_key  # noqa: E402
 
 COPY = re.compile(r"\(\d+\)$")  # a copy of another item (scripts/sroie_posthoc.py)
 COLS = ["answered", "accepted", "accepted_right", "wrong", "caught"]
@@ -59,6 +66,22 @@ def named_checks(item: dict[str, Any], reply: str) -> list[tuple[str, bool, bool
         )
         out.append((f["name"], bool(accepted), bool(right)))
     return out
+
+
+def kind(ftype: str, value: Any, gold: Any) -> str:
+    """Post hoc: how an accepted wrong value differs from the label."""
+    if gold is None:
+        return "value for an unstated field"
+    if ftype == "date":
+        v, g = str(value), str(gold)
+        swapped = len(v) == len(g) == 10 and v[:4] == g[:4] and v[5:7] == g[8:10] and v[8:10] == g[5:7]
+        return "day and month swapped" if swapped else "another date"
+    if ftype == "string":
+        p, g = loose_key(str(value)), loose_key(str(gold))
+        if p and g and (p in g or g in p):
+            return "cut at another point"
+        return "a few characters" if difflib.SequenceMatcher(None, p, g).ratio() >= 0.85 else "another text"
+    return "another number"
 
 
 def doc_counts(item: dict[str, Any], reply: str) -> list[int]:
@@ -106,7 +129,7 @@ def paired_diff(a: np.ndarray, b: np.ndarray, rng: np.random.Generator) -> dict[
         d = ra[k] - rb[k]
         d = d[~np.isnan(d)]
         ci = [round(float(np.percentile(d, 2.5)), 4), round(float(np.percentile(d, 97.5)), 4)] if len(d) else None
-        out[k] = {"diff": _round(v), "ci95": ci}
+        out[k] = {"diff": _round(v), "ci95": ci, "resamples": int(len(d))}
     return out
 
 
@@ -122,7 +145,7 @@ def _where(path: str, root: str | None) -> str:
 def one_set(items_path: str, replies: dict[str, str], keep, root: str | None) -> dict[str, Any]:
     rows = load_rows(items_path)
     items = [r for r in rows if keep(r["id"])]
-    counts, by_field = {}, {}
+    counts, by_field, by_kind = {}, {}, {}
     for m, path in replies.items():
         got = {r["id"]: r.get("text") or "" for r in load_rows(path)}
         missing = [it["id"] for it in items if it["id"] not in got]
@@ -130,17 +153,27 @@ def one_set(items_path: str, replies: dict[str, str], keep, root: str | None) ->
             sys.exit(f"{path}: no reply for {len(missing)} items (first {missing[0]})")
         counts[m] = np.array([doc_counts(it, got[it["id"]]) for it in items], dtype=np.int64)
         slips: dict[str, int] = {}
+        kinds: dict[str, dict[str, int]] = {}
         for it in items:
+            obj = parse_reply(got[it["id"]])
+            types = {f["name"]: f["type"] for f in it["fields"]}
             for name, a, r in named_checks(it, got[it["id"]]):
                 if a and not r:
                     slips[name] = slips.get(name, 0) + 1
+                    gold = it["gold"][name]
+                    k = kind(types[name], read_prediction(obj, name)[0], gold["value"] if gold else None)
+                    kinds.setdefault(name, {})[k] = kinds.setdefault(name, {}).get(k, 0) + 1
         by_field[m] = dict(sorted(slips.items(), key=lambda kv: -kv[1]))
+        by_kind[m] = {f: dict(sorted(v.items(), key=lambda kv: -kv[1])) for f, v in kinds.items()}
     out = {
         "items": len(items),
         "items_file": Path(items_path).name,
         "items_sha256": sha256(items_path),
         "replies": {m: _where(p, root) for m, p in replies.items()},
-        "models": {m: summary(c) | {"wrong_accepted_by_field": by_field[m]} for m, c in counts.items()},
+        "models": {
+            m: summary(c) | {"wrong_accepted_by_field": by_field[m], "wrong_accepted_kinds": by_kind[m]}
+            for m, c in counts.items()
+        },
     }
     if "groundex" in counts and "base" in counts:
         out["groundex_minus_base"] = paired_diff(counts["groundex"], counts["base"], np.random.default_rng(7))

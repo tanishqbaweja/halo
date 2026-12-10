@@ -1400,7 +1400,9 @@ Entry template:
   scripts/verify_then_trust.py, results/verify_then_trust.json.
 
 ## 20261210-verify-then-trust results (2026-12-10 06:08 IST)
-- Computed as registered, from the saved replies (results/verify_then_trust.json; scripts/verify_then_trust.py; the
+- Computed as registered [one departure, noted 2026-12-10 after verification: a resample in which a rate is
+  undefined is dropped; only the real-set catch-rate interval is affected, 9,992 of the 10,000 resamples], from the
+  saved replies (results/verify_then_trust.json; scripts/verify_then_trust.py; the
   command is in runs/README.md). Answered fields; accepted = the label-free quote check passes; base model / groundex:
   - eval seed 4 (500): accepted 0.94 / 0.9966 (4,934 of 5,249 / 5,269 of 5,287); precision of accepted values 0.987
     / 0.9975 (64 / 13 wrong values accepted); catch rate 0.3962 / 0.3158 (42 of 106 / 6 of 19 wrong values sent to
@@ -1413,11 +1415,16 @@ Entry template:
     0.2736 / 0.0206 (110 of 402 / 5 of 243). Differences: +0.0333 (0.0194 to 0.0469), +0.0241 (0.0146 to 0.034),
     -0.2531 (-0.3044 to -0.203). The 626 distinct receipts: 0.917 / 0.9473, 0.888 / 0.9108, 0.2714 / 0.0233.
 - Reading: with groundex, code can verify more of the answered fields without labels (on the real documents 92%
-  against 70%), and the values it verifies are right more often. But the check is no safety net for groundex's
+  against 70%), and the values it verifies are right more often [corrected 2026-12-10 after verification: on the 22
+  real documents that difference is within noise, +0.029, interval -0.0114 to 0.075; on seed 4 and SROIE it is
+  not]. But the check is no safety net for groundex's
   remaining errors, which come with a verbatim quote that carries the wrong value: on SROIE it sends 5 of groundex's
-  243 wrong values to review. Of the 238 it accepts, 101 are addresses cut at a different point than the label, 84
-  company names copied with the scan's misreadings (SDN BND for SDN BHD), 43 totals taken from another line (the cash
-  paid) and 10 dates read with day and month swapped (wrong_accepted_by_field in the JSON). What the quotes buy is
+  243 wrong values to review. Of the 238 it accepts, 101 are addresses, 84 company names, 43 totals and 10 dates [corrected
+  2026-12-10 after verification: it described the field counts as causes. Sorted post hoc (wrong_accepted_kinds in
+  the JSON): addresses 58 cut at another point than the label, 37 a few characters off, 6 another text; company
+  names 43 another name than the label's (often the shop's brand where the label has the registered company), 31
+  cut, 10 a few characters off (scan misreadings such as SDN BND for SDN BHD); totals from another line (the cash
+  paid); dates 9 with day and month swapped, 1 another date]. What the quotes buy is
   less review work and a place to look, not error detection; telling a wrong line or span from the right one needs a
   reader (or a semantic judge such as White Circle's policies).
 - 12 manifest points (base vs groundex, the three measures on the four views). Cost: $0.
