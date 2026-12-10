@@ -41,6 +41,12 @@ tokens, max model length 16,384, vLLM 0.32.0, one H100.
   rewrites no registered metric passes.
 - Checking the quotes instead of the documents (registered): on the 22 real documents 0.9184 of answered fields pass
   a label-free quote check (base 0.7021), but on SROIE it sends only 5 of 243 wrong values to review.
+- Real applications (no labels, registered): on 27 more public documents of mostly new kinds, picked from Firecrawl
+  search results and scraped with Firecrawl, three open judges on Nebius Token Factory, blind to which model wrote which reply, find 0.8978 of
+  groundex's fields fully right against 0.7276 for the base model (post hoc, counting every field of a reply that
+  does not parse as wrong: 0.7988 against 0.6997; groundex's replies to three SEC Form 4 filings do not parse); nearly
+  all of the difference is verbatim quotes, and one judge's call on one document gave no verdict. The same judges agree with our earlier verdicts on the first 14 documents
+  for 331 of 336 field verdicts.
 
 ## How to reproduce
 
@@ -51,14 +57,15 @@ bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --
 
 `train.sh` trains the submitted recipe (seed 42, data from `trebell/groundex-data`) and merges it: 52.0 minutes on
 one H100 in the public Halo image from empty caches. `eval.sh` serves the model with vLLM and scores it: 4.6 minutes
-per seed from an empty cache. Live demo: https://huggingface.co/spaces/trebell/groundex-demo.
+per seed from an empty cache. Live demo: https://huggingface.co/spaces/trebell/groundex-demo. Interactive showcase, built
+with Lovable from the results files: https://groundex-results-atlas.lovable.app.
 
 ## What it builds on
 
 Halo and its Ministral 3 configs; vLLM; UltraChat 200k and GSM8K (MIT) for general rows; MMLU, IFEval, BFCL and
 lm-evaluation-harness for the general check; SROIE (Voxel51/scanned_receipts, CC-BY-4.0); NuExtract 2.0 8B (MIT).
 Data generated with gpt-oss-120b, Qwen3.8-27B, DeepSeek-V4.1-Flash (Nebius Token Factory) and ministral-8b-2512
-(Mistral's API).
+(Mistral's API). Real-applications judges: DeepSeek-V4-Pro, GLM-5.4 and Kimi-K3.1-Pro (Nebius Token Factory).
 
 ## Limits
 

@@ -1,0 +1,57 @@
+{
+  "items": 27,
+  "strict_f1": 0.0,
+  "value_f1": 0.0,
+  "hallucination_rate": 0.7778,
+  "miss_rate": null,
+  "evidence_ok_rate": null,
+  "json_ok_rate": 0.963,
+  "keys_ok_rate": 0.963,
+  "doc_exact_rate": 0.037,
+  "outcomes": {
+    "bad_evidence": 0,
+    "correct": 0,
+    "correct_null": 72,
+    "hallucinated": 252,
+    "missed": 0,
+    "wrong_value": 0
+  },
+  "by_family": {
+    "public-CPSC_Recall_Notice": 0.0,
+    "public-EPA_Clean_Water_Act_Administrative_Penal": 0.0,
+    "public-Explanation_of_Benefits_(EOB)_specimen": 0.0,
+    "public-FDA_Warning_Letter": 0.0,
+    "public-Food_Recall_Notice": 0.0,
+    "public-Health_Plan_Summary_of_Benefits_and_Cove": 0.0,
+    "public-Health_insurance_Summary_of_Benefits_and": 0.0,
+    "public-Medicare_Part_B_Premium_Surcharge_Notice": 0.0,
+    "public-Medicare_Summary_Notice_(Part_A)": 0.0,
+    "public-Medicare_Summary_Notice_for_Part_B_(Dura": 0.0,
+    "public-NHTSA_Part_573_Safety_Recall_Report": 0.0,
+    "public-Nutrition_Facts_label": 0.0,
+    "public-OSHA_Inspection_Detail_Report": 0.0,
+    "public-OTC_Drug_Facts_label": 0.0,
+    "public-SEC_Form_4_\u2013_Statement_of_Changes_in_Ben": 0.0,
+    "public-SSA-1099_(Social_Security_Benefit_Statem": 0.0,
+    "public-Safety_Data_Sheet_(SDS)": 0.0,
+    "public-Summary_of_Benefits_and_Coverage_(SBC)_w": 0.0,
+    "public-U.S._Individual_Income_Tax_Return_(Form_": 0.0,
+    "public-VA_Post-9/11_GI_Bill_Waiver_Decision_Let": 0.0
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 61390,
+  "completion_tokens": 12842,
+  "truncated": 0
+}

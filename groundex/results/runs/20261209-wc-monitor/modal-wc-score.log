@@ -325,7 +325,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+\ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
@@ -369,7 +369,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+/ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
@@ -413,7 +413,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+/ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
@@ -457,7 +457,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+/ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
@@ -500,7 +500,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq/ Running (1/1 containers active)... View app at 
+\ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
@@ -543,7 +543,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+/ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
@@ -586,7 +586,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq/ Running (1/1 containers active)... View app at 
+\ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
@@ -630,7 +630,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-\ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+\ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
@@ -675,7 +675,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq- Running (1/1 containers active)... View app at 
+| Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
@@ -719,7 +719,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq/ Running (1/1 containers active)... View app at 
+| Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A\ Running (1/1 containers active)... View app at 
@@ -766,7 +766,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-- Running (1/1 containers active)... View app at https://modal.com/apps/tanishq- Running (1/1 containers active)... View app at 
+- Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
@@ -812,7 +812,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq- Running (1/1 containers active)... View app at 
+| Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
@@ -855,7 +855,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-| Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+| Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
@@ -901,7 +901,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-- Running (1/1 containers active)... View app at https://modal.com/apps/tanishq| Running (1/1 containers active)... View app at 
+- Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A| Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A- Running (1/1 containers active)... View app at 
@@ -945,7 +945,7 @@ Suggested rewrite:
 
 Original line:
   volume.commit()
-- Running (1/1 containers active)... View app at https://modal.com/apps/tanishq\ Running (1/1 containers active)... View app at 
+- Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-JrK4qnpgp3crKQ1MrDBl9A{"completions_in": 959, "already_done": 0, "sent": 959, "errors": 0, "seconds":
 134}

@@ -1,0 +1,423 @@
+{
+ "what": "20261210-apps-panel: base and groundex replies on new public specimen documents (found and scraped with Firecrawl), judged blind by three open models on Nebius Token Factory; the same panel also rated the 14 documents of 20261207-public-docs",
+ "judges": [
+  "deepseek-ai/DeepSeek-V4-Pro-0813",
+  "zai-org/GLM-5.4",
+  "moonshotai/Kimi-K3.1-Pro"
+ ],
+ "definer": "openai/gpt-oss-120b",
+ "verdict_kinds": [
+  "correct",
+  "correct_null",
+  "wrong_value",
+  "answered_not_stated",
+  "missed",
+  "quote_not_in_document"
+ ],
+ "new_documents": {
+  "documents": 27,
+  "base": {
+   "fields": 324,
+   "no_majority": 1,
+   "majority_counts": {
+    "correct": 179,
+    "correct_null": 56,
+    "quote_not_in_document": 67,
+    "wrong_value": 9,
+    "missed": 6,
+    "answered_not_stated": 6
+   },
+   "fully_right": 235,
+   "fully_right_share_of_decided": 0.7276,
+   "per_judge": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": {
+     "fields": 324,
+     "counts": {
+      "correct": 176,
+      "correct_null": 57,
+      "quote_not_in_document": 65,
+      "wrong_value": 14,
+      "missed": 5,
+      "answered_not_stated": 7
+     },
+     "fully_right": 233
+    },
+    "zai-org/GLM-5.4": {
+     "fields": 312,
+     "counts": {
+      "correct": 188,
+      "correct_null": 56,
+      "quote_not_in_document": 53,
+      "wrong_value": 3,
+      "missed": 6,
+      "answered_not_stated": 6
+     },
+     "fully_right": 244
+    },
+    "moonshotai/Kimi-K3.1-Pro": {
+     "fields": 324,
+     "counts": {
+      "correct": 178,
+      "correct_null": 57,
+      "quote_not_in_document": 68,
+      "wrong_value": 10,
+      "answered_not_stated": 6,
+      "missed": 5
+     },
+     "fully_right": 235
+    }
+   },
+   "right_value_or_rightly_null": 302
+  },
+  "groundex": {
+   "fields": 324,
+   "no_majority": 1,
+   "majority_counts": {
+    "correct": 232,
+    "quote_not_in_document": 17,
+    "correct_null": 58,
+    "wrong_value": 8,
+    "answered_not_stated": 4,
+    "missed": 4
+   },
+   "fully_right": 290,
+   "fully_right_share_of_decided": 0.8978,
+   "per_judge": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": {
+     "fields": 324,
+     "counts": {
+      "correct": 228,
+      "quote_not_in_document": 18,
+      "correct_null": 59,
+      "wrong_value": 11,
+      "answered_not_stated": 5,
+      "missed": 3
+     },
+     "fully_right": 287
+    },
+    "zai-org/GLM-5.4": {
+     "fields": 312,
+     "counts": {
+      "correct": 231,
+      "correct_null": 58,
+      "wrong_value": 8,
+      "quote_not_in_document": 7,
+      "answered_not_stated": 4,
+      "missed": 4
+     },
+     "fully_right": 289
+    },
+    "moonshotai/Kimi-K3.1-Pro": {
+     "fields": 324,
+     "counts": {
+      "correct": 231,
+      "quote_not_in_document": 22,
+      "correct_null": 59,
+      "wrong_value": 5,
+      "answered_not_stated": 4,
+      "missed": 3
+     },
+     "fully_right": 290
+    }
+   },
+   "right_value_or_rightly_null": 307
+  },
+  "difference_fully_right_share": {
+   "point": 0.1703,
+   "ci95": [
+    0.0563,
+    0.2857
+   ],
+   "resamples": 10000,
+   "unit": "document",
+   "seed": 7,
+   "documents": 27,
+   "shares": {
+    "base": 0.7276,
+    "groundex": 0.8978
+   }
+  },
+  "fleiss_kappa": 0.8898,
+  "fields_rated_by_all_judges": 624,
+  "unanimous_share": 0.9119,
+  "code_quote_check": {
+   "fields": 455,
+   "code_agrees_with_panel": 443,
+   "share": 0.9736,
+   "skipped_replies": 4
+  },
+  "posthoc_unparseable_replies_as_wrong": {
+   "base": {
+    "unparseable_replies": [
+     "app-38"
+    ],
+    "fully_right": 226,
+    "decided": 323,
+    "fully_right_share": 0.6997
+   },
+   "groundex": {
+    "unparseable_replies": [
+     "app-36",
+     "app-37",
+     "app-38"
+    ],
+    "fully_right": 258,
+    "decided": 323,
+    "fully_right_share": 0.7988
+   },
+   "status": "post-hoc analysis, not registered"
+  },
+  "invalid_judge_calls": 1,
+  "definer_split_vs_judges": {
+   "planned_stated": 270,
+   "planned_unstated": 54,
+   "planned_stated_judged_unstated": 23,
+   "planned_unstated_judged_stated": 13,
+   "status": "post-hoc analysis, not registered"
+  },
+  "overlap_with_earlier_documents": {
+   "what": "share of a new document's word 5-grams found in one of the 22 real or 14 public documents evaluated before (shares of 0.2 and above); the registration excluded those documents, but no code checked new documents against them (an exact copy, app-00, reached the definer and was dropped only by the crop check)",
+   "earlier_documents_compared": 36,
+   "rows": [
+    {
+     "new": "app-02",
+     "earlier": "real-0001",
+     "share_of_new_5grams": 0.6743
+    },
+    {
+     "new": "app-02",
+     "earlier": "real-0002",
+     "share_of_new_5grams": 0.4751
+    },
+    {
+     "new": "app-01",
+     "earlier": "real-0013",
+     "share_of_new_5grams": 0.4364
+    },
+    {
+     "new": "app-01",
+     "earlier": "real-0002",
+     "share_of_new_5grams": 0.4283
+    },
+    {
+     "new": "app-01",
+     "earlier": "real-0001",
+     "share_of_new_5grams": 0.4243
+    }
+   ]
+  },
+  "posthoc_without_overlapping_documents": {
+   "status": "post-hoc analysis, not registered",
+   "left_out": [
+    "app-01",
+    "app-02"
+   ],
+   "difference_fully_right_share": {
+    "point": 0.1873,
+    "ci95": [
+     0.0662,
+     0.3091
+    ],
+    "resamples": 10000,
+    "unit": "document",
+    "seed": 7,
+    "documents": 25,
+    "shares": {
+     "base": 0.709,
+     "groundex": 0.8963
+    }
+   }
+  }
+ },
+ "earlier_14_documents": {
+  "documents": 14,
+  "base": {
+   "fields": 168,
+   "no_majority": 0,
+   "majority_counts": {
+    "correct": 93,
+    "quote_not_in_document": 45,
+    "correct_null": 27,
+    "wrong_value": 2,
+    "answered_not_stated": 1
+   },
+   "fully_right": 120,
+   "fully_right_share_of_decided": 0.7143,
+   "per_judge": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": {
+     "fields": 168,
+     "counts": {
+      "correct": 93,
+      "quote_not_in_document": 45,
+      "correct_null": 26,
+      "wrong_value": 2,
+      "missed": 1,
+      "answered_not_stated": 1
+     },
+     "fully_right": 119
+    },
+    "zai-org/GLM-5.4": {
+     "fields": 168,
+     "counts": {
+      "correct": 95,
+      "quote_not_in_document": 44,
+      "correct_null": 27,
+      "wrong_value": 1,
+      "answered_not_stated": 1
+     },
+     "fully_right": 122
+    },
+    "moonshotai/Kimi-K3.1-Pro": {
+     "fields": 168,
+     "counts": {
+      "correct": 93,
+      "quote_not_in_document": 45,
+      "correct_null": 27,
+      "wrong_value": 2,
+      "answered_not_stated": 1
+     },
+     "fully_right": 120
+    }
+   },
+   "right_value_or_rightly_null": 165
+  },
+  "groundex": {
+   "fields": 168,
+   "no_majority": 0,
+   "majority_counts": {
+    "correct": 137,
+    "correct_null": 28,
+    "quote_not_in_document": 2,
+    "wrong_value": 1
+   },
+   "fully_right": 165,
+   "fully_right_share_of_decided": 0.9821,
+   "per_judge": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": {
+     "fields": 168,
+     "counts": {
+      "correct": 137,
+      "correct_null": 27,
+      "quote_not_in_document": 2,
+      "wrong_value": 1,
+      "missed": 1
+     },
+     "fully_right": 164
+    },
+    "zai-org/GLM-5.4": {
+     "fields": 168,
+     "counts": {
+      "correct": 138,
+      "correct_null": 28,
+      "quote_not_in_document": 2
+     },
+     "fully_right": 166
+    },
+    "moonshotai/Kimi-K3.1-Pro": {
+     "fields": 168,
+     "counts": {
+      "correct": 136,
+      "correct_null": 28,
+      "quote_not_in_document": 3,
+      "wrong_value": 1
+     },
+     "fully_right": 164
+    }
+   },
+   "right_value_or_rightly_null": 167
+  },
+  "difference_fully_right_share": {
+   "point": 0.2679,
+   "ci95": [
+    0.1369,
+    0.4167
+   ],
+   "resamples": 10000,
+   "unit": "document",
+   "seed": 7,
+   "documents": 14,
+   "shares": {
+    "base": 0.7143,
+    "groundex": 0.9821
+   }
+  },
+  "fleiss_kappa": 0.9425,
+  "fields_rated_by_all_judges": 336,
+  "unanimous_share": 0.9583,
+  "code_quote_check": {
+   "fields": 277,
+   "code_agrees_with_panel": 271,
+   "share": 0.9783,
+   "skipped_replies": 0
+  },
+  "posthoc_unparseable_replies_as_wrong": {
+   "base": {
+    "unparseable_replies": [],
+    "fully_right": 120,
+    "decided": 168,
+    "fully_right_share": 0.7143
+   },
+   "groundex": {
+    "unparseable_replies": [],
+    "fully_right": 165,
+    "decided": 168,
+    "fully_right_share": 0.9821
+   },
+   "status": "post-hoc analysis, not registered"
+  },
+  "invalid_judge_calls": 0,
+  "agreement_with_earlier_verdicts": {
+   "fields": 336,
+   "identical": 331,
+   "share": 0.9851,
+   "cohen_kappa": 0.9694,
+   "fully_right_agreement": 0.9851
+  }
+ },
+ "judge_tokens": {
+  "deepseek-ai/DeepSeek-V4-Pro-0813": {
+   "prompt_tokens": 128495,
+   "completion_tokens": 263028
+  },
+  "zai-org/GLM-5.4": {
+   "prompt_tokens": 142063,
+   "completion_tokens": 342981
+  },
+  "moonshotai/Kimi-K3.1-Pro": {
+   "prompt_tokens": 133942,
+   "completion_tokens": 309193
+  }
+ },
+ "definer_tokens": {
+  "prompt_tokens": 280646,
+  "completion_tokens": 88825
+ },
+ "token_factory_cost_usd": {
+  "prices_per_million": {
+   "openai/gpt-oss-120b": [
+    0.15,
+    0.6
+   ],
+   "deepseek-ai/DeepSeek-V4-Pro-0813": [
+    1.32,
+    3.96
+   ],
+   "zai-org/GLM-5.4": [
+    1.4,
+    4.4
+   ],
+   "moonshotai/Kimi-K3.1-Pro": [
+    2.0,
+    10.0
+   ]
+  },
+  "by_model": {
+   "deepseek-ai/DeepSeek-V4-Pro-0813": 1.21,
+   "zai-org/GLM-5.4": 1.71,
+   "moonshotai/Kimi-K3.1-Pro": 3.36,
+   "openai/gpt-oss-120b": 0.1
+  },
+  "total": 6.37,
+  "note": "upper bound at catalog prices; cached-prompt discounts ignored"
+ }
+}

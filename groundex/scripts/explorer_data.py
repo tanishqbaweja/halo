@@ -236,6 +236,59 @@ def main() -> int:
             ],
         },
     }
+    panel = RES / "apps_panel.json"
+    if panel.exists():  # 20261210-apps-panel: new kinds of documents judged by three open models (no labels)
+        apj = json.loads(panel.read_text(encoding="utf-8"))
+        new, old = apj["new_documents"], apj["earlier_14_documents"]
+        short = {
+            "deepseek-ai/DeepSeek-V4-Pro-0813": "DeepSeek-V4-Pro",
+            "zai-org/GLM-5.4": "GLM-5.4",
+            "moonshotai/Kimi-K3.1-Pro": "Kimi-K3.1-Pro",
+        }
+        rows = []
+        for name, label_name, s in (
+            (f"{new['documents']} new documents: judges' majority", f"{new['documents']} new public documents", new),
+            ("14 earlier documents, rejudged: judges' majority", "the 14 earlier public documents", old),
+        ):
+            pre = f"real applications (20261210-apps-panel, no labels), {label_name}"
+            rows.append(
+                row(
+                    name,
+                    f"{pre}, three open judges on Nebius Token Factory, blind: fields fully right by majority "
+                    "(of decided fields)",
+                )
+            )
+            for j in s["base"]["per_judge"]:
+                rated = s["base"]["per_judge"][j]["fields"]
+                gap = (
+                    ""
+                    if rated == 12 * s["documents"]
+                    else f" ({rated // 12} documents; its call on one gave no verdict)"
+                )
+                rows.append(row(f"Judge {short[j]}{gap}", f"{pre}, judge {short[j]}{gap}: fields fully right"))
+        items_new = [
+            json.loads(x)
+            for x in (RES / "runs" / "20261210-apps-panel" / "items-published.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines()
+            if x.strip()
+        ]
+        data["apps_panel"] = {
+            "metric": "fields fully right (a right value with a verbatim quote, or null when the document does not state "
+            "the field) by three open judges on Nebius Token Factory (DeepSeek-V4-Pro, GLM-5.4, Kimi-K3.1-Pro), "
+            "blind to which model wrote which reply; no gold labels",
+            "documents": new["documents"],
+            "rows": rows,
+            "agreement": {
+                "new_fleiss_kappa": new["fleiss_kappa"],
+                "new_unanimous_share": new["unanimous_share"],
+                "earlier_fleiss_kappa": old["fleiss_kappa"],
+                "earlier_identical": old["agreement_with_earlier_verdicts"]["identical"],
+                "earlier_fields": old["agreement_with_earlier_verdicts"]["fields"],
+                "earlier_cohen_kappa": old["agreement_with_earlier_verdicts"]["cohen_kappa"],
+            },
+            "definer_labels": sorted({it["kind"] for it in items_new}),  # the definer's names (17 kinds in 20 labels)
+        }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

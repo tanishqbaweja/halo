@@ -1,0 +1,30 @@
+sample Medicare Summary Notice example site:medicare.gov
+sample explanation of benefits example filled site:cms.gov
+sample summary of benefits and coverage completed example site:cms.gov
+sample SSA-1099 benefit statement example site:ssa.gov
+sample IRS notice CP2000 example site:irs.gov
+sample Form W-2 filled in example site:irs.gov
+sample Form 1099-NEC completed example site:irs.gov
+sample filled-in Form 1040 example publication site:irs.gov
+sample notice of award example site:grants.nih.gov
+sample SF-50 notification of personnel action example site:opm.gov
+sample college financing plan example site:ed.gov
+sample FAFSA submission summary example site:studentaid.gov
+sample truth in lending disclosure example model form site:federalreserve.gov
+sample HUD-1 settlement statement completed example site:hud.gov
+sample bill of lading example site:fmcsa.dot.gov
+sample commercial invoice example site:trade.gov
+sample certificate of origin example site:trade.gov
+sample nutrition facts label example site:fda.gov
+sample drug facts label example site:fda.gov
+sample EnergyGuide label example site:ftc.gov
+sample fuel economy label example site:fueleconomy.gov
+sample property tax bill explained example site:.gov
+sample vehicle registration renewal notice example site:.gov
+sample unemployment monetary determination notice example site:.gov
+sample annual escrow account statement example site:consumerfinance.gov
+sample VA benefit letter example site:va.gov
+sample TSP participant statement example site:tsp.gov
+sample annuity statement example site:opm.gov
+sample child support payment history example site:acf.hhs.gov
+sample USDA farm loan statement example site:fsa.usda.gov

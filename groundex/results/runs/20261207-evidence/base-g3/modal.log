@@ -708,7 +708,7 @@ https://modal.com/apps/<workspace>/main/ap-2SkPkANMsrTYHbCbUDEofF\ Running (1/1
 https://modal.com/apps/<workspace>/main/ap-2SkPkANMsrTYHbCbUDEofF/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-2SkPkANMsrTYHbCbUDEofF\ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-2SkPkANMsrTYHbCbUDEofFTraceback (most recent call last):
-/ Running (1/1 containers active)... View app at https://modal.com/apps/tanishq/ Running (1/1 containers active)... View app at 
+/ Running (1/1 containers active)... View app at https://modal.com/apps/<workspace>/ Running (1/1 containers active)... View app at 
 https://modal.com/apps/<workspace>/main/ap-2SkPkANMsrTYHbCbUDEofF
   File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
     yield

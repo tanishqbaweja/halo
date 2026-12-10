@@ -130,7 +130,7 @@ def rewrite_pairs(kept: list[dict[str, Any]], raw: list[dict[str, Any]], src: li
                 continue
             if any(k["family"] == q["family"] or k["rewrite"]["style"] == q["style"] for q in pairs):
                 continue  # one family and one style per pair, so the three pairs show different rewrites
-            surfaces = sorted({g["surface"] for g in k["gold"].values() if g}, key=len, reverse=True)
+            surfaces = sorted({g["surface"] for g in k["gold"].values() if g}, key=lambda v: (-len(v), v))
             if len(surfaces) < 5:
                 continue
             pairs.append(

@@ -1,0 +1,3035 @@
+[
+ {
+  "doc": "app-00",
+  "source_url": "https://www.medicare.gov/pubs/pdf/summarynoticeb.pdf",
+  "kind": "Medicare Summary Notice (Part B)",
+  "usable": false,
+  "why_not": "crop markers not found exactly once, in order",
+  "crop_start": "Number of Services Medicare Denied 1",
+  "crop_end": "Medicare Claims Office",
+  "fields": [
+   {
+    "name": "number_of_denied_services",
+    "type": "integer",
+    "description": "Number of services that were denied during the claim period",
+    "stated": true
+   },
+   {
+    "name": "total_billed",
+    "type": "number",
+    "description": "Total amount the beneficiary may be billed for the claim period",
+    "stated": true
+   },
+   {
+    "name": "provider_name",
+    "type": "string",
+    "description": "Name of the health care provider who submitted the claim",
+    "stated": true
+   },
+   {
+    "name": "claim_date",
+    "type": "date",
+    "description": "Date of the claim service (e.g., January 21, 2020)",
+    "stated": true
+   },
+   {
+    "name": "service1_description",
+    "type": "string",
+    "description": "Description of the first service listed in the claim",
+    "stated": true
+   },
+   {
+    "name": "service1_provider_charged",
+    "type": "number",
+    "description": "Amount the provider charged for the first service",
+    "stated": true
+   },
+   {
+    "name": "service1_medicare_approved",
+    "type": "number",
+    "description": "Medicare‑approved amount for the first service",
+    "stated": true
+   },
+   {
+    "name": "service1_medicare_paid",
+    "type": "number",
+    "description": "Amount Medicare paid for the first service",
+    "stated": true
+   },
+   {
+    "name": "service1_max_billed",
+    "type": "number",
+    "description": "Maximum amount the beneficiary may be billed for the first service",
+    "stated": true
+   },
+   {
+    "name": "service2_description",
+    "type": "string",
+    "description": "Description of the second service listed in the claim",
+    "stated": true
+   },
+   {
+    "name": "patient_birthdate",
+    "type": "date",
+    "description": "Beneficiary's date of birth (not provided in this specimen)",
+    "stated": false
+   },
+   {
+    "name": "provider_tax_id",
+    "type": "string",
+    "description": "Tax identification number of the provider (not provided in this specimen)",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-01",
+  "source_url": "https://www.medicare.gov/publications/sample-part-a-medicare-summary-notice-d10.pdf?linkit_matcher=1",
+  "kind": "Medicare Summary Notice (Part A)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Notice for Jennifer Washington",
+  "crop_end": "Page 4 – How to Handle Denied Claims",
+  "fields": [
+   {
+    "name": "patient_name",
+    "type": "string",
+    "description": "The full name of the Medicare beneficiary.",
+    "stated": true
+   },
+   {
+    "name": "medicare_number",
+    "type": "string",
+    "description": "The Medicare number shown on the notice (masked except last four digits).",
+    "stated": true
+   },
+   {
+    "name": "notice_date",
+    "type": "date",
+    "description": "The date the Medicare Summary Notice was issued.",
+    "stated": true
+   },
+   {
+    "name": "claim_period_start",
+    "type": "date",
+    "description": "The start date of the claim processing period covered by the notice.",
+    "stated": true
+   },
+   {
+    "name": "claim_period_end",
+    "type": "date",
+    "description": "The end date of the claim processing period covered by the notice.",
+    "stated": true
+   },
+   {
+    "name": "total_billed_amount",
+    "type": "number",
+    "description": "The total amount the beneficiary may be billed for the period.",
+    "stated": true
+   },
+   {
+    "name": "part_a_deductible_met",
+    "type": "number",
+    "description": "The amount of the Part A deductible that has been met for the current benefit period.",
+    "stated": true
+   },
+   {
+    "name": "benefit_period_start_date",
+    "type": "date",
+    "description": "The start date of the current Medicare Part A benefit period.",
+    "stated": true
+   },
+   {
+    "name": "benefit_days_used",
+    "type": "integer",
+    "description": "Number of benefit days used for the listed claim.",
+    "stated": true
+   },
+   {
+    "name": "amount_medicare_paid",
+    "type": "number",
+    "description": "The amount Medicare paid for the listed claim.",
+    "stated": true
+   },
+   {
+    "name": "patient_address",
+    "type": "string",
+    "description": "The mailing address of the Medicare beneficiary.",
+    "stated": false
+   },
+   {
+    "name": "appeal_submission_method",
+    "type": "enum",
+    "options": [
+     "mail",
+     "online",
+     "fax"
+    ],
+    "description": "The method the beneficiary can use to submit an appeal.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-02",
+  "source_url": "https://www.medicare.gov/publications/sample-dme-medicare-summary-notice-d1.pdf?linkit_matcher=1",
+  "kind": "Medicare Summary Notice for Part B (Durable Medical Equipment)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Jennifer Washington\n\nTHIS IS NOT A BILL | Page 3 of 4",
+  "crop_end": "$5.75\n\nA\n\nB\n\nEarly detection is your best protection.",
+  "fields": [
+   {
+    "name": "patient_name",
+    "type": "string",
+    "description": "The name of the Medicare beneficiary shown on the notice.",
+    "stated": true
+   },
+   {
+    "name": "provider_name",
+    "type": "string",
+    "description": "The name of the supplier or provider that billed Medicare.",
+    "stated": true
+   },
+   {
+    "name": "provider_phone",
+    "type": "string",
+    "description": "The phone number of the supplier or provider.",
+    "stated": true
+   },
+   {
+    "name": "provider_address",
+    "type": "string",
+    "description": "The street address, city, state and ZIP of the supplier.",
+    "stated": true
+   },
+   {
+    "name": "ordered_by",
+    "type": "string",
+    "description": "The name of the person who ordered the DME item.",
+    "stated": true
+   },
+   {
+    "name": "claim_date",
+    "type": "date",
+    "description": "The date the claim was processed or the notice printed (e.g., May 9, 2024).",
+    "stated": true
+   },
+   {
+    "name": "claim_number",
+    "type": "string",
+    "description": "The Medicare claim identifier (e.g., 1033482948900).",
+    "stated": true
+   },
+   {
+    "name": "item_description",
+    "type": "string",
+    "description": "The description of the DME item or service billed.",
+    "stated": true
+   },
+   {
+    "name": "quantity",
+    "type": "integer",
+    "description": "The quantity of the item/service provided.",
+    "stated": true
+   },
+   {
+    "name": "amount_supplier_charged",
+    "type": "number",
+    "description": "The total amount the supplier charged for the item.",
+    "stated": true
+   },
+   {
+    "name": "deductible_amount",
+    "type": "number",
+    "description": "The portion of the claim that applies to the beneficiary’s yearly deductible.",
+    "stated": false
+   },
+   {
+    "name": "patient_medicare_number_last4",
+    "type": "string",
+    "description": "The last four digits of the beneficiary’s Medicare number shown on the notice.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-03",
+  "source_url": "https://www.cms.gov/files/document/11819-sample-explanation-benefits-508.pdf",
+  "kind": "Explanation of Benefits (EOB) specimen",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Line No. | Date of Service",
+  "crop_end": "Total | 406.60",
+  "fields": [
+   {
+    "name": "line_number",
+    "type": "integer",
+    "description": "The line number of the claim entry (e.g., 1, 2).",
+    "stated": true
+   },
+   {
+    "name": "date_of_service",
+    "type": "string",
+    "description": "The date or date range when the service was provided (e.g., 3/20/22-3/20/22).",
+    "stated": true
+   },
+   {
+    "name": "service_description",
+    "type": "string",
+    "description": "A brief description of the service rendered (e.g., Medical care).",
+    "stated": true
+   },
+   {
+    "name": "claim_status",
+    "type": "enum",
+    "options": [
+     "Paid",
+     "Denied",
+     "Pending",
+     "Rejected"
+    ],
+    "description": "The status of the claim as indicated in the EOB (e.g., Paid).",
+    "stated": true
+   },
+   {
+    "name": "provider_charges",
+    "type": "number",
+    "description": "The amount charged by the provider for the service (e.g., 31.60).",
+    "stated": true
+   },
+   {
+    "name": "allowed_charges",
+    "type": "number",
+    "description": "The amount the insurer allows for the service (e.g., 2.15).",
+    "stated": true
+   },
+   {
+    "name": "co_pay",
+    "type": "number",
+    "description": "The copayment amount the patient must pay (e.g., 0.00).",
+    "stated": true
+   },
+   {
+    "name": "deductible",
+    "type": "number",
+    "description": "The portion of the charge applied to the patient’s deductible (e.g., 0.00).",
+    "stated": true
+   },
+   {
+    "name": "paid_by_insurer",
+    "type": "number",
+    "description": "The amount the insurer paid to the provider (e.g., 2.15).",
+    "stated": true
+   },
+   {
+    "name": "remark_code",
+    "type": "enum",
+    "options": [
+     "PDC",
+     "PR",
+     "CO"
+    ],
+    "description": "The code that explains special payment notes (e.g., PDC).",
+    "stated": true
+   },
+   {
+    "name": "patient_name",
+    "type": "string",
+    "description": "The full name of the patient receiving the service.",
+    "stated": false
+   },
+   {
+    "name": "member_id",
+    "type": "string",
+    "description": "The health plan member identification number.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-04",
+  "source_url": "https://www.cms.gov/cciio/resources/forms-reports-and-other-resources/downloads/sbc-sample-completed-mm-508-fixed-4-12-16.pdf",
+  "kind": "Health insurance Summary of Benefits and Coverage (SBC)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "| Important Questions | Answers | Why This Matters: |",
+  "crop_end": "| The total Mia would pay is | $1,050 |",
+  "fields": [
+   {
+    "name": "overall_deductible_individual",
+    "type": "number",
+    "description": "Individual deductible amount for the plan.",
+    "stated": true
+   },
+   {
+    "name": "overall_deductible_family",
+    "type": "number",
+    "description": "Family deductible amount for the plan.",
+    "stated": true
+   },
+   {
+    "name": "prescription_drug_deductible",
+    "type": "number",
+    "description": "Deductible amount for prescription drug coverage.",
+    "stated": true
+   },
+   {
+    "name": "out_of_pocket_limit_network_individual",
+    "type": "number",
+    "description": "Individual out-of-pocket limit for in‑network providers.",
+    "stated": true
+   },
+   {
+    "name": "out_of_pocket_limit_network_family",
+    "type": "number",
+    "description": "Family out-of-pocket limit for in‑network providers.",
+    "stated": true
+   },
+   {
+    "name": "specialist_copayment",
+    "type": "number",
+    "description": "Copayment amount for specialist visits.",
+    "stated": true
+   },
+   {
+    "name": "hospital_facility_coinsurance",
+    "type": "number",
+    "description": "Coinsurance percentage for hospital facility fees.",
+    "stated": true
+   },
+   {
+    "name": "other_coinsurance",
+    "type": "number",
+    "description": "General coinsurance percentage for other services.",
+    "stated": true
+   },
+   {
+    "name": "example_total_cost_peg",
+    "type": "number",
+    "description": "Total example cost for Peg's baby scenario.",
+    "stated": true
+   },
+   {
+    "name": "example_total_cost_mia",
+    "type": "number",
+    "description": "Total example cost for Mia's fracture scenario.",
+    "stated": true
+   },
+   {
+    "name": "plan_premium_monthly",
+    "type": "number",
+    "description": "Monthly premium amount for the health plan.",
+    "stated": false
+   },
+   {
+    "name": "plan_type",
+    "type": "enum",
+    "options": [
+     "HMO",
+     "PPO",
+     "EPO",
+     "POS"
+    ],
+    "description": "Type of health plan.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-05",
+  "source_url": "https://www.cms.gov/cciio/resources/forms-reports-and-other-resources/downloads/english-sample-completed-sbc-accessible-format-012825.pdf",
+  "kind": "Summary of Benefits and Coverage (SBC) with example cost scenarios",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "What is the overall deductible?",
+  "crop_end": "The total Mia would pay is | $1,100 |",
+  "fields": [
+   {
+    "name": "deductible_individual",
+    "type": "number",
+    "description": "Individual deductible amount in dollars",
+    "stated": true
+   },
+   {
+    "name": "deductible_family",
+    "type": "number",
+    "description": "Family deductible amount in dollars",
+    "stated": true
+   },
+   {
+    "name": "prescription_drug_deductible",
+    "type": "number",
+    "description": "Deductible for prescription drug coverage in dollars",
+    "stated": true
+   },
+   {
+    "name": "occupational_therapy_deductible",
+    "type": "number",
+    "description": "Deductible for occupational therapy services in dollars",
+    "stated": true
+   },
+   {
+    "name": "out_of_pocket_limit_network_individual",
+    "type": "number",
+    "description": "Individual out‑of‑pocket limit for in‑network providers in dollars",
+    "stated": true
+   },
+   {
+    "name": "out_of_pocket_limit_network_family",
+    "type": "number",
+    "description": "Family out‑of‑pocket limit for in‑network providers in dollars",
+    "stated": true
+   },
+   {
+    "name": "specialist_copayment",
+    "type": "number",
+    "description": "Copayment amount for specialist visits in dollars",
+    "stated": true
+   },
+   {
+    "name": "hospital_facility_coinsurance",
+    "type": "number",
+    "description": "Coinsurance percentage for hospital facility fees (in‑network)",
+    "stated": true
+   },
+   {
+    "name": "example_total_cost_peg",
+    "type": "number",
+    "description": "Total cost of the example prenatal/childbirth scenario for Peg in dollars",
+    "stated": true
+   },
+   {
+    "name": "example_total_paid_peg",
+    "type": "number",
+    "description": "Total amount Peg would pay for the example scenario in dollars",
+    "stated": true
+   },
+   {
+    "name": "plan_name",
+    "type": "string",
+    "description": "Name of the health insurance plan",
+    "stated": false
+   },
+   {
+    "name": "plan_year",
+    "type": "date",
+    "description": "Year the plan coverage applies to",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-06",
+  "source_url": "https://www.cms.gov/CCIIO/Resources/Regulations-and-Guidance/Downloads/SBC-Sample-Completed.pdf",
+  "kind": "Health Plan Summary of Benefits and Coverage (SBC)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "What is the overall deductible? | $500/Individual or $1,000/family",
+  "crop_end": "The total Mia would pay is | $1,300",
+  "fields": [
+   {
+    "name": "overall_deductible_individual",
+    "type": "number",
+    "description": "Individual deductible amount in dollars",
+    "stated": true
+   },
+   {
+    "name": "overall_deductible_family",
+    "type": "number",
+    "description": "Family deductible amount in dollars",
+    "stated": true
+   },
+   {
+    "name": "prescription_drug_deductible",
+    "type": "number",
+    "description": "Deductible for prescription drug coverage in dollars",
+    "stated": true
+   },
+   {
+    "name": "out_of_pocket_limit_network_individual",
+    "type": "number",
+    "description": "In‑network out‑of‑pocket limit for an individual in dollars",
+    "stated": true
+   },
+   {
+    "name": "primary_care_copay",
+    "type": "number",
+    "description": "Copayment amount for a primary care office visit in dollars",
+    "stated": true
+   },
+   {
+    "name": "specialist_copay",
+    "type": "number",
+    "description": "Copayment amount for a specialist office visit in dollars",
+    "stated": true
+   },
+   {
+    "name": "generic_drug_copay",
+    "type": "number",
+    "description": "Copayment amount for a generic (Tier 1) prescription in dollars",
+    "stated": true
+   },
+   {
+    "name": "specialty_drug_coinsurance",
+    "type": "number",
+    "description": "In‑network coinsurance percentage for specialty (Tier 4) drugs",
+    "stated": true
+   },
+   {
+    "name": "emergency_room_coinsurance",
+    "type": "number",
+    "description": "Coinsurance percentage for emergency room care",
+    "stated": true
+   },
+   {
+    "name": "example_total_cost_peg",
+    "type": "number",
+    "description": "Total example cost for Peg's pregnancy scenario in dollars",
+    "stated": true
+   },
+   {
+    "name": "plan_name",
+    "type": "string",
+    "description": "Name of the health insurance plan",
+    "stated": false
+   },
+   {
+    "name": "plan_premium",
+    "type": "number",
+    "description": "Monthly premium amount for the plan in dollars",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-07",
+  "source_url": "https://secure.ssa.gov/poms.nsf/lnx/0205002300",
+  "kind": "SSA-1099 (Social Security Benefit Statement)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Box 3 — $16,973.00",
+  "crop_end": "Box 5 — $14,673.00.",
+  "fields": [
+   {
+    "name": "total_benefits_box3_amount",
+    "type": "number",
+    "description": "Total benefits shown in Box 3 of the SSA-1099 (Exhibit A).",
+    "stated": true
+   },
+   {
+    "name": "total_checks_amount",
+    "type": "number",
+    "description": "Total amount of checks received by the beneficiary (Exhibit A).",
+    "stated": true
+   },
+   {
+    "name": "medicare_deduction_amount",
+    "type": "number",
+    "description": "Medicare deduction amount shown in the description of Box 3 (Exhibit A).",
+    "stated": true
+   },
+   {
+    "name": "attorney_fee_amount",
+    "type": "number",
+    "description": "Attorney fee amount shown in the description of Box 3 (Exhibit A).",
+    "stated": true
+   },
+   {
+    "name": "box3_amount",
+    "type": "number",
+    "description": "Amount reported in Box 3 of the example SSA-1099 (Exhibit B).",
+    "stated": true
+   },
+   {
+    "name": "description_box3_amount",
+    "type": "string",
+    "description": "Text description accompanying Box 3 amount (Exhibit B).",
+    "stated": true
+   },
+   {
+    "name": "total_additions_amount",
+    "type": "number",
+    "description": "Total additions amount shown in the example (Exhibit B).",
+    "stated": true
+   },
+   {
+    "name": "box4_amount",
+    "type": "number",
+    "description": "Amount reported in Box 4 of the example SSA-1099 (Exhibit B).",
+    "stated": true
+   },
+   {
+    "name": "amount_paid_to_ssa_by_check",
+    "type": "number",
+    "description": "Amount the beneficiary paid back to SSA by personal check (Exhibit B).",
+    "stated": true
+   },
+   {
+    "name": "box5_amount",
+    "type": "number",
+    "description": "Amount reported in Box 5 of the example SSA-1099 (Exhibit B).",
+    "stated": true
+   },
+   {
+    "name": "recipient_name",
+    "type": "string",
+    "description": "Name of the SSA-1099 recipient.",
+    "stated": false
+   },
+   {
+    "name": "tax_year",
+    "type": "integer",
+    "description": "Tax year for which the SSA-1099 is issued.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-08",
+  "source_url": "https://www.irs.gov/pub/newsroom/1040a.pdf",
+  "kind": "U.S. Individual Income Tax Return (Form 1040A)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "| Label (See page 15.) | John E. | Michaels | Your social security number 011 : 00 : 2222 |",
+  "crop_end": "| Presidential Election Campaign | Hometown, TX 77099 |",
+  "fields": [
+   {
+    "name": "taxpayer_first_name",
+    "type": "string",
+    "description": "First name and middle initial of the taxpayer",
+    "stated": true
+   },
+   {
+    "name": "taxpayer_last_name",
+    "type": "string",
+    "description": "Last name of the taxpayer",
+    "stated": true
+   },
+   {
+    "name": "taxpayer_ssn",
+    "type": "string",
+    "description": "Social Security Number of the taxpayer",
+    "stated": true
+   },
+   {
+    "name": "spouse_first_name",
+    "type": "string",
+    "description": "First name and middle initial of the spouse",
+    "stated": true
+   },
+   {
+    "name": "spouse_last_name",
+    "type": "string",
+    "description": "Last name of the spouse",
+    "stated": true
+   },
+   {
+    "name": "spouse_ssn",
+    "type": "string",
+    "description": "Social Security Number of the spouse",
+    "stated": true
+   },
+   {
+    "name": "address",
+    "type": "string",
+    "description": "Street address of the taxpayer",
+    "stated": true
+   },
+   {
+    "name": "city_state_zip",
+    "type": "string",
+    "description": "City, state, and ZIP code of the taxpayer",
+    "stated": true
+   },
+   {
+    "name": "tax_year",
+    "type": "integer",
+    "description": "Tax year for which the return is filed",
+    "stated": true
+   },
+   {
+    "name": "form_version",
+    "type": "integer",
+    "description": "Year of the form version (e.g., 2007)",
+    "stated": true
+   },
+   {
+    "name": "filing_status",
+    "type": "enum",
+    "options": [
+     "single",
+     "married_filing_jointly",
+     "married_filing_separately",
+     "head_of_household",
+     "qualifying_widow"
+    ],
+    "description": "Filing status selected on the return",
+    "stated": false
+   },
+   {
+    "name": "total_income",
+    "type": "number",
+    "description": "Total income amount reported on line 15",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-09",
+  "source_url": "https://grants.nih.gov/sites/default/files/NIH-Grants-Process-Primer-Sample-NOA.pdf",
+  "kind": "NIH Notice of Award (Grant Award Letter)",
+  "usable": false,
+  "why_not": "crop markers not found exactly once, in order",
+  "crop_start": "Recipient Name UNIVERSITY 123 MAIN STREET NEW YORK, NY 11111",
+  "crop_end": "F&A Cost Rate 1 | 57.5%",
+  "fields": [
+   {
+    "name": "recipient_name",
+    "type": "string",
+    "description": "The name of the recipient institution (e.g., UNIVERSITY).",
+    "stated": true
+   },
+   {
+    "name": "recipient_address",
+    "type": "string",
+    "description": "The street address, city, state and ZIP of the recipient.",
+    "stated": true
+   },
+   {
+    "name": "award_number",
+    "type": "string",
+    "description": "The NIH award number (e.g., 1R34EY00000-01).",
+    "stated": true
+   },
+   {
+    "name": "fain",
+    "type": "string",
+    "description": "The Unique Federal Award Identification Number (FAIN).",
+    "stated": true
+   },
+   {
+    "name": "project_title",
+    "type": "string",
+    "description": "The Federal Award Project Title.",
+    "stated": true
+   },
+   {
+    "name": "principal_investigator",
+    "type": "string",
+    "description": "The name of the Project Director or Principal Investigator.",
+    "stated": true
+   },
+   {
+    "name": "award_amount",
+    "type": "number",
+    "description": "The total amount of the federal award in dollars.",
+    "stated": true
+   },
+   {
+    "name": "budget_period_start",
+    "type": "date",
+    "description": "The start date of the budget period (MM/DD/YYYY).",
+    "stated": true
+   },
+   {
+    "name": "budget_period_end",
+    "type": "date",
+    "description": "The end date of the budget period (MM/DD/YYYY).",
+    "stated": true
+   },
+   {
+    "name": "payment_system_identifier",
+    "type": "string",
+    "description": "The Payment System Identifier (ID) for the award.",
+    "stated": true
+   },
+   {
+    "name": "grant_modality",
+    "type": "enum",
+    "options": [
+     "Modular",
+     "Standard"
+    ],
+    "description": "Whether the award is a modular or standard grant.",
+    "stated": false
+   },
+   {
+    "name": "institution_type",
+    "type": "enum",
+    "options": [
+     "University",
+     "Hospital",
+     "Research Institute",
+     "Other"
+    ],
+    "description": "The type of institution receiving the award.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-10",
+  "source_url": "https://www.ed.gov/media/document/2026-27-college-financing-plan-technical-guide-ugrad-112311.pdf",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page is a technical reference guide describing the College Financing Plan template and contains placeholder values like $X,XXXX rather than actual filled-in amounts; it is not a completed specimen form.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-11",
+  "source_url": "https://www.ed.gov/media/document/fy-2025-26-college-financing-plan-template-undergraduate-108459.pdf",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains a template with placeholder values such as $X,XXXX and X,XXXX; no actual filled-in data (real names, dates, amounts) is present.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-12",
+  "source_url": "https://beta.trade.gov/article?id=Commercial-Invoice",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains instructions, headings, and a description of a commercial invoice; it does not include an actual filled-in specimen with real values.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-13",
+  "source_url": "https://beta.trade.gov/article?id=U-S-Peru-TPA-Certificate-of-Origin-Sample",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only shows a blank template and instructions for a Certificate of Origin; no actual values (names, dates, amounts, etc.) are filled in.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-14",
+  "source_url": "https://beta.trade.gov/article?id=Sample-Certificate-of-Origin-CAFTA-DR",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains headings, navigation links, and an empty form template (e.g., fields for creating a board) with no actual filled-in values such as names, dates, or amounts. It is a sample or instruction page, not a completed specimen document.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-15",
+  "source_url": "https://www.fda.gov/media/72208/download",
+  "kind": "OTC Drug Facts label",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "**_Drug Facts_**",
+  "crop_end": "■ do not use in or near the eyes",
+  "fields": [
+   {
+    "name": "active_ingredient",
+    "type": "string",
+    "description": "The name of the active ingredient listed in the Drug Facts label.",
+    "stated": true
+   },
+   {
+    "name": "active_ingredient_strength",
+    "type": "string",
+    "description": "The strength or concentration of the active ingredient (e.g., 10%).",
+    "stated": true
+   },
+   {
+    "name": "purpose",
+    "type": "string",
+    "description": "The therapeutic purpose associated with the active ingredient.",
+    "stated": true
+   },
+   {
+    "name": "uses",
+    "type": "string",
+    "description": "The listed uses or indications for the product.",
+    "stated": true
+   },
+   {
+    "name": "warnings",
+    "type": "string",
+    "description": "All warning statements appearing under the Warnings heading.",
+    "stated": true
+   },
+   {
+    "name": "directions",
+    "type": "string",
+    "description": "The usage directions provided in the Directions section.",
+    "stated": true
+   },
+   {
+    "name": "other_information",
+    "type": "string",
+    "description": "Any additional storage or handling information (e.g., temperature range).",
+    "stated": true
+   },
+   {
+    "name": "inactive_ingredients",
+    "type": "string",
+    "description": "A comma‑separated list of inactive ingredients shown on the label.",
+    "stated": true
+   },
+   {
+    "name": "keep_out_of_reach",
+    "type": "string",
+    "description": "The statement that advises keeping the product out of reach of children.",
+    "stated": true
+   },
+   {
+    "name": "poison_control_instruction",
+    "type": "string",
+    "description": "The instruction to contact a Poison Control Center if the product is swallowed.",
+    "stated": true
+   },
+   {
+    "name": "manufacturer_name",
+    "type": "string",
+    "description": "The name of the company that manufactures the product.",
+    "stated": false
+   },
+   {
+    "name": "product_brand_name",
+    "type": "string",
+    "description": "The brand name under which the product is marketed.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-16",
+  "source_url": "https://archives.hud.gov/news/2009/pr09-058-hud1.pdf",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains the HUD-1 Settlement Statement template and related sections with empty placeholders (e.g., $ , %, years) and no actual filled-in values such as names, dates, amounts, or other specific data.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-17",
+  "source_url": "https://www.trade.gov/sites/default/files/2020-08/IsraelFTAlnvoiceDeclaration.pdf",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only provides a template and instructions for the Invoice Declaration with placeholder fields (e.g., Name, Title, Signature) but does not contain any actual filled-in values such as specific names, dates, or amounts. Therefore it is not a usable specimen document.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-18",
+  "source_url": "https://www.fda.gov/media/99151/download",
+  "kind": "Nutrition Facts label",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Calories 220 440",
+  "crop_end": "Potassium 470mg 10% 940mg 20%",
+  "fields": [
+   {
+    "name": "serving_size",
+    "type": "string",
+    "description": "The serving size statement (e.g., \"1 cup (255g)\")",
+    "stated": true
+   },
+   {
+    "name": "servings_per_container",
+    "type": "integer",
+    "description": "Number of servings per container (e.g., 2)",
+    "stated": true
+   },
+   {
+    "name": "calories",
+    "type": "integer",
+    "description": "Calories per serving (e.g., 220)",
+    "stated": true
+   },
+   {
+    "name": "total_fat_g",
+    "type": "number",
+    "description": "Total fat in grams per serving (e.g., 5)",
+    "stated": true
+   },
+   {
+    "name": "saturated_fat_g",
+    "type": "number",
+    "description": "Saturated fat in grams per serving (e.g., 2)",
+    "stated": true
+   },
+   {
+    "name": "trans_fat_g",
+    "type": "number",
+    "description": "Trans fat in grams per serving (e.g., 0)",
+    "stated": true
+   },
+   {
+    "name": "cholesterol_mg",
+    "type": "number",
+    "description": "Cholesterol in milligrams per serving (e.g., 15)",
+    "stated": true
+   },
+   {
+    "name": "sodium_mg",
+    "type": "number",
+    "description": "Sodium in milligrams per serving (e.g., 240)",
+    "stated": true
+   },
+   {
+    "name": "total_carbohydrate_g",
+    "type": "number",
+    "description": "Total carbohydrate in grams per serving (e.g., 35)",
+    "stated": true
+   },
+   {
+    "name": "protein_g",
+    "type": "number",
+    "description": "Protein in grams per serving (e.g., 9)",
+    "stated": true
+   },
+   {
+    "name": "sugar_alcohol_g",
+    "type": "number",
+    "description": "Sugar alcohols in grams per serving, if listed",
+    "stated": false
+   },
+   {
+    "name": "serving_weight_g",
+    "type": "number",
+    "description": "Weight of one serving in grams separate from the serving size description",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-19",
+  "source_url": "https://www.fda.gov/media/99203/download",
+  "kind": "Nutrition Facts label",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Calories | Per serving 220 | Per container 440",
+  "crop_end": "Potassium | 470mg 10% | 940mg 20%",
+  "fields": [
+   {
+    "name": "servings_per_container",
+    "type": "integer",
+    "description": "Number of servings per container",
+    "stated": true
+   },
+   {
+    "name": "serving_size",
+    "type": "string",
+    "description": "Serving size description (e.g., \"1 cup (255g)\")",
+    "stated": true
+   },
+   {
+    "name": "calories_per_serving",
+    "type": "integer",
+    "description": "Calories per serving",
+    "stated": true
+   },
+   {
+    "name": "calories_per_container",
+    "type": "integer",
+    "description": "Total calories per container",
+    "stated": true
+   },
+   {
+    "name": "total_fat_per_serving",
+    "type": "string",
+    "description": "Total fat amount per serving (e.g., \"5g\")",
+    "stated": true
+   },
+   {
+    "name": "total_fat_percent_daily_value_per_serving",
+    "type": "integer",
+    "description": "Percent Daily Value for total fat per serving",
+    "stated": true
+   },
+   {
+    "name": "sodium_per_serving",
+    "type": "string",
+    "description": "Sodium amount per serving (e.g., \"240mg\")",
+    "stated": true
+   },
+   {
+    "name": "sodium_percent_daily_value_per_serving",
+    "type": "integer",
+    "description": "Percent Daily Value for sodium per serving",
+    "stated": true
+   },
+   {
+    "name": "protein_per_serving",
+    "type": "string",
+    "description": "Protein amount per serving (e.g., \"9g\")",
+    "stated": true
+   },
+   {
+    "name": "potassium_per_container",
+    "type": "string",
+    "description": "Potassium amount per container (e.g., \"940mg\")",
+    "stated": true
+   },
+   {
+    "name": "vitamin_c_per_serving",
+    "type": "string",
+    "description": "Vitamin C amount per serving",
+    "stated": false
+   },
+   {
+    "name": "sugar_alcohols_per_serving",
+    "type": "string",
+    "description": "Sugar alcohols amount per serving",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-20",
+  "source_url": "https://www.ftc.gov/media/64909",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains a heading, some explanatory text, and a reference to an image of an EnergyGuide label, but no actual filled-in values (e.g., model number, energy consumption, annual cost) are present in the text. Therefore it does not contain a usable specimen document.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-21",
+  "source_url": "https://files.consumerfinance.gov/f/201410-initial-escrow-disclosure.pdf",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains a blank form/template with placeholders and no actual filled-in values (names, dates, amounts, etc.).",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-22",
+  "source_url": "https://benefits.va.gov/gibill/docs/fgib/Sample_MHA_Rate_Letters.pdf",
+  "kind": "VA Post-9/11 GI Bill Waiver Decision Letter",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "SEPTEMBER 18, 2019",
+  "crop_end": "January 1, 2016 | January 20, 2016 | $2,302.00",
+  "fields": [
+   {
+    "name": "letter_date",
+    "type": "date",
+    "description": "Date of the letter",
+    "stated": true
+   },
+   {
+    "name": "case_number",
+    "type": "string",
+    "description": "VA case number shown on the letter",
+    "stated": true
+   },
+   {
+    "name": "first_payment_begin_date",
+    "type": "date",
+    "description": "Begin Pay Date of the first listed corrected monthly housing allowance",
+    "stated": true
+   },
+   {
+    "name": "first_payment_end_date",
+    "type": "date",
+    "description": "End Pay Date of the first listed corrected monthly housing allowance",
+    "stated": true
+   },
+   {
+    "name": "first_payment_amount",
+    "type": "number",
+    "description": "Monthly Amount of the first listed corrected housing allowance",
+    "stated": true
+   },
+   {
+    "name": "remaining_months",
+    "type": "integer",
+    "description": "Number of whole months remaining benefits",
+    "stated": true
+   },
+   {
+    "name": "remaining_days",
+    "type": "integer",
+    "description": "Number of remaining days beyond whole months",
+    "stated": true
+   },
+   {
+    "name": "eligibility_end_date",
+    "type": "date",
+    "description": "Date until which the veteran remains eligible under the Post-9/11 GI Bill",
+    "stated": true
+   },
+   {
+    "name": "supplemental_claim_form",
+    "type": "string",
+    "description": "Form number for Supplemental Claim review option",
+    "stated": true
+   },
+   {
+    "name": "higher_level_review_form",
+    "type": "string",
+    "description": "Form number for Higher-Level Review review option",
+    "stated": true
+   },
+   {
+    "name": "veteran_file_number",
+    "type": "string",
+    "description": "Veteran's VA file number",
+    "stated": false
+   },
+   {
+    "name": "veteran_name",
+    "type": "string",
+    "description": "Full name of the veteran addressed in the letter",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-23",
+  "source_url": "https://www.federalreserve.gov/frrs/regulations/h-25e-mortgage-loan-transaction-closing-disclosure-refinance-transaction-sample.htm",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains descriptive text and image links to the sample Closing Disclosure; no actual filled-in values (names, dates, amounts, etc.) are present in the extracted text.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-24",
+  "source_url": "https://www.osha.gov/sites/default/files/2020-04/Sample%20SDS%20Handout.pdf",
+  "kind": "Safety Data Sheet (SDS)",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "**Issuing Date** January 5, 2015",
+  "crop_end": "End of Safety Data Sheet",
+  "fields": [
+   {
+    "name": "issuing_date",
+    "type": "date",
+    "description": "The date the SDS was issued, found after the label \"Issuing Date\"",
+    "stated": true
+   },
+   {
+    "name": "revision_date",
+    "type": "date",
+    "description": "The date of the most recent revision, found after the label \"Revision Date\"",
+    "stated": true
+   },
+   {
+    "name": "product_name",
+    "type": "string",
+    "description": "The commercial name of the product, shown after \"Product Name\"",
+    "stated": true
+   },
+   {
+    "name": "epa_registration_number",
+    "type": "string",
+    "description": "EPA registration number of the product, shown after \"EPA Registration Number\"",
+    "stated": true
+   },
+   {
+    "name": "supplier_name",
+    "type": "string",
+    "description": "Name of the company supplying the product, shown in the supplier address block",
+    "stated": true
+   },
+   {
+    "name": "emergency_phone_medical",
+    "type": "string",
+    "description": "Phone number for medical emergencies, listed under \"Emergency Phone Numbers\" for medical emergencies",
+    "stated": true
+   },
+   {
+    "name": "signal_word",
+    "type": "enum",
+    "options": [
+     "Danger",
+     "Warning"
+    ],
+    "description": "GHS signal word displayed in the label section",
+    "stated": true
+   },
+   {
+    "name": "ph",
+    "type": "string",
+    "description": "pH value of the product, shown in the physical and chemical properties table",
+    "stated": true
+   },
+   {
+    "name": "specific_gravity",
+    "type": "string",
+    "description": "Specific gravity of the product, shown in the physical and chemical properties table",
+    "stated": true
+   },
+   {
+    "name": "chemical_name",
+    "type": "string",
+    "description": "Primary hazardous chemical component, listed in the composition table",
+    "stated": true
+   },
+   {
+    "name": "manufacturer_phone",
+    "type": "string",
+    "description": "Phone number of the manufacturer (not provided in this SDS)",
+    "stated": false
+   },
+   {
+    "name": "flash_point",
+    "type": "string",
+    "description": "Flash point of the product (not provided in this SDS)",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-25",
+  "source_url": "https://www.osha.gov/sites/default/files/2022-01/Safety%20Data%20Sheet%20Example%20.pdf",
+  "kind": "Safety Data Sheet",
+  "usable": false,
+  "why_not": "specimen longer than 20,000 characters",
+  "crop_start": "MyProduct - SDS example, not valid for use",
+  "crop_end": "UN number | 1294",
+  "fields": [
+   {
+    "name": "product_name",
+    "type": "string",
+    "description": "The trade name of the product as given in the SDS",
+    "stated": true
+   },
+   {
+    "name": "product_number",
+    "type": "string",
+    "description": "The product identifier number",
+    "stated": true
+   },
+   {
+    "name": "sds_date",
+    "type": "date",
+    "description": "Date of the safety data sheet issuance",
+    "stated": true
+   },
+   {
+    "name": "supplier_company",
+    "type": "string",
+    "description": "Name of the company supplying the SDS",
+    "stated": true
+   },
+   {
+    "name": "contact_person",
+    "type": "string",
+    "description": "Contact person listed on the SDS",
+    "stated": true
+   },
+   {
+    "name": "emergency_phone",
+    "type": "string",
+    "description": "Emergency telephone number provided",
+    "stated": true
+   },
+   {
+    "name": "signal_word",
+    "type": "string",
+    "description": "Signal word used in hazard labeling",
+    "stated": true
+   },
+   {
+    "name": "transport_un_number",
+    "type": "string",
+    "description": "UN number for transport classification",
+    "stated": true
+   },
+   {
+    "name": "transport_proper_shipping_name",
+    "type": "string",
+    "description": "Proper shipping name for transport",
+    "stated": true
+   },
+   {
+    "name": "hazard_classification",
+    "type": "string",
+    "description": "Primary hazard classification code (e.g., Flam. Liq. 2; H225)",
+    "stated": true
+   },
+   {
+    "name": "manufacturer_country",
+    "type": "string",
+    "description": "Country where the manufacturer is located",
+    "stated": false
+   },
+   {
+    "name": "regulatory_compliance",
+    "type": "enum",
+    "options": [
+     "CLP",
+     "REACH",
+     "GHS"
+    ],
+    "description": "Regulatory framework the product complies with",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-26",
+  "source_url": "https://www.osha.gov/sites/default/files/osha_rktutorial.pdf",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page is a tutorial and instruction about OSHA recordkeeping forms; it contains no actual filled-in specimen document with concrete values such as names, dates, or amounts.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-27",
+  "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/novo-nordisk-inc-717576-03052026",
+  "kind": "FDA Warning Letter",
+  "usable": false,
+  "why_not": "crop markers not found exactly once, in order",
+  "crop_start": "Recipient Name",
+  "crop_end": "Argus Case #1331385",
+  "fields": [
+   {
+    "name": "recipient_name",
+    "type": "string",
+    "description": "Full name of the person to whom the warning letter is addressed",
+    "stated": true
+   },
+   {
+    "name": "recipient_title",
+    "type": "string",
+    "description": "Job title of the recipient",
+    "stated": true
+   },
+   {
+    "name": "company_name",
+    "type": "string",
+    "description": "Name of the company receiving the warning letter",
+    "stated": true
+   },
+   {
+    "name": "street_address",
+    "type": "string",
+    "description": "Street address of the recipient company",
+    "stated": true
+   },
+   {
+    "name": "city_state_zip",
+    "type": "string",
+    "description": "City, state, and ZIP code of the recipient company",
+    "stated": true
+   },
+   {
+    "name": "reference_number",
+    "type": "string",
+    "description": "FDA reference number shown on the warning letter",
+    "stated": true
+   },
+   {
+    "name": "warning_letter_date",
+    "type": "date",
+    "description": "Date the warning letter was issued",
+    "stated": true
+   },
+   {
+    "name": "inspection_start_date",
+    "type": "date",
+    "description": "First day of the FDA inspection period referenced in the letter",
+    "stated": true
+   },
+   {
+    "name": "inspection_end_date",
+    "type": "date",
+    "description": "Last day of the FDA inspection period referenced in the letter",
+    "stated": true
+   },
+   {
+    "name": "product_list",
+    "type": "string",
+    "description": "List of active ingredients/products mentioned in the letter",
+    "stated": true
+   },
+   {
+    "name": "compliance_officer_name",
+    "type": "string",
+    "description": "Name of the FDA compliance officer who signed the warning letter",
+    "stated": false
+   },
+   {
+    "name": "response_due_date",
+    "type": "date",
+    "description": "Specific calendar date by which the recipient must respond to the warning letter",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-28",
+  "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/glenmark-pharmaceuticals-limited-708270-07112025",
+  "kind": "FDA Warning Letter",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Recipient Name",
+  "crop_end": "in June 2024, you recalled all batches of potassium chloride ER capsules within expiry from the U.S. market.",
+  "fields": [
+   {
+    "name": "recipient_name",
+    "type": "string",
+    "description": "Name of the recipient of the warning letter",
+    "stated": true
+   },
+   {
+    "name": "recipient_title",
+    "type": "string",
+    "description": "Job title of the recipient",
+    "stated": true
+   },
+   {
+    "name": "facility_address",
+    "type": "string",
+    "description": "Full address of the facility including street, city, postal code and country",
+    "stated": true
+   },
+   {
+    "name": "issuing_office",
+    "type": "string",
+    "description": "FDA office that issued the warning letter",
+    "stated": true
+   },
+   {
+    "name": "warning_letter_reference",
+    "type": "string",
+    "description": "Reference number of the warning letter",
+    "stated": true
+   },
+   {
+    "name": "warning_letter_date",
+    "type": "date",
+    "description": "Date the warning letter was issued",
+    "stated": true
+   },
+   {
+    "name": "facility_fei",
+    "type": "string",
+    "description": "FDA Establishment Identifier (FEI) of the facility",
+    "stated": true
+   },
+   {
+    "name": "inspection_period",
+    "type": "string",
+    "description": "Period of the FDA inspection (start to end date)",
+    "stated": true
+   },
+   {
+    "name": "product_name",
+    "type": "string",
+    "description": "Name of the drug product mentioned in the violations",
+    "stated": true
+   },
+   {
+    "name": "recall_date",
+    "type": "date",
+    "description": "Month and year the product recall was performed",
+    "stated": true
+   },
+   {
+    "name": "corrective_action_plan_submitted",
+    "type": "enum",
+    "options": [
+     "yes",
+     "no"
+    ],
+    "description": "Whether a corrective action plan has been submitted in response to the warning letter",
+    "stated": false
+   },
+   {
+    "name": "response_due_date",
+    "type": "date",
+    "description": "Deadline by which the firm must respond to the warning letter",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-29",
+  "source_url": "https://secure.ssa.gov/poms.nsf/lnx/0601001277",
+  "kind": "Medicare Part B Premium Surcharge Notice",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Date: October 16, 1997",
+  "crop_end": "Assistant Regional Commissioner,",
+  "fields": [
+   {
+    "name": "notice_date",
+    "type": "date",
+    "description": "The date of the notice (e.g., October 16, 1997).",
+    "stated": true
+   },
+   {
+    "name": "bnc_number",
+    "type": "string",
+    "description": "The BNC (beneficiary number code) shown on the notice.",
+    "stated": true
+   },
+   {
+    "name": "beneficiary_name",
+    "type": "string",
+    "description": "Full name of the beneficiary (e.g., John Doe).",
+    "stated": true
+   },
+   {
+    "name": "beneficiary_street_address",
+    "type": "string",
+    "description": "Street address of the beneficiary (e.g., 1212 Oak Street).",
+    "stated": true
+   },
+   {
+    "name": "beneficiary_city_state_zip",
+    "type": "string",
+    "description": "City, state, and ZIP of the beneficiary (e.g., Alexandria, VA ZIP).",
+    "stated": true
+   },
+   {
+    "name": "monthly_premium_total",
+    "type": "string",
+    "description": "The total monthly premium amount shown (e.g., $XX.XX).",
+    "stated": true
+   },
+   {
+    "name": "district_office_address",
+    "type": "string",
+    "description": "Street address of the district office (e.g., 6295 Edsall Road).",
+    "stated": true
+   },
+   {
+    "name": "district_office_city_state_zip",
+    "type": "string",
+    "description": "City, state, and ZIP of the district office (e.g., Alexandria, VA 22312).",
+    "stated": true
+   },
+   {
+    "name": "toll_free_number",
+    "type": "string",
+    "description": "Toll‑free phone number for Medicare inquiries (e.g., 1-800-772-1213).",
+    "stated": true
+   },
+   {
+    "name": "local_office_number",
+    "type": "string",
+    "description": "Local Social Security office phone number (e.g., 1-912-264-6241).",
+    "stated": true
+   },
+   {
+    "name": "appeal_deadline",
+    "type": "date",
+    "description": "The final date by which the beneficiary must file an appeal.",
+    "stated": false
+   },
+   {
+    "name": "premium_surcharge_effective_date",
+    "type": "date",
+    "description": "The date when the premium surcharge will start to be paid by the retirement system.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-30",
+  "source_url": "https://beta.trade.gov/article?id=Export-Packing-List",
+  "kind": "",
+  "usable": false,
+  "why_not": "The page only contains instructions and a form template (board creation UI) with no actual filled-in values; it is not a specimen document.",
+  "crop_start": "",
+  "crop_end": "",
+  "fields": []
+ },
+ {
+  "doc": "app-31",
+  "source_url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V782-9154.pdf",
+  "kind": "NHTSA Part 573 Safety Recall Report",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Nov 24, 2026\n\nSubmission Date:",
+  "crop_end": "Date when VIN will be searchable:",
+  "fields": [
+   {
+    "name": "manufacturer_name",
+    "type": "string",
+    "description": "Name of the vehicle manufacturer as listed in the report",
+    "stated": true
+   },
+   {
+    "name": "submission_date",
+    "type": "date",
+    "description": "Date the recall report was submitted",
+    "stated": true
+   },
+   {
+    "name": "nhtsa_recall_number",
+    "type": "string",
+    "description": "NHTSA recall identifier (e.g., 26V782)",
+    "stated": true
+   },
+   {
+    "name": "manufacturer_recall_number",
+    "type": "string",
+    "description": "Recall number assigned by the manufacturer",
+    "stated": true
+   },
+   {
+    "name": "total_potentially_involved",
+    "type": "integer",
+    "description": "Total number of potentially involved vehicles reported",
+    "stated": true
+   },
+   {
+    "name": "model_1",
+    "type": "string",
+    "description": "First vehicle model range affected by the recall",
+    "stated": true
+   },
+   {
+    "name": "model_1_affected_vehicles",
+    "type": "integer",
+    "description": "Number of vehicles of the first model that are affected",
+    "stated": true
+   },
+   {
+    "name": "model_2",
+    "type": "string",
+    "description": "Second vehicle model range affected by the recall",
+    "stated": true
+   },
+   {
+    "name": "model_2_affected_vehicles",
+    "type": "integer",
+    "description": "Number of vehicles of the second model that are affected",
+    "stated": true
+   },
+   {
+    "name": "recall_notification_date",
+    "type": "date",
+    "description": "Planned date when dealers will be notified of the recall",
+    "stated": true
+   },
+   {
+    "name": "recall_fine_amount",
+    "type": "number",
+    "description": "Monetary fine that may be imposed for non‑compliance with the recall",
+    "stated": false
+   },
+   {
+    "name": "recall_contact_phone",
+    "type": "string",
+    "description": "Phone number provided for owners to call with recall questions",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-32",
+  "source_url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V744-0157.pdf",
+  "kind": "NHTSA Part 573 Safety Recall Report",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Submission Date:\n26V744",
+  "crop_end": "Planned Remedy Owner Notification Date: Jan 10, 2027",
+  "fields": [
+   {
+    "name": "manufacturer_name",
+    "type": "string",
+    "description": "Name of the vehicle manufacturer as listed in the report.",
+    "stated": true
+   },
+   {
+    "name": "manufacturer_address",
+    "type": "string",
+    "description": "Street address, city, state and ZIP of the manufacturer.",
+    "stated": true
+   },
+   {
+    "name": "submission_date",
+    "type": "date",
+    "description": "Date the recall report was submitted to NHTSA.",
+    "stated": true
+   },
+   {
+    "name": "nhtsa_recall_number",
+    "type": "string",
+    "description": "Recall identifier assigned by NHTSA.",
+    "stated": true
+   },
+   {
+    "name": "manufacturer_recall_number",
+    "type": "string",
+    "description": "Recall number assigned by the manufacturer.",
+    "stated": true
+   },
+   {
+    "name": "total_population",
+    "type": "integer",
+    "description": "Total number of potentially affected vehicles.",
+    "stated": true
+   },
+   {
+    "name": "estimated_defect_percentage",
+    "type": "number",
+    "description": "Estimated percentage of the population that has the defect.",
+    "stated": true
+   },
+   {
+    "name": "component_supplier_name",
+    "type": "string",
+    "description": "Name of the Tier‑1 supplier of the recalled component.",
+    "stated": true
+   },
+   {
+    "name": "component_supplier_address",
+    "type": "string",
+    "description": "Address of the Tier‑1 supplier.",
+    "stated": true
+   },
+   {
+    "name": "recall_planned_dealer_notification_date",
+    "type": "date",
+    "description": "Date dealers are planned to be notified about the recall.",
+    "stated": true
+   },
+   {
+    "name": "recall_reason_code",
+    "type": "enum",
+    "options": [
+     "Safety",
+     "Emissions",
+     "Other"
+    ],
+    "description": "Code indicating the primary reason for the recall.",
+    "stated": false
+   },
+   {
+    "name": "owner_contact_phone",
+    "type": "string",
+    "description": "Phone number provided for owners to contact regarding the recall.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-33",
+  "source_url": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V543-2673.PDF",
+  "kind": "NHTSA Part 573 Safety Recall Report",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Submission Date :",
+  "crop_end": "* NR - Not Reported",
+  "fields": [
+   {
+    "name": "manufacturer_name",
+    "type": "string",
+    "description": "Name of the manufacturer as listed in the report",
+    "stated": true
+   },
+   {
+    "name": "submission_date",
+    "type": "date",
+    "description": "Date the recall report was submitted",
+    "stated": true
+   },
+   {
+    "name": "nhtsa_recall_number",
+    "type": "string",
+    "description": "NHTSA assigned recall number",
+    "stated": true
+   },
+   {
+    "name": "manufacturer_recall_number",
+    "type": "string",
+    "description": "Recall number assigned by the manufacturer",
+    "stated": true
+   },
+   {
+    "name": "population_number",
+    "type": "integer",
+    "description": "Number of potentially involved vehicles",
+    "stated": true
+   },
+   {
+    "name": "production_start_date",
+    "type": "date",
+    "description": "Start of the production date range for the affected vehicles",
+    "stated": true
+   },
+   {
+    "name": "production_end_date",
+    "type": "date",
+    "description": "End of the production date range for the affected vehicles",
+    "stated": true
+   },
+   {
+    "name": "vehicle_model",
+    "type": "string",
+    "description": "Model and years of the vehicles affected by the recall",
+    "stated": true
+   },
+   {
+    "name": "noncompliance_description",
+    "type": "string",
+    "description": "Text describing the non‑compliance issue",
+    "stated": true
+   },
+   {
+    "name": "remedy_description",
+    "type": "string",
+    "description": "Description of the remedy program to fix the defect",
+    "stated": true
+   },
+   {
+    "name": "recall_status",
+    "type": "enum",
+    "options": [
+     "open",
+     "closed",
+     "pending"
+    ],
+    "description": "Current status of the recall",
+    "stated": false
+   },
+   {
+    "name": "dealer_notification_date",
+    "type": "date",
+    "description": "Date the dealer notification is planned",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-34",
+  "source_url": "https://www.cpsc.gov/Recalls/2026/DR-Power-Equipment-Reannounces-and-Expands-Recall-of-Leaf-Vacuums-Due-to-Laceration-Hazard-New-Remedy-Available",
+  "kind": "Consumer Product Recall Notice",
+  "usable": false,
+  "why_not": "crop markers not found exactly once, in order",
+  "crop_start": "Recall Date:\n\nJanuary 08, 2026",
+  "crop_end": "Recall number:\n\n26-166",
+  "fields": [
+   {
+    "name": "recall_date",
+    "type": "date",
+    "description": "Date the recall was announced",
+    "stated": true
+   },
+   {
+    "name": "units_affected",
+    "type": "integer",
+    "description": "Approximate number of units affected by the recall",
+    "stated": true
+   },
+   {
+    "name": "consumer_phone",
+    "type": "string",
+    "description": "Toll‑free phone number for consumer contact",
+    "stated": true
+   },
+   {
+    "name": "consumer_email",
+    "type": "string",
+    "description": "Email address for consumer contact",
+    "stated": true
+   },
+   {
+    "name": "remedy",
+    "type": "string",
+    "description": "Remedy offered for the recall",
+    "stated": true
+   },
+   {
+    "name": "incidents_reports",
+    "type": "integer",
+    "description": "Number of incident reports received",
+    "stated": true
+   },
+   {
+    "name": "sold_price_range",
+    "type": "string",
+    "description": "Price range at which the product was sold",
+    "stated": true
+   },
+   {
+    "name": "manufacturer",
+    "type": "string",
+    "description": "Name and location of the product manufacturer",
+    "stated": true
+   },
+   {
+    "name": "distributor",
+    "type": "string",
+    "description": "Name and location of the product distributor",
+    "stated": true
+   },
+   {
+    "name": "recall_number",
+    "type": "string",
+    "description": "CPSC recall identification number",
+    "stated": true
+   },
+   {
+    "name": "product_serial_number",
+    "type": "string",
+    "description": "Serial number of the recalled product",
+    "stated": false
+   },
+   {
+    "name": "remedy_instructions_url",
+    "type": "string",
+    "description": "URL where consumers can find remedy instructions",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-35",
+  "source_url": "https://www.cpsc.gov/Recalls/2026/Modine-Manufacturing-Company-Recalls-Airedale-Heating-and-Cooling-Ventilation-Fans-Due-to-Fire-Hazard",
+  "kind": "CPSC Recall Notice",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Name of Product:",
+  "crop_end": "Recall number:",
+  "fields": [
+   {
+    "name": "recall_date",
+    "type": "date",
+    "description": "The date the recall was announced",
+    "stated": true
+   },
+   {
+    "name": "recall_number",
+    "type": "string",
+    "description": "The official recall identification number",
+    "stated": true
+   },
+   {
+    "name": "product_name",
+    "type": "string",
+    "description": "Name of the recalled product as listed in the notice",
+    "stated": true
+   },
+   {
+    "name": "hazard_description",
+    "type": "string",
+    "description": "Description of the hazard that prompted the recall",
+    "stated": true
+   },
+   {
+    "name": "remedy",
+    "type": "string",
+    "description": "The remedy offered to consumers (e.g., repair, replace)",
+    "stated": true
+   },
+   {
+    "name": "units_affected",
+    "type": "integer",
+    "description": "Approximate number of units affected in the United States",
+    "stated": true
+   },
+   {
+    "name": "consumer_contact_phone",
+    "type": "string",
+    "description": "Toll‑free phone number for consumer inquiries",
+    "stated": true
+   },
+   {
+    "name": "consumer_contact_email",
+    "type": "string",
+    "description": "Email address provided for consumer contact",
+    "stated": true
+   },
+   {
+    "name": "manufacturer",
+    "type": "string",
+    "description": "Name of the company that manufactured the product",
+    "stated": true
+   },
+   {
+    "name": "manufactured_in",
+    "type": "string",
+    "description": "Country where the product was manufactured",
+    "stated": true
+   },
+   {
+    "name": "recall_reason_code",
+    "type": "enum",
+    "options": [
+     "fire_hazard",
+     "electrical",
+     "mechanical",
+     "other"
+    ],
+    "description": "Code indicating the primary reason for the recall",
+    "stated": false
+   },
+   {
+    "name": "product_price_range",
+    "type": "string",
+    "description": "Typical retail price range of the recalled product",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-36",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1123360/000112760222006668/xslF345X03/form4.xml",
+  "kind": "SEC Form 4 – Statement of Changes in Beneficial Ownership",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "SLOAN JEFFREY STEVEN",
+  "crop_end": "/s/ David L. Green, attorney-in-fact for Jeffrey S. Sloan",
+  "fields": [
+   {
+    "name": "reporting_person_name",
+    "type": "string",
+    "description": "Full name of the reporting person as shown on the form",
+    "stated": true
+   },
+   {
+    "name": "reporting_person_address",
+    "type": "string",
+    "description": "Street address, city, state and zip of the reporting person",
+    "stated": true
+   },
+   {
+    "name": "issuer_name",
+    "type": "string",
+    "description": "Name of the issuer whose securities are reported",
+    "stated": true
+   },
+   {
+    "name": "issuer_ticker",
+    "type": "string",
+    "description": "Ticker symbol of the issuer",
+    "stated": true
+   },
+   {
+    "name": "relationship_director",
+    "type": "enum",
+    "options": [
+     "Director",
+     "Officer",
+     "CEO",
+     "Other"
+    ],
+    "description": "Whether the reporting person is a director of the issuer (checked box)",
+    "stated": true
+   },
+   {
+    "name": "transaction_date_earliest",
+    "type": "date",
+    "description": "Earliest transaction date reported on the form (MM/DD/YYYY)",
+    "stated": true
+   },
+   {
+    "name": "securities_acquired",
+    "type": "integer",
+    "description": "Number of securities acquired in the first listed transaction (27,200)",
+    "stated": true
+   },
+   {
+    "name": "price_per_share",
+    "type": "number",
+    "description": "Price per share for the first listed transaction ($136.02)",
+    "stated": true
+   },
+   {
+    "name": "transaction_code",
+    "type": "string",
+    "description": "Transaction code for the first listed transaction (e.g., A(1))",
+    "stated": true
+   },
+   {
+    "name": "signatory_name",
+    "type": "string",
+    "description": "Name of the person who signed the form",
+    "stated": true
+   },
+   {
+    "name": "reporting_person_cik",
+    "type": "string",
+    "description": "Central Index Key (CIK) of the reporting person",
+    "stated": false
+   },
+   {
+    "name": "total_shares_owned",
+    "type": "integer",
+    "description": "Total number of shares beneficially owned after the reported transactions",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-37",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1321655/000170518926000013/xslF345X06/wk-form4_1784937605.xml",
+  "kind": "SEC Form 4 – Statement of Changes in Beneficial Ownership",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "[Buckley Jeffrey]",
+  "crop_end": "/s/ Devon Klein, under power of attorney",
+  "fields": [
+   {
+    "name": "reporting_person_name",
+    "type": "string",
+    "description": "Full name of the reporting person as shown on the form",
+    "stated": true
+   },
+   {
+    "name": "reporting_person_address",
+    "type": "string",
+    "description": "Complete mailing address of the reporting person (street, city, state, zip, country)",
+    "stated": true
+   },
+   {
+    "name": "issuer_name",
+    "type": "string",
+    "description": "Name of the issuer of the securities",
+    "stated": true
+   },
+   {
+    "name": "issuer_ticker",
+    "type": "string",
+    "description": "Ticker symbol of the issuer",
+    "stated": true
+   },
+   {
+    "name": "officer_title",
+    "type": "string",
+    "description": "Title of the reporting person if they are an officer of the issuer",
+    "stated": true
+   },
+   {
+    "name": "transaction_date",
+    "type": "date",
+    "description": "Date of the earliest transaction reported (MM/DD/YYYY)",
+    "stated": true
+   },
+   {
+    "name": "transaction_code",
+    "type": "enum",
+    "options": [
+     "V",
+     "P",
+     "S",
+     "A",
+     "D"
+    ],
+    "description": "Transaction code indicating the nature of the transaction (Instr. 8)",
+    "stated": true
+   },
+   {
+    "name": "securities_acquired",
+    "type": "integer",
+    "description": "Number of securities acquired (or disposed of) in the transaction",
+    "stated": true
+   },
+   {
+    "name": "derivative_price",
+    "type": "number",
+    "description": "Exercise or conversion price of the derivative security",
+    "stated": true
+   },
+   {
+    "name": "signature_date",
+    "type": "date",
+    "description": "Date the reporting person signed the form",
+    "stated": true
+   },
+   {
+    "name": "transaction_type",
+    "type": "enum",
+    "options": [
+     "Acquisition",
+     "Disposition"
+    ],
+    "description": "Whether the reported transaction was an acquisition or a disposition of securities",
+    "stated": false
+   },
+   {
+    "name": "filing_status",
+    "type": "enum",
+    "options": [
+     "Original",
+     "Amendment"
+    ],
+    "description": "Indicates if the filing is an original submission or an amendment to a prior filing",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-38",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1638826/000163882626000081/xslF345X06/form4.xml",
+  "kind": "SEC Form 4 – Statement of Changes in Beneficial Ownership",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Name and Address of Reporting Person\\*",
+  "crop_end": "/s/ Travis Shrout, Attorney-in-Fact",
+  "fields": [
+   {
+    "name": "reporting_person_name",
+    "type": "string",
+    "description": "Full name of the reporting person (e.g., Kuzoyan Vahe)",
+    "stated": true
+   },
+   {
+    "name": "reporting_person_address",
+    "type": "string",
+    "description": "Mailing address of the reporting person as shown on the form",
+    "stated": true
+   },
+   {
+    "name": "issuer_name",
+    "type": "string",
+    "description": "Name of the issuer whose securities are being reported",
+    "stated": true
+   },
+   {
+    "name": "issuer_ticker",
+    "type": "string",
+    "description": "Ticker symbol of the issuer (e.g., TTAN)",
+    "stated": true
+   },
+   {
+    "name": "relationship_director",
+    "type": "enum",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "description": "Whether the reporting person is a director of the issuer (checked = Yes)",
+    "stated": true
+   },
+   {
+    "name": "relationship_officer",
+    "type": "enum",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "description": "Whether the reporting person is an officer of the issuer (checked = Yes)",
+    "stated": true
+   },
+   {
+    "name": "relationship_10_percent_owner",
+    "type": "enum",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "description": "Whether the reporting person owns 10% or more of the issuer (checked = Yes)",
+    "stated": true
+   },
+   {
+    "name": "earliest_transaction_date",
+    "type": "date",
+    "description": "Date of the earliest transaction reported in the form (MM/DD/YYYY)",
+    "stated": true
+   },
+   {
+    "name": "form_filed_by_one_reporting_person",
+    "type": "enum",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "description": "Indicates if the form was filed by a single reporting person (checked = Yes)",
+    "stated": true
+   },
+   {
+    "name": "transaction_code_first_row",
+    "type": "enum",
+    "options": [
+     "C(1)",
+     "S(2)",
+     "D"
+    ],
+    "description": "Transaction code from the first row of Table I (e.g., C(1) for acquisition)",
+    "stated": true
+   },
+   {
+    "name": "reporting_person_email",
+    "type": "string",
+    "description": "Email address of the reporting person, if provided",
+    "stated": false
+   },
+   {
+    "name": "average_transaction_price",
+    "type": "number",
+    "description": "Weighted average price per share for the reported transactions",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-39",
+  "source_url": "https://www.osha.gov/ords/imis/establishment.inspection_detail?id=1359158.015",
+  "kind": "OSHA Inspection Detail Report",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "**Inspection Nr**: 1359158.015",
+  "crop_end": "Z - Issued",
+  "fields": [
+   {
+    "name": "inspection_number",
+    "type": "string",
+    "description": "The OSHA inspection number (e.g., 1359158.015).",
+    "stated": true
+   },
+   {
+    "name": "report_id",
+    "type": "string",
+    "description": "The report identifier assigned by OSHA (e.g., 0257250).",
+    "stated": true
+   },
+   {
+    "name": "date_opened",
+    "type": "date",
+    "description": "The date the inspection case was opened (MM/DD/YYYY).",
+    "stated": true
+   },
+   {
+    "name": "site_address",
+    "type": "string",
+    "description": "The physical address of the inspected site.",
+    "stated": true
+   },
+   {
+    "name": "mailing_address",
+    "type": "string",
+    "description": "The mailing address listed for the employer.",
+    "stated": true
+   },
+   {
+    "name": "inspection_type",
+    "type": "enum",
+    "options": [
+     "Referral",
+     "Inspection",
+     "Audit"
+    ],
+    "description": "The type of OSHA inspection (e.g., Referral).",
+    "stated": true
+   },
+   {
+    "name": "scope",
+    "type": "enum",
+    "options": [
+     "Partial",
+     "Full"
+    ],
+    "description": "The scope of the inspection (Partial or Full).",
+    "stated": true
+   },
+   {
+    "name": "ownership",
+    "type": "enum",
+    "options": [
+     "StateGovt",
+     "Private",
+     "Federal",
+     "Local"
+    ],
+    "description": "The ownership category of the inspected entity.",
+    "stated": true
+   },
+   {
+    "name": "initial_penalty",
+    "type": "number",
+    "description": "The initial monetary penalty assessed (in dollars).",
+    "stated": true
+   },
+   {
+    "name": "citation_id",
+    "type": "string",
+    "description": "The citation identifier for the violation (e.g., 01001).",
+    "stated": true
+   },
+   {
+    "name": "employer_name",
+    "type": "string",
+    "description": "The legal name of the employer being inspected.",
+    "stated": false
+   },
+   {
+    "name": "violation_status",
+    "type": "enum",
+    "options": [
+     "Open",
+     "Closed",
+     "Pending"
+    ],
+    "description": "The current status of the violation (e.g., Open).",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-40",
+  "source_url": "https://www.fsis.usda.gov/recalls-alerts/brucepac-recalls-ready-eat-meat-and-poultry-products-due-possible-listeria",
+  "kind": "Food Recall Notice",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "BrucePac Recalls Ready-To-Eat Meat and Poultry Products",
+  "crop_end": "Last Updated: Nov 12, 2024",
+  "fields": [
+   {
+    "name": "recall_number",
+    "type": "string",
+    "description": "The recall identification number (e.g., 028-2024)",
+    "stated": true
+   },
+   {
+    "name": "recall_date",
+    "type": "date",
+    "description": "The date the recall was announced (e.g., Oct. 9, 2024)",
+    "stated": true
+   },
+   {
+    "name": "total_weight_lbs",
+    "type": "number",
+    "description": "Total weight of recalled product in pounds (e.g., 11765285)",
+    "stated": true
+   },
+   {
+    "name": "production_start_date",
+    "type": "date",
+    "description": "Earliest production date of the recalled items (e.g., May 31, 2024)",
+    "stated": true
+   },
+   {
+    "name": "production_end_date",
+    "type": "date",
+    "description": "Latest production date of the recalled items (e.g., Oct. 8, 2024)",
+    "stated": true
+   },
+   {
+    "name": "establishment_number",
+    "type": "string",
+    "description": "USDA establishment number(s) appearing on the product label (e.g., 51205 or P-51205)",
+    "stated": true
+   },
+   {
+    "name": "company_name",
+    "type": "string",
+    "description": "Name of the company issuing the recall (e.g., BrucePac)",
+    "stated": true
+   },
+   {
+    "name": "company_location",
+    "type": "string",
+    "description": "City and state where the company is located (e.g., Durant, OK)",
+    "stated": true
+   },
+   {
+    "name": "contact_name",
+    "type": "string",
+    "description": "Name of the company contact for the recall (e.g., Jeff Golangco)",
+    "stated": true
+   },
+   {
+    "name": "contact_phone",
+    "type": "string",
+    "description": "Phone number for the company contact (e.g., 503-874-3000)",
+    "stated": true
+   },
+   {
+    "name": "hazard_type",
+    "type": "enum",
+    "options": [
+     "Listeria monocytogenes",
+     "Salmonella",
+     "E. coli"
+    ],
+    "description": "The type of microbial hazard prompting the recall",
+    "stated": false
+   },
+   {
+    "name": "distribution_type",
+    "type": "enum",
+    "options": [
+     "Retail",
+     "Food Service",
+     "Institutional"
+    ],
+    "description": "Primary channel through which the recalled product was distributed",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-41",
+  "source_url": "https://www.fsis.usda.gov/recalls-alerts/star-meat-delivery-inc--recalls-raw-pork-beef-and-goat-products-produced-without",
+  "kind": "Food Recall Notice",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Star Meat Delivery Inc. Recalls Raw Pork, Beef, and Goat Products Produced Without the Benefit of Inspection",
+  "crop_end": "Last Updated: Sep 28, 2026",
+  "fields": [
+   {
+    "name": "recall_number",
+    "type": "string",
+    "description": "The FSIS recall identification number (e.g., 022-2026).",
+    "stated": true
+   },
+   {
+    "name": "recall_class",
+    "type": "enum",
+    "options": [
+     "Class I",
+     "Class II",
+     "Class III"
+    ],
+    "description": "The recall classification indicating health risk (e.g., High - Class I).",
+    "stated": true
+   },
+   {
+    "name": "recall_status",
+    "type": "enum",
+    "options": [
+     "Active",
+     "Closed",
+     "Terminated"
+    ],
+    "description": "Current status of the recall as listed (e.g., Active).",
+    "stated": true
+   },
+   {
+    "name": "recall_date",
+    "type": "date",
+    "description": "Date the recall was announced (e.g., 2026-09-22).",
+    "stated": true
+   },
+   {
+    "name": "company_name",
+    "type": "string",
+    "description": "Name of the firm that issued the recall (e.g., Star Meat Delivery Inc.).",
+    "stated": true
+   },
+   {
+    "name": "company_location",
+    "type": "string",
+    "description": "City and state where the company is located (e.g., Lucama, N.C.).",
+    "stated": true
+   },
+   {
+    "name": "total_weight_pounds",
+    "type": "number",
+    "description": "Approximate total weight of recalled product in pounds (e.g., 167639).",
+    "stated": true
+   },
+   {
+    "name": "establishment_number",
+    "type": "string",
+    "description": "False USDA establishment number appearing on the product (e.g., EST. 1363).",
+    "stated": true
+   },
+   {
+    "name": "contact_name",
+    "type": "string",
+    "description": "Name of the media contact for the company (e.g., Jennifer Joyner).",
+    "stated": true
+   },
+   {
+    "name": "contact_phone",
+    "type": "string",
+    "description": "Phone number for the media contact (e.g., 252-239-0610).",
+    "stated": true
+   },
+   {
+    "name": "distribution_state",
+    "type": "string",
+    "description": "U.S. state(s) where the recalled product was distributed.",
+    "stated": false
+   },
+   {
+    "name": "hazard_type",
+    "type": "enum",
+    "options": [
+     "Pathogenic bacteria",
+     "Undeclared allergens",
+     "Chemical contamination",
+     "Physical contamination"
+    ],
+    "description": "Primary health hazard prompting the recall.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-42",
+  "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/liebel-flarsheim-company-llc-711508-10172025",
+  "kind": "FDA Warning Letter",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Recipient Name\n\nMr. James Daniel Bailey",
+  "crop_end": "Sincerely,\n\n/S/\n\nFrancis Godwin",
+  "fields": [
+   {
+    "name": "recipient_name",
+    "type": "string",
+    "description": "Full name of the letter recipient (e.g., James Daniel Bailey)",
+    "stated": true
+   },
+   {
+    "name": "recipient_title",
+    "type": "string",
+    "description": "Job title of the recipient (e.g., Site/Plant Director)",
+    "stated": true
+   },
+   {
+    "name": "company_name",
+    "type": "string",
+    "description": "Name of the firm receiving the warning letter (e.g., Liebel-Flarsheim Company LLC)",
+    "stated": true
+   },
+   {
+    "name": "company_address",
+    "type": "string",
+    "description": "Street address, city, state, ZIP and country of the recipient firm",
+    "stated": true
+   },
+   {
+    "name": "reference_number",
+    "type": "string",
+    "description": "FDA reference number for the warning letter (e.g., 320-26-06)",
+    "stated": true
+   },
+   {
+    "name": "warning_letter_date",
+    "type": "date",
+    "description": "Date the warning letter was issued (e.g., October 17, 2025)",
+    "stated": true
+   },
+   {
+    "name": "facility_fei",
+    "type": "string",
+    "description": "FDA Facility Establishment Identifier (FEI) for the inspected site (e.g., 1028892)",
+    "stated": true
+   },
+   {
+    "name": "inspection_dates",
+    "type": "string",
+    "description": "Period during which the FDA inspection was conducted (e.g., March 25 to April 8, 2025)",
+    "stated": true
+   },
+   {
+    "name": "product_type",
+    "type": "enum",
+    "options": [
+     "Drugs",
+     "Biologics",
+     "Medical Devices",
+     "Food",
+     "Cosmetics"
+    ],
+    "description": "Category of product referenced in the warning letter (e.g., Drugs)",
+    "stated": true
+   },
+   {
+    "name": "delivery_method",
+    "type": "string",
+    "description": "Method used to deliver the warning letter (e.g., Via Electronic Mail - Delivery and Read Receipt Requested)",
+    "stated": true
+   },
+   {
+    "name": "response_due_days",
+    "type": "integer",
+    "description": "Number of working days the recipient has to respond to the warning letter (default 15)",
+    "stated": false
+   },
+   {
+    "name": "regulatory_office_email",
+    "type": "string",
+    "description": "Email address of the FDA office to which the response should be sent",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-43",
+  "source_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bio-medical-pharmaceutical-manufacturing-corporation-719654-02052026",
+  "kind": "FDA Warning Letter",
+  "usable": false,
+  "why_not": "crop markers not found exactly once, in order",
+  "crop_start": "Recipient Name\n\nMr. Yanzhuan Zheng",
+  "crop_end": "FEI 1650090",
+  "fields": [
+   {
+    "name": "reference_number",
+    "type": "string",
+    "description": "The FDA warning letter reference number (e.g., 320-26-42).",
+    "stated": true
+   },
+   {
+    "name": "warning_date",
+    "type": "date",
+    "description": "The date the warning letter was issued (e.g., February 5, 2026).",
+    "stated": true
+   },
+   {
+    "name": "recipient_name",
+    "type": "string",
+    "description": "Full name of the letter recipient (e.g., Mr. Yanzhuan Zheng).",
+    "stated": true
+   },
+   {
+    "name": "recipient_title",
+    "type": "string",
+    "description": "Job title of the recipient (e.g., Owner/President).",
+    "stated": true
+   },
+   {
+    "name": "recipient_company",
+    "type": "string",
+    "description": "Name of the recipient’s company (e.g., Bio-Medical Pharmaceutical Manufacturing Corporation).",
+    "stated": true
+   },
+   {
+    "name": "recipient_address",
+    "type": "string",
+    "description": "Street address of the recipient (e.g., 4311 South Drive).",
+    "stated": true
+   },
+   {
+    "name": "recipient_city",
+    "type": "string",
+    "description": "City of the recipient’s address (e.g., Houston).",
+    "stated": true
+   },
+   {
+    "name": "recipient_state",
+    "type": "string",
+    "description": "State abbreviation of the recipient’s address (e.g., TX).",
+    "stated": true
+   },
+   {
+    "name": "recipient_zip",
+    "type": "string",
+    "description": "ZIP code of the recipient’s address (e.g., 77053).",
+    "stated": true
+   },
+   {
+    "name": "fei_number",
+    "type": "string",
+    "description": "Facility Establishment Identifier assigned by FDA (e.g., 1650090).",
+    "stated": true
+   },
+   {
+    "name": "response_due_date",
+    "type": "date",
+    "description": "The date by which the recipient must respond to the warning letter.",
+    "stated": false
+   },
+   {
+    "name": "enforcement_action",
+    "type": "enum",
+    "options": [
+     "no_action",
+     "reinspection",
+     "seizure",
+     "injunction",
+     "export_certificate_withheld"
+    ],
+    "description": "Potential enforcement action indicated in the warning letter.",
+    "stated": false
+   }
+  ]
+ },
+ {
+  "doc": "app-44",
+  "source_url": "https://www.epa.gov/ne/bar-mk-llc-clean-water-act-public-notice",
+  "kind": "EPA Clean Water Act Administrative Penalty Public Notice",
+  "usable": true,
+  "why_not": "",
+  "crop_start": "Bar MK, L.L.C. - Clean Water Act Public Notice",
+  "crop_end": "Last updated on June 8, 2026",
+  "fields": [
+   {
+    "name": "respondent_name",
+    "type": "string",
+    "description": "Name of the respondent entity",
+    "stated": true
+   },
+   {
+    "name": "respondent_address",
+    "type": "string",
+    "description": "Street address and city/state of the respondent",
+    "stated": true
+   },
+   {
+    "name": "penalty_amount",
+    "type": "number",
+    "description": "Proposed civil penalty amount in US dollars",
+    "stated": true
+   },
+   {
+    "name": "docket_number",
+    "type": "string",
+    "description": "EPA docket identification number for the proceeding",
+    "stated": true
+   },
+   {
+    "name": "notice_date",
+    "type": "date",
+    "description": "Date the notice was issued (as shown in the signature block)",
+    "stated": true
+   },
+   {
+    "name": "comments_due_date",
+    "type": "date",
+    "description": "Deadline for submitting written comments on the proposed penalty",
+    "stated": true
+   },
+   {
+    "name": "water_body",
+    "type": "string",
+    "description": "Name of the water body alleged to have been polluted",
+    "stated": true
+   },
+   {
+    "name": "epa_region",
+    "type": "string",
+    "description": "EPA regional office handling the case",
+    "stated": true
+   },
+   {
+    "name": "epa_contact_name",
+    "type": "string",
+    "description": "Name of the EPA contact person listed for technical questions",
+    "stated": true
+   },
+   {
+    "name": "epa_contact_phone",
+    "type": "string",
+    "description": "Phone number of the EPA contact person",
+    "stated": true
+   },
+   {
+    "name": "hearing_requested",
+    "type": "enum",
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "description": "Whether the respondent has requested a hearing on the proposed penalty",
+    "stated": false
+   },
+   {
+    "name": "settlement_amount",
+    "type": "number",
+    "description": "Final settlement amount if the case is resolved by agreement",
+    "stated": false
+   }
+  ]
+ }
+]

@@ -61,6 +61,8 @@ Code that generates and checks all of it: `groundex/` in the
 | `real_renamed` (made 2026-12-07; added to this dataset 2026-12-08) | 22 | The `real` rows with reworded field names and descriptions (ids end in `-rn`); the same two rows are pointers without text. |
 | `public_docs` (made 2026-12-07; added to this dataset 2026-12-08) | 14 | The real-applications check: 14 more public specimen documents with 12 requested fields each and no gold answers (`stated` marks the fields the document states); `pub-05` is a pointer (its text's SHA-256 is kept) because its licence is not confirmed. The blind verdicts are in the code repository's `results/public_docs.json`. |
 
+The 27 documents of the larger real-applications check (2026-12-10; fields written by openai/gpt-oss-120b, replies judged by three open models) are in the code repository's `results/runs/20261210-apps-panel/items-published.jsonl`, with 7 of them as pointers (texts written by private filers); the verdicts and the judges' reasons are in `results/runs/20261210-apps-panel/` and the tallies in `results/apps_panel.json`.
+
 Each eval seed is its own configuration: the requested fields, and so the `gold` keys, differ by document family, so the seeds cannot share one schema in `datasets` (`load_dataset("trebell/groundex-data", "eval_s1")`). The evaluation code reads the JSONL files directly.
 
 ## How it was made

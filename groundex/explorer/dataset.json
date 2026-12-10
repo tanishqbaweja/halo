@@ -59,11 +59,11 @@
      "EMILY PARK",
      "13.6",
      "MALE",
-     "5.6",
-     "6.8",
      "141",
      "155",
+     "5.6",
      "6.7",
+     "6.8",
      "16",
      "N"
     ]
@@ -78,8 +78,8 @@
     "stated_values": [
      "Pets are not allowed",
      "Yasmin Martin",
-     "Jul 1, 2025",
      "Emily Ramos",
+     "Jul 1, 2025",
      "C$1,070.00",
      "C$1,605.00",
      "C$100.00",
@@ -96,14 +96,14 @@
     "generated": "From: Payroll Team\nSubject: Payslip notificatíon\n\nHi there,\n\nYour pay for the period Sunday, October 20, 2024 to Saturday, November 2, 2O24 has been processed. The money will reach your account ending 8436 on Friday, November 8, 2024. Thís notice is for Mei Muller, employee number EMP-07926. Your role on file is Project Coordinator in Marketing.\n\nGross pay for the period was 2,403.85.\n\nWe deducted;\n- Federal Withholding: 2S7.37\n- OASDI: l49.04\n- Medicare: 34.86\n-  Health Plan (pre-tax): 88.00\nTotal deducted:  529.27\n\nYour net páy is 1,874.58.\nAll amounts in USD.\n\nIn addition, Brightwater Pharma Co. paid Employer Health Contribution of 272.8O, which is not deducted from your pay. Your vacátíon balance stánds  at 127.75 hrs.\n\nThe full payslip is available in the emp1oyee self-service portal.\n\nBest wishes,\nPayro1l Team\nBrightwater Pharma Co.",
     "rewrite": "Hey, just a heads-up on your latest pay:\n\n- Pay period started **Sunday, October 20, 2024**\n- Gross pay: **2,403.85**\n- Deductions: Federal Withholding **2S7.37**, OASDI **l49.04**\n- Net pay: **1,874.58**\n- Funds will land on **Friday, November 8, 2024**\n- Employee ID: **EMP-07926**\n- Role: **Project Coordinator** in **Marketing**\n- Employer: **Brightwater Pharma Co.**",
     "stated_values": [
-     "Sunday, October 20, 2024",
      "Friday, November 8, 2024",
+     "Sunday, October 20, 2024",
      "Brightwater Pharma Co.",
      "Project Coordinator",
-     "Marketing",
      "EMP-07926",
-     "2,403.85",
+     "Marketing",
      "1,874.58",
+     "2,403.85",
      "2S7.37",
      "l49.04"
     ]

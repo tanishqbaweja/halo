@@ -11,14 +11,14 @@
   {
    "Platform": "Modal",
    "What ran there": "SFT, offline-GRPO runs for the White Circle study, vLLM evaluation and sampling, reproduction checks (each on one H100), two feasibility runs on a 24 GB L4 (BF16 and FP8), White Circle scoring on CPU and the demo Space's cost guard (a CPU job every 10 minutes)",
-   "How much": "About $125 of credits by 2026-12-10",
+   "How much": "About $125 of credits by 2026-12-10; every app run through 2026-12-09 and its cost is listed in results/modal_usage.json",
    "Why": "On-demand GPUs for a project with no local GPU"
   },
   {
    "Platform": "Nebius Token Factory",
-   "What ran there": "Training-document rewrites by three open models (1,036 documents sent, 841 kept) and reworded field definitions (657 definitions)",
-   "How much": "About $2.1 (ledger estimate)",
-   "Why": "Access to several large open models through one API"
+   "What ran there": "Training-document rewrites by three open models (1,036 documents sent, 841 kept) and reworded field definitions (657 definitions); for the larger real-applications check, gpt-oss-120b screened 45 scraped documents and wrote the fields of the 27 kept, and three judges from model families other than gpt-oss's (DeepSeek-V4-Pro, GLM-5.4, Kimi-K3.1-Pro) rated both models' replies blind on 41 documents",
+   "How much": "About $2.1 for the rewrites and definitions (ledger estimate); about $6.37 for the check (its recorded tokens at the catalog prices, above the registered estimate of $3-6)",
+   "Why": "Several large open models through one API, for the rewrites and as independent judges (DeepSeek both wrote rewrites and judged)"
   },
   {
    "Platform": "White Circle",
@@ -34,15 +34,15 @@
   },
   {
    "Platform": "Firecrawl",
-   "What ran there": "Scraping 24 real specimen documents (22 kept), rebuilding licence-limited rows, and searching for and scraping 18 more public documents for the real-applications check",
-   "How much": "438 credits",
+   "What ran there": "Scraping 24 real specimen documents (22 kept), rebuilding licence-limited rows, and searching for and scraping 18 more public documents for the real-applications check, and 58 searches and 45 scrapes for its larger version (27 documents kept)",
+   "How much": "728 credits",
    "Why": "Clean text from public PDFs and pages"
   },
   {
    "Platform": "Lovable",
-   "What ran there": "A results explorer, groundex-results-atlas.lovable.app, built by prompting Lovable with the entry's results data (groundex/explorer/data.json, generated from the results files by scripts/explorer_data.py); every number on the published app was checked against that file, and only chart axis ticks did not match",
-   "How much": "2.20 credits",
-   "Why": "An interactive view of every result on one page"
+   "What ran there": "The entry's interactive showcase, groundex-results-atlas.lovable.app, built by prompting Lovable: both models' saved replies on seven evaluation documents with every quote highlighted where it sits, a live page that calls the demo Space, the results, the SFT loss curve, the White Circle study checkpoint by checkpoint, the training data (with the Nebius rewrites beside their originals) and every Modal run through 2026-12-09. It reads groundex/explorer/*.json from this repository at runtime; scripts generate those files from the results",
+   "How much": "20.7 credits",
+   "Why": "Anyone can check a result against the documents and replies behind it, and try the model"
   },
   {
    "Platform": "Mistral API (not a partner track)",
@@ -52,7 +52,7 @@
   },
   {
    "Platform": "Hugging Face",
-   "What ran there": "Hosting the model, dataset, this page and demo Space. The demo runs on one 24 GB GPU (an A10G, or an L4 when no A10G is free) paid from Hugging Face credits and sleeps after 30 idle minutes. A cost guard running on Modal every 10 minutes pauses the Space after 3 consecutive hours awake, after 15 awake hours before Dec 14 (then paused until Dec 14) and after 30 awake hours from Dec 14.",
+   "What ran there": "Hosting the model, dataset, this page and demo Space. The demo runs on one 24 GB GPU (an A10G, or an L4 when no A10G is free) paid from Hugging Face credits and sleeps after 30 idle minutes. A cost guard running on Modal every 10 minutes pauses the Space after 3 consecutive hours awake, after 15 awake hours before Dec 14 (then paused until Dec 14) and after 40 awake hours from Dec 14.",
    "How much": "About $9 of credits by 2026-12-10 (estimate from awake time)",
    "Why": "A live demo anyone can try"
   }
