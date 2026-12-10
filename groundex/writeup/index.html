@@ -678,6 +678,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <li><strong>Code:</strong> <a href="https://github.com/tanishqbaweja/halo/tree/work/groundex">github.com/tanishqbaweja/halo</a>, branch <code>work</code>, folder <code>groundex/</code>. Includes configurations, run logs and the model replies behind the reported scores (the per-item answers of the base model and groundex on the first, smaller general check, and those of the first run of the evaluation command in Halo's vLLM image were not saved). <code>results/runs/README.md</code> maps each reported number to its corresponding files.</li>
 <li><strong>Model:</strong> <a href="https://huggingface.co/trebell/ministral3-8b-groundex">huggingface.co/trebell/ministral3-8b-groundex</a></li>
 <li><strong>Dataset:</strong> <a href="https://huggingface.co/datasets/trebell/groundex-data">huggingface.co/datasets/trebell/groundex-data</a></li>
+<li><strong>Results explorer (built with Lovable):</strong> <a href="https://groundex-results-atlas.lovable.app">groundex-results-atlas.lovable.app</a>, which renders <code>groundex/explorer/data.json</code></li>
 </ul>
 <h2>Third-party models, datasets and tools</h2>
 <h3>Models</h3>
@@ -835,6 +836,11 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <td>Real-document text extraction</td>
 </tr>
 <tr>
+<td>Lovable</td>
+<td>web app builder, 2026-12-10</td>
+<td>The results explorer</td>
+</tr>
+<tr>
 <td>Claude Code</td>
 <td>2.1.337</td>
 <td>Coding agent</td>
@@ -881,6 +887,12 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <td>Scraping 24 real specimen documents (22 kept), rebuilding licence-limited rows, and searching for and scraping 18 more public documents for the real-applications check</td>
 <td>438 credits</td>
 <td>Clean text from public PDFs and pages</td>
+</tr>
+<tr>
+<td>Lovable</td>
+<td>A results explorer, <a href="https://groundex-results-atlas.lovable.app">groundex-results-atlas.lovable.app</a>, built by prompting Lovable with the entry's results data (<code>groundex/explorer/data.json</code>, generated from the results files by <code>scripts/explorer_data.py</code>); every number on the published app was checked against that file, and only chart axis ticks did not match</td>
+<td>2.20 credits</td>
+<td>An interactive view of every result on one page</td>
 </tr>
 <tr>
 <td>Mistral API (not a partner track)</td>

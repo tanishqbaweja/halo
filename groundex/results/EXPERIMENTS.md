@@ -1449,3 +1449,12 @@ Entry template:
   (unchanged). White Circle usage endpoint: 3,153 checks, $0 (unchanged). Hugging Face: the demo guard counts 450
   awake minutes (unchanged since 12-09), so about $9 of credits stays the estimate. Nebius and Mistral: no use since
   the ledger estimates (about $2.1 and $0.8).
+
+## 2026-12-10 09:09 IST: a results explorer built with Lovable (partner track lovable, D28)
+- groundex/scripts/explorer_data.py writes groundex/explorer/data.json: every number copied from the manifest's
+  result points (by exact label) or results/*.json, nothing typed by hand. One prompt to Lovable (Build mode) with
+  layout and style rules, the instruction to render the numbers exactly as given, and the data inline built the app;
+  published at https://groundex-results-atlas.lovable.app (project "Groundex Results Atlas"; 2.20 credits of the workspace's balance).
+- Check of the live app (rendered text read in the browser): 269 number tokens, every one found in data.json except
+  chart axis ticks (0.25, 0.75 on the bar chart; 3/6/9/12, 5/10/15/20, 6/12/18/24 and 25/50/75 percent on the
+  monitor charts).
