@@ -1482,3 +1482,34 @@ Entry template:
   real-0010 provider_name ("BETTER PLANTS" against "BETTER PLANTS ELECTRIC INC"), real-0016 lab_name (the labeller
   adds the street address), real-0020 ship_to_address (the labeller gives "SEE SCHEDULE"; the label is null). No label
   is changed.
+
+## 20261210-apps-panel (registered 2026-12-10 12:07 IST, before any call): a larger real-applications check, judged blind by a panel of open models on Nebius Token Factory
+Why: the real-applications check (20261207-public-docs) has 14 documents and was judged by two sub-agents of the coding
+agent. This check adds new public documents and replaces the judges with three open models from different families.
+- Documents: new public specimen documents found with Firecrawl search (queries in runs/20261210-apps-panel/queries.txt,
+  mostly US federal sources) and scraped with Firecrawl (Markdown). Target 36 usable documents. A document is usable if
+  its text holds a filled specimen (values, not a blank form or a reading guide), is not image-only, and is not one of
+  the 22 real or 14 public documents already used. Duplicates against every training document are checked as before
+  (MinHash over word 5-grams, Jaccard 0.8); any duplicate is dropped before the models run.
+- Fields: openai/gpt-oss-120b on Token Factory (not one of the judges) reads each candidate, says whether it is usable,
+  gives crop markers for the filled specimen, and writes 12 fields that fit it: 10 it states and 2 plausible ones it
+  does not, with name, type and description (the same format as 20261207-public-docs/fields.json). The prompt and
+  every reply are published. There are no gold labels.
+- Runs: base and groundex on Modal with the evaluation's serving settings (modal_jobs/eval_vllm.py, greedy, at most
+  2,048 output tokens), the same prompt as every other evaluation.
+- Judges: deepseek-ai/DeepSeek-V4-Pro-0813, zai-org/GLM-5.4 and moonshotai/Kimi-K3.1-Pro on Token Factory, temperature
+  0. Each sees one document, its field list and the two replies as "reply 1" and "reply 2", in an order alternated by
+  document (base first on even positions), and rates every field of both replies: correct; correct null (rightly
+  left empty); wrong value; answered but not stated; stated but missed; quote not in the document (value right). It
+  gives a one-line reason for each. The judges are not told which model wrote which reply.
+- The same three judges also rate the 14 documents of 20261207-public-docs (the saved replies), so the panel can be
+  compared with the earlier sub-agent verdicts.
+- Primary measure: fields fully right (correct or correct null) per model by the panel's majority (at least 2 of 3
+  judges give the same verdict) on the new documents; fields with no majority are counted and left out. Paired
+  bootstrap over documents (10,000 resamples) for the difference. Secondary: each judge's own counts; Fleiss' kappa
+  over the six verdicts; on the 14 earlier documents, the agreement of the panel's majority with the earlier verdicts;
+  a code check of the quotes (verbatim or not) next to the judges' "quote not in the document".
+- This is a check on new kinds of documents, not a benchmark: no labels, no model change, no decision depends on it.
+  It is reported whatever it shows, and its base-vs-model points go in the manifest.
+- Cost estimate: Firecrawl about 150-300 credits; Token Factory about $3-6 (definer about $0.2, three judges on 50
+  documents); Modal about $0.8 (two vLLM runs on one H100).
