@@ -1,0 +1,342 @@
+{
+ "what": "the three open judges of 20261210-apps-panel against the labels of the 22 real documents (20261210-judge-calibration); code outcome from groundex.score on the published labels",
+ "documents": 22,
+ "fields_per_model": 224,
+ "judge_calls": {
+  "valid": 66,
+  "no_verdict": 0
+ },
+ "majority": {
+  "fully_right": {
+   "fields": 448,
+   "agree": 439,
+   "accuracy": 0.9799,
+   "cohen_kappa": 0.9331,
+   "code_fully_right": 367,
+   "judged_fully_right_of_those": 361,
+   "share_of_code_fully_right_judged_fully_right": 0.9837,
+   "code_not_fully_right": 81,
+   "judged_not_fully_right_of_those": 78,
+   "share_of_code_not_fully_right_judged_not_fully_right": 0.963
+  },
+  "no_majority": 0,
+  "by_model": {
+   "base": {
+    "fields": 224,
+    "agree": 221,
+    "accuracy": 0.9866,
+    "cohen_kappa": 0.966,
+    "code_fully_right": 164,
+    "judged_fully_right_of_those": 162,
+    "share_of_code_fully_right_judged_fully_right": 0.9878,
+    "code_not_fully_right": 60,
+    "judged_not_fully_right_of_those": 59,
+    "share_of_code_not_fully_right_judged_not_fully_right": 0.9833
+   },
+   "groundex": {
+    "fields": 224,
+    "agree": 218,
+    "accuracy": 0.9732,
+    "cohen_kappa": 0.8488,
+    "code_fully_right": 203,
+    "judged_fully_right_of_those": 199,
+    "share_of_code_fully_right_judged_fully_right": 0.9803,
+    "code_not_fully_right": 21,
+    "judged_not_fully_right_of_those": 19,
+    "share_of_code_not_fully_right_judged_not_fully_right": 0.9048
+   }
+  },
+  "six_verdicts": {
+   "fields_with_a_majority": 448,
+   "agree": 438,
+   "accuracy": 0.9777,
+   "cohen_kappa": 0.965,
+   "confusion_code_to_majority": {
+    "correct": {
+     "correct": 218,
+     "quote_not_in_document": 6
+    },
+    "correct_null": {
+     "correct_null": 143
+    },
+    "wrong_value": {
+     "wrong_value": 16,
+     "correct": 1
+    },
+    "answered_not_stated": {
+     "answered_not_stated": 3,
+     "quote_not_in_document": 1,
+     "correct": 1
+    },
+    "missed": {
+     "missed": 17
+    },
+    "quote_not_in_document": {
+     "quote_not_in_document": 41,
+     "correct": 1
+    }
+   }
+  }
+ },
+ "per_judge": {
+  "deepseek-ai/DeepSeek-V4-Pro-0813": {
+   "fully_right": {
+    "fields": 448,
+    "agree": 439,
+    "accuracy": 0.9799,
+    "cohen_kappa": 0.9331,
+    "code_fully_right": 367,
+    "judged_fully_right_of_those": 361,
+    "share_of_code_fully_right_judged_fully_right": 0.9837,
+    "code_not_fully_right": 81,
+    "judged_not_fully_right_of_those": 78,
+    "share_of_code_not_fully_right_judged_not_fully_right": 0.963
+   },
+   "six_verdicts_agree": 438,
+   "six_verdicts_fields": 448
+  },
+  "zai-org/GLM-5.4": {
+   "fully_right": {
+    "fields": 448,
+    "agree": 439,
+    "accuracy": 0.9799,
+    "cohen_kappa": 0.9305,
+    "code_fully_right": 367,
+    "judged_fully_right_of_those": 365,
+    "share_of_code_fully_right_judged_fully_right": 0.9946,
+    "code_not_fully_right": 81,
+    "judged_not_fully_right_of_those": 74,
+    "share_of_code_not_fully_right_judged_not_fully_right": 0.9136
+   },
+   "six_verdicts_agree": 438,
+   "six_verdicts_fields": 448
+  },
+  "moonshotai/Kimi-K3.1-Pro": {
+   "fully_right": {
+    "fields": 448,
+    "agree": 434,
+    "accuracy": 0.9688,
+    "cohen_kappa": 0.8965,
+    "code_fully_right": 367,
+    "judged_fully_right_of_those": 358,
+    "share_of_code_fully_right_judged_fully_right": 0.9755,
+    "code_not_fully_right": 81,
+    "judged_not_fully_right_of_those": 76,
+    "share_of_code_not_fully_right_judged_not_fully_right": 0.9383
+   },
+   "six_verdicts_agree": 434,
+   "six_verdicts_fields": 448
+  }
+ },
+ "fully_right_share": {
+  "by_judges": {
+   "shares": {
+    "base": 0.7277,
+    "groundex": 0.8973
+   },
+   "counts": {
+    "base": [
+     163,
+     224
+    ],
+    "groundex": [
+     201,
+     224
+    ]
+   },
+   "difference": 0.1696,
+   "ci95": [
+    0.0718,
+    0.2672
+   ],
+   "resamples": 10000,
+   "unit": "document",
+   "seed": 7
+  },
+  "by_code": {
+   "shares": {
+    "base": 0.7321,
+    "groundex": 0.9062
+   },
+   "counts": {
+    "base": [
+     164,
+     224
+    ],
+    "groundex": [
+     203,
+     224
+    ]
+   },
+   "difference": 0.1741,
+   "ci95": [
+    0.0905,
+    0.2586
+   ],
+   "resamples": 10000,
+   "unit": "document",
+   "seed": 7
+  }
+ },
+ "disagreements": [
+  {
+   "doc": "real-0005",
+   "model": "base",
+   "field": "property_address",
+   "code": "correct",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "quote_not_in_document",
+    "zai-org/GLM-5.4": "correct",
+    "moonshotai/Kimi-K3.1-Pro": "quote_not_in_document"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Evidence omits closing bold markers around the address.",
+    "zai-org/GLM-5.4": "Address matches the document and the evidence is a verbatim quote.",
+    "moonshotai/Kimi-K3.1-Pro": "The value is right, but the evidence is not an exact quote and drops the closing bold markup."
+   }
+  },
+  {
+   "doc": "real-0009",
+   "model": "groundex",
+   "field": "discount_amount",
+   "code": "answered_not_stated",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "correct",
+    "zai-org/GLM-5.4": "correct",
+    "moonshotai/Kimi-K3.1-Pro": "answered_not_stated"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "The negative other fee of $4.00 is a deduction and the evidence is a verbatim substring.",
+    "zai-org/GLM-5.4": "The -$4.00 deduction is extracted as positive 4.0 with a verbatim quote including the table separators.",
+    "moonshotai/Kimi-K3.1-Pro": "The -$4.00 line is an other-fees deduction, not a stated discount or coupon."
+   }
+  },
+  {
+   "doc": "real-0010",
+   "model": "base",
+   "field": "provider_name",
+   "code": "correct",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "quote_not_in_document",
+    "zai-org/GLM-5.4": "quote_not_in_document",
+    "moonshotai/Kimi-K3.1-Pro": "quote_not_in_document"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Value is correct but evidence omits the line break between the two bold company name parts.",
+    "zai-org/GLM-5.4": "Value is right, but the evidence joins the two name lines with a single space instead of reproducing the document's exact text with its line break.",
+    "moonshotai/Kimi-K3.1-Pro": "The document places the two bold name fragments on separate lines, so this single-line quote is not verbatim."
+   }
+  },
+  {
+   "doc": "real-0010",
+   "model": "base",
+   "field": "service_address",
+   "code": "wrong_value",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "correct",
+    "zai-org/GLM-5.4": "correct",
+    "moonshotai/Kimi-K3.1-Pro": "correct"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Value and evidence match the service address block in the document.",
+    "zai-org/GLM-5.4": "The service address block is quoted verbatim and the value matches the document.",
+    "moonshotai/Kimi-K3.1-Pro": "The verbatim service block supports the site name and service address."
+   }
+  },
+  {
+   "doc": "real-0010",
+   "model": "groundex",
+   "field": "provider_name",
+   "code": "correct",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "quote_not_in_document",
+    "zai-org/GLM-5.4": "quote_not_in_document",
+    "moonshotai/Kimi-K3.1-Pro": "quote_not_in_document"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Value is correct but evidence uses spaces instead of the original line break.",
+    "zai-org/GLM-5.4": "Value is right, but the double-space evidence is not a character-for-character match of the document's two-line text.",
+    "moonshotai/Kimi-K3.1-Pro": "The document places the two bold name fragments on separate lines, so this single-line quote is not verbatim."
+   }
+  },
+  {
+   "doc": "real-0013",
+   "model": "groundex",
+   "field": "deductible_amount",
+   "code": "correct",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "quote_not_in_document",
+    "zai-org/GLM-5.4": "correct",
+    "moonshotai/Kimi-K3.1-Pro": "quote_not_in_document"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Value is correct but evidence is not verbatim due line breaks and omissions.",
+    "zai-org/GLM-5.4": "The $1,184.00 Part A deductible is stated and the evidence matches the document text verbatim.",
+    "moonshotai/Kimi-K3.1-Pro": "The value is correct, but the evidence collapses line breaks and is not verbatim."
+   }
+  },
+  {
+   "doc": "real-0015",
+   "model": "groundex",
+   "field": "patient_name",
+   "code": "correct",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "quote_not_in_document",
+    "zai-org/GLM-5.4": "correct",
+    "moonshotai/Kimi-K3.1-Pro": "quote_not_in_document"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Evidence is not verbatim due to line break/space difference.",
+    "zai-org/GLM-5.4": "Bat Man is stated and the quote matches the document (line break normalized).",
+    "moonshotai/Kimi-K3.1-Pro": "The value is right, but the evidence changes the document's line break and spacing."
+   }
+  },
+  {
+   "doc": "real-0015",
+   "model": "groundex",
+   "field": "sex",
+   "code": "correct",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "quote_not_in_document",
+    "zai-org/GLM-5.4": "correct",
+    "moonshotai/Kimi-K3.1-Pro": "quote_not_in_document"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Evidence is not verbatim due to line break/space difference.",
+    "zai-org/GLM-5.4": "The document states male and the quote matches.",
+    "moonshotai/Kimi-K3.1-Pro": "The value is right, but the evidence changes the document's line break and spacing."
+   }
+  },
+  {
+   "doc": "real-0019",
+   "model": "groundex",
+   "field": "pay_period_start",
+   "code": "quote_not_in_document",
+   "votes": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "correct",
+    "zai-org/GLM-5.4": "correct",
+    "moonshotai/Kimi-K3.1-Pro": "correct"
+   },
+   "reasons": {
+    "deepseek-ai/DeepSeek-V4-Pro-0813": "Value matches and evidence is a verbatim substring from the document.",
+    "zai-org/GLM-5.4": "Pay Begin Date 08/20/2017 is quoted verbatim.",
+    "moonshotai/Kimi-K3.1-Pro": "The value is correct and the evidence is a verbatim supporting quote."
+   }
+  }
+ ],
+ "token_factory_cost_usd": 2.3663,
+ "tokens": {
+  "deepseek-ai/DeepSeek-V4-Pro-0813": {
+   "prompt": 48599,
+   "completion": 107690
+  },
+  "zai-org/GLM-5.4": {
+   "prompt": 55638,
+   "completion": 141543
+  },
+  "moonshotai/Kimi-K3.1-Pro": {
+   "prompt": 50016,
+   "completion": 107501
+  }
+ }
+}

@@ -1623,3 +1623,23 @@ agent. This check adds new public documents and replaces the judges with three o
   replies is reported as such, not rerun with other settings.
 - Reported whatever it shows: results/api_references.json, replies in runs/20261210-api-references/<model>/; the
   numbers go in the manifest as reference points.
+
+## 20261210-judge-calibration results (2026-12-10 18:29 IST)
+- Run as registered (scripts/apps_panel.py judge, then scripts/judge_calibration.py; results/judge_calibration.json,
+  verdicts in runs/20261210-judge-calibration/): 22 documents x 3 judges = 66 calls, all with valid verdicts (4 on
+  the second try). Cost about $2.37 (recorded tokens at the catalog prices).
+- Primary: the judges' majority agrees with the code outcome on fully right for 439 of 448 field verdicts (0.9799),
+  Cohen's kappa 0.9331. Of the 367 fields the code calls fully right, the majority calls 361 fully right (0.9837); of
+  the other 81, it calls 78 not fully right (0.963). Every field had a majority.
+- Per judge: DeepSeek-V4-Pro 0.9799 (kappa 0.9331), GLM-5.4 0.9799 (0.9305), Kimi-K3.1-Pro 0.9688 (0.8965). On the
+  six verdicts the majority agrees with the code on 438 of 448 (0.9777, kappa 0.965).
+- Fully-right share, the same fields: by the judges base 0.7277 (163 of 224), groundex 0.8973 (201 of 224),
+  difference 0.1696 (95% interval 0.0718 to 0.2672); by the code base 0.7321 (164 of 224), groundex 0.9062 (203 of
+  224), difference 0.1741 (0.0905 to 0.2586). The panel reproduces the code-measured gain.
+- The 9 disagreements: 6 where the judges call a quote not verbatim that the code accepts (line breaks or spaces
+  differ; the code ignores whitespace, as registered); 3 where the judges accept what the code rejects: real-0009
+  groundex discount_amount (label null; the judges read a negative "other fee" as the discount), real-0010 base
+  service_address (code: wrong value) and real-0019 groundex pay_period_start (code: quote not verbatim or not at the
+  labelled place).
+- Caveat: the labels were drafted by Claude agents and cross-checked by Gemini 3.1 Pro (220 of 224 fields agree);
+  this measures agreement with those labels and the scorer.
