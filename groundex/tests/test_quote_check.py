@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from verify_then_trust import named_checks  # noqa: E402
 
 from groundex.generate import generate  # noqa: E402
-from groundex.quote_check import check, check_text, parse_fields  # noqa: E402
+from groundex.prompt import messages  # noqa: E402
+from groundex.quote_check import check, check_batch, check_text, parse_fields  # noqa: E402
 
 DOC = "ACME SUPPLY CO.\nInvoice No:   INV-1001\nIssued March 5, 2024\n| Item | Qty | Amount |\n| Bolts | 4 | 1,234.50 |\n"
 FIELDS = """invoice_number (string): The invoice number.
@@ -93,3 +94,21 @@ def test_reasons():
     assert by["name"]["reason"].startswith("quote shorter than")
     assert by["total"]["reason"] == "the quote does not carry the value" and by["total"]["span"] is not None
     assert by["long"]["reason"] == "quote longer than 200 characters" and by["long"]["span"] is not None
+
+
+def test_batch_formats_agree_with_single_checks():
+    """The three line formats of check_batch give the same verdicts as check() reply by reply; bad lines are skipped."""
+    items = generate("eval", 4, 5)
+    path = ROOT / "results/runs/20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl"
+    replies = {r["id"]: r["text"] for r in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if r}
+    halo_rows = [{"prompt": messages(it), "completions": [replies[it["id"]], "not json"]} for it in items]
+    plain_rows = [{"document": it["document"], "fields": it["fields"], "reply": replies[it["id"]]} for it in items]
+    id_rows = [{"id": it["id"], "text": replies[it["id"]]} for it in items]
+    items_text = "\n".join(json.dumps(it) for it in items)
+    expected = sum(check(it["document"], it["fields"], replies[it["id"]])["summary"]["accepted"] for it in items)
+    a = check_batch("\n".join(json.dumps(r) for r in halo_rows) + "\n{bad line")
+    b = check_batch("\n".join(json.dumps(r) for r in plain_rows))
+    c = check_batch("\n".join(json.dumps(r) for r in id_rows), items_text)
+    assert a["summary"]["replies"] == 10 and a["summary"]["parsed"] == 5 and len(a["skipped"]) == 1
+    assert a["summary"]["accepted"] == b["summary"]["accepted"] == c["summary"]["accepted"] == expected
+    assert b["summary"]["acceptance_rate"] == c["summary"]["acceptance_rate"]

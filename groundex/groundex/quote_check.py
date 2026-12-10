@@ -12,6 +12,7 @@ options. A passing check is not proof: on the 22 real documents the rule accepte
 (results/verify_then_trust.json).
 
     python -m groundex.quote_check --document doc.md --fields fields.txt --reply reply.json
+    python -m groundex.quote_check --batch replies.jsonl [--items items.jsonl]   # many replies (check_batch)
 
 Fields: one per line, `name (type): description`, with type string, number, integer, date or enum[a|b|c] (the live
 demo's format). Reply: one JSON object mapping each field to {"value": ..., "evidence": "..."} or null (groundex's
@@ -140,12 +141,104 @@ def check_text(document: str, fields_text: str, reply: str) -> str:
         return json.dumps({"error": str(e)})
 
 
+_FIELDS_MARK = "Fields:\n"
+_DOC_MARK = 'Document:\n"""\n'
+
+
+def prompt_parts(prompt: Any) -> tuple[str, list[dict[str, Any]]] | None:
+    """(document, fields) from groundex's prompt: chat messages (the user turn) or the user text itself."""
+    if isinstance(prompt, list):
+        text = next((m.get("content", "") for m in prompt if isinstance(m, dict) and m.get("role") == "user"), "")
+    else:
+        text = str(prompt or "")
+    if _FIELDS_MARK not in text or _DOC_MARK not in text:
+        return None
+    field_text = text.split(_FIELDS_MARK, 1)[1].split("\n\n" + _DOC_MARK, 1)[0]
+    document = text.split(_DOC_MARK, 1)[1].rsplit('\n"""', 1)[0]
+    return document, parse_fields(field_text)
+
+
+def _fields_of(value: Any) -> list[dict[str, Any]]:
+    return parse_fields(value) if isinstance(value, str) else list(value)
+
+
+def _reply_text(value: Any) -> str:
+    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+
+
+def check_batch(rows_text: str, items_text: str = "") -> dict[str, Any]:
+    """Check every reply in a JSON-lines file. A line is one of:
+    - {"document", "fields" (field dicts or `name (type): description` lines), "reply" (text or object)};
+    - a Halo row with groundex's prompt: {"prompt" (chat messages or text), "completion" or "completions" (a list)};
+    - an eval reply {"id", "text"}, its document and fields taken from `items_text` lines {"id", "document",
+      "fields"} (groundex's eval items)."""
+    items = {}
+    for line in items_text.splitlines():
+        if line.strip():
+            it = json.loads(line)
+            if "id" in it and it.get("document"):
+                items[it["id"]] = it
+    rows, skipped = [], []
+    totals = {"replies": 0, "parsed": 0, "answered": 0, "accepted": 0, "review": 0, "null": 0}
+    reasons: dict[str, int] = {}
+    for n, line in enumerate(rows_text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+            if "prompt" in row:
+                parts = prompt_parts(row["prompt"])
+                if parts is None:
+                    raise ValueError("the prompt is not groundex's prompt (no Fields / Document blocks)")
+                document, fields = parts
+                replies = row.get("completions") or [row.get("completion", "")]
+            elif "document" in row:
+                document, fields, replies = row["document"], _fields_of(row["fields"]), [row.get("reply", "")]
+            elif row.get("id") in items:
+                it = items[row["id"]]
+                document, fields = it["document"], _fields_of(it["fields"])
+                replies = [row.get("text") or row.get("reply") or ""]
+            else:
+                raise ValueError("no document: give document and fields, a prompt, or an items file with this id")
+        except (ValueError, KeyError, TypeError) as e:
+            skipped.append({"line": n, "reason": str(e)[:200]})
+            continue
+        for k, reply in enumerate(replies):
+            res = check(document, fields, _reply_text(reply))
+            s = res["summary"]
+            totals["replies"] += 1
+            totals["parsed"] += int(res["parsed"])
+            for key in ("answered", "accepted", "review", "null"):
+                totals[key] += s[key]
+            for f in res["fields"]:
+                if f["status"] == "review":
+                    reasons[f["reason"]] = reasons.get(f["reason"], 0) + 1
+            rows.append({"line": n, "id": row.get("id", ""), "completion": k, "parsed": res["parsed"], **s})
+    answered = totals["answered"]
+    summary = {**totals, "acceptance_rate": round(totals["accepted"] / answered, 4) if answered else None}
+    return {"summary": summary, "review_reasons": reasons, "rows": rows, "skipped": skipped}
+
+
+def check_batch_text(rows_text: str, items_text: str = "") -> str:
+    """JSON lines in, JSON out (the explorer's batch check)."""
+    return json.dumps(check_batch(rows_text, items_text), ensure_ascii=False)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--document", required=True, help="the document as text (Markdown from a scraper is fine)")
-    ap.add_argument("--fields", required=True, help="one field per line: name (type): description")
-    ap.add_argument("--reply", required=True, help="the model's reply: one JSON object")
+    ap.add_argument("--document", help="the document as text (Markdown from a scraper is fine)")
+    ap.add_argument("--fields", help="one field per line: name (type): description")
+    ap.add_argument("--reply", help="the model's reply: one JSON object")
+    ap.add_argument("--batch", help="a JSON-lines file of replies (see check_batch) instead of one reply")
+    ap.add_argument("--items", default="", help="with --batch: groundex eval items for replies given as {id, text}")
     args = ap.parse_args(argv)
+    if args.batch:
+        items = Path(args.items).read_text(encoding="utf-8") if args.items else ""
+        out = check_batch(Path(args.batch).read_text(encoding="utf-8"), items)
+        print(json.dumps({k: out[k] for k in ("summary", "review_reasons", "skipped")}, indent=1, ensure_ascii=False))
+        return 0
+    if not (args.document and args.fields and args.reply):
+        ap.error("give --document, --fields and --reply, or --batch")
     out = check(
         Path(args.document).read_text(encoding="utf-8"),
         parse_fields(Path(args.fields).read_text(encoding="utf-8")),
