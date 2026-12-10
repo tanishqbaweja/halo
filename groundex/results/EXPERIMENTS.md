@@ -1379,3 +1379,22 @@ Entry template:
   compressing logs at the tip would add bytes, and rewriting history would destroy the commit times that show the
   experiments were registered before they ran; nothing large is added from here (D26). Also not applied: an owner
   audit of the real-document labels (needs the participant's time).
+
+## 20261210-verify-then-trust (registered 2026-12-10 06:06 IST, before any number is computed): can the quotes replace review?
+- Question (a user's view of evidence accuracy): if a user accepts an extracted value without looking only when code
+  can verify it without labels, and sends every other answered field to a person, how many fields are accepted, how
+  often is an accepted value wrong, and what share of the wrong values reaches review?
+- The check, label-free and unchanged from arm A's citation reward (groundex/rewards.py `_quoted_verbatim` and
+  `_value_in_evidence`): an answered field is accepted when its evidence is a verbatim quote of the document (4+
+  non-space characters, at most the evidence cap) that carries the value. Applied per field, without the reward's
+  once-per-pair rule. A field is answered when the reply gives a non-null value (an unparseable reply answers none).
+- Truth from the gold labels: an answered value is right when groundex.score's value_matches accepts it against the
+  gold value; any value for a field the document does not state is wrong.
+- Measures per model and set: acceptance rate (accepted / answered), precision of accepted values (right among
+  accepted), and catch rate (wrong answered values not accepted / wrong answered values); differences groundex - base
+  with paired document-bootstrap 95% intervals (10,000 resamples, numpy seed 7).
+- Sets and replies (the saved replies already behind the reported numbers; nothing new is run): eval seed 4 (500
+  documents), the 22 real documents, SROIE's 712 receipt images (primary) and its 626 distinct receipts (secondary);
+  models: the base model and groundex (released). NuExtract gives no evidence and is not included.
+- Reported whatever it shows; every base-vs-model pair goes into the manifest. Cost: $0 (CPU). Files:
+  scripts/verify_then_trust.py, results/verify_then_trust.json.
