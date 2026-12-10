@@ -1736,3 +1736,37 @@ agent. This check adds new public documents and replaces the judges with three o
   trebell/groundex-wc-study-b3 and trebell/groundex-wc-study-a (public; four weight shards each), with cards
   (cards/WC_STUDY_B3_CARD.md, cards/WC_STUDY_A_CARD.md) that name them research checkpoints, not the entry's model,
   and give the study's seed-42 numbers from results/white_circle_table.json and the fragility caveats.
+
+## 20261211-extra-labels (registered 2026-12-11 03:41 IST, before any call): labels for the 41 judged public documents from two model families
+- Question: the labelled real set is 22 US federal specimen forms. The 27 + 14 public documents of the application
+  checks have field lists but no labels. Where two labellers from other model families agree, what do base and
+  groundex score?
+- Labellers, fixed now: google/gemini-3.1-pro-preview through OpenRouter (the label audit's model) and
+  nvidia/Nemotron-3-Ultra-550b-a55b on Nebius Token Factory. Neither family wrote these documents' fields
+  (gpt-oss-120b, a Claude sub-agent), judged them (DeepSeek, GLM, Kimi) or is evaluated (Mistral). Each gets
+  groundex's prompt (groundex.prompt.messages) with the document and its field list, never any reply or verdict;
+  temperature 0, at most 8,192 output tokens; a reply that does not parse is retried once, then counts as no answer.
+- Agreed fields: both labellers null (the field is not stated), or both non-null with values that
+  groundex.score.value_matches accepts. Every other field is contested and left out (counted and reported).
+- Scoring, on agreed fields, from the saved replies of the application checks (no new extraction calls): a stated
+  field is fully right when the value matches the agreed value and the quote passes the registered quote check
+  (groundex.rewards._quoted_verbatim and _value_in_evidence); an unstated field is fully right when the reply gives
+  null. Every field of a reply that does not parse counts as not fully right. No anchor requirement (these labels
+  have none), so this is not the strict F1 of the 22 documents.
+- Primary: the share of agreed fields fully right, base and groundex, with a paired bootstrap of the difference over
+  documents (10,000 resamples, seed 7). Secondary: value accuracy on agreed stated fields, answers to agreed unstated
+  fields, documents with every agreed field fully right; the 27 and the 14 separately.
+- Calibration: Nemotron also labels the 22 labelled documents (Gemini's labels of them are the label audit's); the
+  agreed fields there are compared with our labels.
+- Cost: OpenRouter about $1.5 (stop at $8.50 of the key's usage, under the $10 cap); Nebius about $1. Reported
+  whatever it shows: results/extra_labels.json, replies in runs/20261211-extra-labels/.
+
+## 20261211-similarity (registered 2026-12-11 03:41 IST, before it runs): the measured train-to-eval similarity maximum
+- Question: the contamination check reports only near duplicates found by MinHash (Jaccard 0.8 and above). What is
+  the highest similarity of each evaluation document to any training document?
+- Method: word 5-gram shingles (groundex.dedup.shingles), exact Jaccard of every evaluation document against every
+  training document with an extraction document (the 5,841 of the 6,748 SFT rows), by sparse matrix products; and
+  containment (the share of an evaluation document's shingles found in any training document). Sets: eval seeds 1-6,
+  the 4,000 fresh documents, the 22 real documents, the 14 + 27 public documents and SROIE's 712 receipts.
+- Reported per set: the maximum, 99th percentile and mean of each document's highest Jaccard, the most similar
+  pair, and mean containment; results/similarity.json. CPU only, no cost.
