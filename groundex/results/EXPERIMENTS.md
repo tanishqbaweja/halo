@@ -1525,6 +1525,8 @@ agent. This check adds new public documents and replaces the judges with three o
   returned groundex's fields with verbatim badges in 15 s (the Space was awake).
 - Credits: 18.5 for the rebuild (97.8 left before, 79.3 after), 20.7 of the 100 in all with the first version's 2.20.
 - Not done: Lovable's GitHub sync (D32).
+- Prompts 7 and 8 (14:29 IST; the open-judge section on Results, the demo video on Overview, two wording fixes),
+  published: 2.8 credits; 23.5 of the 100 used in all (76.5 left). The live site was checked after publishing.
 
 ## 20261210-apps-panel: result
 - apps-panel result (2026-12-10 13:29 IST; results/apps_panel.json, runs/20261210-apps-panel/):
