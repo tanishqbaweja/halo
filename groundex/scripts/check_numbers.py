@@ -2,7 +2,7 @@
 
     python scripts/check_numbers.py [--texts <file> ...]
 
-The public texts (default: the writeup source, both cards, groundex/README.md and competition/SUBMISSION.md)
+The public texts (default: the writeup's main page and full report, both cards, groundex/README.md and competition/SUBMISSION.md)
 are scanned for decimals (0.927, 0.9255) and percentages (3.65%, 81.8%). Each must equal, at the precision it
 is written with, some number in the results: results/*.json, the manifest's result points, the experiment log
 (results/EXPERIMENTS.md), or the two logged replies to the writeup's worked example (field values quoted from them).
@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent.parent  # groundex/
 REPO = HERE.parent
 DEFAULT_TEXTS = [
     HERE / "writeup" / "index.html",
+    HERE / "writeup" / "full.html",
     HERE / "cards" / "MODEL_CARD.md",
     HERE / "cards" / "DATASET_CARD.md",
     HERE / "README.md",
