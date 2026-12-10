@@ -39,6 +39,8 @@ tokens, max model length 16,384, vLLM 0.32.0, one H100.
   interval excluding 0): without the 907 general rows, tool calls break (BFCL simple 0.87 -> 0.0375) and SROIE every
   value right falls to 0.632 (value F1 to 0.887, within the seed spread on the 626 distinct receipts); without the 841
   rewrites no registered metric passes.
+- Checking the quotes instead of the documents (registered): on the 22 real documents 0.9184 of answered fields pass
+  a label-free quote check (base 0.7021), but on SROIE it sends only 5 of 243 wrong values to review.
 
 ## How to reproduce
 
