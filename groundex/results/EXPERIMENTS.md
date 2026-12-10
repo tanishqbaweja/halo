@@ -1440,3 +1440,12 @@ Entry template:
   marked as within noise; verify_then_trust.json added to the manifest artifacts; the demo's GPU excepted from the
   Modal paragraph; the 657 definitions described as proposed rewordings; the blind-judged share's label includes right
   nulls; the resamples behind each interval recorded (9,992 of 10,000 for the real-set catch rate).
+
+## 2026-12-10 08:27 IST: platform amounts re-read before the freeze
+- Modal billing API: $131.25 metered this month, $124.84 of it apps taken from credits (ephemeral $124.76, deployed
+  $0.09: the demo guard), volume storage $5.61 and egress $0.80; $0 billed. The writeup and manifest: about $125 of
+  credits by 2026-12-10.
+- Firecrawl team endpoint: 10,562 of 11,000 credits left (438 used, unchanged). OpenRouter key: $2.48 used
+  (unchanged). White Circle usage endpoint: 3,153 checks, $0 (unchanged). Hugging Face: the demo guard counts 450
+  awake minutes (unchanged since 12-09), so about $9 of credits stays the estimate. Nebius and Mistral: no use since
+  the ledger estimates (about $2.1 and $0.8).
