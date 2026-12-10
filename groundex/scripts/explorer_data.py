@@ -301,7 +301,7 @@ def main() -> int:
         pre = "22 real documents (20261210-judge-calibration): "
         data["judge_calibration"] = {
             "what": "the three open judges of the 27-document check rated both models' saved replies on the 22 real "
-            "documents, which have labels, without seeing them; agreement with the code outcome on the labels",
+            "documents, which have labels, without seeing them; agreement with the code outcome on the labels.",
             "fields": maj["fields"],
             "agree": maj["agree"],
             "accuracy": maj["accuracy"],

@@ -1722,3 +1722,11 @@ agent. This check adds new public documents and replaces the judges with three o
   is too long; its docstring states the rule's gaps (a number's sign, a date's day-month order and an enum value's
   link to its quote are not checked). The equivalence test now covers both models' replies on 60 seed-4 documents and
   requires the same answered fields.
+
+## 2026-12-10 19:40 IST: the showcase's Results page shows the API comparison and the judges' check against labels
+- Lovable prompt 10: "Checked against labels first" tiles in the open-judge section (439 of 448, kappa 0.9331, gain
+  0.1696 by the judges against 0.1741 by the scorer) and an "Against API models" section (the table of all ten
+  models and groundex's L4 run with full-precision costs, and a cost-against-accuracy chart for the real documents),
+  read at runtime from explorer/data.json. Prompt 14: the Quote check page shows the checker's reason for each field
+  and states the rule's gaps. Both checked on the preview, then published.
+- Lovable credits: 6.2 for prompts 10 and 14; 38.6 of the 100 used in all (61.4 left).
