@@ -195,7 +195,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <h2>Results on real documents</h2>
 <p>The real-document evaluation contains 22 public specimen documents from US federal sources: CFPB, FDIC, CMS, GSA, DOI/BIA, EPA, VA, ONC, NLM, NIH, Treasury, FTC, Federal Reserve Board, Navy and DOE. These include sample pay statements, Medicare Summary Notices, credit-card and mortgage statements, a rental agreement, a vehicle lease, lab reports, remittance receipts, invoices, a purchase order and an electricity bill. The documents contain their forms' own fictitious sample data. Their text was scraped using Firecrawl.</p>
 <p>The evaluation requests 224 fields: 150 stated and 74 not stated. Of the 224 field definitions, 190 reuse the training field wording.</p>
-<p>Labels were drafted by two Claude Opus 5.5 sub-agents and reviewed and edited by the coding agent, also Claude Opus 5.5. No person checked the labels. Code verifies that every gold evidence quote is verbatim and unique within its document. After the two reference models (Mistral Large 3 and Claude Sonnet 5.5) had been scored against the first version of the labels, five contestable fields were removed and missed restatements were added as alternative evidence on four fields, before any fine-tuned model was scored.</p>
+<p>Labels were drafted by two Claude Opus 5.5 sub-agents and reviewed and edited by the coding agent, also Claude Opus 5.5. No person checked the labels; labelling the 22 documents blind with groundex's prompt, a model from another family (Gemini 3.1 Pro, through OpenRouter) agreed with them on 220 of 224 fields (<code>results/label_audit.json</code>). Code verifies that every gold evidence quote is verbatim and unique within its document. After the two reference models (Mistral Large 3 and Claude Sonnet 5.5) had been scored against the first version of the labels, five contestable fields were removed and missed restatements were added as alternative evidence on four fields, before any fine-tuned model was scored.</p>
 <table>
 <thead>
 <tr>
@@ -737,6 +737,11 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <td>Open-extractor baseline on SROIE, seed 4 and the real documents (values only)</td>
 </tr>
 <tr>
+<td>Gemini 3.1 Pro</td>
+<td><code>google/gemini-3.1-pro-preview</code></td>
+<td>Blind second labelling of the real documents (OpenRouter)</td>
+</tr>
+<tr>
 <td>Mistral Large 4.0</td>
 <td>—</td>
 <td>Tried as a reference through OpenRouter; not used because reasoning could not be disabled</td>
@@ -878,9 +883,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>OpenRouter</td>
-<td>Claude Sonnet 5.5 reference scores, and a Mistral Large 4.0 attempt that was not used because reasoning could not be disabled</td>
-<td>$2.48</td>
-<td>A frontier reference on the same documents</td>
+<td>Claude Sonnet 5.5 reference scores, a Mistral Large 4.0 attempt that was not used because reasoning could not be disabled, and a blind second labelling of the 22 real documents by Gemini 3.1 Pro</td>
+<td>$3.19 (key usage)</td>
+<td>A frontier reference on the same documents, and a check of the labels by a model family other than Claude</td>
 </tr>
 <tr>
 <td>Firecrawl</td>
@@ -918,7 +923,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <ul>
 <li><strong>Single-purpose model.</strong> groundex extracts fields from a document given a field list. General skills were evaluated only to check for regressions.</li>
 <li><strong>Language and document coverage.</strong> Evaluation covers English documents only, with 10 generated document families, 22 US federal specimens and 14 additional public specimens in the real-applications check. SROIE adds 626 distinct receipts. The US federal specimens contain fictitious sample data, and the 22 real documents also helped choose between the two final candidates.</li>
-<li><strong>Model-generated labels.</strong> The real-document labels were drafted and reviewed by Claude Opus 5.5 agents, with no human verification. The real-applications check has no labels; two sub-agents judged the replies. The SROIE receipts carry their organisers' labels.</li>
+<li><strong>Model-generated labels.</strong> The real-document labels were drafted and reviewed by Claude Opus 5.5 agents, with no human verification; a blind second labelling by Gemini 3.1 Pro agreed with them on 220 of 224 fields. The real-applications check has no labels; two sub-agents judged the replies. The SROIE receipts carry their organisers' labels.</li>
 <li><strong>Dependence on familiar field wording.</strong> With reworded fields, document exact on the 22 real documents rose from 0.18 to 0.27, compared with 0.45 using the original wording.</li>
 <li><strong>Unstated fields in unseen document families.</strong> Leaving unstated fields empty improved on document families seen during training but not on the two evaluation-only families, where the proportion of unstated fields answered changed from 5.16% to 4.35%, within noise.</li>
 <li><strong>Accuracy against larger reference models.</strong> Mistral Large 3 is more accurate on values (value F1 0.983 against 0.929), and Claude Sonnet 5.5 gets more real documents fully correct (document exact 0.68 against 0.45).</li>

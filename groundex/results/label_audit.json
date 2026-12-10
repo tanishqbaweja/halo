@@ -1,0 +1,61 @@
+{
+ "what": "a blind second labelling of the 22 real documents by another model family, compared with the published labels (drafted and reviewed by Claude agents); no label was changed",
+ "registration": "results/EXPERIMENTS.md, 20261210-label-audit (registered 2026-12-10 09:11 IST in commit 154eff99, before any call)",
+ "labeller": "google/gemini-3.1-pro-preview",
+ "documents": 22,
+ "fields": 224,
+ "agree": 220,
+ "agreement_rate": 0.9821,
+ "stated_table": {
+  "gold stated, labeller stated": 150,
+  "gold stated, labeller null": 0,
+  "gold null, labeller stated": 1,
+  "gold null, labeller null": 73
+ },
+ "stated_kappa": 0.9899,
+ "value_agreement_when_both_stated": 0.98,
+ "replies_unparsed": 0,
+ "cost_usd_this_run": 0.7895,
+ "disagreements": [
+  {
+   "id": "real-0003",
+   "field": "buyer_address",
+   "gold_stated": true,
+   "labeller_stated": true,
+   "agree": false,
+   "gold_value": "6700-B Rockledge Drive, Room 2230, MSC 7612, Bethesda, MD 20892-7612",
+   "labeller_value": "NATIONAL INSTITUTES OF HEALTH\nNational Institute of Allergy and Infectious Diseases \nContract Management Branch\n6700-B Rockledge Drive, Room 2230, MSC 7612 \nBethesda, MD 20892-7612",
+   "labeller_quote": "NATIONAL INSTITUTES OF HEALTH\nNational Institute of Allergy and Infectious Diseases \nContract Management Branch\n6700-B Rockledge Drive, Room 2230, MSC 7612 \nBethesda, MD 20892-7612"
+  },
+  {
+   "id": "real-0010",
+   "field": "provider_name",
+   "gold_stated": true,
+   "labeller_stated": true,
+   "agree": false,
+   "gold_value": "BETTER PLANTS ELECTRIC INC",
+   "labeller_value": "BETTER PLANTS",
+   "labeller_quote": "BETTER PLANTS > Account #: 1234-5678"
+  },
+  {
+   "id": "real-0016",
+   "field": "lab_name",
+   "gold_stated": true,
+   "labeller_stated": true,
+   "agree": false,
+   "gold_value": "Dayton, OH VAMC",
+   "labeller_value": "Dayton, OH VAMC 4100 W. Third Street , Dayton, OH 45428",
+   "labeller_quote": "| Performing Location: | Dayton, OH VAMC 4100 W. Third Street , Dayton, OH 45428 |  |  |  |  |"
+  },
+  {
+   "id": "real-0020",
+   "field": "ship_to_address",
+   "gold_stated": false,
+   "labeller_stated": true,
+   "agree": false,
+   "gold_value": null,
+   "labeller_value": "SEE SCHEDULE",
+   "labeller_quote": "SEE SCHEDULE"
+  }
+ ]
+}

@@ -102,7 +102,8 @@ sets and the 14 new public documents were never used for a decision.
 ## Limitations
 
 - English documents; the 10 document families of the generator. Real-document results are on 22 documents only, with
-  labels drafted and reviewed by Claude Opus 5.5 agents (no person checked them).
+  labels drafted and reviewed by Claude Opus 5.5 agents (no person checked them; a blind second labelling by Gemini
+  3.1 Pro, another model family, agreed on 220 of 224 fields).
 - Eval items of the 8 training families reuse the training field wording; on the 2 families never trained on, the
   document exact gain holds but answers for absent fields barely drop (5.16% to 4.35%).
 - More than half of the strict-F1 gain on real documents comes from quoting table markup verbatim (see the post-hoc

@@ -124,6 +124,11 @@ with a quote that carries them: it sends 2 of groundex's 9 wrong values on the r
 243 on SROIE (of the 238 it accepts, 101 are addresses, mostly cut at another point than the label, 84 company
 names, about half of them a different name from the label's, 43 totals from another line and 10 dates).
 
+Label audit (2026-12-10, registered before any call; `results/label_audit.json`): labelling the 22 real documents
+blind with groundex's prompt, Gemini 3.1 Pro (through OpenRouter; another model family than the Claude agents that
+drafted the labels) agrees with them on 220 of 224 fields (0.9821; stated vs not stated: kappa 0.9899). Three of
+the four differences are where a value starts or ends; the fourth is "SEE SCHEDULE" given as a ship-to address.
+
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 
 A study with Halo's offline GRPO (`groundex/grpo_rows.py`, `configs/grpo-ministral3-8b-lora.yaml`, two training

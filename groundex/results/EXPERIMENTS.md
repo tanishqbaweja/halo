@@ -1470,3 +1470,15 @@ Entry template:
   kappa, value agreement on fields both call stated, and every disagreement with the gold value, the labeller's value
   and its quote (results/label_audit.json; replies in runs/20261210-label-audit/). No label changes.
 - Reported whatever it shows. Cost: OpenRouter, about $1-2 (cap: $7.52 left). Files: scripts/label_audit.py.
+
+## 20261210-label-audit results (2026-12-10 09:23 IST)
+- Run as registered (scripts/label_audit.py; results/label_audit.json; replies in runs/20261210-label-audit/): 22
+  documents, one call each, every reply parsed on the first try. OpenRouter cost about $0.79 by the replies' usage
+  (the key's total went from $2.48 to $3.19).
+- Agreement with the published labels on 220 of 224 fields (0.9821). Stated vs not stated: gold stated and labeller
+  stated 150, gold stated and labeller null 0, gold null and labeller stated 1, both null 73 (Cohen's kappa 0.9899).
+  Values agree on 147 of the 150 fields both call stated (0.98).
+- The four differences: real-0003 buyer_address (the labeller adds the organisation's name lines above the address),
+  real-0010 provider_name ("BETTER PLANTS" against "BETTER PLANTS ELECTRIC INC"), real-0016 lab_name (the labeller
+  adds the street address), real-0020 ship_to_address (the labeller gives "SEE SCHEDULE"; the label is null). No label
+  is changed.
