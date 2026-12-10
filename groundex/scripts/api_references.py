@@ -21,6 +21,7 @@ import concurrent.futures as cf
 import gzip
 import json
 import os
+import random
 import statistics
 import sys
 import threading
@@ -248,6 +249,8 @@ def metrics_for(items: list[dict[str, Any]], recs: list[dict[str, Any]]) -> dict
         **{k: m.get(k) for k in keep},
         "documents": len(items),
         "replies": len(scored),
+        "documents_exact": sum(1 for r in scored if r["exact"]),
+        "doc_exact_unrounded": sum(1 for r in scored if r["exact"]) / len(scored) if scored else None,
         "errors": sum(1 for r in recs if r.get("error")),
         "empty": sum(1 for r in recs if not (r.get("text") or "").strip()),
         "cut_off": sum(1 for r in recs if r.get("finish_reason") == "length"),
@@ -259,6 +262,56 @@ def metrics_for(items: list[dict[str, Any]], recs: list[dict[str, Any]]) -> dict
         "completion_tokens": sum(u.get("completion_tokens", 0) for u in usage),
         "reasoning_tokens": reasoning,
     }
+
+
+EVAL_ONLY_FAMILIES = {"insurance_claim", "utility_bill"}
+GROUNDEX_SEED4 = "results/runs/20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl"
+
+
+def posthoc_seed4(runs: Path, items: list[dict[str, Any]]) -> dict[str, Any]:
+    """Added after the results (not registered): each model against groundex's H100 replies on the same 500 seed-4
+    documents, paired by document: the difference in document exact with a bootstrap interval over documents
+    (10,000 resamples, seed 7), the documents only one of the two gets right, and document exact on the 8 training
+    families and on the 2 families groundex never trained on."""
+    g = {r["id"]: r.get("text") or "" for r in jsonl(Path(GROUNDEX_SEED4))}
+    g_ok = {it["id"]: score_item(it, g[it["id"]])["exact"] for it in items}
+    fam = {it["id"]: it["family"] for it in items}
+    ids = [it["id"] for it in items]
+    by_id = {it["id"]: it for it in items}
+
+    def split(ok: dict[str, bool]) -> dict[str, Any]:
+        tr = [i for i in ids if fam[i] not in EVAL_ONLY_FAMILIES]
+        ev = [i for i in ids if fam[i] in EVAL_ONLY_FAMILIES]
+        return {
+            "training_families": [sum(ok[i] for i in tr), len(tr)],
+            "eval_only_families": [sum(ok[i] for i in ev), len(ev)],
+        }
+
+    out: dict[str, Any] = {
+        "note": "post hoc (added after the results, not registered); seed 4 comes from groundex's own document "
+        "generator (its layouts never appear in training, and 2 of its 10 families never do)",
+        "groundex": split(g_ok),
+        "models": {},
+    }
+    for m in MODELS:
+        p = runs / slug(m) / "seed4.jsonl.gz"
+        if not p.exists():
+            p = runs / slug(m) / "seed4.jsonl"
+        if not p.exists():
+            continue
+        r = {x["id"]: x.get("text") or "" for x in jsonl(p)}
+        m_ok = {i: score_item(by_id[i], r[i])["exact"] for i in ids}
+        diffs = [int(g_ok[i]) - int(m_ok[i]) for i in ids]
+        rng = random.Random(7)
+        boots = sorted(sum(rng.choice(diffs) for _ in ids) / len(ids) for _ in range(10000))
+        out["models"][m] = {
+            "groundex_minus_model_doc_exact": round(sum(diffs) / len(ids), 4),
+            "ci95": [round(boots[249], 4), round(boots[9749], 4)],
+            "only_groundex_right": sum(1 for i in ids if g_ok[i] and not m_ok[i]),
+            "only_model_right": sum(1 for i in ids if m_ok[i] and not g_ok[i]),
+            **split(m_ok),
+        }
+    return out
 
 
 def cmd_report(args: argparse.Namespace) -> int:
@@ -294,8 +347,9 @@ def cmd_report(args: argparse.Namespace) -> int:
     out["groundex_on_one_l4"] = {
         "source": L4_RUN,
         "price_usd_per_s": L4_USD_PER_S,
-        "note": "8 documents in flight, model load (315 s) excluded; BF16 on an L4 gives slightly different replies "
-        "from the H100 evaluation",
+        "note": "the evaluation passes ran with 16 requests in flight (modal_jobs/local_feasibility.py, "
+        "workers=16); GPU time only at Modal's listed L4 price, model load (315 s), CPU and memory excluded; "
+        "BF16 on an L4 gives slightly different replies from the H100 evaluation",
         "seed4": {
             **{k: l4["seed4"][k] for k in ("strict_f1", "value_f1", "doc_exact_rate", "hallucination_rate")},
             "cost_per_document_usd": round(l4["seed4"]["eval_s"] * L4_USD_PER_S / 500, 7),
@@ -305,6 +359,10 @@ def cmd_report(args: argparse.Namespace) -> int:
             "cost_per_document_usd": round(l4["real"]["eval_s"] * L4_USD_PER_S / 22, 7),
         },
     }
+    out["groundex_on_one_l4"]["seed4_cost_per_document_usd_at_8_in_flight"] = round(
+        60 * L4_USD_PER_S / l4["throughput_8_in_flight_docs_per_min"], 7
+    )  # the separate 100-item throughput test at 8 requests in flight
+    out["posthoc_seed4"] = posthoc_seed4(runs, seed4)
     out["measured_spend_usd"] = round(total, 4)
     Path(args.out).write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(

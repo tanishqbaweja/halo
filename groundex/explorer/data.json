@@ -613,5 +613,190 @@
    "U.S. Individual Income Tax Return (Form 1040A)",
    "VA Post-9/11 GI Bill Waiver Decision Letter"
   ]
+ },
+ "judge_calibration": {
+  "what": "the three open judges of the 27-document check rated both models' saved replies on the 22 real documents, which have labels, without seeing them; agreement with the code outcome on the labels",
+  "fields": 448,
+  "agree": 439,
+  "accuracy": 0.9799,
+  "cohen_kappa": 0.9331,
+  "per_judge": [
+   {
+    "judge": "DeepSeek-V4-Pro",
+    "accuracy": 0.9799,
+    "cohen_kappa": 0.9331
+   },
+   {
+    "judge": "GLM-5.4",
+    "accuracy": 0.9799,
+    "cohen_kappa": 0.9305
+   },
+   {
+    "judge": "Kimi-K3.1-Pro",
+    "accuracy": 0.9688,
+    "cohen_kappa": 0.8965
+   }
+  ],
+  "rows": [
+   {
+    "name": "Fields fully right, judges' majority",
+    "base": 0.7277,
+    "groundex": 0.8973,
+    "note": "",
+    "manifest_label": "22 real documents (20261210-judge-calibration): fields fully right by the majority of three open judges on Nebius Token Factory"
+   },
+   {
+    "name": "The same fields, by code against the labels",
+    "base": 0.7321,
+    "groundex": 0.9062,
+    "note": "",
+    "manifest_label": "22 real documents (20261210-judge-calibration): the same fields fully right by code against the labels"
+   }
+  ],
+  "gain_by_judges": 0.1696,
+  "gain_by_code": 0.1741,
+  "cost_usd": 2.3663
+ },
+ "api_references": {
+  "what": "ten API models through OpenRouter with groundex's prompt and scorer (temperature 0, reasoning off where the model allows), against groundex run on one L4 GPU; the two priciest models ran on the 22 real documents only",
+  "groundex_reported": {
+   "seed4_doc_exact": 0.932,
+   "real_doc_exact": 0.4545
+  },
+  "models": [
+   {
+    "model": "groundex on one L4 GPU",
+    "is_groundex": true,
+    "setting": "",
+    "seed4_doc_exact": 0.936,
+    "seed4_unstated_answered": 0.0051,
+    "seed4_cost_per_document_usd": 0.0004709,
+    "real_doc_exact": 0.4091,
+    "real_unstated_answered": 0.027,
+    "real_cost_per_document_usd": 0.0009176
+   },
+   {
+    "model": "GPT-5.6 Terra",
+    "openrouter_id": "openai/gpt-5.6-terra",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": null,
+    "seed4_unstated_answered": null,
+    "seed4_cost_per_document_usd": null,
+    "real_doc_exact": 0.6364,
+    "real_unstated_answered": 0.0,
+    "real_cost_per_document_usd": 0.0066062
+   },
+   {
+    "model": "GPT-5.6 Luna",
+    "openrouter_id": "openai/gpt-5.6-luna",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": 0.774,
+    "seed4_unstated_answered": 0.0154,
+    "seed4_cost_per_document_usd": 0.0005638,
+    "real_doc_exact": 0.5455,
+    "real_unstated_answered": 0.0135,
+    "real_cost_per_document_usd": 0.0006507
+   },
+   {
+    "model": "Gemini 3.8 Flash",
+    "openrouter_id": "google/gemini-3.8-flash",
+    "is_groundex": false,
+    "setting": "effort minimal",
+    "seed4_doc_exact": null,
+    "seed4_unstated_answered": null,
+    "seed4_cost_per_document_usd": null,
+    "real_doc_exact": 0.6818,
+    "real_unstated_answered": 0.0,
+    "real_cost_per_document_usd": 0.0027874
+   },
+   {
+    "model": "Claude Haiku 5.5",
+    "openrouter_id": "anthropic/claude-haiku-5.5",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": 0.828,
+    "seed4_unstated_answered": 0.0113,
+    "seed4_cost_per_document_usd": 0.0003886,
+    "real_doc_exact": 0.6818,
+    "real_unstated_answered": 0.027,
+    "real_cost_per_document_usd": 0.0004356
+   },
+   {
+    "model": "DeepSeek-V4.1-Flash",
+    "openrouter_id": "deepseek/deepseek-v4.1-flash",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": 0.902,
+    "seed4_unstated_answered": 0.0154,
+    "seed4_cost_per_document_usd": 0.0003192,
+    "real_doc_exact": 0.7273,
+    "real_unstated_answered": 0.0,
+    "real_cost_per_document_usd": 0.0003516
+   },
+   {
+    "model": "gpt-oss-120b",
+    "openrouter_id": "openai/gpt-oss-120b",
+    "is_groundex": false,
+    "setting": "effort minimal",
+    "seed4_doc_exact": 0.68,
+    "seed4_unstated_answered": 0.034,
+    "seed4_cost_per_document_usd": 0.0003063,
+    "real_doc_exact": 0.4091,
+    "real_unstated_answered": 0.027,
+    "real_cost_per_document_usd": 0.000318
+   },
+   {
+    "model": "Qwen3.5-9B",
+    "openrouter_id": "qwen/qwen3.5-9b",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": 0.492,
+    "seed4_unstated_answered": 0.0802,
+    "seed4_cost_per_document_usd": 0.0001786,
+    "real_doc_exact": 0.2727,
+    "real_unstated_answered": 0.0541,
+    "real_cost_per_document_usd": 0.0002741
+   },
+   {
+    "model": "Gemma 4 31B",
+    "openrouter_id": "google/gemma-4-31b-it",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": 0.896,
+    "seed4_unstated_answered": 0.0093,
+    "seed4_cost_per_document_usd": 0.0002893,
+    "real_doc_exact": 0.3636,
+    "real_unstated_answered": 0.027,
+    "real_cost_per_document_usd": 0.0003404
+   },
+   {
+    "model": "Mistral Small (2603)",
+    "openrouter_id": "mistralai/mistral-small-2603",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": 0.59,
+    "seed4_unstated_answered": 0.0874,
+    "seed4_cost_per_document_usd": 0.0003589,
+    "real_doc_exact": 0.2273,
+    "real_unstated_answered": 0.1216,
+    "real_cost_per_document_usd": 0.0004323
+   },
+   {
+    "model": "Llama 4 Scout",
+    "openrouter_id": "meta-llama/llama-4-scout",
+    "is_groundex": false,
+    "setting": "reasoning off",
+    "seed4_doc_exact": 0.596,
+    "seed4_unstated_answered": 0.0514,
+    "seed4_cost_per_document_usd": 0.0001947,
+    "real_doc_exact": 0.1818,
+    "real_unstated_answered": 0.0676,
+    "real_cost_per_document_usd": 0.0002371
+   }
+  ],
+  "spend_usd": 1.5841,
+  "note": "Cost per document is OpenRouter's reported cost of each reply; groundex's is its measured run on one L4 at Modal's listed GPU price with 16 requests in flight, model load, CPU and memory excluded. The real documents' labels were drafted by Claude agents; 22 documents is a small set. Seed 4 comes from groundex's own document generator."
  }
 }

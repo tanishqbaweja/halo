@@ -65,18 +65,31 @@ def test_unparseable_and_errors():
 
 
 def test_same_decisions_as_the_registered_check():
-    """On saved groundex replies (seed 4), every answered field is accepted exactly when 20261210-verify-then-trust
-    accepted it."""
-    items = {it["id"]: it for it in generate("eval", 4, 40)}
-    path = ROOT / "results/runs/20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl"
-    replies = {r["id"]: r["text"] for r in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if r}
+    """On saved replies of both models (seed 4), the same fields count as answered and every answered field is
+    accepted exactly when 20261210-verify-then-trust accepted it."""
+    items = {it["id"]: it for it in generate("eval", 4, 60)}
+    runs = ROOT / "results/runs/20261205-eval-fresh-s4"
     compared = 0
-    for iid, it in items.items():
-        ref = {name: acc for name, acc, _right in named_checks(it, replies[iid])}
-        got = {
-            r["name"]: r["status"] == "accepted" for r in check(it["document"], it["fields"], replies[iid])["fields"]
-        }
-        got = {k: v for k, v in got.items() if k in ref}
-        assert got == ref, iid
-        compared += len(ref)
-    assert compared > 200
+    for path in (runs / "sftv3/replies-55533f0b2453.jsonl", runs / "base/replies-55533f0b2453.jsonl"):
+        replies = {r["id"]: r["text"] for r in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if r}
+        for iid, it in items.items():
+            ref = {name: acc for name, acc, _right in named_checks(it, replies[iid])}
+            rows = check(it["document"], it["fields"], replies[iid])["fields"]
+            got = {r["name"]: r["status"] == "accepted" for r in rows if r["status"] != "null"}
+            assert got == ref, (path.parent.name, iid)
+            compared += len(ref)
+    assert compared > 600
+
+
+def test_reasons():
+    doc = "Name: Ann Lee\nTotal: $4.00\n" + "x" * 300
+    fields = parse_fields("name (string): The name.\ntotal (number): The total.\nlong (string): A long one.")
+    reply = {
+        "name": {"value": "Ann Lee", "evidence": "Nam"},  # too short
+        "total": {"value": 9.0, "evidence": "Total: $4.00"},  # verbatim, does not carry 9.0
+        "long": {"value": "x", "evidence": "x" * 250},  # verbatim but over 200 characters
+    }
+    by = {r["name"]: r for r in check(doc, fields, json.dumps(reply))["fields"]}
+    assert by["name"]["reason"].startswith("quote shorter than")
+    assert by["total"]["reason"] == "the quote does not carry the value" and by["total"]["span"] is not None
+    assert by["long"]["reason"] == "quote longer than 200 characters" and by["long"]["span"] is not None

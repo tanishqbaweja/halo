@@ -65,9 +65,9 @@ name); keep `--model trebell/ministral3-8b-groundex`, which keys the eval's outp
 | Generated eval, seeds 5 and 6 (2026-12-07, never used for a decision) | document exact | 0.524 / 0.528 | 0.926 / 0.932 |
 | Seed 4, other ways to get there (2026-12-07) | document exact | base with 3 worked examples 0.624; with schema-constrained decoding 0.550; Ministral 3 14B zero-shot 0.634 | 0.932 |
 | Reworded field names and descriptions (2026-12-07) | document exact, seed 4 / 22 real documents | 0.526 / 0.1818 | 0.902 / 0.2727 |
-| 14 new public documents, 168 fields judged blind (2026-12-07; no gold labels) | share of fields right (a right value with a verbatim quote, or null when not stated) | 0.7202 | 0.9702 |
+| 14 new public documents, 168 fields judged blind by two Claude Opus 5.5 sub-agents (2026-12-07; no gold labels) | share of fields right (a right value with a verbatim quote, or null when not stated) | 0.7202 | 0.9702 |
 | 27 more public documents of mostly new kinds, 324 fields judged blind by three open models on Nebius Token Factory (2026-12-10; no gold labels; post hoc, counting every field of a reply that does not parse as wrong: 0.6997 -> 0.7988) | share of fields fully right, judges' majority | 0.7276 | 0.8978 |
-| SROIE: 712 receipt images (626 distinct receipts and 86 duplicate copies), labels by the ICDAR 2019 organisers (2026-12-08; a third-party benchmark; on the distinct receipts, post-hoc: value F1 0.8568 -> 0.9115, every value right 0.5607 -> 0.7029) | value F1 / receipts with every value right / strict F1 | 0.8558 / 0.559 / 0.6931 | 0.9123 / 0.7065 / 0.797 |
+| SROIE: 712 receipt images (626 distinct receipts and 86 duplicate copies), labels by the ICDAR 2019 organisers (2026-12-08; a third-party benchmark; a retrain with training seed 7 gets value F1 0.8884; on the distinct receipts, post-hoc: value F1 0.8568 -> 0.9115, every value right 0.5607 -> 0.7029) | value F1 / receipts with every value right / strict F1 | 0.8558 / 0.559 / 0.6931 | 0.9123 / 0.7065 / 0.797 |
 | NuExtract 2.0 8B, an open extraction model, values only (2026-12-08): SROIE / seed 4 / 22 real documents (on the 626 distinct SROIE receipts, post-hoc: 0.7348 against 0.7029, within noise) | documents with every value right | NuExtract: 0.7458 / 0.5 / 0.1818 | 0.7065 / 0.95 / 0.6364 |
 | The manifest's run.command (`bash groundex/scripts/train.sh`, seed 42) retrained twice in the public Halo image (2026-12-08; not this checkpoint) | document exact, seeds 1 / 2 / 3 | - | 0.924 / 0.93 / 0.914; 0.926 / 0.934 / 0.918 |
 | The same recipe retrained with training seed 7 (2026-12-07; not this checkpoint) | document exact, seeds 1 / 2 / 3, seed 4, real | - | 0.904 / 0.928 / 0.918, 0.94, 0.3636 |
@@ -86,7 +86,9 @@ general check (base model and this model), whose per-item answers were not saved
 and the manifest's points hold every base-vs-model pair in `groundex/results/*.json`. Besides eval seeds 2 and 3, the 4,000-item probe and the
 22 real documents helped choose this model over SFT v2 (real: 0.45 against 0.32); seeds 4-6, the reworded-field
 sets and the 14 + 27 new public documents were never used for a decision (the 27-document row is from
-`groundex/results/apps_panel.json`).
+`groundex/results/apps_panel.json`). On the 22 labelled real documents the three open judges of the 27-document check agree with the labels on 439 of 448 field verdicts (Cohen's kappa 0.9331) and measure nearly the same gain as the scorer (0.1696 against 0.1741; `groundex/results/judge_calibration.json`).
+
+API models through OpenRouter (2026-12-10, registered before any call; `groundex/results/api_references.json`): on seed 4, from groundex's own document generator, groundex (0.932) scores highest of the eight models run there, but within noise of DeepSeek-V4.1-Flash (0.902; paired difference 0.03, 95% interval -0.002 to 0.062, post hoc) and close to Gemma 4 31B (0.896), and both get more documents right on the two families groundex never trained on (92 and 91 of 103, against 88); on the 22 real documents five of ten score higher (DeepSeek-V4.1-Flash 0.7273, Gemini 3.8 Flash and Claude Haiku 5.5 0.6818, GPT-5.6 Terra 0.6364, GPT-5.6 Luna 0.5455, against 0.4545), and the cheap ones cost less per document than groundex's run on one L4 (GPU time only, model load excluded).
 
 ## Training data
 

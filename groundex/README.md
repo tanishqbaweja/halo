@@ -5,7 +5,9 @@ fields and replies with JSON in which every value carries the passage of the doc
 document does not state are `null`. It is meant to run locally, so private documents (invoices, lab reports, leases,
 payslips, statements...) never leave the machine, and every extracted value can be checked against its quote.
 
-Interactive showcase, built with Lovable: https://groundex-results-atlas.lovable.app. It reads `explorer/*.json`, which `scripts/explorer_data.py`, `explorer_examples.py`, `explorer_extras.py` and `explorer_study.py` generate from the results and the published dataset.
+Check any model's quotes (the registered verify-then-trust rule, field by field, no labels): `python -m groundex.quote_check --document doc.md --fields fields.txt --reply reply.json`; the showcase's Quote check page runs the same module in the browser.
+
+Interactive showcase, built with Lovable: https://groundex-results-atlas.lovable.app (its Try it page can also fetch a public page or PDF with Firecrawl, through a Lovable Cloud server route capped at 100 Firecrawl credits a day). It reads `explorer/*.json`, which `scripts/explorer_data.py`, `explorer_examples.py`, `explorer_extras.py` and `explorer_study.py` generate from the results and the published dataset.
 
 ## What is here
 
@@ -38,7 +40,7 @@ field (quoting the right number from the wrong line does not count). A `null` is
 does not state.
 
 Reported: document exact match (the headline: every requested field of a document right), strict field F1, value F1,
-hallucination rate (non-null answers for absent fields), miss rate, evidence validity, JSON validity; per family.
+hallucination rate (non-null answers for absent fields; the writeup calls it unstated fields answered), miss rate, evidence validity, JSON validity; per family.
 
 ## Run the eval
 
@@ -94,7 +96,7 @@ Later checks (2026-12-07 and 2026-12-08; `results/evidence.json`, `results/publi
 hold every base-vs-model pair in `results/*.json`): the untouched eval seeds 5 and 6 give 0.524 -> 0.926 and 0.528 -> 0.932 document exact. On seed 4 the base
 model with 3 worked examples scores 0.624, with schema-constrained decoding 0.550, and Ministral 3 14B zero-shot
 0.634. With reworded field names and descriptions, seed 4 goes 0.526 -> 0.902, but the real documents only
-0.1818 -> 0.2727. On 14 new public documents judged blind field by field, the share of fields right (a right value with a verbatim quote, or null when not stated) goes 0.7202 ->
+0.1818 -> 0.2727. On 14 new public documents judged blind field by field by two Claude Opus 5.5 sub-agents, the share of fields right (a right value with a verbatim quote, or null when not stated) goes 0.7202 ->
 0.9702. On SROIE, 712 receipt images (626 distinct receipts and 86 duplicate copies) with labels made by the ICDAR 2019
 organisers, value F1 goes 0.8558 -> 0.9123 and receipts with every value right 0.559 -> 0.7065 (`results/sroie.json`;
 on the 626 distinct receipts, post-hoc: 0.8568 -> 0.9115 and 0.5607 -> 0.7029, `results/sroie_posthoc.json`). The open
@@ -140,7 +142,9 @@ right whatever its quote, the base model has 302 of 323 fields and groundex 307.
 two Medicare notices among the 22 real documents; without them (post hoc) the difference is 0.1873. groundex's
 replies to the three SEC Form 4 filings do not parse as JSON (they copy Markdown escapes into JSON strings); counting every field of such a reply as wrong (post
 hoc) gives 0.7988 against 0.6997. The same judges rejudged the 14 documents of the first real-applications check and
-agree with its verdicts on 331 of 336 field verdicts (Cohen's kappa 0.9694). No gold labels: a check, not a benchmark.
+agree with its verdicts on 331 of 336 field verdicts (Cohen's kappa 0.9694). No gold labels: a check, not a benchmark. On the 22 labelled real documents the same three judges agree with the labels on 439 of 448 field verdicts (Cohen's kappa 0.9331) and measure nearly the same gain as the scorer (0.1696 against 0.1741; `results/judge_calibration.json`).
+
+API models through OpenRouter (2026-12-10, registered before any call; `results/api_references.json`): on seed 4, from groundex's own document generator, groundex (0.932) scores highest of the eight models run there, but within noise of DeepSeek-V4.1-Flash (0.902; paired difference 0.03, 95% interval -0.002 to 0.062, post hoc) and close to Gemma 4 31B (0.896), and both get more documents right on the two families groundex never trained on (92 and 91 of 103, against 88); on the 22 real documents five of ten score higher (DeepSeek-V4.1-Flash 0.7273, Gemini 3.8 Flash and Claude Haiku 5.5 0.6818, GPT-5.6 Terra 0.6364, GPT-5.6 Luna 0.5455, against 0.4545), and the cheap ones cost less per document than groundex's run on one L4 (GPU time only, model load excluded).
 
 ![Document exact on the generated eval and strict F1 on real documents](results/main_results.png)
 

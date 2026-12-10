@@ -1643,3 +1643,82 @@ agent. This check adds new public documents and replaces the judges with three o
   labelled place).
 - Caveat: the labels were drafted by Claude agents and cross-checked by Gemini 3.1 Pro (220 of 224 fields agree);
   this measures agreement with those labels and the scorer.
+
+## 20261210-api-references results (2026-12-10 18:41 IST)
+- Run as registered (scripts/api_references.py; results/api_references.json; replies in
+  runs/20261210-api-references/<model>/). The pilots chose reasoning off for eight models and effort minimal for
+  gemini-3.8-flash and gpt-oss-120b (neither accepted reasoning off). Measured spend $1.5841 by OpenRouter's reported
+  cost per reply; the key's usage went from $3.27 to $4.85.
+- Deviation: 165 requests to the two OpenAI models (162 for gpt-5.6-luna, 3 for gpt-5.6-terra) failed with HTTP 429,
+  OpenRouter's rate limit for new accounts on those models, after the client's retries. They were missing replies,
+  not model output, so they were sent again with the same settings one at a time, and all were answered. The failed
+  records are kept as <set>-rate-limited.jsonl.
+- Document exact / answers to unstated fields / cost per document (seed 4 | 22 real documents):
+  - deepseek-v4.1-flash: 0.902 / 1.54% / $0.000319 | 0.7273 / 0% / $0.000352
+  - gemma-4-31b-it: 0.896 / 0.93% / $0.000289 | 0.3636 / 2.7% / $0.000340
+  - claude-haiku-5.5: 0.828 / 1.13% / $0.000389 | 0.6818 / 2.7% / $0.000436
+  - gpt-5.6-luna: 0.774 / 1.54% / $0.000564 | 0.5455 / 1.35% / $0.000651
+  - gpt-oss-120b: 0.68 / 3.4% / $0.000306 | 0.4091 / 2.7% / $0.000318
+  - llama-4-scout: 0.596 / 5.14% / $0.000195 | 0.1818 / 6.76% / $0.000237
+  - mistral-small-2603: 0.59 / 8.74% / $0.000359 | 0.2273 / 12.16% / $0.000432
+  - qwen3.5-9b: 0.492 / 8.02% / $0.000179 | 0.2727 / 5.41% / $0.000274
+  - gemini-3.8-flash (real only): 0.6818 / 0% / $0.002787; gpt-5.6-terra (real only): 0.6364 / 0% / $0.006606
+  - groundex, reported (H100): seed 4 0.932 / 0.62%; real 0.4545 / 2.7%. On one L4 (20261207-local-feasibility):
+    0.936 and 0.4091, at $0.000471 and $0.000918 per document (Modal's listed L4 price, 8 in flight, load excluded).
+- Reading: on seed 4 groundex leads all eight models run there (the closest DeepSeek-V4.1-Flash 0.902 and Gemma 4
+  31B 0.896) and answers the fewest unstated fields (0.62% against 0.93% to 8.74%). On the 22 real documents five
+  models score higher: DeepSeek-V4.1-Flash 0.7273, Gemini 3.8 Flash and Claude Haiku 5.5 0.6818, GPT-5.6 Terra
+  0.6364 and GPT-5.6 Luna 0.5455. The cheapest API models cost about what groundex costs per document on a rented L4
+  ($0.0002 to $0.0004 against $0.0005 to $0.0009). groundex's case is local, private extraction with checkable
+  quotes, not price or real-document accuracy.
+- Caveats: n = 22 on the real set, whose labels Claude agents drafted (Claude Haiku 5.5 is the same family); the L4
+  cost uses 8 documents in flight, so a busier server would cost less per document.
+
+## 2026-12-10 18:46 IST: a quote-check tool on the Lovable showcase (D35)
+- groundex/quote_check.py: the verify-then-trust rule per field for any model's reply in groundex's format (accepted
+  when the quote is verbatim and carries the value, otherwise review; nulls not answered), with quote positions, a
+  command line and tests; on 40 seed-4 documents it makes the same accept decision as the registered check for every
+  answered field.
+- Lovable prompt 9: a "Quote check" page that loads Pyodide 0.29.5 and runs that module and the five modules it uses
+  from the public fork in the browser; examples from the EPA statement give 9 of 9 answered fields accepted for
+  groundex's reply and 6 accepted, 3 sent to review for the base model's (its two wrong amounts and the loose ytd_tax
+  quote). Checked on the preview and on the live site after publishing.
+- Credits: 5.2 for this prompt; 28.7 of the 100 used in all (71.3 left).
+
+## 2026-12-10 19:08 IST: fetch a document from a URL on the showcase (Firecrawl through Lovable Cloud, D36)
+- Lovable prompts 11-13: Lovable Cloud enabled; a server route fetch-document (Lovable placed it as a route of the
+  app's server, not a separate edge function) calls Firecrawl v2 scrape (Markdown, main content, PDFs read up to 10
+  pages) with the key from Lovable Cloud's secret store, entered by a script from .env and never printed; the text is
+  cut to 30,000 characters, the demo's limit. A table with row-level security and no policies records each fetch's
+  host, length and credits; the route refuses once 100 credits were used in the last 24 hours.
+- Checked: the EPA specimen PDF fetched on the preview (16,313 characters) and on the live site (15,906; Firecrawl's
+  PDF text differs slightly between runs), example.com on the live site after the credit cap (959 characters, 1
+  credit). Lovable's own checks used 14 credits (a 15-page PDF recorded as 10).
+- Firecrawl: 10,256 credits left on the team before the last checks (10,272 after the apps panel). Lovable credits: 3.7
+  for prompts 11-13; 32.4 of the 100 used in all (67.6 left).
+
+## 20261210-review6: a review of the evening's changes before the push (2026-12-10 19:20 IST)
+- A separate reviewer recomputed both experiments from the raw files (every number reproduces exactly) and checked
+  quote_check.py against the registered rule (0 mismatches over 60,658 answered fields in 31 reply sets). It found 3
+  high, 7 medium and about 14 low issues in the texts; all are fixed before the push. Corrections to this log:
+  - 20261210-api-references (registration and results) said groundex's L4 run had 8 documents in flight. Its
+    evaluation passes ran with 16 requests in flight (modal_jobs/local_feasibility.py, workers=16); 8 in flight was
+    the separate 100-item throughput test (14.9 documents a minute, which is $0.0008295 per seed-4 document). The
+    measured costs stand; they count L4 GPU time only (model load, CPU and memory excluded).
+  - 20261210-judge-calibration's registration said the code needs the quote as an exact substring: the scorer
+    ignores whitespace, needs the quote to cover a labelled place, and caps quotes at 200 characters. The results
+    entry's reason for real-0019 pay_period_start was wrong: the quote is verbatim and covers the labelled places but
+    is 206 characters long, over the cap.
+  - The quote-check entry said the page runs "the five modules it uses": it loads six modules and the package's
+    __init__.
+- Post hoc (added after the results, not registered; results/api_references.json, posthoc_seed4): against groundex's
+  H100 replies on the same 500 seed-4 documents, paired by document, the lead over DeepSeek-V4.1-Flash is 0.03 (95%
+  interval -0.002 to 0.062; 40 documents only groundex gets right, 25 only DeepSeek) and over Gemma 4 31B 0.036
+  (0.004 to 0.07); over the other six it is 0.104 to 0.44. On the 2 families groundex never trained on, DeepSeek gets
+  92 and Gemma 91 of 103 documents right against groundex's 88; on the 8 training families groundex has 378 of 397.
+  Seed 4 comes from groundex's own document generator.
+- quote_check.py now gives a reason for every field sent to review (no quote, quote shorter than 4 characters,
+  longer than 200, not found in the document, or not carrying the value) and highlights a verbatim quote even when it
+  is too long; its docstring states the rule's gaps (a number's sign, a date's day-month order and an enum value's
+  link to its quote are not checked). The equivalence test now covers both models' replies on 60 seed-4 documents and
+  requires the same answered fields.

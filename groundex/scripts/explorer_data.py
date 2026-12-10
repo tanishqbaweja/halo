@@ -289,6 +289,100 @@ def main() -> int:
             },
             "definer_labels": sorted({it["kind"] for it in items_new}),  # the definer's names (17 kinds in 20 labels)
         }
+    judges_short = {
+        "deepseek-ai/DeepSeek-V4-Pro-0813": "DeepSeek-V4-Pro",
+        "zai-org/GLM-5.4": "GLM-5.4",
+        "moonshotai/Kimi-K3.1-Pro": "Kimi-K3.1-Pro",
+    }
+    cal_path = RES / "judge_calibration.json"
+    if cal_path.exists():  # 20261210-judge-calibration: the open judges against the labels of the 22 real documents
+        cal = json.loads(cal_path.read_text(encoding="utf-8"))
+        maj = cal["majority"]["fully_right"]
+        pre = "22 real documents (20261210-judge-calibration): "
+        data["judge_calibration"] = {
+            "what": "the three open judges of the 27-document check rated both models' saved replies on the 22 real "
+            "documents, which have labels, without seeing them; agreement with the code outcome on the labels",
+            "fields": maj["fields"],
+            "agree": maj["agree"],
+            "accuracy": maj["accuracy"],
+            "cohen_kappa": maj["cohen_kappa"],
+            "per_judge": [
+                {
+                    "judge": judges_short[j],
+                    "accuracy": v["fully_right"]["accuracy"],
+                    "cohen_kappa": v["fully_right"]["cohen_kappa"],
+                }
+                for j, v in cal["per_judge"].items()
+            ],
+            "rows": [
+                row(
+                    "Fields fully right, judges' majority",
+                    pre + "fields fully right by the majority of three open judges on Nebius Token Factory",
+                ),
+                row(
+                    "The same fields, by code against the labels",
+                    pre + "the same fields fully right by code against the labels",
+                ),
+            ],
+            "gain_by_judges": cal["fully_right_share"]["by_judges"]["difference"],
+            "gain_by_code": cal["fully_right_share"]["by_code"]["difference"],
+            "cost_usd": cal["token_factory_cost_usd"],
+        }
+    api_path = RES / "api_references.json"
+    if api_path.exists():  # 20261210-api-references: ten API models through OpenRouter, same prompt and scorer
+        api = json.loads(api_path.read_text(encoding="utf-8"))
+        names = {
+            "openai/gpt-5.6-terra": "GPT-5.6 Terra",
+            "openai/gpt-5.6-luna": "GPT-5.6 Luna",
+            "google/gemini-3.8-flash": "Gemini 3.8 Flash",
+            "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
+            "deepseek/deepseek-v4.1-flash": "DeepSeek-V4.1-Flash",
+            "openai/gpt-oss-120b": "gpt-oss-120b",
+            "qwen/qwen3.5-9b": "Qwen3.5-9B",
+            "google/gemma-4-31b-it": "Gemma 4 31B",
+            "mistralai/mistral-small-2603": "Mistral Small (2603)",
+            "meta-llama/llama-4-scout": "Llama 4 Scout",
+        }
+
+        def cells(s4: dict | None, rl: dict | None) -> dict[str, Any]:
+            return {
+                "seed4_doc_exact": s4["doc_exact_rate"] if s4 else None,
+                "seed4_unstated_answered": s4["hallucination_rate"] if s4 else None,
+                "seed4_cost_per_document_usd": s4["cost_per_document_usd"] if s4 else None,
+                "real_doc_exact": rl["doc_exact_rate"] if rl else None,
+                "real_unstated_answered": rl["hallucination_rate"] if rl else None,
+                "real_cost_per_document_usd": rl["cost_per_document_usd"] if rl else None,
+            }
+
+        g = api["groundex_on_one_l4"]
+        models = [
+            {"model": "groundex on one L4 GPU", "is_groundex": True, "setting": "", **cells(g["seed4"], g["real"])}
+        ]
+        for m, e in api["models"].items():
+            models.append(
+                {
+                    "model": names.get(m, m),
+                    "openrouter_id": m,
+                    "is_groundex": False,
+                    "setting": e.get("setting") or "",
+                    **cells(e.get("seed4"), e.get("real")),
+                }
+            )
+        data["api_references"] = {
+            "what": "ten API models through OpenRouter with groundex's prompt and scorer (temperature 0, reasoning off "
+            "where the model allows), against groundex run on one L4 GPU; the two priciest models ran on the 22 real "
+            "documents only",
+            "groundex_reported": {
+                "seed4_doc_exact": final["fresh_eval_seed_4"]["sft_v3"]["doc_exact"],
+                "real_doc_exact": real_refs["sft_v3"]["doc_exact"],
+            },
+            "models": models,
+            "spend_usd": api["measured_spend_usd"],
+            "note": "Cost per document is OpenRouter's reported cost of each reply; groundex's is its measured run on one "
+            "L4 at Modal's listed GPU price with 16 requests in flight, model load, CPU and memory excluded. "
+            "The real documents' labels were drafted by Claude agents; 22 documents is a small set. Seed 4 "
+            "comes from groundex's own document generator.",
+        }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")

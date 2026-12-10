@@ -1,0 +1,141 @@
+{
+ "order": [
+  "qwen/qwen3.5-9b",
+  "meta-llama/llama-4-scout",
+  "openai/gpt-oss-120b",
+  "google/gemma-4-31b-it",
+  "deepseek/deepseek-v4.1-flash",
+  "anthropic/claude-haiku-5.5",
+  "mistralai/mistral-small-2603",
+  "openai/gpt-5.6-luna",
+  "google/gemini-3.8-flash",
+  "openai/gpt-5.6-terra"
+ ],
+ "stop_usd": 5.5,
+ "start_usd": 1.473299,
+ "models": {
+  "qwen/qwen3.5-9b": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "meta-llama/llama-4-scout": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "openai/gpt-oss-120b": {
+   "setting": "effort minimal",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "google/gemma-4-31b-it": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "anthropic/claude-haiku-5.5": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "mistralai/mistral-small-2603": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "openai/gpt-5.6-luna": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 3
+    },
+    "seed4": {
+     "stopped_by_spend": false,
+     "requested": 159
+    }
+   }
+  },
+  "google/gemini-3.8-flash": {
+   "setting": "effort minimal",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 0
+    }
+   }
+  },
+  "openai/gpt-5.6-terra": {
+   "setting": "reasoning off",
+   "sets": {
+    "real": {
+     "stopped_by_spend": false,
+     "requested": 3
+    }
+   }
+  }
+ },
+ "end_usd": 1.584129
+}

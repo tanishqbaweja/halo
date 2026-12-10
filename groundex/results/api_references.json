@@ -1,0 +1,752 @@
+{
+ "what": "API models through OpenRouter against groundex on one GPU, same prompt and scorer (20261210-api-references)",
+ "settings": "groundex's prompt, temperature 0, top_p 1, seed 0, at most 2,048 output tokens, reasoning off where the model accepts it (pilot per model; the setting used is listed)",
+ "catalog_prices_usd_per_million": {
+  "openai/gpt-5.6-terra": [
+   2.0,
+   12.0
+  ],
+  "openai/gpt-5.6-luna": [
+   0.19999999999999998,
+   1.2
+  ],
+  "google/gemini-3.8-flash": [
+   0.8250000000000001,
+   4.125
+  ],
+  "anthropic/claude-haiku-5.5": [
+   0.09999999999999999,
+   0.5
+  ],
+  "deepseek/deepseek-v4.1-flash": [
+   0.12,
+   0.48
+  ],
+  "openai/gpt-oss-120b": [
+   0.09,
+   0.36
+  ],
+  "qwen/qwen3.5-9b": [
+   0.08499999999999999,
+   0.125
+  ],
+  "google/gemma-4-31b-it": [
+   0.19999999999999998,
+   0.39999999999999997
+  ],
+  "mistralai/mistral-small-2603": [
+   0.15,
+   0.6
+  ],
+  "meta-llama/llama-4-scout": [
+   0.09999999999999999,
+   0.3
+  ]
+ },
+ "models": {
+  "openai/gpt-5.6-terra": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1387,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.9524,
+    "value_f1": 0.9728,
+    "doc_exact_rate": 0.6364,
+    "hallucination_rate": 0.0,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 14,
+    "doc_exact_unrounded": 0.6363636363636364,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.145337,
+    "cost_per_document_usd": 0.0066062,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.32,
+    "prompt_tokens": 35098,
+    "completion_tokens": 5055,
+    "reasoning_tokens": 0
+   }
+  },
+  "openai/gpt-5.6-luna": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1387,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.911,
+    "value_f1": 0.9181,
+    "doc_exact_rate": 0.5455,
+    "hallucination_rate": 0.0135,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 12,
+    "doc_exact_unrounded": 0.5454545454545454,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.014315,
+    "cost_per_document_usd": 0.0006507,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.37,
+    "prompt_tokens": 35098,
+    "completion_tokens": 4873,
+    "reasoning_tokens": 0
+   },
+   "seed4": {
+    "strict_f1": 0.9694,
+    "value_f1": 0.9786,
+    "doc_exact_rate": 0.774,
+    "hallucination_rate": 0.0154,
+    "json_ok_rate": 0.982,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 387,
+    "doc_exact_unrounded": 0.774,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.28192,
+    "cost_per_document_usd": 0.0005638,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 3.5,
+    "prompt_tokens": 454590,
+    "completion_tokens": 154127,
+    "reasoning_tokens": 0
+   }
+  },
+  "google/gemini-3.8-flash": {
+   "setting": "effort minimal",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "error": "HTTP 400 from https://openrouter.ai/api/v1/chat/completions: {\"error\":{\"message\":\"Reasoning is mandatory for this endpoint and cannot be disabled.\",\"code\":400,\"metadata\":{\"provider_name\":null}}}"
+    },
+    {
+     "setting": "effort minimal",
+     "finish_reason": "stop",
+     "chars": 1604,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.9495,
+    "value_f1": 0.9764,
+    "doc_exact_rate": 0.6818,
+    "hallucination_rate": 0.0,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 15,
+    "doc_exact_unrounded": 0.6818181818181818,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.061323,
+    "cost_per_document_usd": 0.0027874,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 4.0,
+    "prompt_tokens": 39799,
+    "completion_tokens": 8393,
+    "reasoning_tokens": 0
+   }
+  },
+  "anthropic/claude-haiku-5.5": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1434,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.963,
+    "value_f1": 0.9764,
+    "doc_exact_rate": 0.6818,
+    "hallucination_rate": 0.027,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 15,
+    "doc_exact_unrounded": 0.6818181818181818,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.009583,
+    "cost_per_document_usd": 0.0004356,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 1.65,
+    "prompt_tokens": 53286,
+    "completion_tokens": 8509,
+    "reasoning_tokens": 0
+   },
+   "seed4": {
+    "strict_f1": 0.9823,
+    "value_f1": 0.9916,
+    "doc_exact_rate": 0.828,
+    "hallucination_rate": 0.0113,
+    "json_ok_rate": 1.0,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 414,
+    "doc_exact_unrounded": 0.828,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.194276,
+    "cost_per_document_usd": 0.0003886,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.2,
+    "prompt_tokens": 667363,
+    "completion_tokens": 255079,
+    "reasoning_tokens": 0
+   }
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1415,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.9632,
+    "value_f1": 0.9699,
+    "doc_exact_rate": 0.7273,
+    "hallucination_rate": 0.0,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 16,
+    "doc_exact_unrounded": 0.7272727272727273,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.007735,
+    "cost_per_document_usd": 0.0003516,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 1.55,
+    "prompt_tokens": 35492,
+    "completion_tokens": 6158,
+    "reasoning_tokens": 0
+   },
+   "seed4": {
+    "strict_f1": 0.9887,
+    "value_f1": 0.9896,
+    "doc_exact_rate": 0.902,
+    "hallucination_rate": 0.0154,
+    "json_ok_rate": 0.988,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 451,
+    "doc_exact_unrounded": 0.902,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.159594,
+    "cost_per_document_usd": 0.0003192,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 1.71,
+    "prompt_tokens": 460835,
+    "completion_tokens": 175309,
+    "reasoning_tokens": 0
+   }
+  },
+  "openai/gpt-oss-120b": {
+   "setting": "effort minimal",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "error": "HTTP 400 from https://openrouter.ai/api/v1/chat/completions: {\"error\":{\"message\":\"Reasoning is mandatory for this endpoint and cannot be disabled.\",\"code\":400,\"metadata\":{\"provider_name\":null}}}"
+    },
+    {
+     "setting": "effort minimal",
+     "finish_reason": "stop",
+     "chars": 1601,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.8108,
+    "value_f1": 0.9392,
+    "doc_exact_rate": 0.4091,
+    "hallucination_rate": 0.027,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 9,
+    "doc_exact_unrounded": 0.4090909090909091,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.006995,
+    "cost_per_document_usd": 0.000318,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.59,
+    "prompt_tokens": 36506,
+    "completion_tokens": 11351,
+    "reasoning_tokens": 4552
+   },
+   "seed4": {
+    "strict_f1": 0.9652,
+    "value_f1": 0.9738,
+    "doc_exact_rate": 0.68,
+    "hallucination_rate": 0.034,
+    "json_ok_rate": 0.996,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 340,
+    "doc_exact_unrounded": 0.68,
+    "errors": 0,
+    "empty": 2,
+    "cut_off": 2,
+    "cost_usd": 0.153158,
+    "cost_per_document_usd": 0.0003063,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.45,
+    "prompt_tokens": 486762,
+    "completion_tokens": 343367,
+    "reasoning_tokens": 121727
+   }
+  },
+  "qwen/qwen3.5-9b": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1469,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.6458,
+    "value_f1": 0.8403,
+    "doc_exact_rate": 0.2727,
+    "hallucination_rate": 0.0541,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 6,
+    "doc_exact_unrounded": 0.2727272727272727,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.00603,
+    "cost_per_document_usd": 0.0002741,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.77,
+    "prompt_tokens": 39621,
+    "completion_tokens": 6247,
+    "reasoning_tokens": 0
+   },
+   "seed4": {
+    "strict_f1": 0.7805,
+    "value_f1": 0.9699,
+    "doc_exact_rate": 0.492,
+    "hallucination_rate": 0.0802,
+    "json_ok_rate": 1.0,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 246,
+    "doc_exact_unrounded": 0.492,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.08931,
+    "cost_per_document_usd": 0.0001786,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.55,
+    "prompt_tokens": 515406,
+    "completion_tokens": 192005,
+    "reasoning_tokens": 0
+   }
+  },
+  "google/gemma-4-31b-it": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1562,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.82,
+    "value_f1": 0.9667,
+    "doc_exact_rate": 0.3636,
+    "hallucination_rate": 0.027,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 8,
+    "doc_exact_unrounded": 0.36363636363636365,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.007489,
+    "cost_per_document_usd": 0.0003404,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 3.88,
+    "prompt_tokens": 40295,
+    "completion_tokens": 7692,
+    "reasoning_tokens": 0
+   },
+   "seed4": {
+    "strict_f1": 0.9873,
+    "value_f1": 0.9953,
+    "doc_exact_rate": 0.896,
+    "hallucination_rate": 0.0093,
+    "json_ok_rate": 1.0,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 448,
+    "doc_exact_unrounded": 0.896,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.144663,
+    "cost_per_document_usd": 0.0002893,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 3.46,
+    "prompt_tokens": 522431,
+    "completion_tokens": 237863,
+    "reasoning_tokens": 0
+   }
+  },
+  "mistralai/mistral-small-2603": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1434,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.671,
+    "value_f1": 0.9121,
+    "doc_exact_rate": 0.2273,
+    "hallucination_rate": 0.1216,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 5,
+    "doc_exact_unrounded": 0.22727272727272727,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.00951,
+    "cost_per_document_usd": 0.0004323,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.39,
+    "prompt_tokens": 40127,
+    "completion_tokens": 6498,
+    "reasoning_tokens": 0
+   },
+   "seed4": {
+    "strict_f1": 0.9421,
+    "value_f1": 0.9777,
+    "doc_exact_rate": 0.59,
+    "hallucination_rate": 0.0874,
+    "json_ok_rate": 0.996,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 295,
+    "doc_exact_unrounded": 0.59,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.179426,
+    "cost_per_document_usd": 0.0003589,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 2.83,
+    "prompt_tokens": 515216,
+    "completion_tokens": 200537,
+    "reasoning_tokens": 0
+   }
+  },
+  "meta-llama/llama-4-scout": {
+   "setting": "reasoning off",
+   "pilot_tried": [
+    {
+     "setting": "reasoning off",
+     "finish_reason": "stop",
+     "chars": 1454,
+     "accepted": true
+    }
+   ],
+   "real": {
+    "strict_f1": 0.6689,
+    "value_f1": 0.901,
+    "doc_exact_rate": 0.1818,
+    "hallucination_rate": 0.0676,
+    "json_ok_rate": 1.0,
+    "documents": 22,
+    "replies": 22,
+    "documents_exact": 4,
+    "doc_exact_unrounded": 0.18181818181818182,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.005215,
+    "cost_per_document_usd": 0.0002371,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 3.05,
+    "prompt_tokens": 34998,
+    "completion_tokens": 5719,
+    "reasoning_tokens": 0
+   },
+   "seed4": {
+    "strict_f1": 0.9461,
+    "value_f1": 0.9648,
+    "doc_exact_rate": 0.596,
+    "hallucination_rate": 0.0514,
+    "json_ok_rate": 0.972,
+    "documents": 500,
+    "replies": 500,
+    "documents_exact": 298,
+    "doc_exact_unrounded": 0.596,
+    "errors": 0,
+    "empty": 0,
+    "cut_off": 0,
+    "cost_usd": 0.097332,
+    "cost_per_document_usd": 0.0001947,
+    "cost_sources": [
+     "reported"
+    ],
+    "median_latency_s": 5.86,
+    "prompt_tokens": 455909,
+    "completion_tokens": 172469,
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ "groundex_on_one_l4": {
+  "source": "results/runs/20261207-local-feasibility/l4-bf16/feasibility.json",
+  "price_usd_per_s": 0.000206,
+  "note": "the evaluation passes ran with 16 requests in flight (modal_jobs/local_feasibility.py, workers=16); GPU time only at Modal's listed L4 price, model load (315 s), CPU and memory excluded; BF16 on an L4 gives slightly different replies from the H100 evaluation",
+  "seed4": {
+   "strict_f1": 0.9934,
+   "value_f1": 0.9964,
+   "doc_exact_rate": 0.936,
+   "hallucination_rate": 0.0051,
+   "cost_per_document_usd": 0.0004709
+  },
+  "real": {
+   "strict_f1": 0.8746,
+   "value_f1": 0.922,
+   "doc_exact_rate": 0.4091,
+   "hallucination_rate": 0.027,
+   "cost_per_document_usd": 0.0009176
+  },
+  "seed4_cost_per_document_usd_at_8_in_flight": 0.0008295
+ },
+ "posthoc_seed4": {
+  "note": "post hoc (added after the results, not registered); seed 4 comes from groundex's own document generator (its layouts never appear in training, and 2 of its 10 families never do)",
+  "groundex": {
+   "training_families": [
+    378,
+    397
+   ],
+   "eval_only_families": [
+    88,
+    103
+   ]
+  },
+  "models": {
+   "openai/gpt-5.6-luna": {
+    "groundex_minus_model_doc_exact": 0.158,
+    "ci95": [
+     0.116,
+     0.2
+    ],
+    "only_groundex_right": 103,
+    "only_model_right": 24,
+    "training_families": [
+     305,
+     397
+    ],
+    "eval_only_families": [
+     82,
+     103
+    ]
+   },
+   "anthropic/claude-haiku-5.5": {
+    "groundex_minus_model_doc_exact": 0.104,
+    "ci95": [
+     0.066,
+     0.142
+    ],
+    "only_groundex_right": 75,
+    "only_model_right": 23,
+    "training_families": [
+     333,
+     397
+    ],
+    "eval_only_families": [
+     81,
+     103
+    ]
+   },
+   "deepseek/deepseek-v4.1-flash": {
+    "groundex_minus_model_doc_exact": 0.03,
+    "ci95": [
+     -0.002,
+     0.062
+    ],
+    "only_groundex_right": 40,
+    "only_model_right": 25,
+    "training_families": [
+     359,
+     397
+    ],
+    "eval_only_families": [
+     92,
+     103
+    ]
+   },
+   "openai/gpt-oss-120b": {
+    "groundex_minus_model_doc_exact": 0.252,
+    "ci95": [
+     0.206,
+     0.298
+    ],
+    "only_groundex_right": 145,
+    "only_model_right": 19,
+    "training_families": [
+     274,
+     397
+    ],
+    "eval_only_families": [
+     66,
+     103
+    ]
+   },
+   "qwen/qwen3.5-9b": {
+    "groundex_minus_model_doc_exact": 0.44,
+    "ci95": [
+     0.394,
+     0.488
+    ],
+    "only_groundex_right": 228,
+    "only_model_right": 8,
+    "training_families": [
+     206,
+     397
+    ],
+    "eval_only_families": [
+     40,
+     103
+    ]
+   },
+   "google/gemma-4-31b-it": {
+    "groundex_minus_model_doc_exact": 0.036,
+    "ci95": [
+     0.004,
+     0.07
+    ],
+    "only_groundex_right": 45,
+    "only_model_right": 27,
+    "training_families": [
+     357,
+     397
+    ],
+    "eval_only_families": [
+     91,
+     103
+    ]
+   },
+   "mistralai/mistral-small-2603": {
+    "groundex_minus_model_doc_exact": 0.342,
+    "ci95": [
+     0.298,
+     0.388
+    ],
+    "only_groundex_right": 181,
+    "only_model_right": 10,
+    "training_families": [
+     251,
+     397
+    ],
+    "eval_only_families": [
+     44,
+     103
+    ]
+   },
+   "meta-llama/llama-4-scout": {
+    "groundex_minus_model_doc_exact": 0.336,
+    "ci95": [
+     0.288,
+     0.382
+    ],
+    "only_groundex_right": 181,
+    "only_model_right": 13,
+    "training_families": [
+     241,
+     397
+    ],
+    "eval_only_families": [
+     57,
+     103
+    ]
+   }
+  }
+ },
+ "measured_spend_usd": 1.5841
+}

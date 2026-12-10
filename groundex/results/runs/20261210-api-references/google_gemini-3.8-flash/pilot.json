@@ -1,0 +1,46 @@
+{
+ "setting": {
+  "name": "effort minimal",
+  "extra": {
+   "reasoning": {
+    "effort": "minimal"
+   }
+  },
+  "max_tokens": 2048
+ },
+ "tried": [
+  {
+   "setting": "reasoning off",
+   "error": "HTTP 400 from https://openrouter.ai/api/v1/chat/completions: {\"error\":{\"message\":\"Reasoning is mandatory for this endpoint and cannot be disabled.\",\"code\":400,\"metadata\":{\"provider_name\":null}}}"
+  },
+  {
+   "setting": "effort minimal",
+   "finish_reason": "stop",
+   "chars": 1604,
+   "usage": {
+    "prompt_tokens": 888,
+    "completion_tokens": 507,
+    "total_tokens": 1395,
+    "cost": 0.00256725,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.00256725,
+     "upstream_inference_prompt_cost": 0.000666,
+     "upstream_inference_completions_cost": 0.00190125
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "accepted": true
+  }
+ ]
+}

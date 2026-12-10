@@ -30,8 +30,8 @@ tokens, max model length 16,384, vLLM 0.32.0, one H100.
   0.524 / 0.528 -> 0.932 / 0.926 / 0.932. Retrained with run.command: 0.924 / 0.93 / 0.914 and 0.926 / 0.934 / 0.918.
 - Seed 4 baselines: 3 worked examples 0.624, schema-constrained decoding 0.550, Ministral 3 14B 0.634; reworded field
   names 0.526 -> 0.902.
-- SROIE (ICDAR 2019 organisers' labels; 712 receipt images, 626 distinct): value F1 0.8558 -> 0.9123, every value
-  right 0.559 -> 0.7065. The open extractor NuExtract 2.0 8B (values only) gets 0.7458 (0.7348 against 0.7029 on
+- SROIE (ICDAR 2019 organisers' labels; 712 receipt images, 626 distinct): value F1 0.8558 -> 0.9123 (0.8884 for a
+  retrain with training seed 7), every value right 0.559 -> 0.7065. The open extractor NuExtract 2.0 8B (values only) gets 0.7458 (0.7348 against 0.7029 on
   distinct receipts, within noise) but trails on seed 4 and the real set (0.5, 0.1818 against 0.95, 0.6364).
 - 22 real public documents: 0.1818 -> 0.4545. General check (GSM8K, MMLU, IFEval, BFCL; two system prompts): largest
   drop IFEval 0.6137 -> 0.6081.
@@ -58,7 +58,7 @@ bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --
 `train.sh` trains the submitted recipe (seed 42, data from `trebell/groundex-data`) and merges it: 52.0 minutes on
 one H100 in the public Halo image from empty caches. `eval.sh` serves the model with vLLM and scores it: 4.6 minutes
 per seed from an empty cache. Live demo: https://huggingface.co/spaces/trebell/groundex-demo. Interactive showcase, built
-with Lovable from the results files: https://groundex-results-atlas.lovable.app.
+with Lovable from the results files: https://groundex-results-atlas.lovable.app (its Quote check page runs `groundex/quote_check.py` in the browser on any model's reply, and its Try it page fetches a public page or PDF with Firecrawl through a Lovable Cloud server route). Against ten API models through OpenRouter, groundex scores highest of the eight run on seed 4 (from its own document generator; within noise of DeepSeek-V4.1-Flash), while five score higher on the 22 real documents (`results/api_references.json`).
 
 ## What it builds on
 
