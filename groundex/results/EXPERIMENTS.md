@@ -2101,3 +2101,9 @@ agent. This check adds new public documents and replaces the judges with three o
   pair; the field lists add more within a family. No evaluation prompt in any set reaches 0.8, the Jaccard threshold of
   our MinHash check (groundex.dedup), so a near-duplicate check on whole prompts at that threshold flags none. The
   documents alone stay at most 0.0604 (20261211-similarity).
+
+## 20261211-real-rebuild-v2 (registered 2026-12-11 20:02 IST, before it runs): the pointer rebuild on Firecrawl's v2 API
+- Why: the published rebuild check (20261205-real-rebuild: real-0004 rebuilt and verified) ran on Firecrawl's v1 API,
+  which Firecrawl retired on 2026-12-11; groundex.real now calls v2, whose PDF text can differ between runs.
+- Run: `python -m groundex.real rebuild --items <published real/items.jsonl> --out <scratch file>` (scrapes real-0004
+  again; real-0010 stays out as before). Reported whatever it shows; the pages say what holds now. A few credits.
