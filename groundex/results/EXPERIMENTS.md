@@ -2039,3 +2039,12 @@ agent. This check adds new public documents and replaces the judges with three o
 - Cost: Firecrawl about 100-250 credits; Token Factory about $1-2; OpenRouter about $1.5, stopping at $9.50 of the key's
   usage (cap $10); Modal about $1 (two runs on one H100). Reported whatever it shows; base-vs-model points go in the
   manifest.
+
+## 20261211-seed1234 (registered 2026-12-11 15:11 IST, before it runs): the main page's suggested seed, run by us
+- Why: the main page's "Check it yourself" block suggests `--seed 1234`, a seed we never ran. Running exactly that
+  evaluation lets the page give the numbers the command should reproduce.
+- Run: base model and groundex on eval seed 1234, 500 documents, with the evaluation every reported seed uses
+  (modal_jobs/eval_vllm.py: the generator, vLLM 0.32.0, greedy, at most 2,048 output tokens, the same scorer), served as
+  mistralai/Ministral-3-8B-Instruct-2512-BF16 and trebell/ministral3-8b-groundex, one H100 each.
+- Reported: every field right, strict F1 and unstated fields answered for both, whatever they show; the points go in
+  the manifest. Cost: about $1 of Modal.
