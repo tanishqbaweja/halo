@@ -230,7 +230,7 @@ def cmd_define(args: argparse.Namespace) -> int:
         usable = bool(obj.get("usable")) and not problem
         docs.append(
             {
-                "doc": f"app-{i:02d}",
+                "doc": f"{args.prefix}-{i:02d}",
                 "source_url": r["source_url"],
                 "kind": obj.get("kind", ""),
                 "usable": usable,
@@ -722,6 +722,7 @@ def main() -> int:
     d.add_argument("--env-file", default="")
     d.add_argument("--max-chars", type=int, default=60000)
     d.add_argument("--max-tokens", type=int, default=12000)
+    d.add_argument("--prefix", default="app", help="document id prefix (20261211-business-docs uses biz)")
     d.add_argument("--workers", type=int, default=6)
     j = sub.add_parser("judge")
     j.add_argument("--items", required=True)

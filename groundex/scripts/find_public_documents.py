@@ -3,7 +3,7 @@
 
     python scripts/find_public_documents.py --queries queries.txt --out candidates.jsonl --env-file ../../.env
 
-Each query line is sent to Firecrawl's /v1/search (5 results each, results limited to the query's site: filter) and
+Each query line is sent to Firecrawl's search (v2; v1 was retired on 2026-12-11) (5 results each, results limited to the query's site: filter) and
 every result is written as {"query", "url", "title", "description"}. Choosing, scraping and labelling happen after,
 with `python -m groundex.real fetch` for the scrape.
 """
@@ -25,13 +25,14 @@ from groundex.client import load_env  # noqa: E402
 def search(query: str, key: str, limit: int = 5) -> list[dict]:
     body = json.dumps({"query": query, "limit": limit}).encode()
     req = urllib.request.Request(
-        "https://api.firecrawl.dev/v1/search",
+        "https://api.firecrawl.dev/v2/search",  # v1 answered 410 Gone from 2026-12-11
         data=body,
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read().decode("utf-8")).get("data", [])
+        data = json.loads(r.read().decode("utf-8")).get("data", [])
+    return data.get("web", []) if isinstance(data, dict) else data  # v2 groups results by source
 
 
 def main() -> int:

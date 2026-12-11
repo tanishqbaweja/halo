@@ -33,9 +33,12 @@ from .core import evidence_for
 
 
 def scrape(url: str, key: str) -> dict[str, Any]:
-    body = json.dumps({"url": url, "formats": ["markdown"], "onlyMainContent": True}).encode()
+    # v2 (v1 answered 410 Gone from 2026-12-11; the published real set was scraped with v1), PDFs read up to 10 pages
+    body = json.dumps(
+        {"url": url, "formats": ["markdown"], "onlyMainContent": True, "parsers": [{"type": "pdf", "maxPages": 10}]}
+    ).encode()
     req = urllib.request.Request(
-        "https://api.firecrawl.dev/v1/scrape",
+        "https://api.firecrawl.dev/v2/scrape",
         data=body,
         method="POST",
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
