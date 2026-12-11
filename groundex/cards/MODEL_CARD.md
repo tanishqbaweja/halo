@@ -83,8 +83,8 @@ repository (`results/runs/README.md` maps each number to its files), except the 
 general check (base model and this model), whose per-item answers were not saved (totals in the run folders); the 2026-12-07 rows come from
 `groundex/results/evidence.json` and `public_docs.json` (the seed-7 row from
 `results/runs/20261207-sft-seed7/eval/summary.json`, the L4 numbers from `results/runs/20261207-local-feasibility`, the SROIE row from `groundex/results/sroie.json`, the NuExtract row from `groundex/results/nuextract.json`),
-and the manifest's points hold every base-vs-model pair in `groundex/results/*.json`. Besides eval seeds 2 and 3, the 4,000-item probe and the
-22 real documents helped choose this model over SFT v2 (real: 0.45 against 0.32); seeds 4-6, the reworded-field
+and the manifest's points hold every base-vs-model pair in `groundex/results/*.json`. Besides eval seeds 1 to 3 (their mean), the 4,000-item probe and
+the 22 real documents helped choose this model over SFT v2 (real: 0.45 against 0.32), with the general check as a guard; seeds 4-6, the reworded-field
 sets and the 14 + 27 new public documents were never used for a decision (the 27-document row is from
 `groundex/results/apps_panel.json`). On the 22 labelled real documents the three open judges of the 27-document check agree with the labels on 439 of 448 field verdicts (Cohen's kappa 0.9331) and measure nearly the same gain as the scorer (0.1696 against 0.1741; `groundex/results/judge_calibration.json`).
 

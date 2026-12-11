@@ -54,7 +54,8 @@ bash scripts/eval.sh --model <hub id> --seed 1 --data items.jsonl  # items from 
 
 Decoding is greedy, so `--seed` chooses the eval items: it is also the generator seed unless `--gen-seed` is given.
 Seeds 1, 2 and 3 are the reported runs: seed 1 was the development eval set, and seeds 2 and 3 were first used for the
-final comparison (base, SFT v2, SFT v3), together with the 4,000-item probe and the 22 real documents (real: 0.45 for
+final comparison (base, SFT v2, SFT v3; the mean over seeds 1 to 3), together with the 4,000-item probe, the 22 real
+documents and the general check as a guard (real: 0.45 for
 SFT v3 against 0.32 for SFT v2). Seed 4 was generated after the model was chosen and never used for a decision; seeds
 5 and 6 were added on 2026-12-07. Any other seed generates
 fresh items from the eval-only layouts.

@@ -71,7 +71,7 @@ Data generated with gpt-oss-120b, Qwen3.8-27B, DeepSeek-V4.1-Flash (Nebius Token
 
 - English only. The 22 real documents were labelled by Claude agents, checked by no person (a blind second labelling
   by Gemini 3.1 Pro agreed on 220 of 224 fields), and helped choose this
-  model (with seeds 2 and 3 and the 4,000-item probe).
+  model (with the mean over seeds 1 to 3, the 4,000-item probe and the general check as a guard).
 - Mistral Large 3 is more accurate on real-document values; part of the gain depends on familiar field wording;
   leaving unstated fields empty did not carry over to the two families never trained on.
 - A first, smaller general check showed GSM8K 0.930 -> 0.910 (larger check: 0.9409 -> 0.9363).
