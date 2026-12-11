@@ -2048,3 +2048,9 @@ agent. This check adds new public documents and replaces the judges with three o
   mistralai/Ministral-3-8B-Instruct-2512-BF16 and trebell/ministral3-8b-groundex, one H100 each.
 - Reported: every field right, strict F1 and unstated fields answered for both, whatever they show; the points go in
   the manifest. Cost: about $1 of Modal.
+
+## 20261211-seed1234 results (2026-12-11 15:19 IST)
+- Run as registered (results/runs/20261211-seed1234/: summaries, metrics, replies and vLLM logs). Every field right:
+  base 0.56 (280 of 500), groundex 0.908 (454 of 500). Strict F1 0.9306 / 0.9925; value F1 0.9801 / 0.9961; unstated
+  fields answered 2.89% / 1.13%; replies that parse 0.998 / 1.0. groundex is a little below its range on seeds 1 to 6
+  (0.920 to 0.934) and answers more unstated fields than on seed 4 (0.62%). Modal: two H100 runs, about $1.

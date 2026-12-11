@@ -521,6 +521,9 @@ result:
     - {label: "eval seed 4: groundex alone vs groundex routed by the quote check or White Circle, routed documents sent whole to deepseek/deepseek-v4.1-flash (20261211-wc-router, saved model replies and new White Circle checks; every document checked by White Circle's API, 71 of 500 sent to the API model), document exact", baseline: 0.932, value: 0.948}
     - {label: "eval seed 4: deepseek/deepseek-v4.1-flash alone vs groundex routed by the quote check or White Circle, routed documents sent whole to deepseek/deepseek-v4.1-flash (20261211-wc-router, saved model replies and new White Circle checks; every document checked by White Circle's API, 71 of 500 sent to the API model), document exact", baseline: 0.902, value: 0.948}
     - {label: "eval seed 4: groundex routed by the quote check alone (whole documents) vs groundex routed by the quote check or White Circle, routed documents sent whole to deepseek/deepseek-v4.1-flash (20261211-wc-router, saved model replies and new White Circle checks; every document checked by White Circle's API, 71 of 500 sent to the API model), document exact", baseline: 0.95, value: 0.948}
+    - {label: "eval seed 1234 (20261211-seed1234, the main page's suggested seed; registered before it ran), document exact", baseline: 0.56, value: 0.908}
+    - {label: "eval seed 1234 (20261211-seed1234), strict F1", baseline: 0.9306, value: 0.9925}
+    - {label: "eval seed 1234 (20261211-seed1234), answers for absent fields (lower is better)", baseline: 0.0289, value: 0.0113}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

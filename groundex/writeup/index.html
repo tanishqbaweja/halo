@@ -38,7 +38,7 @@ bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1234
 bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1234 --n 500
 </code></pre>
 <p>Each evaluation takes about 4.6 minutes on one H100 from an empty cache. The script requires vLLM 0.32.0, which is available in Halo's vLLM image. It generates 500 new documents for the chosen seed and scores the replies. Generating the documents requires neither an API key nor a model.</p>
-<p>Across seeds 1 to 6, the base model got every field right on 0.506 to 0.614 of documents, and groundex on 0.920 to 0.934. Our reruns landed within about 0.01 of the reported scores.</p>
+<p>Across seeds 1 to 6, the base model got every field right on 0.506 to 0.614 of documents, and groundex on 0.920 to 0.934. We then registered and ran the suggested seed, 1234, ourselves: the base model got every field right on 0.560 of the 500 documents and groundex on 0.908, slightly below its range on seeds 1 to 6. Our reruns landed within about 0.01 of the reported scores.</p>
 <p>Training takes 52 minutes on one H100 using Halo's image (<code>bash groundex/scripts/train.sh</code>).</p>
 <p>To try the released model on another document, we provide a Try it page in our showcase, running on a Modal GPU. The Quote check page also checks replies from other models.</p>
 <h2>Results</h2>
