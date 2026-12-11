@@ -2009,3 +2009,33 @@ agent. This check adds new public documents and replaces the judges with three o
   10 a day per address; warm-ups 10 a day, and 4 a day per address; addresses kept only as salted hashes), warms the endpoint
   when the Try it page opens, and falls back to the demo Space on a refusal, a failure or after 280 s. The Try it presets now
   carry the evaluation's enum options (explorer/examples.json).
+
+## 20261211-business-docs (registered 2026-12-11 14:50 IST, before any search): public business documents of the kinds groundex is built for, labelled where two model families agree
+- Why: beyond the 22 specimen forms, the real-document evidence is 41 public documents, mostly US federal notices and
+  statements of kinds the model never trained on (groundex ahead within noise; behind on the 27 newer ones). Its stated
+  use is business documents such as invoices, payslips, statements and receipts. This check adds public documents of
+  those kinds, labelled as in 20261211-extra-labels. A lead here speaks to the stated use, not to new kinds.
+- Documents: Firecrawl search with the 30 queries in runs/20261211-business-docs/queries.txt (committed with this
+  registration; invoices, receipts, pay stubs, bank, card and mortgage statements, utility, phone and medical bills,
+  purchase orders, insurance claims, leases, offer letters, lab reports), 5 results each; candidates scraped with
+  Firecrawl (Markdown; PDFs up to 10 pages) in the order the searches return them. Usable, as in 20261210-apps-panel: the
+  definer says the scrape holds a filled document (values, not a blank template, placeholders or a guide), it is not
+  image-only, at most 30,000 characters, not one of the 22 or the 41, and not a near-duplicate of a training document
+  (MinHash over word 5-grams, Jaccard 0.8). The first 30 usable documents are kept. No document is chosen or dropped by
+  looking at a model's reply or a label.
+- Fields: openai/gpt-oss-120b on Token Factory writes 12 fields per document (10 stated, 2 not) with the definer prompt
+  of 20261210-apps-panel (scripts/apps_panel.py define); every reply is published.
+- Replies: base model and groundex on Modal with the evaluation's serving settings (modal_jobs/eval_vllm.py; greedy;
+  at most 2,048 output tokens), served as mistralai/Ministral-3-8B-Instruct-2512-BF16 and trebell/ministral3-8b-groundex.
+- Labels: Gemini 3.1 Pro (OpenRouter) and Nemotron-3-Ultra (Token Factory) with groundex's prompt, temperature 0, one
+  retry when a reply does not parse; a field counts when both give null or matching values (scripts/extra_labels.py,
+  the same rules).
+- Primary: fields fully right on agreed fields (value matches and the quote passes the registered quote check; null for
+  an unstated field), base against groundex, with a paired bootstrap over documents (10,000 resamples, seed 7).
+  Secondary: right values on agreed stated fields; unstated fields answered; documents with every agreed field fully
+  right; the 30 pooled with the 41 (71 documents).
+- Caveats fixed in advance: the kinds are ones the model trains on (other layouts and sources); online samples are often
+  vendor templates with invented values; the labels come from models, not people.
+- Cost: Firecrawl about 100-250 credits; Token Factory about $1-2; OpenRouter about $1.5, stopping at $9.50 of the key's
+  usage (cap $10); Modal about $1 (two runs on one H100). Reported whatever it shows; base-vs-model points go in the
+  manifest.
