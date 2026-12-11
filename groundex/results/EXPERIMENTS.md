@@ -2065,3 +2065,11 @@ agent. This check adds new public documents and replaces the judges with three o
 - From the day panel's notes on the pages: the Firecrawl row now says two Claude sub-agents' web searches found the 24
   specimens (Firecrawl scraped them); the OpenRouter spend is itemised ($2.48 for the Claude Sonnet 5.5 references,
   about $0.1 for pilots and the showcase); gpt-oss-120b is listed as an OpenRouter API reference too.
+
+## Lovable usage reading (2026-12-11 19:03 IST; accounting)
+- The workspace's usage report (Settings, Usage details, last 30 days) lists 93.7 credits, all on the Groundex Results
+  Atlas project, 10.6 of them covered by the free allowance. Lovable's documentation: "build and chat usage appear
+  together under Build credits, and Cloud, AI gateway, connector, and workflow usage under Run credits", so the figure
+  includes the Cloud server routes and database. The pages' earlier 61.6 credits was read from the remaining balance
+  and left out the daily and free-allowance credits. The 2026-12-11 diagram and Try it note corrections (p24) cost
+  1.5 credits (36.9 left in the balance).
