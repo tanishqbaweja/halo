@@ -2073,3 +2073,16 @@ agent. This check adds new public documents and replaces the judges with three o
   includes the Cloud server routes and database. The pages' earlier 61.6 credits was read from the remaining balance
   and left out the daily and free-allowance credits. The 2026-12-11 diagram and Try it note corrections (p24) cost
   1.5 credits (36.9 left in the balance).
+
+## 20261211-prompt-similarity (registered 2026-12-11 19:06 IST, before it runs): the same maximum on whole prompts
+- Question: a near-duplicate check may compare whole prompts rather than documents. The system prompt is the same in
+  every row, and field lists are shared by design within the eight training families. How similar is each evaluation
+  prompt to the nearest training prompt?
+- Method: as 20261211-similarity (word 5-gram shingles, exact Jaccard by sparse matrix products, containment, the same
+  5,841 training rows and the same sets: eval seeds 1-6, the 4,000 fresh documents, the 22 real documents, the 14 + 27
+  public documents, SROIE's 712 receipts), on two units: (a) the user message, the field list and the document as the
+  evaluation builds it (groundex.prompt.messages), against the training rows' user messages; (b) the system and user
+  messages together.
+- Reported per set and unit: maximum, 99th percentile and mean of each prompt's highest Jaccard, prompts at or above
+  0.5 and 0.8, the most similar pair, mean and maximum containment; results/prompt_similarity.json. Reported whatever
+  it shows. CPU only, no cost.
