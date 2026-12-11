@@ -2164,3 +2164,20 @@ agent. This check adds new public documents and replaces the judges with three o
   retrain broke) it answers fewer than the start. Both trained arms lose about three points of every field right
   against the start, B3 by leaving more stated fields empty; neither is better than the released model (seeds 4 to 6:
   0.932 / 0.926 / 0.932). The released model does not change. Modal: one H100 for 12 minutes.
+
+## 20261211-row-audit (registered 2026-12-11 20:31 IST, before it runs): 100 training rows read for defects; the quote check on
+## every extraction row
+- Why: the organisers' judges read 100 training rows, and a judge of our panel suggested publishing our own reading
+  with a defect count. No person can do it within this entry's rules, so a Claude sub-agent reads them, and the pages
+  say so.
+- Sample: 100 of the 6,748 released training rows (groundex-data sft/train.jsonl), drawn uniformly without
+  replacement with numpy default_rng(7); the indexes and the rows are published with the results.
+- Reading: for each row, its system, user and assistant messages, and one verdict: ok, or a defect of one kind:
+  (1) an answered value the document does not support or that is wrong for the field's description; (2) a quote that
+  is not verbatim in the document or does not contain the value; (3) a stated field answered null, or an unstated
+  field answered; (4) a document that is garbled, contradicts itself or carries generation or rewriting artefacts
+  (such as notes); (5) for a general row (no document), a wrong or poor answer; (6) other. One line of reason each.
+- Mechanical check: groundex's quote check (groundex.quote_check.check) on the answer of every extraction row: the
+  answered fields it accepts and the ones it would send to review, with reasons.
+- Reported whatever it shows: defect counts by kind with row indexes and reasons, and the quote-check counts
+  (results/row_audit.json, scripts/row_audit.py). No model call beyond the sub-agent.
