@@ -1902,3 +1902,28 @@ agent. This check adds new public documents and replaces the judges with three o
   only groundex's exact prompt and sends it to DeepSeek-V4.1-Flash through OpenRouter (temperature 0, at most 2,048
   tokens, reasoning off; 50 requests a day, 500 in all). Tested live on the Quote check page with the base model's
   example: three flagged fields, DeepSeek's three quotes accepted, $0.00041595 for the request.
+
+## 20261211-wc-router (registered 2026-12-11 06:50 IST, before any White Circle call): White Circle as a second router for the cascade
+- Question: the quote check cannot see a wrong value whose quote is verbatim (it accepted 7 of groundex's 9 wrong
+  values on the 22 specimen forms). White Circle's four grounding policies (configs/whitecircle_policies.json:
+  value_support, field_match, unstated_field, missed_field) judge the reply against the document. Do they flag the
+  documents the quote check misses, and does routing on either check bring the cascade above the API model alone?
+- Data: groundex's H100 replies on the 22 specimen forms and on seed 4 (500), as in 20261211-cascade, and
+  DeepSeek-V4.1-Flash's saved replies (20261210-api-references). White Circle checks every non-empty groundex reply
+  once with all four policies (modal_jobs/whitecircle_jobs.py::run_score_detail: one request per reply, the prompt
+  folded as in training, Halo's own scorer). A reply whose check still errors after the retries counts as not
+  flagged; the count is reported. The policies are used as they are (written for the 20261209 study).
+- Routers, all without labels: (1) the quote check (groundex.quote_check.route, as in 20261211-cascade); (2) White
+  Circle: any policy flags the reply; (3) either. A routed document is sent whole to the API model (its saved reply;
+  groundex's when that reply does not parse), because White Circle's verdict is per reply, not per field.
+- Primary: router (3) with DeepSeek-V4.1-Flash, document exact on the 22 and on seed 4, against DeepSeek alone and
+  against router (1) with whole documents (the 20261211-cascade secondary); paired bootstrap over documents (10,000
+  resamples, seed 7).
+- Secondary: router (2) alone; documents sent out per router; for each router, from the labels, how many of
+  groundex's not fully right documents it flags and how many flagged documents are not fully right; each policy's
+  flag count; the API cost of the routed documents; the other API models with saved replies.
+- Caveats fixed in advance: as in 20261211-cascade (seed 4 is groundex's own generator; the 22 helped choose the
+  released model and DeepSeek; groundex's replies and DeepSeek's had already been scored).
+- Cost: about 522 White Circle requests ($1.31 to $5.22 at the list price of $0.0025, by request or by policy; the
+  credits cover it, cap $100), Modal CPU under $0.2. Reported whatever it shows: results/wc_router.json, by
+  scripts/wc_router.py; verdicts in runs/20261211-wc-router/.
