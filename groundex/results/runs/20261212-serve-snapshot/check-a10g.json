@@ -1,0 +1,145 @@
+{
+ "what": "cold and warm starts of modal_jobs/serve_snapcheck.py by scripts/serve_snapcheck.py",
+ "date_utc": "2026-12-11 22:17",
+ "starts": [
+  {
+   "start": 1,
+   "seconds_call_to_return": 87.5,
+   "waited_seconds": 95.51,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 52.2,
+   "wake_seconds": 1.2,
+   "gpu": "A10G"
+  },
+  {
+   "start": 2,
+   "seconds_call_to_return": 1.1,
+   "waited_seconds": 8.65,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 52.2,
+   "wake_seconds": 1.2,
+   "gpu": "A10G"
+  },
+  {
+   "start": 3,
+   "seconds_call_to_return": 174.8,
+   "waited_seconds": 182.87,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 56.2,
+   "wake_seconds": 1.9,
+   "gpu": "A10G"
+  },
+  {
+   "start": 4,
+   "seconds_call_to_return": 199.5,
+   "waited_seconds": 207.57,
+   "restored_from_snapshot": true,
+   "load_seconds_when_snapshotted": 56.2,
+   "wake_seconds": 2.6,
+   "gpu": "A10G"
+  },
+  {
+   "start": 5,
+   "seconds_call_to_return": 89.9,
+   "waited_seconds": 97.94,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 58.0,
+   "wake_seconds": 1.9,
+   "gpu": "A10G"
+  }
+ ],
+ "cold_documents": [
+  {
+   "id": "eval-4-000000",
+   "seconds_request_to_result": 95.3,
+   "finish_reason": "stop",
+   "completion_tokens": 507,
+   "seconds": 19.13,
+   "waited_seconds": 84.19,
+   "first_in_container": true,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 48.4,
+   "wake_seconds": 1.2,
+   "gpu": "A10G",
+   "fully_right": true,
+   "identical_to_h100_eval": true
+  },
+  {
+   "id": "eval-4-000001",
+   "seconds_request_to_result": 241.4,
+   "finish_reason": "stop",
+   "completion_tokens": 362,
+   "seconds": 13.19,
+   "waited_seconds": 236.24,
+   "first_in_container": true,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 140.8,
+   "wake_seconds": 2.1,
+   "gpu": "A10G",
+   "fully_right": true,
+   "identical_to_h100_eval": true
+  },
+  {
+   "id": "eval-4-000002",
+   "seconds_request_to_result": 112.5,
+   "finish_reason": "stop",
+   "completion_tokens": 366,
+   "seconds": 13.32,
+   "waited_seconds": 107.26,
+   "first_in_container": true,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 54.6,
+   "wake_seconds": 1.9,
+   "gpu": "A10G",
+   "fully_right": true,
+   "identical_to_h100_eval": true
+  }
+ ],
+ "warm_documents": [
+  {
+   "id": "eval-4-000000",
+   "seconds_request_to_result": 18.6,
+   "finish_reason": "stop",
+   "completion_tokens": 507,
+   "seconds": 18.29,
+   "waited_seconds": 8.33,
+   "first_in_container": false,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 54.6,
+   "wake_seconds": 1.9,
+   "gpu": "A10G",
+   "fully_right": true,
+   "identical_to_h100_eval": true
+  },
+  {
+   "id": "eval-4-000001",
+   "seconds_request_to_result": 13.4,
+   "finish_reason": "stop",
+   "completion_tokens": 362,
+   "seconds": 13.07,
+   "waited_seconds": 8.34,
+   "first_in_container": false,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 54.6,
+   "wake_seconds": 1.9,
+   "gpu": "A10G",
+   "fully_right": true,
+   "identical_to_h100_eval": true
+  },
+  {
+   "id": "eval-4-000002",
+   "seconds_request_to_result": 13.4,
+   "finish_reason": "stop",
+   "completion_tokens": 366,
+   "seconds": 13.1,
+   "waited_seconds": 8.34,
+   "first_in_container": false,
+   "restored_from_snapshot": false,
+   "load_seconds_when_snapshotted": 54.6,
+   "wake_seconds": 1.9,
+   "gpu": "A10G",
+   "fully_right": true,
+   "identical_to_h100_eval": true
+  }
+ ]
+}

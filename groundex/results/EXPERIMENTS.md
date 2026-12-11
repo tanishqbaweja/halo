@@ -2199,3 +2199,30 @@ agent. This check adds new public documents and replaces the judges with three o
     Mistral's API to keep its other skills), so their errors are the base model's own.
 - Not changed: training on these rows already happened, and the generator is part of the evaluation, which stays
   as it is; the stamp-date flaw affects no label.
+
+## 20261212-serve-snapshot (registered 2026-12-12 03:47 IST, before it runs): GPU memory snapshots for the Try it endpoint
+- Why: the showcase's Try it page took 151 s from Run on a cold endpoint (generation began 95 s after the call; the
+  model container's own load was about 69 s) and 48 s warm, on one L4 (20261211-serve). Modal's GPU memory snapshots
+  (alpha) restore a container with the engine already initialised; vLLM's sleep mode keeps the weights in CPU memory
+  inside the snapshot. An A10G (24 GB, like the L4, with twice its memory bandwidth) should generate about twice as fast.
+- Check: modal_jobs/serve_snapcheck.py, a deployed copy of serve.py's model class (same checkpoint, vLLM settings and
+  greedy decoding) with snapshots and sleep mode, on an A10G; scripts/serve_snapcheck.py makes 5 cold starts, then the
+  three seed-4 documents of scripts/serve_check.py cold and then warm, comparing each reply with the H100 evaluation's.
+  If the A10G snapshot fails, the same check runs without snapshots.
+- Rule, fixed now: serve.py adopts the change if a cold start (call to reply) on the three documents averages at
+  least 30% below the 20261211-serve direct test's first document (135.9 s) and every reply scores as the H100
+  evaluation's reply does; otherwise serve.py stays as it is. Either way the result is reported here.
+- Cost: about $0.3 of A10G time; the check app is stopped afterwards.
+
+## 20261212-serve-snapshot results (2026-12-12 04:08 IST)
+- Ran as registered (results/runs/20261212-serve-snapshot/check-a10g.json). Five starts of the A10G check app: 87.5 s
+  (first boot, a snapshot made), 1.1 s (the container had not yet scaled down), 174.8 s (a second snapshot made),
+  199.5 s (the one restore from a snapshot), 89.9 s (a fresh boot). The engine's own start before each snapshot was
+  52.2 to 58.0 s (69 s on the L4); waking it after the snapshot took 1.2 to 2.6 s.
+- Cold documents (call to reply): 95.3, 241.4 and 112.5 s, mean 149.7 s, 10% above the L4 direct test's 135.9 s. None
+  of the three was a snapshot restore. Warm on the A10G: 18.6, 13.4 and 13.4 s (the L4 direct test: 28.3 and 28.2 s);
+  generation 26.5 tokens a second on the first document (15.6 on the L4). All six replies are identical to the H100
+  evaluation's replies and fully right.
+- Rule: not met (cold starts were not 30% faster; they were slower on average). serve.py is unchanged: one L4, no
+  snapshots. The check app is stopped. Modal's guide says GPU snapshots do not speed up loading weights from storage
+  and that several cold starts are needed to make them; here the one restore was slower than a fresh boot.
