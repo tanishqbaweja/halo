@@ -1,0 +1,502 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+- Creating objects...
+| Creating objects...
+- Creating objects...
+| Creating objects...
+- Creating objects...
+| Creating objects...
+├── -
+└── -
+- Creating objects...
+├── |
+└── |
+| Creating objects...
+├── -
+└── -
+- Creating objects...
+├── |
+└── |
+| Creating objects...
+├── -
+└── -
+- Creating objects...
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py:
+│   Finalizing index of 1 files
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\baselines: Finalizing
+│   index of 1 files
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large:
+│   Finalizing index of 5 files
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check: Finalizing
+│   index of 4 files
+└── | Creating mount H:\WhiteHaloHackathon\halo-private\groundex\groundex:
+    Finalizing index of 55 files
+| Creating objects...
+├── - Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py:
+│   Finalizing index of 1 files
+├── - Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\baselines: Finalizing
+│   index of 1 files
+├── - Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large:
+│   Finalizing index of 5 files
+├── - Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check: Finalizing
+│   index of 4 files
+└── - Creating mount H:\WhiteHaloHackathon\halo-private\groundex\groundex:
+    Finalizing index of 55 files
+- Creating objects...
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py:
+│   Finalizing index of 1 files
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\baselines: Finalizing
+│   index of 1 files
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large:
+│   Finalizing index of 5 files
+├── | Creating mount
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check: Finalizing
+│   index of 4 files
+└── | Creating mount H:\WhiteHaloHackathon\halo-private\groundex\groundex:
+    Finalizing index of 55 files
+| Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+- Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+| Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+- Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+| Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+- Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+| Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+- Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+| Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+- Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+| Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+- Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+└── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── - Creating Function evaluate...
+└── - Creating Function sample...
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── | Creating Function evaluate...
+├── | Creating Function sample...
+└── - Creating Function score_ifeval...
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── - Creating Function evaluate...
+├── ✓ Created Function sample.
+└── | Creating Function score_ifeval...
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── ✓ Created Function evaluate.
+├── ✓ Created Function sample.
+└── - Creating Function score_ifeval...
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── ✓ Created Function evaluate.
+├── ✓ Created Function sample.
+└── | Creating Function score_ifeval...
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── ✓ Created Function evaluate.
+├── ✓ Created Function sample.
+└── - Creating Function score_ifeval...
+\ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── ✓ Created Function evaluate.
+├── ✓ Created Function sample.
+└── | Creating Function score_ifeval...
+/ Creating objects...
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── ✓ Created Function evaluate.
+├── ✓ Created Function sample.
+└── ✓ Created Function score_ifeval.
+✓ Created objects.
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\modal_jobs\eval_vllm.py
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\baselines
+├── ✓ Uploaded
+│   H:\WhiteHaloHackathon\halo-private\groundex\data\general_check_large
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\data\general_check
+├── ✓ Uploaded H:\WhiteHaloHackathon\halo-private\groundex\groundex
+├── ✓ Created Function evaluate.
+├── ✓ Created Function sample.
+└── ✓ Created Function score_ifeval.
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running app...
+| Running app...
+- Running... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+| Running... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+- Running... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+| Running... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+- Running... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+| Loading images (1 containers initializing)... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+- Loading images (1 containers initializing)... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+| Loading images (1 containers initializing)... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+- Loading images (1 containers initializing)... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+/ Loading images (1 containers initializing)... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+- Loading images (1 containers initializing)... View app at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[20/500] 6s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[40/500] 9s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[60/500] 11s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[80/500] 14s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[100/500] 17s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[120/500] 19s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[140/500] 22s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[160/500] 24s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[180/500] 27s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[200/500] 29s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[220/500] 33s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[240/500] 35s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[260/500] 38s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[280/500] 40s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[300/500] 43s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[320/500] 45s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[340/500] 48s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[360/500] 50s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[380/500] 52s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[400/500] 55s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[420/500] 58s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[440/500] 61s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[460/500] 63s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[480/500] 66s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+[500/500] 68s
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+{
+  "served_model": "trebell/ministral3-8b-groundex",
+  "gpu": "H100",
+  "vllm": "0.32.0",
+  "vllm_cmd": "vllm serve trebell/ministral3-8b-groundex --served-model-name
+model --max-model-len 16384 --config-format hf --load-format hf
+--tokenizer-mode hf --enable-auto-tool-choice --tool-call-parser mistral
+--gpu-memory-utilization 0.90 --port 8000",
+  "vllm_startup_s": 185,
+  "items": 500,
+  "strict_f1": 0.9925,
+  "value_f1": 0.9961,
+  "hallucination_rate": 0.0113,
+  "miss_rate": 0.0015,
+  "evidence_ok_rate": 0.9964,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 0.998,
+  "doc_exact_rate": 0.908,
+  "outcomes": {
+    "bad_evidence": 19,
+    "correct": 5213,
+    "correct_null": 959,
+    "hallucinated": 11,
+    "missed": 8,
+    "wrong_value": 11
+  },
+  "by_family": {
+    "bank_statement": 0.999,
+    "employment_offer": 0.994,
+    "insurance_claim": 0.9787,
+    "invoice": 0.9976,
+    "lab_report": 1.0,
+    "lease": 0.9972,
+    "payslip": 0.9718,
+    "purchase_order": 0.9993,
+    "receipt": 0.9972,
+    "utility_bill": 0.9917
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    }
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 511426,
+  "completion_tokens": 209469,
+  "truncated": 0,
+  "eval_s": 69
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+}
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
+Runner terminated.
+✓ App completed. View run at
+https://modal.com/apps/<workspace>/main/ap-YwEH5HyUtsGu2V3WIrpxf5
