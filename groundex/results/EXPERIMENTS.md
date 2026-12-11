@@ -2181,3 +2181,21 @@ agent. This check adds new public documents and replaces the judges with three o
   answered fields it accepts and the ones it would send to review, with reasons.
 - Reported whatever it shows: defect counts by kind with row indexes and reasons, and the quote-check counts
   (results/row_audit.json, scripts/row_audit.py). No model call beyond the sub-agent.
+
+## 20261211-row-audit results (2026-12-12 00:23 IST)
+- Run as registered (scripts/row_audit.py; results/row_audit.json; the sample and the reader's verdicts in
+  results/runs/20261211-row-audit/). Reader: a Claude sub-agent, not a person.
+- Quote check on every extraction row: all 5,841 answers parse; 59,000 of 59,001 answered fields are accepted (a
+  verbatim quote that carries the value); one is sent to review (a quote shorter than 4 characters, row 6328).
+- Reading of the 100 sampled rows (88 extraction, 12 general): 81 ok, 19 defects. Kinds 1 to 3 (a wrong value, a bad
+  quote, a wrong null): none; the reader checked every quote by script and by hand.
+  - Kind 4, a document that contradicts itself: 11, all with correct answers. 9 come from one generator flaw: the
+    scan, forward and mailbox stamps take random dates, which can fall before the document they carry (rows 283,
+    1440, 2484, 3425, 3448, 5419, 5547, 5817, 5968). The others: an invoice whose subtotal and VAT do not add up to its
+    total (4681) and a lab report "reported" a day before it was "received" (5298).
+  - Kind 5, a wrong or poor general answer: 8 of the 12 general rows, every long one (invented facts in an essay and
+    a history answer, wrong sums in a business plan, contradictions in recipes, ignored length or format requests);
+    the 4 short maths rows are right. The general rows are the base model's own answers (self-distilled through
+    Mistral's API to keep its other skills), so their errors are the base model's own.
+- Not changed: training on these rows already happened, and the generator is part of the evaluation, which stays
+  as it is; the stamp-date flaw affects no label.

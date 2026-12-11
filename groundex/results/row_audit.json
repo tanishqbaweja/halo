@@ -1,0 +1,137 @@
+{
+ "what": "100 released training rows read for defects by a Claude sub-agent (not a person), and groundex's quote check on the answer of every extraction row (20261211-row-audit)",
+ "training_rows": 6748,
+ "sample": {
+  "seed": 7,
+  "rows": 100,
+  "extraction_rows": 88,
+  "general_rows": 12
+ },
+ "kinds": {
+  "1": "an answered value the document does not support or that is wrong for the field",
+  "2": "a quote not verbatim in the document or without the value",
+  "3": "a stated field answered null, or an unstated field answered",
+  "4": "a garbled or self-contradicting document, or generation or rewriting artefacts",
+  "5": "a wrong or poor answer in a general row",
+  "6": "other"
+ },
+ "reading": {
+  "ok": 81,
+  "defects": 19,
+  "defects_by_kind": {
+   "4": 11,
+   "5": 8
+  },
+  "defect_rows": [
+   {
+    "index": 283,
+    "kind": 4,
+    "reason": "Document contradicts itself: header says it was scanned on 1 December 2025, but the invoice it scanned is dated 4 July 2026 (due 11 July 2026); also the email from Zoe Jansen opens 'Hi Zoe'. Extracted values and quotes are otherwise correct (payment_method null is consistent with no stated method)."
+   },
+   {
+    "index": 1440,
+    "kind": 4,
+    "reason": "Document contradicts itself: the forwarding wrapper is dated 2023-06-08, before the forwarded invoice was issued (dated 2 September 2024, due 16 September 2024); also the email from soren@granite.io opens 'Dear Soren'. Extracted values and quotes are correct."
+   },
+   {
+    "index": 2484,
+    "kind": 4,
+    "reason": "Document contradicts itself: the forwarding wrapper is dated November 12, 2025, but the forwarded lab report was collected 02-Oct-2026 and reported 05-Oct-2026. Extracted values (XZ586103, A1c 6.4, platelets 240, K 4.2, TG 173, reported 2026-10-05) and nulls are correct."
+   },
+   {
+    "index": 2978,
+    "kind": 5,
+    "reason": "General essay is riddled with fabricated or false claims: Marilyn Monroe's tattoos, Ed Hardy as 'Japanese-American', 'Horace Panek' who 'tattooed Malcolm X', revivalist 'Samson Kane', 'moko rakau' for men's moko, 'kintsugi-inspired' irezumi, invented 'Gishuri/Iru' scarring with a 1970s Ethiopian ban, Liberty Trees as slave freedom tattoos, an unsourced '2023 study: 23% of HR managers'."
+   },
+   {
+    "index": 3118,
+    "kind": 5,
+    "reason": "Story misses explicit constraints: about 640 words for a 500-word request, and the narration stays inside Jack's head (third-person limited, not the requested omniscient view); the ending's 'Lily was in bed beside him' is unexplained."
+   },
+   {
+    "index": 3287,
+    "kind": 5,
+    "reason": "Financial projections, a required section, are internally inconsistent: 2026 net profit shown as -$400K although revenue 1.2M - COGS 0.3M - opex 0.8M = +$100K; it claims '40% YoY revenue growth' while its own table grows 275% then 167%; the pricing column headed 'Annual' lists monthly prices."
+   },
+   {
+    "index": 3369,
+    "kind": 5,
+    "reason": "Recipe contradicts itself: honey syrup listed as 'equal parts honey + hot water' but step 1 uses 2 tbsp honey in 1/2 cup water; the '2 oz honey-infused rum' is never explained; a large ice cube is listed for a drink strained up into a coupe; the glass is smoked 'before pouring' in a step placed after the pour."
+   },
+   {
+    "index": 3425,
+    "kind": 4,
+    "reason": "Document contradicts itself: the shared-mailbox stamp is 11-Nov-2024, but the email it files refers to a letter dated 5 September 2026 (offer open until 19 September 2026, start 5 October 2026). Extracted values (51 0O0 = 51000, B weeks = 8, 25 days, dates) are correct; place_of_work correctly null."
+   },
+   {
+    "index": 3448,
+    "kind": 4,
+    "reason": "Document contradicts itself: the forwarding wrapper is dated 2023-11-04, before the forwarded invoice INV-2024-1917 was issued (5th September 2024). Extracted values are correct (lines sum to 15,718.23, VAT 5% 785.91); due date, payment terms, payments and discount correctly null."
+   },
+   {
+    "index": 3697,
+    "kind": 5,
+    "reason": "Seasoning error: '1 tbsp kosher salt (or 2 tbsp table salt)' gets the swap backwards (table salt is saltier by volume, so less is needed, not double), which would badly over-salt the bird; also advises loosening the skin and stuffing butter under it 45 minutes into roasting."
+   },
+   {
+    "index": 4649,
+    "kind": 5,
+    "reason": "Asked for one paragraph but gives three, and contains a false claim: 'Vahni' is a name of Agni, the Hindu fire god, not a river force that 'carries souls to the afterlife' (that river is the Vaitarani)."
+   },
+   {
+    "index": 4681,
+    "kind": 4,
+    "reason": "Document's figures contradict each other: Subtotal 39,162.37 + VAT 7,837.93 = 47,000.30, not the stated Grand Total 47,027.59, and 20% of the subtotal is 7,832.47, not 7,837.93 (the totals imply an unstated charge of 27.29). Extracted values match what is printed; balance_due correctly null."
+   },
+   {
+    "index": 5298,
+    "kind": 4,
+    "reason": "Document contradicts itself: the report says 'Reported: 02-May-2023' but 'Received: 03-May-2023', i.e. results reported a day before the lab received the sample. Extracted values (accession, vit D 35, ferritin 220, TG 1.3, creatinine 178, ALT 13 - current, not Previous) and nulls are correct."
+   },
+   {
+    "index": 5419,
+    "kind": 4,
+    "reason": "Document contradicts itself: the shared-mailbox stamp is dated 2 August 2024, but the letter it files is dated 10-Nov-2024 and refers to a meeting on 24-Oct-2024. Extracted values are correct (internship, start 2025-01-20, Austin TX not letterhead, Nikolai Nguyen, accept by 2024-11-20; stipend not taken as base salary)."
+   },
+   {
+    "index": 5547,
+    "kind": 4,
+    "reason": "Document contradicts itself: the shared-mailbox stamp is dated 26 June 2024, but the email it files is dated Sun, 30 Mar 2025 for an order of 2025-03-29. Extracted values are correct (lines sum to 7.027,36, USt 1.335,20, total 8.362,56; approver, buyer and email, terms); delivery date, ship mode and vendor id correctly null."
+   },
+   {
+    "index": 5817,
+    "kind": 4,
+    "reason": "Document contradicts itself: the shared-mailbox stamp is dated May 15, 2023, but the email it files states 'The agreement is dated 2026-08-24' for a lease starting 2026-10-01 (inspection 2026-09-27). Extracted values (24 months, 30 days, pets yes, 5th, 3 occupants, 4 000,00 rent and deposit, 50,00 late fee, dates) are correct."
+   },
+   {
+    "index": 5926,
+    "kind": 5,
+    "reason": "Contains false history: says Romania abandoned the leu for the German mark (it kept the leu), cites the 1989 Romanian Revolution as unrest caused by post-Soviet market reforms (it came before them), and invents 'Hungary's scorched earth privatization'; also says IMF programmes imposed price controls, when they required price liberalisation."
+   },
+   {
+    "index": 5968,
+    "kind": 4,
+    "reason": "Document contradicts itself: the shared-mailbox stamp is dated 2 August 2023, but the payslip email it files covers 1-31 August 2024 and pays on 23 August 2024. Extracted values are correct (salary-sacrifice super 712.50 as pension, E235377, dates, role, employer); social contributions, hours, department, rate and tax code correctly null."
+   },
+   {
+    "index": 6282,
+    "kind": 5,
+    "reason": "Workout instructions contain contradictions: plank shoulder taps '10 taps per side (5 total taps)'; '3-5x/week with at least 1 rest day between sessions' is impossible above 4 sessions; garbled modification 'No knees down? Do push-ups against a wall or on your knees'; also relies on a chair and doorway despite the 'mat only' constraint."
+   }
+  ]
+ },
+ "quote_check_all_extraction_rows": {
+  "extraction_rows": 5841,
+  "answers_parsed": 5841,
+  "answered_fields": 59001,
+  "accepted_fields": 59000,
+  "fields_sent_to_review": 1,
+  "review_reasons": {
+   "quote shorter than 4 characters": 1
+  },
+  "rows_with_a_field_sent_to_review": 1,
+  "row_indexes_sent_to_review": [
+   6328
+  ]
+ }
+}
