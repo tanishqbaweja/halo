@@ -29,7 +29,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>For White Circle's Halo Competition (post-training track ft-mistral), we fine-tuned Ministral 3 8B with Halo in one supervised fine-tuning stage using LoRA. Given a document and a list of fields with names, types and descriptions, groundex returns a JSON object containing every value with a verbatim quote, and null for unstated fields.</p>
 <p>We built it for people who cannot send documents to an outside API, such as accounts-payable clerks or lenders' back offices. It runs on one 24 GB GPU they control (an NVIDIA L4 in our tests), keeping documents on their machine.</p>
 <p>A reader or code can locate each quote, but a value taken from the wrong column can still have verbatim evidence. On our 22 public specimen forms, checking whether a quote is verbatim and contains the value would have accepted 7 of groundex's 9 wrong values. Our showcase's Quote check page runs this check on any model's reply.</p>
-<p>On generated documents with unseen layouts, the share of documents with every field right rose from 0.543 to 0.927 (from 0.413 to 0.833 on the two unseen document families); on 22 public specimen forms, most of the gain comes from quoting (value F1 0.880 to 0.929).</p>
+<p>On generated documents with unseen layouts, the share of documents with every field right rose from 0.543 to 0.927 (from 0.413 to 0.833 on the two unseen document families); on 22 public specimen forms, most of the gain comes from quoting (value F1 0.880 to 0.929). In a registered replay of saved replies, we used groundex as a first pass to keep most documents local: sending the 9 of the 22 specimen forms flagged by its quote check whole to DeepSeek-V4.1-Flash through OpenRouter gets 16 of 22 fully right, matching the result of sending all 22, while replacing only flagged fields, our registered rule, gets 14. On 500 generated documents, replacing only the flagged fields of the 14 flagged documents scores 0.952, against 0.932 for groundex alone and 0.902 for DeepSeek alone.</p>
 <p><strong><a href="full.html">Full report</a></strong> with every measurement and caveat · <a href="demo.mp4">Demo video, 85 s</a> · <a href="https://huggingface.co/spaces/trebell/groundex-demo">Live demo</a> · <a href="https://groundex-results-atlas.lovable.app">Interactive showcase</a> · <a href="https://huggingface.co/trebell/ministral3-8b-groundex">Model</a> · <a href="https://huggingface.co/datasets/trebell/groundex-data">Dataset</a> · <a href="https://github.com/tanishqbaweja/halo/tree/work/groundex">Code</a> · <a href="https://huggingface.co/datasets/trebell/groundex-trajectories">Agent trajectories</a></p>
 <p><strong>Team lead:</strong> @tanishqbaweja</p>
 <h2>Results</h2>
@@ -177,6 +177,52 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </table>
 <p>On seed 4, which comes from our own generator, groundex scores higher than any of the eight API models run there, but its lead over DeepSeek-V4.1-Flash (0.030) is within noise. On the two unseen families, DeepSeek-V4.1-Flash and Gemma 4 31B get more documents right (92 and 91 of 103, against 88). On the specimen forms, five of the ten score higher, the best reaching 0.727. Cheap API models also cost less per specimen form ($0.0002 to $0.0007 against $0.0009), even though our L4 cost counts only GPU time and excludes model loading. The same checkpoint gets 10 of 22 right on the H100 and 9 of 22 on the L4. Our case for groundex is not price or accuracy on these forms, but keeping documents on hardware we control, with a checkable quote for every value. The full report lists all ten models.</p>
 <p><img alt="Documents fully right on generated seeds 1 to 3 (base model and groundex), and strict field F1 on the 22 real documents (base model, groundex, Mistral Large 3, Claude Sonnet 5.5)" src="main_results.png" /></p>
+<h3>groundex first, an API model for what it flags</h3>
+<p>We registered this check (<code>20261211-cascade</code>) before running it, but after both models' replies had been scored. We used saved replies without new calls. groundex processes every document locally, and our label-free quote check flags documents with unparseable replies or failed quotes. Only flagged documents go to DeepSeek-V4.1-Flash through OpenRouter, chosen in advance as the best API model on the 22 specimen forms. We registered field replacement as the primary rule and whole-document replacement as the secondary. We use groundex's H100 replies here; the same checkpoint got 9 of 22 forms right on the L4.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th style="text-align: right;">Seed 4: documents sent out</th>
+<th style="text-align: right;">Seed 4: every field right</th>
+<th style="text-align: right;">22 specimen forms: sent out</th>
+<th style="text-align: right;">22 forms: every field right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>groundex alone</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.932</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.455 (10 of 22)</td>
+</tr>
+<tr>
+<td>DeepSeek-V4.1-Flash alone</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.727 (16)</td>
+</tr>
+<tr>
+<td>groundex, then DeepSeek on the flagged fields</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.952</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.636 (14)</td>
+</tr>
+<tr>
+<td>groundex, then DeepSeek on whole flagged documents</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.950</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.727 (16)</td>
+</tr>
+</tbody>
+</table>
+<p>On seed 4, the check flags 14 of 500 documents. Field replacement reaches 0.952, beating groundex alone by 0.020 (95% interval 0.008 to 0.032) and DeepSeek alone by 0.050 (0.02 to 0.08). Across the eight API models, it reaches 0.946 to 0.954.</p>
+<p>On the specimen forms, the check flags 9. Field replacement gets 14 of 22 right, 0.182 above groundex alone (0.045 to 0.364) and 0.091 below DeepSeek alone (-0.32 to 0.18). Our check accepted 7 of groundex's 9 wrong values. Of those, 4 are in flagged forms but survive field replacement, while the other 3 are in unflagged forms. Whole-document replacement gets 16 of 22 right, matching DeepSeek alone (-0.18 to 0.18), while keeping 13 forms local.</p>
+<p>API costs fall from $0.00035 to $0.00017 per form, but groundex's L4 time adds $0.0009 per form, excluding model loading. On both sets, we spend more than calling DeepSeek alone. We save on documents sent out, not money. Seed 4 comes from our generator, and we chose DeepSeek using the same 22 forms that helped us choose groundex's checkpoint.</p>
 <h2>A worked example</h2>
 <p>We tested groundex on the U.S. EPA's sample leave and earnings statement, a public-domain specimen containing fictitious payroll data. We requested 12 fields, of which 9 are stated in the document and 3 are not (<code>tax_code</code>, <code>job_title</code>, <code>pay_period_start</code>).</p>
 <p>The DEDUCTIONS table contains the following text:</p>
@@ -280,9 +326,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>OpenRouter</td>
-<td>Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.</td>
+<td>Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.</td>
 <td>$6.99 in all (key usage): $1.58 for the comparison (<code>results/api_references.json</code>), $2.14 for labelling the 41 documents (<code>results/extra_labels.json</code>), about $0.7 for the blind labelling of the 22, the rest for the references and pilots.</td>
-<td>One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels.</td>
+<td>One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (<code>20261211-cascade</code>).</td>
 </tr>
 <tr>
 <td>Firecrawl</td>

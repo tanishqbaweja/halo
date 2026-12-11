@@ -28,9 +28,9 @@
   },
   {
    "Platform": "OpenRouter",
-   "What ran there": "Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.",
+   "What ran there": "Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.",
    "How much": "$6.99 in all (key usage): $1.58 for the comparison (results/api_references.json), $2.14 for labelling the 41 documents (results/extra_labels.json), about $0.7 for the blind labelling of the 22, the rest for the references and pilots.",
-   "Why": "One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels."
+   "Why": "One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (20261211-cascade)."
   },
   {
    "Platform": "Firecrawl",

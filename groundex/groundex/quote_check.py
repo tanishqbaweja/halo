@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from .core import MAX_EVIDENCE_CHARS
+from .prompt import messages
 from .rewards import MIN_EVIDENCE_CHARS, _quoted_verbatim, _value_in_evidence
 from .score import compact_map, parse_reply, read_prediction, squash_map
 
@@ -150,6 +151,57 @@ def check(document: str, fields: list[dict[str, Any]], reply: str) -> dict[str, 
             "null": len(rows) - len(answered),
         },
     }
+
+
+def route(document: str, fields: list[dict[str, Any]], reply: str) -> tuple[bool, list[str] | None]:
+    """The registered cascade's routing (20261211-cascade): (escalated, the fields sent to review). A document goes to
+    another model when the reply does not parse (fields None) or any answered field is sent to review."""
+    res = check(document, fields, reply)
+    if not res["parsed"]:
+        return True, None
+    review = [f["name"] for f in res["fields"] if f["status"] == "review"]
+    return bool(review), review
+
+
+def merge_flagged(fields: list[dict[str, Any]], reply: str, other: str, review: list[str] | None) -> tuple[str, int]:
+    """The field-level cascade for one escalated document: (merged reply, fields taken from the other model). Each
+    field under review takes the other model's entry, the rest keep the reply's; a reply that does not parse is
+    replaced whole; when the other model's reply does not parse, the reply stays as it is."""
+    o = parse_reply(other)
+    if o is None:
+        return reply, 0
+    if review is None:
+        return other, len(fields)
+    r = parse_reply(reply) or {}
+    merged = {f["name"]: (o.get(f["name"]) if f["name"] in review else r.get(f["name"])) for f in fields}
+    return json.dumps(merged, ensure_ascii=False), len(review)
+
+
+def messages_text(document: str, fields_text: str) -> str:
+    """groundex's prompt for a document and its field lines, as JSON chat messages (to ask another model)."""
+    return json.dumps(messages({"document": document, "fields": parse_fields(fields_text)}), ensure_ascii=False)
+
+
+def cascade_text(document: str, fields_text: str, reply: str, other: str = "") -> str:
+    """JSON in, JSON out, for the showcase: the routing of a reply and, given the other model's reply, the
+    field-level and document-level results of the registered cascade, each with its quote check."""
+    try:
+        fields = parse_fields(fields_text)
+    except ValueError as e:
+        return json.dumps({"error": str(e)})
+    escalated, review = route(document, fields, reply)
+    out: dict[str, Any] = {"escalated": escalated, "review_fields": review, "reply_parsed": review is not None}
+    if other:
+        merged, taken = merge_flagged(fields, reply, other, review) if escalated else (reply, 0)
+        whole = other if escalated and parse_reply(other) is not None else reply
+        out.update(
+            other_parsed=parse_reply(other) is not None,
+            fields_from_other=taken,
+            field_level={"reply": merged, "check": check(document, fields, merged)},
+            document_level={"reply": whole, "check": check(document, fields, whole)},
+            other_check=check(document, fields, other),
+        )
+    return json.dumps(out, ensure_ascii=False)
 
 
 def check_text(document: str, fields_text: str, reply: str) -> str:

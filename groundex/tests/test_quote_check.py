@@ -17,7 +17,16 @@ from verify_then_trust import named_checks  # noqa: E402
 from groundex.generate import generate  # noqa: E402
 from groundex.grpo_rows import _row  # noqa: E402
 from groundex.prompt import messages  # noqa: E402
-from groundex.quote_check import check, check_batch, check_text, parse_fields  # noqa: E402
+from groundex.quote_check import (
+    cascade_text,
+    check,
+    check_batch,
+    check_text,
+    merge_flagged,
+    messages_text,
+    parse_fields,
+    route,
+)  # noqa: E402
 
 DOC = "ACME SUPPLY CO.\nInvoice No:   INV-1001\nIssued March 5, 2024\n| Item | Qty | Amount |\n| Bolts | 4 | 1,234.50 |\n"
 FIELDS = """invoice_number (string): The invoice number.
@@ -187,3 +196,36 @@ def test_batch_reply_with_a_field_named_content():
         assert got["summary"]["answered"] == want["summary"]["answered"]
         assert got["summary"]["accepted"] == want["summary"]["accepted"]
     assert single["accepted"] == 3
+
+
+def test_cascade_rule_and_page_helpers():
+    """The registered cascade (20261211-cascade): route flags a reply with a field sent to review or a reply that does
+    not parse; merge_flagged swaps only the flagged fields; the page's JSON helpers agree with both."""
+    doc = "Invoice no: 4471\nDate: 3 March 2024\nTotal due: $1,250.50\n"
+    lines = "invoice_number (string): The invoice number.\ntotal (number): Amount due.\npo_number (string): Purchase order."
+    fields = parse_fields(lines)
+    good = {"value": "4471", "evidence": "Invoice no: 4471"}
+    g = json.dumps(
+        {"invoice_number": good, "total": {"value": 1250.5, "evidence": "Total: 1250.50"}, "po_number": None}
+    )
+    o = json.dumps(
+        {
+            "invoice_number": {"value": "9", "evidence": "x"},
+            "total": {"value": 1250.5, "evidence": "Total due: $1,250.50"},
+        }
+    )
+    assert route(doc, fields, g) == (True, ["total"])
+    assert route(doc, fields, "not json") == (True, None)
+    ok = json.dumps({"invoice_number": good, "total": None, "po_number": None})
+    assert route(doc, fields, ok) == (False, [])
+    merged, taken = merge_flagged(fields, g, o, ["total"])
+    assert taken == 1 and json.loads(merged)["invoice_number"] == good and json.loads(merged)["po_number"] is None
+    assert merge_flagged(fields, g, "not json", ["total"]) == (g, 0)
+    assert merge_flagged(fields, "not json", o, None) == (o, 3)
+    r = json.loads(cascade_text(doc, lines, g, o))
+    assert r["escalated"] and r["review_fields"] == ["total"] and r["fields_from_other"] == 1
+    assert r["field_level"]["check"]["summary"]["accepted"] == 2
+    assert r["document_level"]["reply"] == o
+    assert json.loads(cascade_text(doc, lines, ok, o))["field_level"]["reply"] == ok
+    m = json.loads(messages_text(doc, lines))
+    assert [x["role"] for x in m] == ["system", "user"] and m[1]["content"].endswith(doc + '\n"""')

@@ -6,7 +6,7 @@ Saved replies only, no calls. groundex answers every document; groundex.quote_ch
 which documents go out: a reply that does not parse, or one with an answered field sent to review. Field-level cascade
 (primary): each field under review takes the API model's entry for that field; accepted and null fields keep
 groundex's; a groundex reply that does not parse is replaced whole; an API reply that does not parse leaves groundex's
-reply as it is. Document-level cascade (secondary): an escalated document takes the API reply whole (or keeps
+reply as it is (groundex.quote_check.route and merge_flagged, which the showcase runs too). Document-level cascade (secondary): an escalated document takes the API reply whole (or keeps
 groundex's when the API reply does not parse). Everything is scored with the registered scorer (groundex.score).
 """
 
@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 
 from groundex.generate import generate  # noqa: E402
-from groundex.quote_check import check  # noqa: E402
+from groundex.quote_check import merge_flagged, route  # noqa: E402
 from groundex.score import aggregate, parse_reply, score_item  # noqa: E402
 
 RUNS = HERE / "results" / "runs" / "20261210-api-references"
@@ -42,27 +42,6 @@ def jsonl(path: Path) -> list[dict[str, Any]]:
     op = gzip.open if path.suffix == ".gz" else open
     with op(path, "rt", encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
-
-
-def route(item: dict[str, Any], g_text: str) -> tuple[bool, list[str] | None]:
-    """(escalated, the fields under review; None when groundex's reply does not parse)."""
-    res = check(item["document"], item["fields"], g_text)
-    if not res["parsed"]:
-        return True, None
-    review = [f["name"] for f in res["fields"] if f["status"] == "review"]
-    return bool(review), review
-
-
-def field_level(item: dict[str, Any], g_text: str, a_text: str, review: list[str] | None) -> tuple[str, int]:
-    """(the merged reply, fields taken from the API)."""
-    a = parse_reply(a_text)
-    if a is None:
-        return g_text, 0
-    if review is None:
-        return a_text, len(item["fields"])
-    g = parse_reply(g_text) or {}
-    merged = {f["name"]: (a.get(f["name"]) if f["name"] in review else g.get(f["name"])) for f in item["fields"]}
-    return json.dumps(merged, ensure_ascii=False), len(review)
 
 
 def metrics(items: list[dict[str, Any]], replies: dict[str, str]) -> tuple[dict[str, Any], dict[str, bool]]:
@@ -88,7 +67,7 @@ def paired(a: dict[str, bool], b: dict[str, bool], ids: list[str]) -> dict[str, 
 def run_set(name: str, items: list[dict[str, Any]], l4_cost: float) -> dict[str, Any]:
     g = {r["id"]: r.get("text") or "" for r in jsonl(GROUNDEX[name])}
     ids = [it["id"] for it in items]
-    routes = {it["id"]: route(it, g[it["id"]]) for it in items}
+    routes = {it["id"]: route(it["document"], it["fields"], g[it["id"]]) for it in items}
     escalated = [i for i in ids if routes[i][0]]
     n_review = sum(len(r[1]) for r in routes.values() if r[1])
     g_m, g_ok = metrics(items, g)
@@ -107,8 +86,11 @@ def run_set(name: str, items: list[dict[str, Any]], l4_cost: float) -> dict[str,
         cost = {i: float((rows.get(i) or {}).get("cost_usd") or 0.0) for i in ids}
         fl, from_api = {}, 0
         for it in items:
-            fl[it["id"]], k = field_level(it, g[it["id"]], a[it["id"]], routes[it["id"]][1])
-            from_api += k if routes[it["id"]][0] else 0
+            if routes[it["id"]][0]:  # only escalated documents are merged, as on the showcase
+                fl[it["id"]], k = merge_flagged(it["fields"], g[it["id"]], a[it["id"]], routes[it["id"]][1])
+                from_api += k
+            else:
+                fl[it["id"]] = g[it["id"]]
         dl = {i: (a[i] if routes[i][0] and parse_reply(a[i]) is not None else g[i]) for i in ids}
         a_m, a_ok = metrics(items, a)
         f_m, f_ok = metrics(items, fl)

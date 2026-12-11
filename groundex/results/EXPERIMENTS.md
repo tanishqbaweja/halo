@@ -1858,3 +1858,43 @@ agent. This check adds new public documents and replaces the judges with three o
 - Caveats fixed in advance: seed 4 comes from groundex's own document generator; the 22 helped choose the released
   model; the L4 cost excludes loading the model; the escalation decision uses groundex's reply only, never labels.
 - Reported whatever it shows: results/cascade.json, by scripts/cascade.py; CPU only, no cost.
+
+## 20261211-cascade results (2026-12-11 06:14 IST)
+- Run as registered (scripts/cascade.py; results/cascade.json): saved replies only, no cost. Every groundex reply
+  parses. The quote check flags 14 of 500 seed-4 documents (0.028; 18 fields under review) and 9 of the 22
+  specimen forms (12 fields).
+- Primary, DeepSeek-V4.1-Flash, document exact (documents fully right in brackets):
+  - seed 4: groundex alone 0.932 (466), DeepSeek alone 0.902 (451), field-level cascade 0.952 (476),
+    document-level 0.95 (475). Field-level minus DeepSeek alone 0.05 (0.02 to 0.08); minus groundex alone
+    0.02 (0.008 to 0.032); document-level minus DeepSeek alone 0.048 (0.018 to 0.076). On the two families never
+    seen in training: 88, 92, 92 and 93 of 103.
+  - the 22 specimen forms: groundex alone 0.4545 (10), DeepSeek alone 0.7273 (16), field-level cascade
+    0.6364 (14), document-level 0.7273 (16). Field-level minus DeepSeek alone -0.0909 (-0.3182 to 0.1818); minus
+    groundex alone 0.1818 (0.0455 to 0.3636); document-level minus DeepSeek alone 0.0 (-0.1818 to 0.1818).
+  - strict F1 / value F1: seed 4 groundex 0.9932 / 0.9962, DeepSeek 0.9887 / 0.9896, field-level
+    0.996 / 0.9968; the 22: groundex 0.8822 / 0.9293, DeepSeek 0.9632 / 0.9699, field-level
+    0.9428 / 0.9428, document-level 0.9527 / 0.9595.
+- Cost per document, the API part: seed 4 $0.0000088 for the cascade against $0.0003192 for DeepSeek on every
+  document; the 22: $0.0001691 against $0.0003516. groundex's own L4 GPU time ($0.0004709 per seed-4
+  document, $0.0009176 per form, without loading the model) comes on top, so on both sets the cascade costs more than calling DeepSeek for every document ($0.00048 against
+  $0.00032 per seed-4 document, $0.00109 against $0.00035 per form); what it saves is documents sent out: 13 of 22 forms and
+  486 of 500 seed-4 documents stay on the machine.
+- Secondary models: with each of the eight models run on seed 4 the field-level cascade reaches 0.946 to 0.954, above
+  groundex alone with every interval's lower end above 0. On the 22 the field-level cascade ranges 0.5 to 0.6364 and
+  the document-level 0.4091 to 0.7273, following the API model's own accuracy.
+- Reading: the label-free quote check works as a router. On generated documents it sends 3% of documents out and the
+  combination beats both models alone. On the specimen forms, where groundex's unflagged values can still be wrong
+  (the registered quote check accepted 7 of its 9 wrong values), sending the whole flagged document matches the API
+  model alone (16 of 22) while swapping only the flagged fields does not (14 of 22). As registered: seed 4 comes from
+  groundex's own generator, the 22 helped choose the released model, and 22 documents give wide intervals.
+- Notes from a separate review (before publication): the registration's counts of secondary models (eight on seed 4,
+  ten on the 22) include DeepSeek; the rule was registered before the cascade ran but after both models' replies
+  had been scored in 20261210-api-references; of the 7 wrong values the quote check accepted on the 22 (of 9
+  wrong values in all), 4 sit in flagged forms, where swapping only the flagged fields keeps them, and 3 in forms
+  the check did not flag; scripts/cascade.py now merges only escalated documents, as the showcase does (rerun
+  byte-identical).
+
+## 2026-12-11 06:22 IST: the cascade on the showcase (D40)
+- groundex/quote_check.py gains route and merge_flagged (the registered cascade's rule, moved from scripts/cascade.py;
+  the rerun gives a byte-identical results/cascade.json), cascade_text and messages_text for the showcase; a test
+  covers routing, merging and the page helpers. Not an experiment: no new measurement.

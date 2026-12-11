@@ -1,0 +1,1078 @@
+{
+ "what": "groundex answers every document; only documents the label-free quote check flags go to an API model (saved replies from 20261210-api-references, no new calls); registered as 20261211-cascade",
+ "primary_model": "deepseek_deepseek-v4.1-flash",
+ "sets": {
+  "seed4": {
+   "documents": 500,
+   "escalated_documents": [
+    14,
+    500,
+    0.028
+   ],
+   "groundex_replies_not_parsing": 0,
+   "fields_under_review": 18,
+   "groundex_alone": {
+    "doc_exact_rate": 0.932,
+    "strict_f1": 0.9932,
+    "value_f1": 0.9962,
+    "documents_exact": 466,
+    "eval_only_families_exact": [
+     88,
+     103
+    ]
+   },
+   "groundex_l4_cost_per_document_usd": 0.0004709,
+   "models": {
+    "anthropic_claude-haiku-5.5": {
+     "api_alone": {
+      "doc_exact_rate": 0.828,
+      "strict_f1": 0.9823,
+      "value_f1": 0.9916,
+      "documents_exact": 414,
+      "eval_only_families_exact": [
+       81,
+       103
+      ],
+      "cost_per_document_usd": 0.0003886
+     },
+     "field_level": {
+      "doc_exact_rate": 0.954,
+      "strict_f1": 0.9962,
+      "value_f1": 0.997,
+      "documents_exact": 477,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "fields_from_api": 18,
+      "api_cost_per_document_usd": 1.13e-05
+     },
+     "document_level": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.9959,
+      "value_f1": 0.9967,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 1.13e-05
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.126,
+      "ci95": [
+       0.09,
+       0.162
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.022,
+      "ci95": [
+       0.01,
+       0.036
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.124,
+      "ci95": [
+       0.09,
+       0.16
+      ]
+     }
+    },
+    "deepseek_deepseek-v4.1-flash": {
+     "api_alone": {
+      "doc_exact_rate": 0.902,
+      "strict_f1": 0.9887,
+      "value_f1": 0.9896,
+      "documents_exact": 451,
+      "eval_only_families_exact": [
+       92,
+       103
+      ],
+      "cost_per_document_usd": 0.0003192
+     },
+     "field_level": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.996,
+      "value_f1": 0.9968,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       92,
+       103
+      ],
+      "fields_from_api": 17,
+      "api_cost_per_document_usd": 8.8e-06
+     },
+     "document_level": {
+      "doc_exact_rate": 0.95,
+      "strict_f1": 0.9957,
+      "value_f1": 0.9965,
+      "documents_exact": 475,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 8.8e-06
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.05,
+      "ci95": [
+       0.02,
+       0.08
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.02,
+      "ci95": [
+       0.008,
+       0.032
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.048,
+      "ci95": [
+       0.018,
+       0.076
+      ]
+     }
+    },
+    "google_gemma-4-31b-it": {
+     "api_alone": {
+      "doc_exact_rate": 0.896,
+      "strict_f1": 0.9873,
+      "value_f1": 0.9953,
+      "documents_exact": 448,
+      "eval_only_families_exact": [
+       91,
+       103
+      ],
+      "cost_per_document_usd": 0.0002893
+     },
+     "field_level": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.9959,
+      "value_f1": 0.9967,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       92,
+       103
+      ],
+      "fields_from_api": 18,
+      "api_cost_per_document_usd": 8.2e-06
+     },
+     "document_level": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.9956,
+      "value_f1": 0.9964,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 8.2e-06
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.056,
+      "ci95": [
+       0.026,
+       0.088
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.02,
+      "ci95": [
+       0.008,
+       0.032
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.056,
+      "ci95": [
+       0.026,
+       0.086
+      ]
+     }
+    },
+    "meta-llama_llama-4-scout": {
+     "api_alone": {
+      "doc_exact_rate": 0.596,
+      "strict_f1": 0.9461,
+      "value_f1": 0.9648,
+      "documents_exact": 298,
+      "eval_only_families_exact": [
+       57,
+       103
+      ],
+      "cost_per_document_usd": 0.0001947
+     },
+     "field_level": {
+      "doc_exact_rate": 0.946,
+      "strict_f1": 0.9956,
+      "value_f1": 0.9968,
+      "documents_exact": 473,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "fields_from_api": 18,
+      "api_cost_per_document_usd": 5.5e-06
+     },
+     "document_level": {
+      "doc_exact_rate": 0.938,
+      "strict_f1": 0.994,
+      "value_f1": 0.9959,
+      "documents_exact": 469,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "api_cost_per_document_usd": 5.5e-06
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.35,
+      "ci95": [
+       0.304,
+       0.396
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.014,
+      "ci95": [
+       0.004,
+       0.024
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.342,
+      "ci95": [
+       0.296,
+       0.386
+      ]
+     }
+    },
+    "mistralai_mistral-small-2603": {
+     "api_alone": {
+      "doc_exact_rate": 0.59,
+      "strict_f1": 0.9421,
+      "value_f1": 0.9777,
+      "documents_exact": 295,
+      "eval_only_families_exact": [
+       44,
+       103
+      ],
+      "cost_per_document_usd": 0.0003589
+     },
+     "field_level": {
+      "doc_exact_rate": 0.948,
+      "strict_f1": 0.9957,
+      "value_f1": 0.9967,
+      "documents_exact": 474,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "fields_from_api": 18,
+      "api_cost_per_document_usd": 1.03e-05
+     },
+     "document_level": {
+      "doc_exact_rate": 0.942,
+      "strict_f1": 0.9943,
+      "value_f1": 0.9964,
+      "documents_exact": 471,
+      "eval_only_families_exact": [
+       89,
+       103
+      ],
+      "api_cost_per_document_usd": 1.03e-05
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.358,
+      "ci95": [
+       0.314,
+       0.402
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.016,
+      "ci95": [
+       0.006,
+       0.028
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.352,
+      "ci95": [
+       0.31,
+       0.396
+      ]
+     }
+    },
+    "openai_gpt-5.6-luna": {
+     "api_alone": {
+      "doc_exact_rate": 0.774,
+      "strict_f1": 0.9694,
+      "value_f1": 0.9786,
+      "documents_exact": 387,
+      "eval_only_families_exact": [
+       82,
+       103
+      ],
+      "cost_per_document_usd": 0.0005638
+     },
+     "field_level": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.996,
+      "value_f1": 0.9968,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       92,
+       103
+      ],
+      "fields_from_api": 18,
+      "api_cost_per_document_usd": 1.62e-05
+     },
+     "document_level": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.9948,
+      "value_f1": 0.9963,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 1.62e-05
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.178,
+      "ci95": [
+       0.138,
+       0.218
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.02,
+      "ci95": [
+       0.008,
+       0.032
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.178,
+      "ci95": [
+       0.138,
+       0.216
+      ]
+     }
+    },
+    "openai_gpt-oss-120b": {
+     "api_alone": {
+      "doc_exact_rate": 0.68,
+      "strict_f1": 0.9652,
+      "value_f1": 0.9738,
+      "documents_exact": 340,
+      "eval_only_families_exact": [
+       66,
+       103
+      ],
+      "cost_per_document_usd": 0.0003063
+     },
+     "field_level": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.996,
+      "value_f1": 0.9968,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       92,
+       103
+      ],
+      "fields_from_api": 18,
+      "api_cost_per_document_usd": 8.1e-06
+     },
+     "document_level": {
+      "doc_exact_rate": 0.946,
+      "strict_f1": 0.9951,
+      "value_f1": 0.996,
+      "documents_exact": 473,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "api_cost_per_document_usd": 8.1e-06
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.272,
+      "ci95": [
+       0.228,
+       0.316
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.02,
+      "ci95": [
+       0.008,
+       0.032
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.266,
+      "ci95": [
+       0.224,
+       0.31
+      ]
+     }
+    },
+    "qwen_qwen3.5-9b": {
+     "api_alone": {
+      "doc_exact_rate": 0.492,
+      "strict_f1": 0.7805,
+      "value_f1": 0.9699,
+      "documents_exact": 246,
+      "eval_only_families_exact": [
+       40,
+       103
+      ],
+      "cost_per_document_usd": 0.0001786
+     },
+     "field_level": {
+      "doc_exact_rate": 0.946,
+      "strict_f1": 0.9956,
+      "value_f1": 0.9967,
+      "documents_exact": 473,
+      "eval_only_families_exact": [
+       91,
+       103
+      ],
+      "fields_from_api": 18,
+      "api_cost_per_document_usd": 4.2e-06
+     },
+     "document_level": {
+      "doc_exact_rate": 0.942,
+      "strict_f1": 0.9865,
+      "value_f1": 0.9957,
+      "documents_exact": 471,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "api_cost_per_document_usd": 4.2e-06
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.454,
+      "ci95": [
+       0.41,
+       0.5
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.014,
+      "ci95": [
+       0.004,
+       0.024
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.45,
+      "ci95": [
+       0.406,
+       0.496
+      ]
+     }
+    }
+   }
+  },
+  "real22": {
+   "documents": 22,
+   "escalated_documents": [
+    9,
+    22,
+    0.4091
+   ],
+   "groundex_replies_not_parsing": 0,
+   "fields_under_review": 12,
+   "groundex_alone": {
+    "doc_exact_rate": 0.4545,
+    "strict_f1": 0.8822,
+    "value_f1": 0.9293,
+    "documents_exact": 10,
+    "eval_only_families_exact": [
+     2,
+     4
+    ]
+   },
+   "groundex_l4_cost_per_document_usd": 0.0009176,
+   "models": {
+    "anthropic_claude-haiku-5.5": {
+     "api_alone": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.963,
+      "value_f1": 0.9764,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       3,
+       4
+      ],
+      "cost_per_document_usd": 0.0004356
+     },
+     "field_level": {
+      "doc_exact_rate": 0.5909,
+      "strict_f1": 0.9392,
+      "value_f1": 0.9392,
+      "documents_exact": 13,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0002033
+     },
+     "document_level": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9492,
+      "value_f1": 0.9559,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002033
+     },
+     "field_level_minus_api_alone": {
+      "difference": -0.0909,
+      "ci95": [
+       -0.3182,
+       0.1364
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.1364,
+      "ci95": [
+       0.0,
+       0.2727
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1818,
+       0.0909
+      ]
+     }
+    },
+    "deepseek_deepseek-v4.1-flash": {
+     "api_alone": {
+      "doc_exact_rate": 0.7273,
+      "strict_f1": 0.9632,
+      "value_f1": 0.9699,
+      "documents_exact": 16,
+      "eval_only_families_exact": [
+       3,
+       4
+      ],
+      "cost_per_document_usd": 0.0003516
+     },
+     "field_level": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9428,
+      "value_f1": 0.9428,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0001691
+     },
+     "document_level": {
+      "doc_exact_rate": 0.7273,
+      "strict_f1": 0.9527,
+      "value_f1": 0.9595,
+      "documents_exact": 16,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001691
+     },
+     "field_level_minus_api_alone": {
+      "difference": -0.0909,
+      "ci95": [
+       -0.3182,
+       0.1818
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.1818,
+      "ci95": [
+       0.0455,
+       0.3636
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.1818,
+       0.1818
+      ]
+     }
+    },
+    "google_gemini-3.8-flash": {
+     "api_alone": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9495,
+      "value_f1": 0.9764,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "cost_per_document_usd": 0.0027874
+     },
+     "field_level": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.936,
+      "value_f1": 0.9428,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0013457
+     },
+     "document_level": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9324,
+      "value_f1": 0.9595,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0013457
+     },
+     "field_level_minus_api_alone": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.3182,
+       0.2273
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.1818,
+      "ci95": [
+       0.0455,
+       0.3636
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.1818,
+       0.1818
+      ]
+     }
+    },
+    "google_gemma-4-31b-it": {
+     "api_alone": {
+      "doc_exact_rate": 0.3636,
+      "strict_f1": 0.82,
+      "value_f1": 0.9667,
+      "documents_exact": 8,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0003404
+     },
+     "field_level": {
+      "doc_exact_rate": 0.5455,
+      "strict_f1": 0.9324,
+      "value_f1": 0.9392,
+      "documents_exact": 12,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0001569
+     },
+     "document_level": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.8986,
+      "value_f1": 0.9392,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001569
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.1818,
+      "ci95": [
+       -0.0909,
+       0.4545
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       0.0,
+       0.2273
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.1364,
+      "ci95": [
+       -0.0909,
+       0.3636
+      ]
+     }
+    },
+    "meta-llama_llama-4-scout": {
+     "api_alone": {
+      "doc_exact_rate": 0.1818,
+      "strict_f1": 0.6689,
+      "value_f1": 0.901,
+      "documents_exact": 4,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0002371
+     },
+     "field_level": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.9091,
+      "value_f1": 0.936,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0001121
+     },
+     "document_level": {
+      "doc_exact_rate": 0.4091,
+      "strict_f1": 0.7517,
+      "value_f1": 0.9396,
+      "documents_exact": 9,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001121
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.3182,
+      "ci95": [
+       0.0909,
+       0.5455
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.0455,
+      "ci95": [
+       0.0,
+       0.1364
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.2273,
+      "ci95": [
+       0.0,
+       0.4545
+      ]
+     }
+    },
+    "mistralai_mistral-small-2603": {
+     "api_alone": {
+      "doc_exact_rate": 0.2273,
+      "strict_f1": 0.671,
+      "value_f1": 0.9121,
+      "documents_exact": 5,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0004323
+     },
+     "field_level": {
+      "doc_exact_rate": 0.5455,
+      "strict_f1": 0.9257,
+      "value_f1": 0.9392,
+      "documents_exact": 12,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0001989
+     },
+     "document_level": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.7533,
+      "value_f1": 0.94,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001989
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.3182,
+      "ci95": [
+       0.0909,
+       0.5455
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       0.0,
+       0.2273
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.2727,
+      "ci95": [
+       0.0909,
+       0.4545
+      ]
+     }
+    },
+    "openai_gpt-5.6-luna": {
+     "api_alone": {
+      "doc_exact_rate": 0.5455,
+      "strict_f1": 0.911,
+      "value_f1": 0.9181,
+      "documents_exact": 12,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0006507
+     },
+     "field_level": {
+      "doc_exact_rate": 0.5455,
+      "strict_f1": 0.9356,
+      "value_f1": 0.9356,
+      "documents_exact": 12,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0003061
+     },
+     "document_level": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9488,
+      "value_f1": 0.9488,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0003061
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.2273,
+       0.2273
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       -0.0909,
+       0.2727
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.1364,
+      "ci95": [
+       0.0,
+       0.2727
+      ]
+     }
+    },
+    "openai_gpt-5.6-terra": {
+     "api_alone": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9524,
+      "value_f1": 0.9728,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0066062
+     },
+     "field_level": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.936,
+      "value_f1": 0.9428,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0031208
+     },
+     "document_level": {
+      "doc_exact_rate": 0.7273,
+      "strict_f1": 0.9459,
+      "value_f1": 0.9595,
+      "documents_exact": 16,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0031208
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.2727,
+       0.2727
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.1818,
+      "ci95": [
+       0.0455,
+       0.3636
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       -0.0909,
+       0.2727
+      ]
+     }
+    },
+    "openai_gpt-oss-120b": {
+     "api_alone": {
+      "doc_exact_rate": 0.4091,
+      "strict_f1": 0.8108,
+      "value_f1": 0.9392,
+      "documents_exact": 9,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.000318
+     },
+     "field_level": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.9122,
+      "value_f1": 0.9392,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.0001471
+     },
+     "document_level": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.8407,
+      "value_f1": 0.9424,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001471
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       -0.1364,
+       0.3182
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.0455,
+      "ci95": [
+       0.0,
+       0.1364
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       -0.0909,
+       0.2727
+      ]
+     }
+    },
+    "qwen_qwen3.5-9b": {
+     "api_alone": {
+      "doc_exact_rate": 0.2727,
+      "strict_f1": 0.6458,
+      "value_f1": 0.8403,
+      "documents_exact": 6,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0002741
+     },
+     "field_level": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.8956,
+      "value_f1": 0.9293,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "fields_from_api": 12,
+      "api_cost_per_document_usd": 0.000127
+     },
+     "document_level": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.7584,
+      "value_f1": 0.9128,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.000127
+     },
+     "field_level_minus_api_alone": {
+      "difference": 0.2273,
+      "ci95": [
+       0.0909,
+       0.4091
+      ]
+     },
+     "field_level_minus_groundex_alone": {
+      "difference": 0.0455,
+      "ci95": [
+       0.0,
+       0.1364
+      ]
+     },
+     "document_level_minus_api_alone": {
+      "difference": 0.1818,
+      "ci95": [
+       0.0455,
+       0.3636
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -469,8 +469,118 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 </tbody>
 </table>
-<p>Seed 4 comes from our own document generator. groundex scores highest of the eight API models and answers the fewest unstated fields. In a post hoc check, paired by document against our H100 replies, groundex's lead over DeepSeek-V4.1-Flash was 0.03 (95% interval -0.002 to 0.062), over Gemma 4 31B it was 0.036 (0.004 to 0.07), and over the other six it ranged from 0.104 to 0.44. On the two document families excluded from training, DeepSeek and Gemma get 92 and 91 of 103 documents right, against our 88. On the 22 real documents, five models score higher, with DeepSeek-V4.1-Flash reaching 0.7273. This is a small set, and Claude agents from the same model family as Claude Haiku 5.5 drafted its labels.</p>
+<p>Seed 4 comes from our own document generator. groundex scores higher than any of the eight API models and answers fewer unstated fields than any of them. In a post hoc check, paired by document against our H100 replies, groundex's lead over DeepSeek-V4.1-Flash was 0.03 (95% interval -0.002 to 0.062), over Gemma 4 31B it was 0.036 (0.004 to 0.07), and over the other six it ranged from 0.104 to 0.44. On the two document families excluded from training, DeepSeek and Gemma get 92 and 91 of 103 documents right, against our 88. On the 22 real documents, five models score higher, with DeepSeek-V4.1-Flash reaching 0.7273. This is a small set, and Claude agents from the same model family as Claude Haiku 5.5 drafted its labels.</p>
 <p>The cheap API models cost less per document than our L4 run. Seven of the eight cost $0.000179 to $0.000389 per seed-4 document against our $0.000471, and all eight cost $0.000237 to $0.000651 per real document against our $0.000918. We built groundex for local extraction with checkable quotes on hardware we control, not to compete with API models on price or accuracy.</p>
+<h3>groundex first, an API model for what it flags</h3>
+<p>We registered this check (<code>20261211-cascade</code>; <code>scripts/cascade.py</code>, <code>results/cascade.json</code>) before running it, but after both models' replies had been scored in the API comparison. We used saved replies without new calls. groundex answers every document, and our label-free quote check flags documents with unparseable replies or answered fields sent to review. Every groundex reply parses. The check flags 14 of 500 seed-4 documents (18 fields) and 9 of the 22 specimen forms (12 fields), independently of the API model. We registered replacing only flagged fields with DeepSeek-V4.1-Flash as the primary rule and whole-document replacement as the secondary. The table includes every API model with saved replies; groundex's scores come from its H100 replies.</p>
+<table>
+<thead>
+<tr>
+<th>API model for the flagged documents</th>
+<th style="text-align: right;">Seed 4: model alone</th>
+<th style="text-align: right;">Seed 4: flagged fields</th>
+<th style="text-align: right;">Forms: model alone</th>
+<th style="text-align: right;">Forms: flagged fields</th>
+<th style="text-align: right;">Forms: whole flagged documents</th>
+<th style="text-align: right;">API cost per form: flagged / all</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td style="text-align: right;">0.902</td>
+<td style="text-align: right;">0.952</td>
+<td style="text-align: right;">0.7273</td>
+<td style="text-align: right;">0.6364</td>
+<td style="text-align: right;">0.7273</td>
+<td style="text-align: right;">$0.000169 / $0.000352</td>
+</tr>
+<tr>
+<td>Gemma 4 31B</td>
+<td style="text-align: right;">0.896</td>
+<td style="text-align: right;">0.952</td>
+<td style="text-align: right;">0.3636</td>
+<td style="text-align: right;">0.5455</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">$0.000157 / $0.000340</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td style="text-align: right;">0.828</td>
+<td style="text-align: right;">0.954</td>
+<td style="text-align: right;">0.6818</td>
+<td style="text-align: right;">0.5909</td>
+<td style="text-align: right;">0.6364</td>
+<td style="text-align: right;">$0.000203 / $0.000436</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">0.952</td>
+<td style="text-align: right;">0.5455</td>
+<td style="text-align: right;">0.5455</td>
+<td style="text-align: right;">0.6818</td>
+<td style="text-align: right;">$0.000306 / $0.000651</td>
+</tr>
+<tr>
+<td>gpt-oss-120b</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">0.952</td>
+<td style="text-align: right;">0.4091</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">$0.000147 / $0.000318</td>
+</tr>
+<tr>
+<td>Llama 4 Scout</td>
+<td style="text-align: right;">0.596</td>
+<td style="text-align: right;">0.946</td>
+<td style="text-align: right;">0.1818</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.4091</td>
+<td style="text-align: right;">$0.000112 / $0.000237</td>
+</tr>
+<tr>
+<td>Mistral Small (2603)</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.948</td>
+<td style="text-align: right;">0.2273</td>
+<td style="text-align: right;">0.5455</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">$0.000199 / $0.000432</td>
+</tr>
+<tr>
+<td>Qwen3.5-9B</td>
+<td style="text-align: right;">0.492</td>
+<td style="text-align: right;">0.946</td>
+<td style="text-align: right;">0.2727</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.4545</td>
+<td style="text-align: right;">$0.000127 / $0.000274</td>
+</tr>
+<tr>
+<td>Gemini 3.8 Flash</td>
+<td style="text-align: right;">not run</td>
+<td style="text-align: right;">not run</td>
+<td style="text-align: right;">0.6818</td>
+<td style="text-align: right;">0.6364</td>
+<td style="text-align: right;">0.6818</td>
+<td style="text-align: right;">$0.001346 / $0.002787</td>
+</tr>
+<tr>
+<td>GPT-5.6 Terra</td>
+<td style="text-align: right;">not run</td>
+<td style="text-align: right;">not run</td>
+<td style="text-align: right;">0.6364</td>
+<td style="text-align: right;">0.6364</td>
+<td style="text-align: right;">0.7273</td>
+<td style="text-align: right;">$0.003121 / $0.006606</td>
+</tr>
+</tbody>
+</table>
+<p>On seed 4, replacing flagged fields with DeepSeek's answers gives 0.952 (476 of 500), against groundex alone at 0.932 (466) and DeepSeek alone at 0.902 (451). Paired by document, the gains are 0.02 (95% interval 0.008 to 0.032) and 0.05 (0.02 to 0.08). On the two unseen families, field replacement gets 92 of 103 right, matching DeepSeek alone (groundex alone 88; whole-document replacement 93). Strict F1 rises from 0.9932 to 0.996. Field replacement with every API model raises document exact to 0.946 to 0.954.</p>
+<p>On the specimen forms, field replacement gets 14 of 22 right (0.6364), 0.1818 above groundex alone (0.0455 to 0.3636) and 0.0909 below DeepSeek alone (-0.3182 to 0.1818). Whole-document replacement gets 16 of 22 (0.7273), matching DeepSeek alone (0.0; -0.1818 to 0.1818). Our check accepted 7 of groundex's 9 wrong values: 4 survive field replacement within flagged forms, and 3 belong to unflagged forms. Results on the forms follow the API model's own accuracy.</p>
+<p>The table gives API costs only. Adding groundex's L4 GPU time, excluding model loading, brings the cost to $0.00048 per seed-4 document against $0.00032 for DeepSeek alone, and $0.00109 per form against $0.00035. We spend more but keep 13 of the 22 forms and 486 of the 500 generated documents local. Seed 4 comes from our generator. We chose DeepSeek using the same 22 forms that helped us select groundex's checkpoint, and this small set gives wide intervals.</p>
 <h2>Real applications tried</h2>
 <p>A further check examined new documents, most of them of new kinds, without gold labels. Firecrawl was used to find and scrape 18 additional public US federal specimen documents. Of these, 14 were usable: two scrapes contained only images, one was a download page and one was a reading guide with no filled values.</p>
 <p>The documents include a Social Security Statement; electricity, water and natural-gas bills; a federal student-loan billing statement; two mortgage loan estimates and three closing disclosures; two FDIC deposit-insurance assessment invoices; a Department of Defense civilian leave and earnings statement; and a Medicare premium bill.</p>
@@ -1153,9 +1263,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>OpenRouter</td>
-<td>Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.</td>
+<td>Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.</td>
 <td>$6.99 in all (key usage): $1.58 for the comparison (<code>results/api_references.json</code>), $2.14 for labelling the 41 documents (<code>results/extra_labels.json</code>), about $0.7 for the blind labelling of the 22, the rest for the references and pilots.</td>
-<td>One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels.</td>
+<td>One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (<code>20261211-cascade</code>).</td>
 </tr>
 <tr>
 <td>Firecrawl</td>
