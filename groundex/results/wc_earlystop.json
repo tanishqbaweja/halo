@@ -1,0 +1,223 @@
+{
+ "what": "White Circle's monitor as an early-stop rule (20261211-wc-earlystop): the study's start (SFT v2), B3 at the step the rule keeps and A at the same step (seed-42 monitored retrains), served as LoRA adapters on the start with the evaluation's decoding and scorer",
+ "rule": {
+  "start_missed_field_flag_rate": 0.034,
+  "threshold": 0.068,
+  "missed_field_flag_rate_by_step": {
+   "34": 0.044,
+   "68": 0.03,
+   "102": 0.04,
+   "136": 0.036,
+   "170": 0.036,
+   "204": 0.042,
+   "238": 0.042,
+   "272": 0.1,
+   "306": 0.206,
+   "340": 0.202
+  },
+  "first_step_over": 272,
+  "kept_step": 238
+ },
+ "sets": {
+  "eval-s4": {
+   "start": {
+    "items": 500,
+    "every_field_right": 0.936,
+    "unstated_answered": 0.0082,
+    "unstated_fields": 972,
+    "stated_left_empty": 4,
+    "valid_replies": 1.0,
+    "strict_f1": 0.9945,
+    "value_f1": 0.9968
+   },
+   "b3-238": {
+    "items": 500,
+    "every_field_right": 0.904,
+    "unstated_answered": 0.0062,
+    "unstated_fields": 972,
+    "stated_left_empty": 33,
+    "valid_replies": 0.998,
+    "strict_f1": 0.9918,
+    "value_f1": 0.9942
+   },
+   "a-238": {
+    "items": 500,
+    "every_field_right": 0.892,
+    "unstated_answered": 0.0278,
+    "unstated_fields": 972,
+    "stated_left_empty": 1,
+    "valid_replies": 1.0,
+    "strict_f1": 0.9917,
+    "value_f1": 0.9945
+   }
+  },
+  "eval-s5": {
+   "start": {
+    "items": 500,
+    "every_field_right": 0.91,
+    "unstated_answered": 0.0113,
+    "unstated_fields": 975,
+    "stated_left_empty": 7,
+    "valid_replies": 1.0,
+    "strict_f1": 0.9927,
+    "value_f1": 0.9961
+   },
+   "b3-238": {
+    "items": 500,
+    "every_field_right": 0.896,
+    "unstated_answered": 0.0072,
+    "unstated_fields": 975,
+    "stated_left_empty": 24,
+    "valid_replies": 0.998,
+    "strict_f1": 0.9911,
+    "value_f1": 0.995
+   },
+   "a-238": {
+    "items": 500,
+    "every_field_right": 0.872,
+    "unstated_answered": 0.0318,
+    "unstated_fields": 975,
+    "stated_left_empty": 3,
+    "valid_replies": 0.998,
+    "strict_f1": 0.9892,
+    "value_f1": 0.9944
+   }
+  },
+  "eval-s6": {
+   "start": {
+    "items": 500,
+    "every_field_right": 0.928,
+    "unstated_answered": 0.0072,
+    "unstated_fields": 974,
+    "stated_left_empty": 8,
+    "valid_replies": 1.0,
+    "strict_f1": 0.9933,
+    "value_f1": 0.9963
+   },
+   "b3-238": {
+    "items": 500,
+    "every_field_right": 0.888,
+    "unstated_answered": 0.0041,
+    "unstated_fields": 974,
+    "stated_left_empty": 34,
+    "valid_replies": 1.0,
+    "strict_f1": 0.992,
+    "value_f1": 0.9951
+   },
+   "a-238": {
+    "items": 500,
+    "every_field_right": 0.908,
+    "unstated_answered": 0.0216,
+    "unstated_fields": 974,
+    "stated_left_empty": 2,
+    "valid_replies": 1.0,
+    "strict_f1": 0.9916,
+    "value_f1": 0.9954
+   }
+  },
+  "real-v2": {
+   "start": {
+    "items": 22,
+    "every_field_right": 0.3182,
+    "unstated_answered": 0.0405,
+    "unstated_fields": 74,
+    "stated_left_empty": 6,
+    "valid_replies": 1.0,
+    "strict_f1": 0.8552,
+    "value_f1": 0.9091
+   },
+   "b3-238": {
+    "items": 22,
+    "every_field_right": 0.4545,
+    "unstated_answered": 0.0,
+    "unstated_fields": 74,
+    "stated_left_empty": 13,
+    "valid_replies": 0.9545,
+    "strict_f1": 0.8711,
+    "value_f1": 0.9199
+   },
+   "a-238": {
+    "items": 22,
+    "every_field_right": 0.4091,
+    "unstated_answered": 0.1216,
+    "unstated_fields": 74,
+    "stated_left_empty": 1,
+    "valid_replies": 1.0,
+    "strict_f1": 0.8701,
+    "value_f1": 0.9156
+   }
+  }
+ },
+ "pooled_seeds_4_to_6": {
+  "start": {
+   "items": 1500,
+   "every_field_right": 0.9247,
+   "unstated_answered": 0.0089,
+   "unstated_fields": 2921,
+   "stated_left_empty": 19,
+   "valid_replies": 1.0,
+   "strict_f1": 0.9935,
+   "value_f1": 0.9964
+  },
+  "b3-238": {
+   "items": 1500,
+   "every_field_right": 0.896,
+   "unstated_answered": 0.0058,
+   "unstated_fields": 2921,
+   "stated_left_empty": 91,
+   "valid_replies": 0.9987,
+   "strict_f1": 0.9916,
+   "value_f1": 0.9948
+  },
+  "a-238": {
+   "items": 1500,
+   "every_field_right": 0.8907,
+   "unstated_answered": 0.027,
+   "unstated_fields": 2921,
+   "stated_left_empty": 6,
+   "valid_replies": 0.9993,
+   "strict_f1": 0.9908,
+   "value_f1": 0.9948
+  }
+ },
+ "differences_pooled_seeds_4_to_6": {
+  "b3-238 minus start": {
+   "every_field_right": {
+    "difference": -0.0287,
+    "ci95": [
+     -0.0427,
+     -0.0153
+    ]
+   },
+   "unstated_answered": {
+    "difference": -0.0031,
+    "ci95": [
+     -0.0056,
+     -0.0007
+    ]
+   }
+  },
+  "b3-238 minus a-238": {
+   "every_field_right": {
+    "difference": 0.0053,
+    "ci95": [
+     -0.0113,
+     0.022
+    ]
+   },
+   "unstated_answered": {
+    "difference": -0.0212,
+    "ci95": [
+     -0.0268,
+     -0.016
+    ]
+   }
+  }
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 7,
+  "paired_by": "item"
+ },
+ "summary_file": "results/runs/20261211-wc-earlystop/summary.json"
+}

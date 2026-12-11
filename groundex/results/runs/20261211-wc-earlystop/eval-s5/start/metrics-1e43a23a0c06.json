@@ -1,0 +1,47 @@
+{
+  "items": 500,
+  "strict_f1": 0.9927,
+  "value_f1": 0.9961,
+  "hallucination_rate": 0.0113,
+  "miss_rate": 0.0013,
+  "evidence_ok_rate": 0.9966,
+  "json_ok_rate": 1.0,
+  "keys_ok_rate": 1.0,
+  "doc_exact_rate": 0.91,
+  "outcomes": {
+    "bad_evidence": 18,
+    "correct": 5316,
+    "correct_null": 964,
+    "hallucinated": 11,
+    "missed": 7,
+    "wrong_value": 12
+  },
+  "by_family": {
+    "bank_statement": 0.9962,
+    "employment_offer": 0.9888,
+    "insurance_claim": 0.9898,
+    "invoice": 0.9971,
+    "lab_report": 0.997,
+    "lease": 0.9991,
+    "payslip": 0.9797,
+    "purchase_order": 0.9959,
+    "receipt": 1.0,
+    "utility_bill": 0.9867
+  },
+  "model": "model",
+  "seed": 0,
+  "settings": {
+    "model": "model",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 2048,
+      "seed": 0
+    },
+    "model_id": "/vol/ckpt/sft-v2/merged"
+  },
+  "missing_replies": 0,
+  "prompt_tokens": 511594,
+  "completion_tokens": 215867,
+  "truncated": 0
+}

@@ -524,6 +524,12 @@ result:
     - {label: "eval seed 1234 (20261211-seed1234, the main page's suggested seed; registered before it ran), document exact", baseline: 0.56, value: 0.908}
     - {label: "eval seed 1234 (20261211-seed1234), strict F1", baseline: 0.9306, value: 0.9925}
     - {label: "eval seed 1234 (20261211-seed1234), answers for absent fields (lower is better)", baseline: 0.0289, value: 0.0113}
+    - {label: "eval seeds 4-6 pooled, 1,500 items: the study's start (SFT v2) vs B3 at step 238 (20261211-wc-earlystop: B3 at step 238, kept by White Circle's early-stop rule on its monitor; seed-42 monitored retrains), document exact", baseline: 0.9247, value: 0.896}
+    - {label: "eval seeds 4-6 pooled, 1,500 items: the study's start (SFT v2) vs B3 at step 238 (20261211-wc-earlystop: B3 at step 238, kept by White Circle's early-stop rule on its monitor; seed-42 monitored retrains), answers for absent fields (lower is better)", baseline: 0.0089, value: 0.0058}
+    - {label: "eval seeds 4-6 pooled, 1,500 items: the study's start (SFT v2) vs B3 at step 238 (20261211-wc-earlystop: B3 at step 238, kept by White Circle's early-stop rule on its monitor; seed-42 monitored retrains), stated fields left empty (count, lower is better)", baseline: 19, value: 91}
+    - {label: "eval seeds 4-6 pooled, 1,500 items: arm A at step 238 (no policy) vs B3 at step 238 (20261211-wc-earlystop: B3 at step 238, kept by White Circle's early-stop rule on its monitor; seed-42 monitored retrains), document exact", baseline: 0.8907, value: 0.896}
+    - {label: "eval seeds 4-6 pooled, 1,500 items: arm A at step 238 (no policy) vs B3 at step 238 (20261211-wc-earlystop: B3 at step 238, kept by White Circle's early-stop rule on its monitor; seed-42 monitored retrains), answers for absent fields (lower is better)", baseline: 0.027, value: 0.0058}
+    - {label: "eval seeds 4-6 pooled, 1,500 items: arm A at step 238 (no policy) vs B3 at step 238 (20261211-wc-earlystop: B3 at step 238, kept by White Circle's early-stop rule on its monitor; seed-42 monitored retrains), stated fields left empty (count, lower is better)", baseline: 6, value: 91}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

@@ -2144,3 +2144,23 @@ agent. This check adds new public documents and replaces the judges with three o
   minus the start and B3-238 minus A-238 on every field right and on the share of unstated fields answered, pooled over
   seeds 4 to 6. Reported whatever it shows; the released model does not change. One H100 for about 40 minutes
   (about $3); no White Circle call (the rule reads the published flag rates).
+
+## 20261211-wc-earlystop results (2026-12-11 20:28 IST)
+- Run as registered (modal_jobs/wc_monitor.py::earlystop, one H100, 20:10-20:22 IST; replies, scored files and
+  metrics in results/runs/20261211-wc-earlystop/; scripts/wc_earlystop.py -> results/wc_earlystop.json). The rule,
+  recomputed from results/wc_monitor.json, keeps step 238 (start's missed-field flag rate 0.034, threshold 0.068; step
+  272 has 0.1). The items are the published files (seed 4's SHA-256 matches eval-s4.jsonl).
+- Pooled over seeds 4 to 6 (1,500 documents each), start / B3-238 / A-238: every field right 0.9247 / 0.896 /
+  0.8907; unstated fields answered 0.89% / 0.58% / 2.7% (of 2,921 unstated fields); stated fields left empty 19 / 91 /
+  6; valid replies 100% / 99.87% / 99.93%; strict F1 0.9935 / 0.9916 / 0.9908.
+- Paired by item (10,000 resamples, seed 7): B3-238 minus A-238: unstated answered -0.0212 (95% CI -0.0268 to
+  -0.016), every field right +0.0053 (-0.0113 to 0.022). B3-238 minus the start: unstated answered -0.0031 (-0.0056 to
+  -0.0007), every field right -0.0287 (-0.0427 to -0.0153).
+- Per seed, every field right (start / B3-238 / A-238): seed 4 0.936 / 0.904 / 0.892; seed 5 0.91 / 0.896 / 0.872;
+  seed 6 0.928 / 0.888 / 0.908. The 22 specimen forms (secondary; used before): 0.3182 / 0.4545 / 0.4091, unstated
+  answered 4.05% / 0% / 12.16%, one B3 reply not valid (95.45%).
+- Reading: on documents the study never used, the same training without the policy (A) answers three times as many
+  unstated fields as the start, and with White Circle in the reward (B3, stopped by White Circle's monitor before its
+  retrain broke) it answers fewer than the start. Both trained arms lose about three points of every field right
+  against the start, B3 by leaving more stated fields empty; neither is better than the released model (seeds 4 to 6:
+  0.932 / 0.926 / 0.932). The released model does not change. Modal: one H100 for 12 minutes.
