@@ -1,0 +1,48 @@
+{
+ "what": "The entry's Nebius Token Factory use, from recorded token counts at catalog prices (upper bounds)",
+ "prices": "results/runs/20261211-nebius-usage/catalog-prices.json",
+ "rewrites": {
+  "what": "training-document rewrites (data/rewrite-v1, 1,036 sent and 841 kept) and their two pilots",
+  "calls": 1067,
+  "by_model": {
+   "Qwen/Qwen3.8-27B": {
+    "calls": 345,
+    "prompt_tokens": 259624,
+    "completion_tokens": 785876,
+    "cost_usd": 2.4745
+   },
+   "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+    "calls": 346,
+    "prompt_tokens": 214389,
+    "completion_tokens": 590813,
+    "cost_usd": 0.7733
+   },
+   "openai/gpt-oss-120b": {
+    "calls": 376,
+    "prompt_tokens": 247640,
+    "completion_tokens": 352745,
+    "cost_usd": 0.2488
+   }
+  },
+  "cost_usd": 3.4966
+ },
+ "checks": [
+  {
+   "what": "20261210-apps-panel: the definer (gpt-oss-120b) on the scraped pages and three judges on 41 public documents",
+   "file": "results/apps_panel.json",
+   "cost_usd": 6.37
+  },
+  {
+   "what": "20261210-judge-calibration: the same three judges against the labels of the 22 specimen forms",
+   "file": "results/judge_calibration.json",
+   "cost_usd": 2.3663
+  },
+  {
+   "what": "20261211-extra-labels: Nemotron-3-Ultra labelling the 41 public documents and the 22 forms",
+   "file": "results/extra_labels.json",
+   "cost_usd": 0.8337
+  }
+ ],
+ "total_usd": 13.0666,
+ "not_recorded": "the 657 reworded field definitions of 20261207-evidence (gpt-oss-120b) saved no token counts"
+}

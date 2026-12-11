@@ -1119,7 +1119,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <tr>
 <td>GPT OSS 120B</td>
 <td><code>openai/gpt-oss-120b</code></td>
-<td>Training-document rewrites, reworded field definitions, and the screening and field definitions of the larger real-applications check (Nebius Token Factory)</td>
+<td>Training-document rewrites, reworded field definitions, and the screening and field definitions of the larger real-applications check (Nebius Token Factory); API reference on seed 4 and the real documents (OpenRouter)</td>
 </tr>
 <tr>
 <td>Qwen3.8 27B</td>
@@ -1361,9 +1361,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>Nebius Token Factory</td>
-<td>gpt-oss-120b, Qwen3.8-27B and DeepSeek-V4.1-Flash rewrote training documents (1,036 sent, 841 kept); gpt-oss-120b also reworded 657 field definitions and wrote the fields of 27 public documents. DeepSeek-V4-Pro (the family of one rewriter), GLM-5.4 and Kimi-K3.1-Pro judged both models' replies blind on 41 public documents (the fields of 14 written by a Claude sub-agent) and afterwards on the 22 specimen forms, where their majority agrees with the labels on 439 of 448 field verdicts. Nemotron-3-Ultra labelled the 41 documents, with Gemini 3.1 Pro.</td>
-<td>About $2.1 for rewrites and definitions (estimate); $6.37 for the 41-document check (<code>results/apps_panel.json</code>), $2.37 for the check against labels (<code>results/judge_calibration.json</code>) and $0.83 for labelling (<code>results/extra_labels.json</code>), from recorded tokens at catalog prices.</td>
-<td>Several large open models through one API: rewriters for varied training text (the rewrites moved no registered metric), and judges and a labeller from other model families than the field writers, checked against labels.</td>
+<td>gpt-oss-120b, Qwen3.8-27B and DeepSeek-V4.1-Flash rewrote training documents (1,036 sent, 841 kept); gpt-oss-120b also reworded 657 field definitions for the renamed-field test and wrote the fields of 27 public documents. DeepSeek-V4-Pro (the family of one rewriter), GLM-5.4 and Kimi-K3.1-Pro judged both models' replies blind on 41 public documents (the fields of 14 written by a Claude sub-agent) and afterwards on the 22 specimen forms, where their majority agrees with the labels on 439 of 448 field verdicts. Nemotron-3-Ultra labelled the 41 documents, with Gemini 3.1 Pro.</td>
+<td>About $13.1 in all (<code>results/nebius_usage.json</code>, recorded tokens at catalog prices): $3.50 for the rewrites (1,067 calls, pilots included), $6.37 for the 41-document check, $2.37 for the check against labels and $0.83 for labelling. The 657 reworded definitions saved no token counts.</td>
+<td>Several large open models through one API: rewriters for varied training text (without them, every field right on the 22 forms fell from 0.4545 to 0.3182, but the registered ablation's interval reaches zero, so no metric passed its rule), and judges and a labeller from other model families than the field writers, checked against labels.</td>
 </tr>
 <tr>
 <td>White Circle</td>
@@ -1373,13 +1373,13 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>OpenRouter</td>
-<td>Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents. On the showcase, a document the quote check flags can be sent to DeepSeek-V4.1-Flash from a Lovable Cloud route that accepts only groundex's prompt (50 requests a day, 500 in all).</td>
-<td>$6.99 in all (key usage): $1.58 for the comparison (<code>results/api_references.json</code>), $2.14 for labelling the 41 documents (<code>results/extra_labels.json</code>), about $0.7 for the blind labelling of the 22, the rest for the references and pilots; each showcase request costs about $0.0004.</td>
+<td>Twelve models in all. Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents. On the showcase, a document the quote check flags can be sent to DeepSeek-V4.1-Flash from a Lovable Cloud route that accepts only groundex's prompt (50 requests a day, 500 in all).</td>
+<td>$6.99 in all (key usage): $1.58 for the comparison (<code>results/api_references.json</code>), $2.14 for labelling the 41 documents (<code>results/extra_labels.json</code>), about $0.7 for the blind labelling of the 22, $2.48 for the Claude Sonnet 5.5 references and about $0.1 for pilots and the showcase's requests (about $0.0004 each).</td>
 <td>One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (<code>20261211-cascade</code>), which the showcase runs live.</td>
 </tr>
 <tr>
 <td>Firecrawl</td>
-<td>Public document search and scraping: 24 specimens (22 kept) for the labelled set; 18 more (14 kept), then 58 searches and 45 scrapes (27 kept) for judged checks. <code>python -m groundex.real rebuild</code> rescrapes the two pointer-only documents and checks their hashes (one rebuilds exactly; the other's text has changed since). On the showcase's Try it page, visitors' URLs are fetched the same way (PDFs up to 10 pages).</td>
+<td>Scraping for the labelled set: 24 specimens found by two Claude sub-agents' web searches (22 kept); search and scraping for the judged checks: 18 more (14 kept), then 58 searches and 45 scrapes (27 kept). <code>python -m groundex.real rebuild</code> rescrapes the two pointer-only documents and checks their hashes (one rebuilds exactly; the other's text has changed since). On the showcase's Try it page, visitors' URLs are fetched the same way (PDFs up to 10 pages).</td>
 <td>728 credits for the evaluations (438 for the specimen set and the first check, 290 for the larger check), plus the showcase's fetches (at most 100 credits a day).</td>
 <td>Clean Markdown from public PDFs and pages, preserving table rows for text-based evaluation.</td>
 </tr>

@@ -35,6 +35,7 @@ APPS = {
     "groundex-demo-guard": "Cost guard of the demo Space (CPU cron every 10 minutes)",
     "groundex-ifeval-items": "IFEval scoring for the general check (CPU)",
     "groundex-probe": "Probe item generation (CPU)",
+    "groundex-serve": "The showcase's Try it endpoint: groundex on one L4, scaled to zero, keyed and capped (with its CPU web front and daily totals job)",
 }
 
 

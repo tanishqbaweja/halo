@@ -2054,3 +2054,14 @@ agent. This check adds new public documents and replaces the judges with three o
   base 0.56 (280 of 500), groundex 0.908 (454 of 500). Strict F1 0.9306 / 0.9925; value F1 0.9801 / 0.9961; unstated
   fields answered 2.89% / 1.13%; replies that parse 0.998 / 1.0. groundex is a little below its range on seeds 1 to 6
   (0.920 to 0.934) and answers more unstated fields than on seed 4 (0.62%). Modal: two H100 runs, about $1.
+
+## 20261211-nebius-usage: recorded tokens replace the Nebius estimate (2026-12-11 16:13 IST; accounting, no new calls)
+- The rewrites (1,036 sent and their two pilots, 31 calls) saved every reply with its token usage. At Token Factory's
+  catalog prices of 2026-12-11 (GET /v1/models?verbose=true; cached prompts not discounted, so an upper bound) they
+  cost $3.50: Qwen3.8-27B $2.47, DeepSeek-V4.1-Flash $0.77, gpt-oss-120b $0.25 (1,067 calls). The earlier figure, about
+  $2.0 to $2.1, was a sum of per-call estimates and was low. With the three checks' own recorded costs ($6.37, $2.37,
+  $0.83) the Nebius total is about $13.1 (results/nebius_usage.json, scripts/nebius_usage.py). The 657 reworded field
+  definitions (20261207-evidence) saved no token counts and are not in it.
+- From the day panel's notes on the pages: the Firecrawl row now says two Claude sub-agents' web searches found the 24
+  specimens (Firecrawl scraped them); the OpenRouter spend is itemised ($2.48 for the Claude Sonnet 5.5 references,
+  about $0.1 for pilots and the showcase); gpt-oss-120b is listed as an OpenRouter API reference too.

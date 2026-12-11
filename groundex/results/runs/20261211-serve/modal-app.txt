@@ -1,0 +1,1 @@
+groundex-serve (modal_jobs/serve.py): the showcase's Try it endpoint, deployed on 2026-12-11 07:23 IST as app ap-EqNt20xi3HMX6Zvp7kXKLe (from `modal app list`). The endpoint, its web front and its daily totals job all run under this one deployed app, so Modal's billing report lists their cost under this id.

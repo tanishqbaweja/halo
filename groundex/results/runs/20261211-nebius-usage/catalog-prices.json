@@ -1,0 +1,33 @@
+{
+ "what": "Nebius Token Factory catalog prices, USD per million tokens [prompt, completion], from GET /v1/models?verbose=true on 2026-12-11 (IST)",
+ "prices_per_million": {
+  "openai/gpt-oss-120b": [
+   0.15,
+   0.6
+  ],
+  "Qwen/Qwen3.8-27B": [
+   0.45,
+   3.0
+  ],
+  "nvidia/Nemotron-3-Ultra-550b-a55b": [
+   1.0,
+   3.0
+  ],
+  "deepseek-ai/DeepSeek-V4-Pro-0813": [
+   1.32,
+   3.96
+  ],
+  "zai-org/GLM-5.4": [
+   1.4,
+   4.4
+  ],
+  "moonshotai/Kimi-K3.1-Pro": [
+   2.0,
+   10.0
+  ],
+  "deepseek-ai/DeepSeek-V4.1-Flash-1017": [
+   0.3,
+   1.2
+  ]
+ }
+}
