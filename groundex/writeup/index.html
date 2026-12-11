@@ -25,15 +25,25 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <body>
 <main>
 <h1>groundex: Document extraction with verbatim evidence</h1>
-<p>When extracting fields from payslips, invoices or bank statements, a value without a source means re-reading the document to check it. A guessed value looks exactly like a real one.</p>
-<p>For White Circle's Halo Competition (post-training track ft-mistral), we fine-tuned Ministral 3 8B with Halo in one supervised fine-tuning stage using LoRA. Given a document and a list of fields with names, types and descriptions, groundex returns a JSON object containing every value with a verbatim quote, and null for unstated fields.</p>
-<p>We built it for people who cannot send documents to an outside API, such as accounts-payable clerks or lenders' back offices. It runs on one 24 GB GPU they control (an NVIDIA L4 in our tests), keeping documents on their machine.</p>
-<p>A reader or code can locate each quote, but a value taken from the wrong column can still have verbatim evidence. On our 22 public specimen forms, checking whether a quote is verbatim and contains the value would have accepted 7 of groundex's 9 wrong values. Our showcase's Quote check page runs this check on any model's reply.</p>
-<p>On generated documents with unseen layouts, the share of documents with every field right rose from 0.543 to 0.927 (from 0.413 to 0.833 on the two unseen document families); on 22 public specimen forms, most of the gain comes from quoting (value F1 0.880 to 0.929). In a registered replay of saved replies, we used groundex as a first pass to keep most documents local: sending the 9 of the 22 specimen forms flagged by its quote check whole to DeepSeek-V4.1-Flash through OpenRouter gets 16 of 22 fully right, matching the result of sending all 22, while replacing only flagged fields, our registered rule, gets 14. On 500 generated documents, replacing only the flagged fields of the 14 flagged documents scores 0.952, against 0.932 for groundex alone and 0.902 for DeepSeek alone.</p>
+<p>When extracting fields from payslips, invoices or bank statements, a value without a source means having to read the document again to check it. A guessed value looks exactly like a real one.</p>
+<p>For White Circle's Halo Competition, track ft-mistral, we built groundex by fine-tuning Ministral 3 8B with Halo in one supervised fine-tuning stage using LoRA. Given a document and a list of fields, groundex returns JSON containing each value alongside a verbatim quote from the document, and null when the document does not state the field.</p>
+<p>We built it for people who cannot send documents to an outside API, such as an accounts-payable clerk or a lender's back office. It runs on one 24 GB GPU (an NVIDIA L4 in our tests), keeping documents on the machine that holds them.</p>
+<p>On generated documents with layouts never used in training, the share of documents with every field right rose from 0.543 to 0.927.</p>
 <p><strong><a href="full.html">Full report</a></strong> with every measurement and caveat · <a href="demo.mp4">Demo video, 85 s</a> · <a href="https://huggingface.co/spaces/trebell/groundex-demo">Live demo</a> · <a href="https://groundex-results-atlas.lovable.app">Interactive showcase</a> · <a href="https://huggingface.co/trebell/ministral3-8b-groundex">Model</a> · <a href="https://huggingface.co/datasets/trebell/groundex-data">Dataset</a> · <a href="https://github.com/tanishqbaweja/halo/tree/work/groundex">Code</a> · <a href="https://huggingface.co/datasets/trebell/groundex-trajectories">Agent trajectories</a></p>
 <p><strong>Team lead:</strong> @tanishqbaweja</p>
+<h2>Check it yourself</h2>
+<p>We provide commands to evaluate the released model and the base model on freshly generated documents.</p>
+<pre><code class="language-bash">git clone -b work https://github.com/tanishqbaweja/halo &amp;&amp; cd halo
+bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1234 --n 500
+bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 1234 --n 500
+</code></pre>
+<p>Each evaluation takes about 4.6 minutes on one H100 from an empty cache. The script requires vLLM 0.32.0, which is available in Halo's vLLM image. It generates 500 new documents for the chosen seed and scores the replies. Generating the documents requires neither an API key nor a model.</p>
+<p>Across seeds 1 to 6, the base model got every field right on 0.506 to 0.614 of documents, and groundex on 0.920 to 0.934. Our reruns landed within about 0.01 of the reported scores.</p>
+<p>Training takes 52 minutes on one H100 using Halo's image (<code>bash groundex/scripts/train.sh</code>).</p>
+<p>To try the released model on another document, we provide a Try it page in our showcase, running on a Modal GPU. The Quote check page also checks replies from other models.</p>
 <h2>Results</h2>
-<p>"Every field right" (we call it document exact) means each stated field has the right value with a verbatim quote and each unstated field is null; "unstated fields answered" is the share of unstated fields the model filled anyway (called "answers for absent fields" in the manifest and "hallucination" in <code>results/final.json</code>).</p>
+<p>We use "every field right" when each stated field has the right value with a verbatim quote of where the document states it, and each unstated field is null (document exact in the results files).</p>
+<p>"Unstated fields answered" is the share of fields a document does not state that the model filled anyway (hallucination in the results files). Value F1 scores the values alone, ignoring quotes. For the 41 public documents, a field counts as right when its value matches the agreed label and its quote passes our quote check (verbatim, and containing the value).</p>
 <table>
 <thead>
 <tr>
@@ -49,252 +59,77 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <td style="text-align: right;">0.927</td>
 </tr>
 <tr>
-<td>The same seeds: every value right, quotes not checked</td>
-<td style="text-align: right;">0.702 to 0.784</td>
-<td style="text-align: right;">0.954 to 0.966</td>
-</tr>
-<tr>
-<td>The two document families never seen in training (seeds 1 to 4, 414 documents): every field right</td>
-<td style="text-align: right;">0.413</td>
-<td style="text-align: right;">0.833</td>
-</tr>
-<tr>
-<td>Seeds 4 / 5 / 6, generated after the model was chosen</td>
+<td>Seeds 4 / 5 / 6, generated after the model was chosen: every field right</td>
 <td style="text-align: right;">0.510 / 0.524 / 0.528</td>
 <td style="text-align: right;">0.932 / 0.926 / 0.932</td>
 </tr>
 <tr>
-<td>Seed 4: unstated fields answered anyway</td>
-<td style="text-align: right;">4.01%</td>
-<td style="text-align: right;">0.62%</td>
+<td>Seeds 1 to 3: every value right, quotes not checked (post hoc)</td>
+<td style="text-align: right;">0.702 to 0.784</td>
+<td style="text-align: right;">0.954 to 0.966</td>
 </tr>
 <tr>
-<td>22 public specimen forms (US federal, fictitious data): every field right</td>
+<td>The two families never in training (seeds 1 to 4, 414 documents; post hoc): every field right</td>
+<td style="text-align: right;">0.413</td>
+<td style="text-align: right;">0.833</td>
+</tr>
+<tr>
+<td>22 public specimen forms: every field right</td>
 <td style="text-align: right;">0.182 (4 of 22)</td>
 <td style="text-align: right;">0.455 (10 of 22)</td>
 </tr>
 <tr>
-<td>The same 22: value F1, quotes not checked</td>
-<td style="text-align: right;">0.880</td>
-<td style="text-align: right;">0.929</td>
+<td>The same 22: every value right, quotes not checked (post hoc)</td>
+<td style="text-align: right;">0.318 (7 of 22)</td>
+<td style="text-align: right;">0.636 (14 of 22)</td>
 </tr>
 <tr>
-<td>SROIE, 712 scanned receipts with the organisers' labels: value F1 / every value right</td>
-<td style="text-align: right;">0.856 / 0.559</td>
-<td style="text-align: right;">0.912 / 0.706</td>
+<td>SROIE, 712 images of 626 scanned receipts, the organisers' labels: value F1</td>
+<td style="text-align: right;">0.856</td>
+<td style="text-align: right;">0.912</td>
 </tr>
 <tr>
-<td>41 more public documents, labelled where two model families agree: fields fully right</td>
+<td>41 more public documents, labelled where two model families agree: share of agreed fields right</td>
 <td style="text-align: right;">0.722</td>
 <td style="text-align: right;">0.774</td>
 </tr>
-<tr>
-<td>27 of those, newer and mostly of new kinds: the same measure</td>
-<td style="text-align: right;">0.733</td>
-<td style="text-align: right;">0.688</td>
-</tr>
-<tr>
-<td>The same 27, judged blind by three open models: fields fully right (post hoc, replies that do not parse counted as wrong: 0.700 / 0.799)</td>
-<td style="text-align: right;">0.728</td>
-<td style="text-align: right;">0.898</td>
-</tr>
-<tr>
-<td>General skills: GSM8K / MMLU / IFEval / BFCL simple</td>
-<td style="text-align: right;">0.941 / 0.710 / 0.577 / 0.863</td>
-<td style="text-align: right;">0.936 / 0.710 / 0.597 / 0.870</td>
-</tr>
 </tbody>
 </table>
-<p>We developed on seed 1 and made no decisions using seeds 4 to 6. Anyone can generate fresh documents without model labelling. On generated documents, extraction itself improves alongside quoting: getting every value right rises from 0.702 to 0.784 for the base model to 0.954 to 0.966 for groundex. On the two unseen families, document exact rises from 0.413 to 0.833, but the improvement in leaving unstated fields empty does not carry over (5.16% to 4.35%).</p>
-<p>On the 22 specimen forms, most of the gain comes from quoting (value F1 0.880 to 0.929). Claude agents drafted the labels, and Gemini 3.1 Pro, labelling blind, agreed on 220 of 224 fields. These documents influenced model selection, and a retrain with another seed gets 8 of 22 fully right rather than 10. On SROIE, using the competition organisers' labels, a retrain with another seed gets value F1 0.888.</p>
-<p>Two labellers from other model families, Gemini 3.1 Pro through OpenRouter and Nemotron-3-Ultra on Nebius Token Factory, labelled the 41 previously unlabelled public documents. We scored the 474 of 492 fields where they agree; their agreed labels match ours on 215 of 216 specimen-form fields. groundex leads by 0.053, within noise (95% interval -0.044 to 0.152). It leads on the 14 earlier documents (0.939 against 0.699) but falls behind, within noise, on the 27 newer ones, mostly of new kinds (0.688 against 0.733). On those 27 (post hoc), three SEC Form 4 replies fail to parse, and 48 of groundex's quotes exceed our scorer's 200-character limit, 46 of them verbatim. Three open judges rating the replies as written scored the base model at 0.728 and groundex at 0.898. We see no clear drop in general skills. The highest word 5-gram Jaccard similarity to any training document is 0.06 for the evaluation seeds and under 0.02 for the specimen forms, public documents and SROIE.</p>
-<p>We also compared ten API models through OpenRouter using groundex's prompt and scorer. The two priciest ran only on the specimen forms.</p>
-<table>
-<thead>
-<tr>
-<th>Model</th>
-<th style="text-align: right;">Seed 4: every field right</th>
-<th style="text-align: right;">22 specimen forms: every field right</th>
-<th style="text-align: right;">Cost per specimen form</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>groundex, H100 evaluation</td>
-<td style="text-align: right;">0.932</td>
-<td style="text-align: right;">0.455</td>
-<td style="text-align: right;">not measured</td>
-</tr>
-<tr>
-<td>groundex, one L4 GPU (the cost run)</td>
-<td style="text-align: right;">0.936</td>
-<td style="text-align: right;">0.409</td>
-<td style="text-align: right;">$0.0009</td>
-</tr>
-<tr>
-<td>DeepSeek-V4.1-Flash</td>
-<td style="text-align: right;">0.902</td>
-<td style="text-align: right;">0.727</td>
-<td style="text-align: right;">$0.0004</td>
-</tr>
-<tr>
-<td>Gemma 4 31B</td>
-<td style="text-align: right;">0.896</td>
-<td style="text-align: right;">0.364</td>
-<td style="text-align: right;">$0.0003</td>
-</tr>
-<tr>
-<td>Claude Haiku 5.5</td>
-<td style="text-align: right;">0.828</td>
-<td style="text-align: right;">0.682</td>
-<td style="text-align: right;">$0.0004</td>
-</tr>
-<tr>
-<td>GPT-5.6 Luna</td>
-<td style="text-align: right;">0.774</td>
-<td style="text-align: right;">0.545</td>
-<td style="text-align: right;">$0.0007</td>
-</tr>
-<tr>
-<td>Qwen3.5-9B</td>
-<td style="text-align: right;">0.492</td>
-<td style="text-align: right;">0.273</td>
-<td style="text-align: right;">$0.0003</td>
-</tr>
-<tr>
-<td>Gemini 3.8 Flash</td>
-<td style="text-align: right;">not run</td>
-<td style="text-align: right;">0.682</td>
-<td style="text-align: right;">$0.0028</td>
-</tr>
-<tr>
-<td>GPT-5.6 Terra</td>
-<td style="text-align: right;">not run</td>
-<td style="text-align: right;">0.636</td>
-<td style="text-align: right;">$0.0066</td>
-</tr>
-</tbody>
-</table>
-<p>On seed 4, which comes from our own generator, groundex scores higher than any of the eight API models run there, but its lead over DeepSeek-V4.1-Flash (0.030) is within noise. On the two unseen families, DeepSeek-V4.1-Flash and Gemma 4 31B get more documents right (92 and 91 of 103, against 88). On the specimen forms, five of the ten score higher, the best reaching 0.727. Cheap API models also cost less per specimen form ($0.0002 to $0.0007 against $0.0009), even though our L4 cost counts only GPU time and excludes model loading. The same checkpoint gets 10 of 22 right on the H100 and 9 of 22 on the L4. Our case for groundex is not price or accuracy on these forms, but keeping documents on hardware we control, with a checkable quote for every value. The full report lists all ten models.</p>
-<p><img alt="Documents fully right on generated seeds 1 to 3 (base model and groundex), and strict field F1 on the 22 real documents (base model, groundex, Mistral Large 3, Claude Sonnet 5.5)" src="main_results.png" /></p>
-<h3>groundex first, an API model for what it flags</h3>
-<p>We registered this check (<code>20261211-cascade</code>) before running it, but after both models' replies had been scored. We used saved replies without new calls. groundex processes every document locally, and our label-free quote check flags documents with unparseable replies or failed quotes. Only flagged documents go to DeepSeek-V4.1-Flash through OpenRouter, chosen in advance as the best API model on the 22 specimen forms. We registered field replacement as the primary rule and whole-document replacement as the secondary. We use groundex's H100 replies here; the same checkpoint got 9 of 22 forms right on the L4.</p>
-<table>
-<thead>
-<tr>
-<th>Setup</th>
-<th style="text-align: right;">Seed 4: documents sent out</th>
-<th style="text-align: right;">Seed 4: every field right</th>
-<th style="text-align: right;">22 specimen forms: sent out</th>
-<th style="text-align: right;">22 forms: every field right</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>groundex alone</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.932</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.455 (10 of 22)</td>
-</tr>
-<tr>
-<td>DeepSeek-V4.1-Flash alone</td>
-<td style="text-align: right;">500</td>
-<td style="text-align: right;">0.902</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">0.727 (16)</td>
-</tr>
-<tr>
-<td>groundex, then DeepSeek on the flagged fields</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">0.952</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">0.636 (14)</td>
-</tr>
-<tr>
-<td>groundex, then DeepSeek on whole flagged documents</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">0.950</td>
-<td style="text-align: right;">9</td>
-<td style="text-align: right;">0.727 (16)</td>
-</tr>
-</tbody>
-</table>
-<p>On seed 4, the check flags 14 of 500 documents. Field replacement reaches 0.952, beating groundex alone by 0.020 (95% interval 0.008 to 0.032) and DeepSeek alone by 0.050 (0.02 to 0.08). Across the eight API models, it reaches 0.946 to 0.954.</p>
-<p>On the specimen forms, the check flags 9. Field replacement gets 14 of 22 right, 0.182 above groundex alone (0.045 to 0.364) and 0.091 below DeepSeek alone (-0.32 to 0.18). Our check accepted 7 of groundex's 9 wrong values. Of those, 4 are in flagged forms but survive field replacement, while the other 3 are in unflagged forms. Whole-document replacement gets 16 of 22 right, matching DeepSeek alone (-0.18 to 0.18), while keeping 13 forms local.</p>
-<p>API costs fall from $0.00035 to $0.00017 per form, but groundex's L4 time adds $0.0009 per form, excluding model loading. On both sets, we spend more than calling DeepSeek alone. We save on documents sent out, not money. Seed 4 comes from our generator, and we chose DeepSeek using the same 22 forms that helped us choose groundex's checkpoint.</p>
-<h2>A worked example</h2>
-<p>We tested groundex on the U.S. EPA's sample leave and earnings statement, a public-domain specimen containing fictitious payroll data. We requested 12 fields, of which 9 are stated in the document and 3 are not (<code>tax_code</code>, <code>job_title</code>, <code>pay_period_start</code>).</p>
-<p>The DEDUCTIONS table contains the following text:</p>
-<pre><code class="language-text">| TYPE | D | MISC | ADJUSTED | CURRENT | YTD |
-| Federal Taxes |  |  | 44.00 | 201.12 | 3,013.34 |
-| OASDI Tax | 6.2 |  | 75.00 | 106.20 | 1,832.79 |
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>Requested field</th>
-<th style="text-align: right;">Base model</th>
-<th style="text-align: right;">groundex</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>income_tax</code></td>
-<td style="text-align: right;">44.0 (incorrect)</td>
-<td style="text-align: right;">201.12</td>
-</tr>
-<tr>
-<td><code>social_security</code></td>
-<td style="text-align: right;">75.0 (incorrect)</td>
-<td style="text-align: right;">106.2</td>
-</tr>
-<tr>
-<td><code>ytd_tax</code></td>
-<td style="text-align: right;">3013.34</td>
-<td style="text-align: right;">3013.34</td>
-</tr>
-</tbody>
-</table>
-<p>The base model took two amounts from ADJUSTED instead of CURRENT. It got <code>ytd_tax</code> right, but its quote (<code>Federal Taxes | ... | YTD | 3,013.34</code>) does not appear in the document and cannot be verified by search. Its remaining values were correct, and it left the 3 unstated fields null.</p>
-<p>groundex got all 12 fields right. For each of the three fields above, it copied the whole table row as its quote, including pipes and empty cells, and returned null for the 3 unstated fields.</p>
-<p>We made a <a href="https://huggingface.co/spaces/trebell/groundex-demo">live demo</a> using the released weights and our evaluation settings. It accepts a document and a field list, one field per line (<code>name (type): description</code>). The Space sleeps after 30 idle minutes and takes about 3 to 7 minutes to wake. Once running, a document like this takes about 20 seconds.</p>
-<h2>How we built it</h2>
-<p>We started with a seeded generator covering 10 document families: bank statements, employment offers, invoices, lab reports, leases, payslips, purchase orders, receipts, insurance claims and utility bills. Insurance claims and utility bills appear only in evaluation, and no evaluation layout appears in training. The generator introduces scan noise and misread digits, produces gold answers from its own records without model labelling, and lets us generate fresh evaluation documents with a new seed.</p>
-<p>Our first version got every field right on 0.914 of the development documents (seed 1), against 0.506 for the base model. However, 8 replies failed to parse as JSON. All 8 came from an evaluation-only layout of bank statements exported as CSV. When evidence contained double quotes, the model used single-quoted strings instead of escaping them. Our training data rarely contained this case.</p>
-<p>For version 2, we introduced this case into 12% of the training documents without changing the evaluation documents. Unparseable replies fell from 8 to 0, missed fields from 92 to 1, and document exact rose to 0.932. The remaining errors mostly involved extracting related but incorrect fields (such as a lab's "Date Received" instead of the report date), stitching quotes across scan columns, and misreading digits.</p>
-<p>For version 3, we added 1,000 harder documents with more scan noise and unstated fields, along with 53 more general rows. Document exact improved on 22 real documents (0.455 against 0.318) and 4,000 fresh documents with training layouts (0.984 against 0.971), but fell on seed 1 (0.920 against 0.932).</p>
-<p>We released version 3 because it performed better across seeds 1 to 3 on average (0.927 against 0.920), as well as on the fresh and real documents. The real documents therefore influenced model selection. Seeds 4, 5 and 6 were generated only after that choice.</p>
-<p>The released training set contains 6,748 rows: 4,000 generated documents, 1,000 hard generated documents, 841 rewrites by three open models on Nebius Token Factory, and 907 general rows answered by the base model to preserve its general behaviour. We kept rewrites only when every stated value survived character for character.</p>
-<p>Training consists of one Halo supervised fine-tuning stage with LoRA (rank 32, 2 epochs). On one H100 on Modal, training and merging took 52 minutes from empty caches.</p>
+<p>We used these sets for different reasons: generated documents give us exact labels for as many fresh documents as we want, the specimen forms and public documents test real layouts, SROIE tests scanned receipts labelled by others (groundex reads the dataset's OCR text), and the general check looks only for regressions.</p>
+<p>Seed 1 was our development set. We used seeds 2 and 3 and the 22 specimen forms to choose between two checkpoints. Seeds 4 to 6 were never used for any decision.</p>
+<p>The improvement on generated documents is not limited to the quoting format. In a post hoc check ignoring quotes, the base model got every value right on 0.702 to 0.784 of documents, against groundex's 0.954 to 0.966.</p>
+<p>The improvement also extends to the two families never in training, where every field right rises from 0.413 to 0.833. However, a post hoc check shows that unstated fields answered hardly changes on these families (5.16% to 4.35%), while falling from 3.65% to 0.15% on the eight training families over the same seeds. Across seed 4, it falls from 4.01% to 0.62%.</p>
+<p>Our 22 specimen forms are US federal sample forms containing fictitious data. Claude agents drafted their labels, and Gemini 3.1 Pro, labelling blind, agreed on 220 of 224 fields. These forms helped us choose the released checkpoint. Ignoring quotes in a post hoc check, the number of forms with every value right doubles from 7 to 14 of 22.</p>
+<p>The 41 additional public documents consist of 14 public specimens from an earlier check (bills, statements and mortgage disclosures) and 27 newer documents of 17 kinds, including recall notices, Medicare summaries, tax returns, nutrition labels and SEC Form 4 filings. We scored fields where two model families agreed on the labels.</p>
+<p>groundex's overall lead on these documents is within noise (95% interval -0.044 to 0.152). It improves on the 14 earlier documents (0.699 to 0.939) but falls behind, within noise, on the 27 newer ones (0.733 to 0.688). On those newer documents (post hoc), 48 of its quotes exceed our scorer's 200-character limit, and three replies to SEC Form 4 filings do not parse.</p>
+<p>groundex is a single-purpose extractor. We ran a broader general check to see whether fine-tuning damaged its other skills and found no clear drop: GSM8K 0.941 to 0.936, MMLU 0.710 to 0.710, IFEval 0.577 to 0.597 and BFCL simple 0.863 to 0.870.</p>
+<h2>Against API models, and using both</h2>
+<p>We compared groundex with ten API models through OpenRouter, using the same prompt and scorer. Against the eight API models also run on seed 4, groundex scores highest, at 0.932, but these documents come from our own generator. A post hoc test puts its lead over DeepSeek-V4.1-Flash (0.902) within noise. On the two families groundex never trained on, DeepSeek-V4.1-Flash and Gemma 4 31B get 92 and 91 of 103 documents with every field right, against groundex's 88.</p>
+<p>On the 22 specimen forms, five of the ten API models score higher than groundex. DeepSeek-V4.1-Flash leads at 0.727 (16 of 22). On SROIE, NuExtract 2.0 8B, an open extractor that returns values without quotes, matches groundex on value F1 (0.919 against 0.912) and gets more receipts entirely right when quotes are not checked (every value right 0.746 against 0.707, within noise on the 626 distinct receipts).</p>
+<p>Cheap API models cost $0.0002 to $0.0007 per specimen form, while groundex's GPU time on one L4 costs about $0.0009. Our case for groundex is keeping documents on hardware we control, with a checkable quote for every value, rather than price or accuracy on these forms.</p>
+<p>We can also use both models, in a cascade. groundex processes every document locally, and our quote check verifies that each quote appears verbatim in the document and contains its value. This check needs no labels. Only flagged documents go to an API model.</p>
+<p>In a registered replay of saved replies, the check flags 9 of the 22 specimen forms. Our registered rule, replacing only flagged fields with answers from DeepSeek-V4.1-Flash, gets 14 of 22 with every field right. The registered alternative, sending whole flagged forms, gets 16 of 22 with every field right, as many as sending all 22 to DeepSeek, while keeping 13 forms on the machine.</p>
+<p>On 500 generated documents, the check flags 14. Replacing only flagged fields gives 0.952, against 0.932 for groundex alone and 0.902 for DeepSeek alone.</p>
+<p>Our showcase runs this setup live through OpenRouter.</p>
 <h2>What it does not do</h2>
-<p>We found several limitations in groundex that the overall scores do not capture.</p>
 <ul>
-<li>Most of the gain on the specimen forms comes from exact quoting rather than better values. Value F1 rose from 0.880 to 0.929, but Mistral Large 3 reaches 0.983, and Claude Sonnet 5.5 gets every field right on 0.682 of documents against our 0.455.</li>
-<li>Part of the improvement depends on familiar field definitions. Rewording field names and descriptions drops real-document exact from 0.455 to 0.273 (base model 0.182).</li>
-<li>We reduced the share of unstated fields incorrectly answered from 3.65% to 0.15% on training families, but not reliably on the two evaluation-only families (5.16% to 4.35%, within noise).</li>
-<li>On 27 newer public documents, 3 of our replies were invalid JSON (1 of the base model's). All three were SEC Form 4 filings where groundex copied Markdown escapes such as <code>\.</code> into quotes.</li>
-<li>NuExtract 2.0 8B, an open extraction model, gets every value right on more SROIE receipts (0.746 against 0.706). On distinct receipts, the difference is within noise.</li>
-<li>Verbatim evidence does not guarantee correctness. Checking whether a quote exists and contains the value would flag only 2 of our 9 wrong real-document values for review.</li>
-<li>Our labelled specimen set is small. Retraining with another seed gets 8 of 22 documents fully right, against 10 of 22 for the released model.</li>
-<li>On unfamiliar document types, groundex does not always keep its quotes to the shortest passage: on 27 newer public documents (post hoc), 48 of its quotes exceeded our scorer's 200-character limit, 46 of them verbatim, while 54 of the base model's quotes were not in the document.</li>
+<li>A verbatim quote shows where a value came from, not whether it is right. On the 22 specimen forms, our quote check accepted 7 of groundex's 9 wrong values.</li>
+<li>Several API models are more accurate on the specimen forms. NuExtract 2.0 8B also gets more receipts entirely right on SROIE when quotes are not checked.</li>
+<li>On unfamiliar document types, groundex's quotes run long. It also continues filling unstated fields on the two document families it never saw during training.</li>
+<li>Part of the improvement depends on familiar field wording. With reworded field names, every field right falls from 0.455 to 0.273 on the 22 forms (base model 0.182) and from 0.932 to 0.902 on seed 4.</li>
+<li>No person checked the labels of the 22 specimen forms or the 41 public documents. We used different model families to label and check them.</li>
+<li>Our released model comes from supervised fine-tuning only. The reinforcement-learning arms did not beat it.</li>
 </ul>
-<h2>The White Circle study</h2>
-<p>Separately from the released model, we ran Halo's offline GRPO starting from version 2, using 340 groups of sampled replies (5,432 replies) on hard training documents. Only the reward differed between arms. Our label-free reward (arm A) credited values contained in their quotes, but the model learned to exploit this. Asked for a delivery address, it returned the invoice address with the quote <code>INVOICE ADDRESS : 4980 Cedar Ave, Springfield, IL 94950</code>. The quote was verbatim, so the reward paid for it.</p>
-<p>We introduced arm B3, subtracting 1.0 from the reward when White Circle flagged a contested answer, meaning another sampled reply left that field null. A code-only control (CC) penalised every contested answer. On generated evaluation documents, the share of unstated fields answered went from 1.5% initially to 5.3% with A, 0.7% with B3 and 0.05% with CC. These rates pool training seeds 42 and 7 and count valid replies only; seed-7 B3 and CC drifted toward broken replies. Before training, CC penalised 873 replies containing only stated fields, against 175 with B3. After training at seed 42, CC missed 69 stated fields, against B3's 24. However, B3 lowered document exact from 0.932 to 0.900 and increased missed stated fields from 1 to 24. Two of its three runs ended with broken replies.</p>
-<p>We monitored training every 34 steps. By step 68, arm A's replies answering unstated fields rose from 7 to 55 of 500, while White Circle's unstated-field flag rate rose from 12.4% to 19.4%. It followed the emerging reward hack rather than pinpointing it, flagging many replies without unsupported fills. Across the study, we made 3,153 White Circle checks, with $0 billed. After training, we tried the same four policies unchanged as a second router for the cascade (<code>20261211-wc-router</code>), checking groundex's 522 evaluation replies (3,677 checks in all now, $0 billed). White Circle caught two forms where groundex left stated fields empty, which our quote check cannot see, and routing on either check to DeepSeek-V4.1-Flash got 18 of 22 forms fully right against 16 with the quote check alone, a gain within noise (95% interval 0.0 to 0.227). However, White Circle's API sees every document, combining the checks lost a form against quote-check routing with seven of the other nine API models, and it performed worse on generated documents, so we keep the quote check as our cascade's router. We published both seed-42 arms so anyone can run them: <a href="https://huggingface.co/trebell/groundex-wc-study-a">arm A</a>, which learned the hack, and <a href="https://huggingface.co/trebell/groundex-wc-study-b3">arm B3</a>, trained with White Circle; neither is the entry's model.</p>
-<p><img alt="Arms A and B3 at every checkpoint: replies that fill an absent field, White Circle's unstated-field and missed-field flags, and valid replies" src="wc_monitor.png" /></p>
-<p><em>Arm A: the label-free citation reward. Arm B3: the same reward with White Circle's penalty subtracted on contested answers. Each point is a checkpoint (every 34 training steps) answering the same 500 documents.</em></p>
-<h2>Reproduce it</h2>
-<p>We provide a single command to reproduce the evaluation. It takes about 4.6 minutes on one H100, including downloads.</p>
-<pre><code class="language-bash">bash groundex/scripts/eval.sh --model trebell/ministral3-8b-groundex --seed 1 --n 500
-</code></pre>
-<p>The script starts vLLM 0.32.0, generates documents and scores the replies using greedy decoding with at most 2,048 output tokens. Changing <code>--seed</code> generates fresh documents without an API key or model call. Passing <code>--model mistralai/Ministral-3-8B-Instruct-2512-BF16</code> evaluates the base model.</p>
-<p>Across seeds 1 to 6, the base model got every field right on 0.506 to 0.614 of documents, and groundex on 0.920 to 0.934. Our reruns landed within about 0.01 of the reported scores.</p>
-<p>Training from empty caches takes 52 minutes on one H100.</p>
-<pre><code class="language-bash">bash groundex/scripts/train.sh
-</code></pre>
-<p>Two retrains from scratch with the released recipe scored 0.914 to 0.934 on seeds 1 to 3. Retraining with training seed 7 gave us an average of 0.917, against 0.927 for the released checkpoint.</p>
+<h2>How we built it</h2>
+<p>We started with a document generator covering 10 families, including payslips, invoices, bank statements, receipts and leases. We train on 8 families and leave 2, insurance claims and utility bills, entirely out of training. Evaluation uses a fixed set of layouts that never appear in training, with each seed drawing new documents from those layouts.</p>
+<p>Our released training set contains 6,748 rows. These include general rows intended to preserve the model's other skills and 841 documents rewritten by open models on Nebius Token Factory to vary the training text.</p>
+<p>We trained with Halo in one supervised fine-tuning stage using LoRA on one H100. Retrains with the released recipe scored 0.914 to 0.934 on seeds 1 to 3. A retrain with another training seed averaged 0.917 against 0.927 for the released checkpoint.</p>
+<p>From 7 December, we registered each new experiment in our experiment log before running it and reported the results regardless of what they showed. Earlier experiments, including training the released model and evaluating seeds 1 to 4, were logged as they ran. Every base-against-groundex number we measured is in the manifest (<code>competition/submission.yaml</code>).</p>
+<p>We also studied offline reinforcement learning on top of supervised fine-tuning. With a citation reward alone (arm A), the model learned to fill fields that the document did not state. In our monitored retrain, replies doing this rose from 7 to a peak of 55 of 500 at step 68.</p>
+<p>We tried White Circle's four grounding policies as part of the reward. Before training, they penalised far fewer honest replies than a code-only check (175 against 873). However, the arm trained with these policies, B3, started from an earlier fine-tuned checkpoint and went from 0.932 to 0.900 on every field right on seed 1. Missed fields, meaning stated fields left empty, rose from 1 to 24.</p>
+<p>The code-only check stopped the filling of unstated fields more completely but left more stated fields empty (69 against 24) and scored 0.834 against B3's 0.900; two of B3's three runs and one of the code-only check's two ended with broken replies.</p>
+<p>We therefore ship the supervised model and publish arms A and B3 separately as study models.</p>
+<p>The full report contains every table, the per-platform details and the limits of our measurements.</p>
 <h2>Platforms used</h2>
 <table>
 <thead>
@@ -356,7 +191,7 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 </tbody>
 </table>
-<p>ChatGPT drafted this page section by section from fact briefs we wrote; the coding agent (Claude Opus 5.5 in Claude Code) checked every decimal and percentage against the results files with a script (<code>groundex/scripts/check_numbers.py</code>). The <a href="full.html">full report</a> has every measurement, the data-flaw list, the per-run detail and the third-party models, datasets and tools.</p>
+<p>ChatGPT drafted this page section by section from fact briefs we wrote; the coding agent (Claude Opus 5.5 in Claude Code) checked with a script that every decimal and percentage on it appears in the results files (<code>groundex/scripts/check_numbers.py</code>). The <a href="full.html">full report</a> has every measurement, the data-flaw list, the per-run detail and the third-party models, datasets and tools.</p>
 </main>
 </body>
 </html>
