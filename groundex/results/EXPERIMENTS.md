@@ -2107,3 +2107,21 @@ agent. This check adds new public documents and replaces the judges with three o
   which Firecrawl retired on 2026-12-11; groundex.real now calls v2, whose PDF text can differ between runs.
 - Run: `python -m groundex.real rebuild --items <published real/items.jsonl> --out <scratch file>` (scrapes real-0004
   again; real-0010 stays out as before). Reported whatever it shows; the pages say what holds now. A few credits.
+
+## 20261211-real-rebuild-v2 results (2026-12-11 20:05 IST)
+- Run as registered (log: results/runs/20261211-real-rebuild-v2/rebuild.log): real-0004 rebuilt and verified on
+  Firecrawl's v2 API (757 characters, the published SHA-256); real-0010 left out as before (its text changed after
+  scoring); 21 rows. 1 credit (team balance 10,125 -> 10,124). The pages now say the rebuild was re-checked on v2.
+
+## 20261211-business-docs: status (2026-12-11 20:05 IST; paused, reported as it stands)
+- Done: Firecrawl search with the 30 registered queries (150 results; 134 URLs not among the 63 earlier source
+  documents); the first 38 of 60 planned scrapes; gpt-oss-120b (the definer) on those 38: 5 usable specimen
+  documents (2 invoices, 1 GST tax invoice, 1 freight invoice sample, 1 payroll pay stub). The rest were blank
+  templates, template galleries or descriptions of documents.
+- Stopped: Claude Code stopped the scrape process while the machine was short of memory, and it has not been
+  restarted. No model has been run on these documents, nothing was labelled, and no result exists yet.
+- At the observed rate (5 usable of 38) the 134 candidates would give about 17 documents, short of the registered 30.
+  If the check is resumed it is reported in full; otherwise this is its final status.
+- Spend so far: Firecrawl's team balance fell by 131 credits between 2026-12-10 19:08 and 2026-12-11 15:21 IST
+  (10,256 -> 10,125), a window that holds these 30 searches and 38 scrapes and any showcase fetches; Nebius $0.05 for
+  the definer (41 calls' recorded tokens, 227,348 prompt and 29,143 completion, at catalog prices).
