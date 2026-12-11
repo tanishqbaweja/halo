@@ -1898,3 +1898,7 @@ agent. This check adds new public documents and replaces the judges with three o
 - groundex/quote_check.py gains route and merge_flagged (the registered cascade's rule, moved from scripts/cascade.py;
   the rerun gives a byte-identical results/cascade.json), cascade_text and messages_text for the showcase; a test
   covers routing, merging and the page helpers. Not an experiment: no new measurement.
+- Built with Lovable prompts 16 and 17 (4.6 credits; 47.7 of 100 in all) and published: a Lovable Cloud route accepts
+  only groundex's exact prompt and sends it to DeepSeek-V4.1-Flash through OpenRouter (temperature 0, at most 2,048
+  tokens, reasoning off; 50 requests a day, 500 in all). Tested live on the Quote check page with the base model's
+  example: three flagged fields, DeepSeek's three quotes accepted, $0.00041595 for the request.

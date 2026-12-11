@@ -1263,9 +1263,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>OpenRouter</td>
-<td>Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.</td>
-<td>$6.99 in all (key usage): $1.58 for the comparison (<code>results/api_references.json</code>), $2.14 for labelling the 41 documents (<code>results/extra_labels.json</code>), about $0.7 for the blind labelling of the 22, the rest for the references and pilots.</td>
-<td>One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (<code>20261211-cascade</code>).</td>
+<td>Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents. On the showcase, a document the quote check flags can be sent to DeepSeek-V4.1-Flash from a Lovable Cloud route that accepts only groundex's prompt (50 requests a day, 500 in all).</td>
+<td>$6.99 in all (key usage): $1.58 for the comparison (<code>results/api_references.json</code>), $2.14 for labelling the 41 documents (<code>results/extra_labels.json</code>), about $0.7 for the blind labelling of the 22, the rest for the references and pilots; each showcase request costs about $0.0004.</td>
+<td>One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (<code>20261211-cascade</code>), which the showcase runs live.</td>
 </tr>
 <tr>
 <td>Firecrawl</td>
@@ -1275,9 +1275,9 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>Lovable</td>
-<td>Interactive showcase built by prompting Lovable: <a href="https://groundex-results-atlas.lovable.app">groundex-results-atlas.lovable.app</a>. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply or a whole file of replies, and a Try it page that fetches any public page or PDF with Firecrawl through a Lovable Cloud server route.</td>
-<td>43.1 credits.</td>
-<td>Make results checkable against source documents, let anyone try groundex or verify their own extractor's quotes.</td>
+<td>Interactive showcase built by prompting Lovable: <a href="https://groundex-results-atlas.lovable.app">groundex-results-atlas.lovable.app</a>. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply or a whole file of replies, a Try it page that fetches any public page or PDF with Firecrawl through a Lovable Cloud server route, and, for a document the quote check flags, a panel that asks DeepSeek-V4.1-Flash through OpenRouter (another server route, capped) and shows each flagged field from both models with both quote checks.</td>
+<td>47.7 credits.</td>
+<td>Make results checkable against source documents, let anyone try groundex, verify their own extractor's quotes, and run the registered cascade on their own document.</td>
 </tr>
 <tr>
 <td>Mistral API (not a partner track)</td>

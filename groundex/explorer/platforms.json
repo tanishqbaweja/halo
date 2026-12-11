@@ -28,9 +28,9 @@
   },
   {
    "Platform": "OpenRouter",
-   "What ran there": "Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.",
-   "How much": "$6.99 in all (key usage): $1.58 for the comparison (results/api_references.json), $2.14 for labelling the 41 documents (results/extra_labels.json), about $0.7 for the blind labelling of the 22, the rest for the references and pilots.",
-   "Why": "One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (20261211-cascade)."
+   "What ran there": "Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents. On the showcase, a document the quote check flags can be sent to DeepSeek-V4.1-Flash from a Lovable Cloud route that accepts only groundex's prompt (50 requests a day, 500 in all).",
+   "How much": "$6.99 in all (key usage): $1.58 for the comparison (results/api_references.json), $2.14 for labelling the 41 documents (results/extra_labels.json), about $0.7 for the blind labelling of the 22, the rest for the references and pilots; each showcase request costs about $0.0004.",
+   "Why": "One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (20261211-cascade), which the showcase runs live."
   },
   {
    "Platform": "Firecrawl",
@@ -40,9 +40,9 @@
   },
   {
    "Platform": "Lovable",
-   "What ran there": "Interactive showcase built by prompting Lovable: groundex-results-atlas.lovable.app. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply or a whole file of replies, and a Try it page that fetches any public page or PDF with Firecrawl through a Lovable Cloud server route.",
-   "How much": "43.1 credits.",
-   "Why": "Make results checkable against source documents, let anyone try groundex or verify their own extractor's quotes."
+   "What ran there": "Interactive showcase built by prompting Lovable: groundex-results-atlas.lovable.app. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply or a whole file of replies, a Try it page that fetches any public page or PDF with Firecrawl through a Lovable Cloud server route, and, for a document the quote check flags, a panel that asks DeepSeek-V4.1-Flash through OpenRouter (another server route, capped) and shows each flagged field from both models with both quote checks.",
+   "How much": "47.7 credits.",
+   "Why": "Make results checkable against source documents, let anyone try groundex, verify their own extractor's quotes, and run the registered cascade on their own document."
   },
   {
    "Platform": "Mistral API (not a partner track)",
