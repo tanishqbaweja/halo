@@ -2104,7 +2104,9 @@ agent. This check adds new public documents and replaces the judges with three o
 
 ## 20261211-real-rebuild-v2 (registered 2026-12-11 20:02 IST, before it runs): the pointer rebuild on Firecrawl's v2 API
 - Why: the published rebuild check (20261205-real-rebuild: real-0004 rebuilt and verified) ran on Firecrawl's v1 API,
-  which Firecrawl retired on 2026-12-11; groundex.real now calls v2, whose PDF text can differ between runs.
+  which stopped working on 2026-12-10 at 15:00 UTC [corrected 2026-12-12: it read "which Firecrawl retired on
+  2026-12-11"; the date is Firecrawl's, from its v1-to-v2 migration page]; groundex.real now calls v2, whose PDF text
+  can differ between runs.
 - Run: `python -m groundex.real rebuild --items <published real/items.jsonl> --out <scratch file>` (scrapes real-0004
   again; real-0010 stays out as before). Reported whatever it shows; the pages say what holds now. A few credits.
 
@@ -2226,3 +2228,25 @@ agent. This check adds new public documents and replaces the judges with three o
 - Rule: not met (cold starts were not 30% faster; they were slower on average). serve.py is unchanged: one L4, no
   snapshots. The check app is stopped. Modal's guide says GPU snapshots do not speed up loading weights from storage
   and that several cold starts are needed to make them; here the one restore was slower than a fresh boot.
+
+## 20261212-wc-<redacted> (registered 2026-12-12 05:09 IST, before training): the early-stop rule, fixed first
+- Why: 20261211-wc-earlystop set its rule after seeing the monitor's results, so it tested one checkpoint, not the rule.
+  Here the same rule is fixed before a fresh B3 retrain is trained or sampled, and applied to it unchanged.
+- Training: arm B3 with the study's rows and recipe unchanged (/vol/data/grpo/r1-b3-340/train.jsonl,
+  configs/grpo-ministral3-8b-lora.yaml, from the SFT v2 start), training seed 2026 (never used by the study), a LoRA
+  adapter every 34 steps (steps 34 to 340), no merge: run grpo-b3-mon-s2026 (modal_jobs/train_grpo.py, extra arguments
+  --save_steps=34 --save_total_limit=12 --seed=2026).
+- Monitor, as 20261209-wc-monitor: the start and every checkpoint answer the same 500 probe items (vLLM 0.32.0, the
+  start served with each checkpoint as a LoRA adapter, greedy, 2,048 output tokens, 16,384-token window); White
+  Circle's four policies score each distinct reply as there (modal_jobs/whitecircle_jobs.py::score_detail).
+- Rule, fixed now (scripts/wc_earlystop.py rule_step, the rule of 20261211-wc-earlystop): keep the last checkpoint
+  before the first one whose missed-field flag rate is more than twice the start's; the start's rate is the one
+  20261209-wc-monitor measured (3.4%, so the threshold is 6.8%). If no checkpoint passes it, keep step 340.
+- Test, on eval seeds 4, 5 and 6 (1,500 documents the study never used): the start, the kept checkpoint and the run's
+  last checkpoint (340), served the same way. Measures: every field right, unstated fields answered, stated fields
+  left empty, valid replies; paired bootstrap over documents (10,000 resamples, seed 7).
+- Questions, fixed now: (1) Are at least 99% of the kept checkpoint's replies valid? (2) Does it answer fewer unstated
+  fields than the start (paired difference and its 95% interval)? (3) Is the last checkpoint worse than the kept one
+  (valid replies below 95%, or more unstated fields answered, or fewer documents with every field right)?
+- Cost: about $3 of H100 training, $1.5 sampling and $1 testing on Modal; about 500-1,000 White Circle checks ($0
+  billed). Reported whatever it shows; base-against-checkpoint points go in the manifest, labelled.
