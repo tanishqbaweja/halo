@@ -2125,3 +2125,22 @@ agent. This check adds new public documents and replaces the judges with three o
 - Spend so far: Firecrawl's team balance fell by 131 credits between 2026-12-10 19:08 and 2026-12-11 15:21 IST
   (10,256 -> 10,125), a window that holds these 30 searches and 38 scrapes and any showcase fetches; Nebius $0.05 for
   the definer (41 calls' recorded tokens, 227,348 prompt and 29,143 completion, at catalog prices).
+
+## 20261211-wc-earlystop (registered 2026-12-11 20:09 IST, before it runs): White Circle's monitor as an early-stop rule
+- Why: in the monitored seed-42 retrain of arm B3 (20261209-wc-monitor), White Circle's missed-field policy flagged
+  3.0% to 4.4% of replies at every checkpoint while replies stayed valid, then 10% at step 272, where the retrain began
+  to break (valid replies 91.4%, then 77.4% and 78%). A judge of our panel suggested using that signal to stop
+  training. This tests the stopped checkpoint on sets the study never used.
+- Rule, fixed now from the published monitor results only (results/wc_monitor.json): keep the last checkpoint before
+  the first one whose missed-field flag rate is more than twice the starting checkpoint's (0.034, so above 0.068).
+  On the published rates this keeps step 238 (0.042; step 272 has 0.100).
+- Models, served as the monitor served them (vLLM 0.32.0, the SFT v2 start as the base and each checkpoint as a LoRA
+  adapter, greedy, at most 2,048 output tokens, the evaluation's scorer, modal_jobs/wc_monitor.py): the start, B3 at
+  step 238 (the rule's pick) and A at step 238 (the same step without the policy).
+- Sets: eval seeds 4, 5 and 6 (500 each; /vol/data/eval/eval-s<k>-n500.jsonl), which no study run or decision used;
+  and, as a secondary set already used by the study and the checkpoint choice, the 22 specimen forms (real-v2).
+- Reported per set and pooled over seeds 4 to 6: every field right, unstated fields answered, stated fields left
+  empty, valid replies and strict F1; paired 95% bootstrap intervals (by item, 10,000 resamples, seed 7) for B3-238
+  minus the start and B3-238 minus A-238 on every field right and on the share of unstated fields answered, pooled over
+  seeds 4 to 6. Reported whatever it shows; the released model does not change. One H100 for about 40 minutes
+  (about $3); no White Circle call (the rule reads the published flag rates).
