@@ -103,9 +103,44 @@ bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF1
 <p>The 41 additional public documents consist of 14 public specimens from an earlier check (bills, statements and mortgage disclosures) and 27 newer documents of 17 kinds, including recall notices, Medicare summaries, tax returns, nutrition labels and SEC Form 4 filings. We scored fields where two model families agreed on the labels.</p>
 <p>groundex's overall lead on these documents is within noise (95% interval -0.044 to 0.152). It improves on the 14 earlier documents (0.699 to 0.939) but falls behind, within noise, on the 27 newer ones (0.733 to 0.688). On those newer documents (post hoc), 48 of its quotes exceed our scorer's 200-character limit, and three replies to SEC Form 4 filings do not parse.</p>
 <p>groundex is a single-purpose extractor. We ran a broader general check to see whether fine-tuning damaged its other skills and found no clear drop: GSM8K 0.941 to 0.936, MMLU 0.710 to 0.710, IFEval 0.577 to 0.597 and BFCL simple 0.863 to 0.870.</p>
+<h2>Against what you could run locally</h2>
+<p>For people who cannot send documents to an outside API, the alternatives are other models running on their own GPU. We tested whether simpler alternatives to fine-tuning could close the gap: adding worked examples, constraining the output format or using a larger model from the same family. All three remain well below groundex on seed 4 and score lower on the 22 forms.</p>
+<table>
+<thead>
+<tr>
+<th>Run on your own GPU</th>
+<th style="text-align: right;">Seed 4: every field right</th>
+<th style="text-align: right;">22 forms: every field right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base model, three worked examples in the prompt</td>
+<td style="text-align: right;">0.624</td>
+<td style="text-align: right;">0.091 (2 of 22)</td>
+</tr>
+<tr>
+<td>Base model, decoding constrained to the reply's JSON schema</td>
+<td style="text-align: right;">0.550</td>
+<td style="text-align: right;">0.227 (5 of 22)</td>
+</tr>
+<tr>
+<td>Ministral 3 14B, a larger model of the same family, zero-shot</td>
+<td style="text-align: right;">0.634</td>
+<td style="text-align: right;">0.136 (3 of 22)</td>
+</tr>
+<tr>
+<td>groundex</td>
+<td style="text-align: right;">0.932</td>
+<td style="text-align: right;">0.455 (10 of 22)</td>
+</tr>
+</tbody>
+</table>
+<p>We used groundex's prompt and scorer for these comparisons, adding the examples or decoding constraint where applicable.</p>
+<p>We also tested NuExtract 2.0 8B, an open extractor of the same size, using its own template and scoring values only because it returns no quotes. It gets every value right on 4 of the 22 forms against groundex's 14. On seed 4, its value F1 is 0.952 against 0.996, but on SROIE it is slightly ahead (0.919 against 0.912).</p>
 <h2>Against API models, and using both</h2>
 <p>We compared groundex with ten API models through OpenRouter, using the same prompt and scorer. Against the eight API models also run on seed 4, groundex scores highest, at 0.932, but these documents come from our own generator. A post hoc test puts its lead over DeepSeek-V4.1-Flash (0.902) within noise. On the two families groundex never trained on, DeepSeek-V4.1-Flash and Gemma 4 31B get 92 and 91 of 103 documents with every field right, against groundex's 88.</p>
-<p>On the 22 specimen forms, five of the ten API models score higher than groundex. DeepSeek-V4.1-Flash leads at 0.727 (16 of 22). On SROIE, NuExtract 2.0 8B, an open extractor that returns values without quotes, matches groundex on value F1 (0.919 against 0.912) and gets more receipts entirely right when quotes are not checked (every value right 0.746 against 0.707, within noise on the 626 distinct receipts).</p>
+<p>On the 22 specimen forms, five of the ten API models score higher than groundex. DeepSeek-V4.1-Flash leads at 0.727 (16 of 22).</p>
 <p>Cheap API models cost $0.0002 to $0.0007 per specimen form, while groundex's GPU time on one L4 costs about $0.0009. Our case for groundex is keeping documents on hardware we control, with a checkable quote for every value, rather than price or accuracy on these forms.</p>
 <p>We can also use both models, in a cascade. groundex processes every document locally, and our quote check verifies that each quote appears verbatim in the document and contains its value. This check needs no labels. Only flagged documents go to an API model.</p>
 <p>In a registered replay of saved replies, the check flags 9 of the 22 specimen forms. Our registered rule, replacing only flagged fields with answers from DeepSeek-V4.1-Flash, gets 14 of 22 with every field right. The registered alternative, sending whole flagged forms, gets 16 of 22 with every field right, as many as sending all 22 to DeepSeek, while keeping 13 forms on the machine.</p>
@@ -114,7 +149,7 @@ bash groundex/scripts/eval.sh --model mistralai/Ministral-3-8B-Instruct-2512-BF1
 <h2>What it does not do</h2>
 <ul>
 <li>A verbatim quote shows where a value came from, not whether it is right. On the 22 specimen forms, our quote check accepted 7 of groundex's 9 wrong values.</li>
-<li>Several API models are more accurate on the specimen forms. NuExtract 2.0 8B also gets more receipts entirely right on SROIE when quotes are not checked.</li>
+<li>Several API models are more accurate on the specimen forms. NuExtract 2.0 8B also gets more receipts entirely right on SROIE when quotes are not checked (within noise on the 626 distinct receipts).</li>
 <li>On unfamiliar document types, groundex's quotes run long. It also continues filling unstated fields on the two document families it never saw during training.</li>
 <li>Part of the improvement depends on familiar field wording. With reworded field names, every field right falls from 0.455 to 0.273 on the 22 forms (base model 0.182) and from 0.932 to 0.902 on seed 4.</li>
 <li>No person checked the labels of the 22 specimen forms or the 41 public documents. We used different model families to label and check them.</li>
