@@ -755,6 +755,12 @@
      "name": "specimen_type",
      "type": "enum",
      "description": "Type of specimen tested.",
+     "options": [
+      "whole_blood",
+      "serum",
+      "plasma",
+      "urine"
+     ],
      "gold": {
       "value": "whole_blood",
       "quote": "| Specimen: | Whole blood |  | Ordering Location: | Dayton, OH VAMC |  |"
@@ -827,6 +833,10 @@
      "name": "fasting",
      "type": "enum",
      "description": "Whether the patient was fasting when the sample was taken.",
+     "options": [
+      "yes",
+      "no"
+     ],
      "gold": null
     }
    ],
@@ -1705,6 +1715,12 @@
      "name": "contract_type",
      "type": "enum",
      "description": "Type of employment offered: full_time, part_time, contract (fixed-term) or internship.",
+     "options": [
+      "full_time",
+      "part_time",
+      "contract",
+      "internship"
+     ],
      "gold": {
       "value": "part_time",
       "quote": "Type of engagement: part time."

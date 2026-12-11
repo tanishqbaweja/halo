@@ -1,0 +1,82 @@
+{
+ "what": "checks of the Modal serving endpoint (modal_jobs/serve.py) by scripts/serve_check.py",
+ "date_utc": "2026-12-11 04:18",
+ "refusals": {
+  "no_key": 401,
+  "bad_field_line": 400,
+  "over_token_limit": 400,
+  "unknown_call_id": 404,
+  "seconds_for_all_four": 5.9
+ },
+ "documents": [
+  {
+   "id": "eval-4-000000",
+   "seconds_request_to_result": 135.9,
+   "status": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 507,
+   "seconds": 32.51,
+   "waited_seconds": 101.3,
+   "first_in_container": true,
+   "load_seconds": 68.8,
+   "gpu": "L4",
+   "fully_right": true,
+   "reply_sha256": "ba815a2d24699a9a7ac4dace5ffc7aff673e7d9a4753f5c1a601b847080fc45e",
+   "h100_eval_reply_sha256": "ba815a2d24699a9a7ac4dace5ffc7aff673e7d9a4753f5c1a601b847080fc45e",
+   "identical_to_h100_eval": true
+  },
+  {
+   "id": "eval-4-000001",
+   "seconds_request_to_result": 28.3,
+   "status": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 362,
+   "seconds": 23.2,
+   "waited_seconds": 0.15,
+   "first_in_container": false,
+   "load_seconds": 68.8,
+   "gpu": "L4",
+   "fully_right": true,
+   "reply_sha256": "a387b404a93f5ceb624da459205fdbc1bb80e61b00bc179bdda8591be238b4d7",
+   "h100_eval_reply_sha256": "a387b404a93f5ceb624da459205fdbc1bb80e61b00bc179bdda8591be238b4d7",
+   "identical_to_h100_eval": true
+  },
+  {
+   "id": "eval-4-000002",
+   "seconds_request_to_result": 28.2,
+   "status": 200,
+   "finish_reason": "stop",
+   "completion_tokens": 366,
+   "seconds": 23.51,
+   "waited_seconds": 0.14,
+   "first_in_container": false,
+   "load_seconds": 68.8,
+   "gpu": "L4",
+   "fully_right": true,
+   "reply_sha256": "9c6cbecef88465543a1374b5c2a55f7b277d0ead846a8af228c17db5e1909fba",
+   "h100_eval_reply_sha256": "9c6cbecef88465543a1374b5c2a55f7b277d0ead846a8af228c17db5e1909fba",
+   "identical_to_h100_eval": true
+  }
+ ],
+ "cancelled_while_generating": {
+  "id": "eval-4-000003",
+  "start_status": 202,
+  "cancel_status": 200
+ },
+ "after_cancel": {
+  "id": "eval-4-000004",
+  "seconds_request_to_result": 140.0,
+  "status": 200,
+  "finish_reason": "stop",
+  "completion_tokens": 484,
+  "seconds": 31.23,
+  "waited_seconds": 106.77,
+  "first_in_container": true,
+  "load_seconds": 69.2,
+  "gpu": "L4",
+  "fully_right": true,
+  "reply_sha256": "f34b7fc897841c3e003c4eb143ae8e0f161e91fe7583d0cee92afa4ba5704130",
+  "h100_eval_reply_sha256": "f34b7fc897841c3e003c4eb143ae8e0f161e91fe7583d0cee92afa4ba5704130",
+  "identical_to_h100_eval": true
+ }
+}

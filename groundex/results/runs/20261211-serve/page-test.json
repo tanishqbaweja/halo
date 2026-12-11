@@ -1,0 +1,24 @@
+{
+ "what": "a Playwright check of the published Try it page: open it (the page sends its warm-up), load the preset 'EPA sample leave and earnings statement' (a public specimen form), press Run groundex, read the result line; the first run after the endpoint had been idle, the second right after it",
+ "date_ist": "2026-12-11 10:07",
+ "runs": [
+  {
+   "run": "cold",
+   "preset": "EPA sample leave and earnings statement",
+   "seconds_to_result": 151,
+   "seconds_on_page_before_run": 8,
+   "served": "Served by Modal on one NVIDIA L4: 42.38 s to generate, after 94.58 s waiting for the model to load.",
+   "fallback": "",
+   "quote_check": ""
+  },
+  {
+   "run": "warm",
+   "preset": "EPA sample leave and earnings statement",
+   "seconds_to_result": 48,
+   "seconds_on_page_before_run": 5,
+   "served": "Served by Modal on one NVIDIA L4: 41.73 s to generate.",
+   "fallback": "",
+   "quote_check": ""
+  }
+ ]
+}

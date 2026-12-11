@@ -1971,3 +1971,41 @@ agent. This check adds new public documents and replaces the judges with three o
   did not say that White Circle sees every document, compared the other models only with the API model alone, and
   misdescribed real-0003 and real-0021; scripts/wc_router.py now also counts a verdict that carries an error as not
   flagged (none here).
+
+## 2026-12-11 08:07 IST: groundex served from Modal for the showcase's Try it page (D42; revised twice after separate reviews, last at 10:12 IST)
+- modal_jobs/serve.py (app groundex-serve, deployed): the released checkpoint (/vol/ckpt/sft-v3/merged) with vLLM 0.32
+  on one L4, the evaluation's chat template, greedy decoding, at most 2,048 output tokens and the 16,384-token window.
+  Unlike the evaluation (vllm serve on an H100, many requests in flight) it runs one request at a time through vLLM's
+  offline engine, in eager mode (with CUDA graphs the L4 had too little memory left for the window: 1.97 GiB of KV
+  cache against 2.12 GiB needed, from the failed deploy's log; results/runs/20261211-serve/notes.md), so a reply can differ from the evaluation's in rare
+  tokens. At most one GPU container, scaled to zero after 120 idle seconds. Not an experiment: the setup, measured.
+- A CPU front (one container, up to 32 requests at once) checks a shared key before it reads a request, then the
+  input (characters, field lines, and prompt tokens with the checkpoint's own tokenizer: at most 14,272) and the caps,
+  counted under a lock (extraction 20 a day and 100 in all, warm-up 10 a day and 40 in all; no new GPU work after
+  2026-12-31); it starts the GPU call and answers with its id, and the caller polls (each poll waits at most 20 s).
+  Only ids it issued are answered. A cancel terminates the GPU container, so an interrupted request cannot leave its
+  reply in the engine for the next one, and any engine result other than exactly one reply is refused.
+- Worst case, if every request starts cold and runs to 2,048 tokens (about 100 s to start, 131 s to generate at about
+  15.6 tokens a second, 120 s idle) and every warm-up wakes the GPU: about 2.6 L4-hours (about $2.1) a day and about
+  12.2 L4-hours (about $10) in all, at about $0.80 an hour.
+- Revised twice: the first version kept each request open, and a cold request through the showcase was cut off by the
+  hosting in front of the server route (524 after 129.5 s, in the first review's test; notes.md); the second review found that a
+  cancel could leave a request in the engine whose reply the next request would get, that the caps were counted
+  without a lock, that input was limited only by characters and that any call id was answered. All fixed as above.
+  The usage counters (23 extractions and 4 warm-ups, all of them tests) were cleared at 09:48 IST. A daily CPU
+  function reads the "in all" counters so they do not expire (a modal.Dict entry lapses after seven idle days).
+- Measured by scripts/serve_check.py (results/runs/20261211-serve/direct-test.json): refusals (no key 401, a bad field
+  line 400, a prompt over the token limit 400, an unknown call id 404) in 5.9 s, with no GPU work; cold,
+  135.9 s from the request to the result (generation began 101.3 s after the call, while a GPU was found,
+  the container started and the model loaded, 68.8 s of it loading; 32.51 s to generate); warm, 28.3 and 28.2 s; a
+  request cancelled while generating, then the next request: a fresh container, 140.0 s, its own reply. All four
+  replies are byte-identical to the H100 evaluation's (their SHA-256 hashes are in the file).
+- Through the published Try it page (a Playwright check, results/runs/20261211-serve/page-test.json), on the preset
+  "EPA sample leave and earnings statement" (a public specimen form): cold, 151 s from Run to the result (the page
+  sends its warm-up when it opens; Run was pressed 8 s later; generation began 94.58 s after the call; 42.38 s
+  to generate); warm, 48 s (41.73 s to generate). No fallback.
+- The showcase (Lovable prompts 20 to 23, 12.6 credits; 61.6 of 100 in all) starts, polls and cancels the call
+  through Lovable Cloud server routes with their own caps (20 a day and 100 in all, counting accepted requests only, and
+  10 a day per address; warm-ups 10 a day, and 4 a day per address; addresses kept only as salted hashes), warms the endpoint
+  when the Try it page opens, and falls back to the demo Space on a refusal, a failure or after 280 s. The Try it presets now
+  carry the evaluation's enum options (explorer/examples.json).

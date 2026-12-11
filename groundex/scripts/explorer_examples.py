@@ -83,6 +83,7 @@ def example(item: dict[str, Any], base: str, gx: str, title: str, source: str, w
                 "name": f["name"],
                 "type": f["type"],
                 "description": f["description"],
+                **({"options": list(f["options"])} if f.get("options") else {}),
                 "gold": None if g is None else {"value": g["value"], "quote": g.get("evidence")},
             }
         )

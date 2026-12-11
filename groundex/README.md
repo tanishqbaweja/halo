@@ -30,7 +30,7 @@ Interactive showcase, built with Lovable: https://groundex-results-atlas.lovable
 | `writeup/` | the source of the writeup Space ([huggingface.co/spaces/trebell/groundex](https://huggingface.co/spaces/trebell/groundex)) |
 | `configs/`, `scripts/train.sh` | Halo training configs; `train.sh` retrains the released model with the submitted recipe and merges it (the manifest's run.command) |
 | `demo/` | the live demo Space ([huggingface.co/spaces/trebell/groundex-demo](https://huggingface.co/spaces/trebell/groundex-demo)): vllm serve with the eval's flags behind a Gradio page |
-| `modal_jobs/` | the Modal jobs behind the GPU runs (training, sampling, vLLM evals, the train.sh check) and the demo's cost guard |
+| `modal_jobs/` | the Modal jobs behind the GPU runs (training, sampling, vLLM evals, the train.sh check), the demo's cost guard, and `serve.py`, the released model on one L4 behind the showcase's Try it page (scaled to zero, keyed, capped; checked by `scripts/serve_check.py`) |
 
 ## The task and the metric
 
