@@ -11,6 +11,12 @@ reference); every other field is contested and left out. Both models' saved repl
 fields: a stated field is fully right when the value matches and the quote passes the registered quote check
 (groundex.rewards._quoted_verbatim and _value_in_evidence); an unstated field when the reply gives null; every field of
 a reply that does not parse counts as not fully right. Keys come from the --env-file and are never printed.
+
+Items: the 27 and the 14 as run; without our working copy the script reads the published files
+(results/runs/20261210-apps-panel/items-published.jsonl, results/runs/20261207-public-docs/
+public-items-published.jsonl.gz), where 8 documents that may not be redistributed are pointers: rebuild them from
+source_url and check sha256 first (load_items stops on a pointer). The 22 (labels only): --real-items, the
+dataset's real/items.jsonl.
 """
 
 from __future__ import annotations
@@ -28,7 +34,9 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from groundex.client import ChatClient, load_env  # noqa: E402
+from groundex.core import MAX_EVIDENCE_CHARS  # noqa: E402
 from groundex.prompt import messages  # noqa: E402
+from groundex.quote_check import check  # noqa: E402
 from groundex.rewards import _quoted_verbatim, _value_in_evidence  # noqa: E402
 from groundex.score import compact_map, parse_reply, read_prediction, value_matches  # noqa: E402
 
@@ -40,14 +48,26 @@ LABELLERS = {
     "nemotron": ("https://api.tokenfactory.nebius.com/v1", "NEBIUS_API_KEY", "nvidia/Nemotron-3-Ultra-550b-a55b"),
 }
 NEBIUS_PRICE = (1.0, 3.0)  # USD per million tokens (prompt, completion), Token Factory's model list, 2026-12-11
+
+
+def _items_file(work: Path, published: Path) -> Path:
+    return work if work.exists() else published
+
+
 SETS = {  # set -> (items, base replies, groundex replies)
     "apps27": (
-        WORK / "20261210-apps-panel" / "items.jsonl",
+        _items_file(
+            WORK / "20261210-apps-panel" / "items.jsonl",
+            HERE / "results/runs/20261210-apps-panel/items-published.jsonl",
+        ),
         HERE / "results/runs/20261210-apps-panel/apps-panel-base/apps/replies-30c8acedc450.jsonl",
         HERE / "results/runs/20261210-apps-panel/apps-panel-groundex/apps/replies-46975c48adf4.jsonl",
     ),
     "public14": (
-        WORK / "20261210-apps-panel" / "old-items.jsonl",
+        _items_file(
+            WORK / "20261210-apps-panel" / "old-items.jsonl",
+            HERE / "results/runs/20261207-public-docs/public-items-published.jsonl.gz",
+        ),
         HERE / "results/runs/20261207-public-docs/base-public/public/replies-30c8acedc450.jsonl.gz",
         HERE / "results/runs/20261207-public-docs/groundex-public/public/replies-46975c48adf4.jsonl.gz",
     ),
@@ -60,6 +80,14 @@ def jsonl(path: Path) -> list[dict[str, Any]]:
     opener = gzip.open if path.suffix == ".gz" else open
     with opener(path, "rt", encoding="utf-8") as fh:
         return [json.loads(line) for line in fh if line.strip()]
+
+
+def load_items(path: Path) -> list[dict[str, Any]]:
+    items = jsonl(path)
+    pointers = [it["id"] for it in items if not it.get("document")]
+    if pointers:
+        sys.exit(f"{path}: rebuild these documents from source_url and check sha256 first: {pointers}")
+    return items
 
 
 # ---------------------------------------------------------------------------------------------------------- label
@@ -232,6 +260,88 @@ def usage_cost(recs: list[dict[str, Any]], labeller: str) -> float:
     return round(total, 4)
 
 
+OVER_CAP = f"quote longer than {MAX_EVIDENCE_CHARS} characters"  # the quote check's reason
+
+
+def posthoc() -> dict[str, Any]:
+    """Added after the results (not registered): why the 27 newer documents differ from the open judges' reading.
+    (a) the registered scoring without the three SEC Form 4 documents, whose groundex replies do not parse; (b) the
+    quote check's reasons for every answered field sent to review (groundex.quote_check); (c) the scoring with only
+    the 200-character cap on quotes lifted (every other rule of the quote check kept, the 4-character minimum
+    included); (d) every answered field's quote: how many are in the document whatever their length, and how many
+    of the quotes over the cap are."""
+    out: dict[str, Any] = {"note": "post hoc, added after the results; not registered"}
+    for name, (items_path, base_path, gx_path) in SETS.items():
+        items = load_items(items_path)
+        labs = {lab: {r["id"]: r for r in jsonl(RUN / f"{lab}-{name}.jsonl")} for lab in LABELLERS}
+        reps = {
+            "base": {r["id"]: r.get("text") or "" for r in jsonl(base_path)},
+            "groundex": {r["id"]: r.get("text") or "" for r in jsonl(gx_path)},
+        }
+        sec = {it["id"] for it in items if "Form 4" in (it.get("kind") or "")}
+        res: dict[str, Any] = {"sec_form_4_documents": sorted(sec)}
+        for m in reps:
+            no_sec = [0, 0]
+            no_cap = [0, 0]
+            reasons: dict[str, int] = {}
+            quotes: dict[str, Any] = {
+                "answered_with_a_quote": 0,
+                "in_document": 0,
+                "over_cap": 0,
+                "over_cap_in_document": 0,
+            }
+            for it in items:
+                ag = agreed_fields(
+                    it,
+                    label_values(it, labs["gemini"][it["id"]].get("text")),
+                    label_values(it, labs["nemotron"][it["id"]].get("text")),
+                )
+                rows = field_verdicts(it, reps[m][it["id"]], ag)
+                if it["id"] not in sec:
+                    no_sec[0] += sum(r["full"] for r in rows)
+                    no_sec[1] += len(rows)
+                checked = check(it["document"], it["fields"], reps[m][it["id"]])["fields"]
+                by_name = {f["name"]: f for f in checked}
+                for f in checked:
+                    if f["status"] == "review":
+                        reasons[f["reason"]] = reasons.get(f["reason"], 0) + 1
+                    if f["status"] != "null" and isinstance(f["evidence"], str) and f["evidence"].strip():
+                        in_doc = f["span"] is not None  # the quote occurs in the document, whitespace aside
+                        quotes["answered_with_a_quote"] += 1
+                        quotes["in_document"] += in_doc
+                        if f["reason"] == OVER_CAP:
+                            quotes["over_cap"] += 1
+                            quotes["over_cap_in_document"] += in_doc
+                obj = parse_reply(reps[m][it["id"]])
+                for f in it["fields"]:
+                    if f["name"] not in ag:
+                        continue
+                    no_cap[1] += 1
+                    if obj is None:
+                        continue
+                    v, _ = read_prediction(obj, f["name"])
+                    gold = ag[f["name"]]
+                    if gold is None:
+                        no_cap[0] += v is None
+                        continue
+                    row = by_name[f["name"]]
+                    passes = row["status"] == "accepted" or (
+                        row["reason"] == OVER_CAP and row["span"] is not None and row["value_in_quote"]
+                    )
+                    no_cap[0] += bool(v is not None and value_matches(f["type"], v, gold) and passes)
+            quotes["not_in_document"] = quotes["answered_with_a_quote"] - quotes["in_document"]
+            n_q = quotes["answered_with_a_quote"]
+            quotes["in_document_share"] = round(quotes["in_document"] / n_q, 4) if n_q else None
+            res[m] = {
+                "without_sec_form_4": [no_sec[0], no_sec[1], round(no_sec[0] / no_sec[1], 4) if no_sec[1] else None],
+                "quote_cap_lifted": [no_cap[0], no_cap[1], round(no_cap[0] / no_cap[1], 4) if no_cap[1] else None],
+                "review_reasons": reasons,
+                "quotes": quotes,
+            }
+        out[name] = res
+    return out
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     result: dict[str, Any] = {
         "what": "labels from two model families (Gemini 3.1 Pro through OpenRouter, Nemotron-3-Ultra on Nebius Token "
@@ -243,7 +353,7 @@ def cmd_report(args: argparse.Namespace) -> int:
     pooled_docs: list[str] = []
     cost = {"gemini": 0.0, "nemotron": 0.0}
     for name, (items_path, base_path, gx_path) in SETS.items():
-        items = jsonl(items_path)
+        items = load_items(items_path)
         labs = {lab: {r["id"]: r for r in jsonl(RUN / f"{lab}-{name}.jsonl")} for lab in LABELLERS}
         for lab in LABELLERS:
             cost[lab] += usage_cost(list(labs[lab].values()), lab)
@@ -275,7 +385,7 @@ def cmd_report(args: argparse.Namespace) -> int:
             pooled_docs.append(f"{name}:{d}")
     result["pooled_41"] = summary(pooled, pooled_docs)
     # calibration: Gemini (the label audit's replies) and Nemotron on the 22 labelled documents
-    items22 = jsonl(REAL22)
+    items22 = jsonl(Path(args.real_items))  # labels only: pointer documents are fine here
     gem22 = {r["id"]: r.get("text") for r in jsonl(GEMINI_REAL22)}
     nem22 = {r["id"]: r for r in jsonl(RUN / "nemotron-real22.jsonl")}
     cost["nemotron"] += usage_cost(list(nem22.values()), "nemotron")
@@ -300,6 +410,7 @@ def cmd_report(args: argparse.Namespace) -> int:
         "agreed_fields_matching_our_labels": match,
         "share": round(match / agree, 4) if agree else None,
     }
+    result["posthoc"] = posthoc()
     result["cost_usd"] = {k: round(v, 4) for k, v in cost.items()}
     Path(args.out).write_text(json.dumps(result, indent=1), encoding="utf-8")
     print(json.dumps({k: result["sets"][k] for k in result["sets"]}, indent=1)[:3000])
@@ -318,6 +429,7 @@ def main() -> int:
     lab.add_argument("--workers", type=int, default=4)
     rep = sub.add_parser("report")
     rep.add_argument("--out", required=True)
+    rep.add_argument("--real-items", default=str(REAL22), help="the 22 with labels (the dataset's real/items.jsonl)")
     args = ap.parse_args()
     return cmd_label(args) if args.cmd == "label" else cmd_report(args)
 

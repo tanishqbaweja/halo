@@ -76,6 +76,7 @@ def main() -> int:
     runs: dict[str, dict] = {}
     resources: dict[str, float] = collections.defaultdict(float)
     unmatched = {"app_runs": 0, "cost_usd": 0.0}
+    unmatched_by_app: dict[str, list[float]] = collections.defaultdict(lambda: [0, 0.0])
     for oid, o in by_obj.items():
         a = apps.setdefault(
             o["app"],
@@ -95,6 +96,8 @@ def main() -> int:
         if not folders:
             unmatched["app_runs"] += 1
             unmatched["cost_usd"] += o["cost"]
+            unmatched_by_app[o["app"]][0] += 1
+            unmatched_by_app[o["app"]][1] += o["cost"]
             continue
         # an app run named in several folders' logs (a shared log) is counted once, in the first folder
         f = runs.setdefault(
@@ -128,7 +131,14 @@ def main() -> int:
             "cost_usd": r2(total - unmatched["cost_usd"]),
             "run_folders": len(runs),
         },
-        "unmatched": {"app_runs": unmatched["app_runs"], "cost_usd": r2(unmatched["cost_usd"])},
+        "unmatched": {
+            "app_runs": unmatched["app_runs"],
+            "cost_usd": r2(unmatched["cost_usd"]),
+            "by_app": {
+                k: {"app_runs": n, "cost_usd": r2(c)}
+                for k, (n, c) in sorted(unmatched_by_app.items(), key=lambda kv: -kv[1][1])
+            },
+        },
         "by_resource_usd": {k: r2(v) for k, v in sorted(resources.items(), key=lambda x: -x[1])},
         "by_app": {
             k: {

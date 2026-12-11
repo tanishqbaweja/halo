@@ -1,0 +1,235 @@
+{
+ "what": "labels from two model families (Gemini 3.1 Pro through OpenRouter, Nemotron-3-Ultra on Nebius Token Factory) for the 41 judged public documents, and both models' saved replies scored on the fields the labellers agree on (20261211-extra-labels); value plus the registered quote check, no anchor requirement",
+ "sets": {
+  "apps27": {
+   "fields": 324,
+   "agreed_fields": 311,
+   "contested_fields": 13,
+   "documents_without_both_labels": 0,
+   "documents": 27,
+   "base": {
+    "fields": 311,
+    "fully_right": 228,
+    "fully_right_share": 0.7331,
+    "stated_fields": 249,
+    "stated_value_right": 227,
+    "unstated_fields": 62,
+    "unstated_answered": 7,
+    "documents_all_agreed_fields_fully_right": 4
+   },
+   "groundex": {
+    "fields": 311,
+    "fully_right": 214,
+    "fully_right_share": 0.6881,
+    "stated_fields": 249,
+    "stated_value_right": 212,
+    "unstated_fields": 62,
+    "unstated_answered": 4,
+    "documents_all_agreed_fields_fully_right": 5
+   },
+   "difference_fully_right_share": {
+    "point": -0.045,
+    "ci95": [
+     -0.1591,
+     0.0629
+    ],
+    "resamples": 10000,
+    "unit": "document",
+    "seed": 7
+   }
+  },
+  "public14": {
+   "fields": 168,
+   "agreed_fields": 163,
+   "contested_fields": 5,
+   "documents_without_both_labels": 0,
+   "documents": 14,
+   "base": {
+    "fields": 163,
+    "fully_right": 114,
+    "fully_right_share": 0.6994,
+    "stated_fields": 136,
+    "stated_value_right": 134,
+    "unstated_fields": 27,
+    "unstated_answered": 1,
+    "documents_all_agreed_fields_fully_right": 3
+   },
+   "groundex": {
+    "fields": 163,
+    "fully_right": 153,
+    "fully_right_share": 0.9387,
+    "stated_fields": 136,
+    "stated_value_right": 135,
+    "unstated_fields": 27,
+    "unstated_answered": 0,
+    "documents_all_agreed_fields_fully_right": 9
+   },
+   "difference_fully_right_share": {
+    "point": 0.2393,
+    "ci95": [
+     0.1037,
+     0.3987
+    ],
+    "resamples": 10000,
+    "unit": "document",
+    "seed": 7
+   }
+  }
+ },
+ "pooled_41": {
+  "documents": 41,
+  "base": {
+   "fields": 474,
+   "fully_right": 342,
+   "fully_right_share": 0.7215,
+   "stated_fields": 385,
+   "stated_value_right": 361,
+   "unstated_fields": 89,
+   "unstated_answered": 8,
+   "documents_all_agreed_fields_fully_right": 7
+  },
+  "groundex": {
+   "fields": 474,
+   "fully_right": 367,
+   "fully_right_share": 0.7743,
+   "stated_fields": 385,
+   "stated_value_right": 347,
+   "unstated_fields": 89,
+   "unstated_answered": 4,
+   "documents_all_agreed_fields_fully_right": 14
+  },
+  "difference_fully_right_share": {
+   "point": 0.0527,
+   "ci95": [
+    -0.044,
+    0.1516
+   ],
+   "resamples": 10000,
+   "unit": "document",
+   "seed": 7
+  }
+ },
+ "calibration_real22": {
+  "fields": 224,
+  "agreed_fields": 216,
+  "agreed_fields_matching_our_labels": 215,
+  "share": 0.9954
+ },
+ "posthoc": {
+  "note": "post hoc, added after the results; not registered",
+  "apps27": {
+   "sec_form_4_documents": [
+    "app-36",
+    "app-37",
+    "app-38"
+   ],
+   "base": {
+    "without_sec_form_4": [
+     213,
+     278,
+     0.7662
+    ],
+    "quote_cap_lifted": [
+     229,
+     311,
+     0.7363
+    ],
+    "review_reasons": {
+     "quote not found in the document": 52,
+     "the quote does not carry the value": 7,
+     "quote shorter than 4 characters": 1,
+     "quote longer than 200 characters": 8,
+     "no quote": 3
+    },
+    "quotes": {
+     "answered_with_a_quote": 249,
+     "in_document": 195,
+     "over_cap": 8,
+     "over_cap_in_document": 6,
+     "not_in_document": 54,
+     "in_document_share": 0.7831
+    }
+   },
+   "groundex": {
+    "without_sec_form_4": [
+     214,
+     278,
+     0.7698
+    ],
+    "quote_cap_lifted": [
+     257,
+     311,
+     0.8264
+    ],
+    "review_reasons": {
+     "the quote does not carry the value": 10,
+     "quote longer than 200 characters": 48
+    },
+    "quotes": {
+     "answered_with_a_quote": 230,
+     "in_document": 228,
+     "over_cap": 48,
+     "over_cap_in_document": 46,
+     "not_in_document": 2,
+     "in_document_share": 0.9913
+    }
+   }
+  },
+  "public14": {
+   "sec_form_4_documents": [],
+   "base": {
+    "without_sec_form_4": [
+     114,
+     163,
+     0.6994
+    ],
+    "quote_cap_lifted": [
+     114,
+     163,
+     0.6994
+    ],
+    "review_reasons": {
+     "quote not found in the document": 44,
+     "the quote does not carry the value": 5
+    },
+    "quotes": {
+     "answered_with_a_quote": 141,
+     "in_document": 97,
+     "over_cap": 0,
+     "over_cap_in_document": 0,
+     "not_in_document": 44,
+     "in_document_share": 0.6879
+    }
+   },
+   "groundex": {
+    "without_sec_form_4": [
+     153,
+     163,
+     0.9387
+    ],
+    "quote_cap_lifted": [
+     153,
+     163,
+     0.9387
+    ],
+    "review_reasons": {
+     "quote not found in the document": 3,
+     "the quote does not carry the value": 6,
+     "quote shorter than 4 characters": 1
+    },
+    "quotes": {
+     "answered_with_a_quote": 140,
+     "in_document": 137,
+     "over_cap": 0,
+     "over_cap_in_document": 0,
+     "not_in_document": 3,
+     "in_document_share": 0.9786
+    }
+   }
+  }
+ },
+ "cost_usd": {
+  "gemini": 2.1397,
+  "nemotron": 0.8337
+ }
+}

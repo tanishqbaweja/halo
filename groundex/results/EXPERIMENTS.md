@@ -1770,3 +1770,91 @@ agent. This check adds new public documents and replaces the judges with three o
   the 4,000 fresh documents, the 22 real documents, the 14 + 27 public documents and SROIE's 712 receipts.
 - Reported per set: the maximum, 99th percentile and mean of each document's highest Jaccard, the most similar
   pair, and mean containment; results/similarity.json. CPU only, no cost.
+
+## 20261211-similarity results (2026-12-11 03:48 IST)
+- Run as registered (scripts/similarity_max.py; results/similarity.json): 5841 training documents (the SFT rows
+  whose prompt holds a document). Highest Jaccard of each evaluation document to any training document (word 5-gram
+  shingles, exact), and containment:
+  - eval seed 1: max 0.0604, 99th percentile 0.045, mean 0.0091; containment mean 0.0368, max 0.4259
+  - eval seed 4: max 0.0602, 99th percentile 0.0466, mean 0.0098; containment mean 0.0409, max 0.4101
+  - eval seeds 1-6: max 0.0538 to 0.0604; no document at or above 0.5 in any set
+  - the 4,000 fresh documents (training layouts, other seeds): max 0.487, 99th percentile 0.4225, mean 0.1041; containment mean 0.3635, max 0.8989
+  - the 22 real documents: max 0.0081, 99th percentile 0.008, mean 0.0016; containment mean 0.0038, max 0.0286
+  - the 14 public documents: max 0.0013, 99th percentile 0.0013, mean 0.0002; containment mean 0.0003, max 0.0028
+  - the 27 public documents: max 0.0056, 99th percentile 0.0045, mean 0.0003; containment mean 0.0004, max 0.0102
+  - SROIE's 712 receipts: max 0.0155, 99th percentile 0.0108, mean 0.0027; containment mean 0.0045, max 0.0294
+- Reading: the evaluation seeds share almost no word 5-grams with any single training document (max 0.06): their
+  layouts never appear in training, as designed. The 4,000 fresh documents, which use training layouts, reach 0.487.
+  Real and public documents and SROIE stay below 0.02.
+
+## 20261211-extra-labels results (2026-12-11 03:53 IST; corrected 05:57 IST, before publication)
+- Run as registered (scripts/extra_labels.py; results/extra_labels.json; replies in runs/20261211-extra-labels/): both
+  labellers answered all 41 documents (Nemotron also the 22). 101 of the 104 replies parsed on the first try; three
+  (Gemini on app-37, Nemotron on pub-13 and real-0006) stopped at the 8,192-token limit and parsed on the registered
+  retry. Cost: OpenRouter $2.1397 (reported), above the registered estimate of about $1.5 and far below the stop at
+  $8.50 of the key's usage; Nebius $0.8337 (tokens at the catalog price). The OpenRouter key's usage went from $4.85
+  to $6.99.
+- Agreement: 311 of 324 fields agreed on the 27 newer documents, 163 of 168 on the 14 earlier ones.
+  Calibration on the 22 labelled documents: the two labellers agree on 216 of 224 fields, and 215 of those match
+  our labels (0.9954).
+- Primary, fields fully right on agreed fields (base / groundex), difference with its 95% interval:
+  - all 41: 342 of 474 (0.7215) / 367 of 474 (0.7743); 0.0527 (-0.044 to 0.1516)
+  - the 27 newer documents: 228 of 311 (0.7331) / 214 of 311 (0.6881); -0.045 (-0.1591 to 0.0629)
+  - the 14 earlier documents: 114 of 163 (0.6994) / 153 of 163 (0.9387); 0.2393 (0.1037 to 0.3987)
+- Secondary: right values on agreed stated fields, base / groundex: 27 newer 227 / 212 of 249; 14 earlier 134 / 135 of
+  136. Unstated fields answered: 27 newer 7 / 4 of 62; 14 earlier 1 / 0 of 27. Documents with every agreed field fully
+  right: 7 / 14 of 41 (27 newer: 4 / 5; 14 earlier: 3 / 9).
+- Reading: on the 14 earlier documents groundex is clearly ahead, as their first judging found; on the 27 newer ones,
+  mostly of new kinds, it is not, which differs from the open judges' reading of the same replies (0.7276 against
+  0.8978). Post hoc (results/extra_labels.json, posthoc), the reasons: groundex's three replies to SEC Form 4 filings
+  do not parse, and every field of them counts as wrong (without those three documents: 0.7662 against 0.7698); and on
+  these documents groundex's quotes run long: 48 of its answered fields carry a quote longer than the evaluation's
+  200-character limit, 46 of them verbatim (2 of its 230 quotes there are not in the document, both among the long
+  ones), while 54 of the base model's 249 quotes are not in the document. With only the 200-character limit lifted
+  (every other rule of the quote check kept), the shares are 0.7363 against 0.8264 on the 27; on the 14 nothing
+  changes. groundex does not keep to the shortest passage on documents unlike its training data.
+- Corrected before publication, after a separate review: the first version of this entry said every reply parsed on
+  the first try, counted all 48 long quotes as verbatim, and dropped the 4-character minimum along with the length
+  limit in the post-hoc scoring; posthoc() now keeps every other rule of the quote check.
+
+## 2026-12-11 03:56 IST: the showcase's Quote check checks whole files (D38)
+- groundex/quote_check.py check_batch: one JSON-lines file of replies in any of three forms (document, fields and
+  reply; a Halo row with groundex's prompt and its completions; eval replies with an items file), with totals, review
+  reasons and per-row results; tests show the same verdicts as checking reply by reply.
+- Corrected 2026-12-11 06:10 IST: that first version gave empty verdicts on Halo rows whose completions are chat
+  messages (the format groundex.grpo_rows writes): the tests had built Halo rows from plain strings and compared
+  totals only. Fixed (messages are unwrapped; a reply with a field named "content" stays a reply); new tests build
+  rows with grpo_rows._row and compare every count reply by reply. The showcase loads the fixed module from the
+  repository after this push.
+- Lovable prompt 15: a "Check a whole file" section on the Quote check page running check_batch in the browser, with
+  an example that loads groundex's replies to the 22 public specimen forms (20 with document text: 117 of 128 answered
+  fields accepted, 91.4%); the Overview example shown without HTML tags (highlights mapped); the navigation no longer
+  scrolls at wide screens. Checked on the preview and the live site. 4.5 credits; 43.1 of the 100 used in all.
+
+## 20261211-cascade (registered 2026-12-11 06:10 IST, before it runs): groundex first, an API model only for what the quote check flags
+- Question: the quote check needs no labels. If groundex answers every document locally and only the documents it
+  flags go to an API model through OpenRouter, how close does the result come to the API model alone, how many
+  documents leave the machine, and at what cost?
+- Data: saved replies only, no new calls. groundex: its H100 evaluation replies on seed 4
+  (runs/20261205-eval-fresh-s4/sftv3/replies-55533f0b2453.jsonl, 500 documents) and on the 22 specimen forms
+  (runs/20261205-eval-b3-sftv3/sftv3/replies-real-v2.jsonl). API models: the replies of 20261210-api-references
+  (runs/20261210-api-references/<model>/seed4.jsonl.gz and real.jsonl) with their recorded cost.
+- Rule, fixed now: groundex.quote_check.check runs on groundex's reply. A document is escalated when the reply does
+  not parse or any answered field has status review. Field-level cascade (primary): in an escalated document each
+  field under review takes the API model's entry for that field, accepted and null fields keep groundex's; a groundex
+  reply that does not parse is replaced whole; an API reply that does not parse leaves groundex's reply unchanged.
+  Document-level cascade (secondary): an escalated document takes the API reply whole (groundex's if the API reply
+  does not parse).
+- Primary model: DeepSeek-V4.1-Flash (the highest document exact on the 22 specimen forms in 20261210-api-references,
+  0.727, and run on seed 4). Every other model with saved replies is reported as secondary (eight on seed 4, ten on
+  the 22).
+- Scoring: the registered scorer (groundex.score.score_item, aggregate) on the merged replies: document exact
+  (primary), strict F1 and value F1; on seed 4 also document exact on the two families never seen in training. Paired
+  bootstrap over documents (10,000 resamples, seed 7) of the document-exact difference: field-level cascade minus the
+  API model alone, field-level cascade minus groundex alone, document-level cascade minus the API model alone.
+- Also reported: escalated documents (the share that would leave the machine), fields under review, fields taken from
+  the API, and cost per document: the API's recorded cost for the escalated documents, with groundex's L4 GPU-time
+  cost per document from 20261210-api-references stated separately.
+- Caveats fixed in advance: seed 4 comes from groundex's own document generator; the 22 helped choose the released
+  model; the L4 cost excludes loading the model; the escalation decision uses groundex's reply only, never labels.
+- Reported whatever it shows: results/cascade.json, by scripts/cascade.py; CPU only, no cost.

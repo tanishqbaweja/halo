@@ -4230,5 +4230,229 @@
     "interval_start": "2026-12-09T00:00:00",
     "resource": "CPU",
     "cost": "0.02883134"
+  },
+  {
+    "object_id": "ap-0qDtTdKwlrAqPYU6c2pZn7",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "7.5E-7"
+  },
+  {
+    "object_id": "ap-0qDtTdKwlrAqPYU6c2pZn7",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00000441"
+  },
+  {
+    "object_id": "ap-9D3vr7RlF3bjokv9BBikQe",
+    "description": "groundex-publish",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.48652882"
+  },
+  {
+    "object_id": "ap-9D3vr7RlF3bjokv9BBikQe",
+    "description": "groundex-publish",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00084636"
+  },
+  {
+    "object_id": "ap-9D3vr7RlF3bjokv9BBikQe",
+    "description": "groundex-publish",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00281471"
+  },
+  {
+    "object_id": "ap-BK35R2wFuQ98A74uGY47Lz",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "7.3E-7"
+  },
+  {
+    "object_id": "ap-BK35R2wFuQ98A74uGY47Lz",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00000433"
+  },
+  {
+    "object_id": "ap-CCFUEO5wtXRypDIYV0OsNB",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00000138"
+  },
+  {
+    "object_id": "ap-CCFUEO5wtXRypDIYV0OsNB",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00143102"
+  },
+  {
+    "object_id": "ap-CCFUEO5wtXRypDIYV0OsNB",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "H100",
+    "cost": "0.25256871"
+  },
+  {
+    "object_id": "ap-CCFUEO5wtXRypDIYV0OsNB",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00313990"
+  },
+  {
+    "object_id": "ap-ES9QSH5zypJUuoBGOn1BXl",
+    "description": "groundex-whitecircle",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Network Egress",
+    "cost": "7E-8"
+  },
+  {
+    "object_id": "ap-ES9QSH5zypJUuoBGOn1BXl",
+    "description": "groundex-whitecircle",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00000894"
+  },
+  {
+    "object_id": "ap-ES9QSH5zypJUuoBGOn1BXl",
+    "description": "groundex-whitecircle",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00005285"
+  },
+  {
+    "object_id": "ap-HicIoW6DNE7IjXp1kR1QVi",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Network Egress",
+    "cost": "5.2E-7"
+  },
+  {
+    "object_id": "ap-HicIoW6DNE7IjXp1kR1QVi",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00124202"
+  },
+  {
+    "object_id": "ap-HicIoW6DNE7IjXp1kR1QVi",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "H100",
+    "cost": "0.22736198"
+  },
+  {
+    "object_id": "ap-HicIoW6DNE7IjXp1kR1QVi",
+    "description": "groundex-eval",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00269001"
+  },
+  {
+    "object_id": "ap-NA3varVpybwJO1PbGAEhUf",
+    "description": "groundex-publish",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.48505399"
+  },
+  {
+    "object_id": "ap-NA3varVpybwJO1PbGAEhUf",
+    "description": "groundex-publish",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00121924"
+  },
+  {
+    "object_id": "ap-NA3varVpybwJO1PbGAEhUf",
+    "description": "groundex-publish",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00370997"
+  },
+  {
+    "object_id": "ap-SoUrQBX6vS60QfLu9kngdf",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "5.6E-7"
+  },
+  {
+    "object_id": "ap-SoUrQBX6vS60QfLu9kngdf",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00000328"
+  },
+  {
+    "object_id": "ap-XsMkGfmL23oqIjnGAnjif7",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Network Egress",
+    "cost": "0.00001498"
+  },
+  {
+    "object_id": "ap-XsMkGfmL23oqIjnGAnjif7",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00484700"
+  },
+  {
+    "object_id": "ap-XsMkGfmL23oqIjnGAnjif7",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.02877223"
+  },
+  {
+    "object_id": "ap-eRccTdICNZOSKequOz49ib",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00000168"
+  },
+  {
+    "object_id": "ap-eRccTdICNZOSKequOz49ib",
+    "description": "groundex-demo-guard",
+    "environment": "main",
+    "interval_start": "2026-12-10T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00000993"
   }
 ]

@@ -11,37 +11,37 @@
   {
    "Platform": "Modal",
    "What ran there": "All GPU jobs: supervised fine-tuning, retrains, data ablations, offline-GRPO arms, vLLM evaluation, sampling and reproduction in Halo's public images, each on one H100. Two feasibility runs on a 24 GB L4. White Circle scoring and demo cost guard on CPU. Job code: groundex/modal_jobs/ (12 scripts), e.g. modal run groundex/modal_jobs/eval_vllm.py::main --model <model> --tag <tag>.",
-   "How much": "About $125 of credits by 2026-12-10. All 143 app runs through 2026-12-09 listed in results/modal_usage.json; 118 match a run folder, 25 small runs ($0.59) do not. Excludes Volume storage.",
-   "Why": "We have no local GPU. Arms, ablations and retrains ran in parallel as separate apps sharing one Volume, without infrastructure to manage."
+   "How much": "About $127 by 2026-12-10, $0 billed (credits, and Modal's free allowance for network egress; results/runs/20261210-modal-usage/billing-summary.json). All 152 app runs through 2026-12-10 listed with their cost in results/modal_usage.json; 122 match a run folder, 30 small runs ($0.63: three evaluations whose logs were not kept, the demo's cost-guard cron, CPU jobs) do not. Excludes Volume storage (covered by Modal's free storage).",
+   "Why": "We have no local GPU. Arms, ablations and retrains ran in parallel as separate apps sharing one Volume, without infrastructure to manage. Every job fits on one H100 (an 8B model with LoRA), so none used more."
   },
   {
    "Platform": "Nebius Token Factory",
-   "What ran there": "Three open models rewrote training documents (1,036 sent, 841 kept) and reworded 657 field definitions. DeepSeek-V4-Pro, GLM-5.4 and Kimi-K3.1-Pro judged both models' replies blind on 41 unlabelled public documents (fields written by gpt-oss-120b for 27 and by a Claude sub-agent for 14), and afterwards on the 22 labelled real documents, where their majority agrees with the labels on 439 of 448 field verdicts.",
-   "How much": "About $2.1 for rewrites and definitions; $6.37 for the 41-document check and $2.37 for the labelled check (recorded tokens at catalog prices).",
-   "Why": "One API for varied training text and for judges from other model families than the field writers, checked afterwards against labels."
+   "What ran there": "gpt-oss-120b, Qwen3.8-27B and DeepSeek-V4.1-Flash rewrote training documents (1,036 sent, 841 kept); gpt-oss-120b also reworded 657 field definitions and wrote the fields of 27 public documents. DeepSeek-V4-Pro (the family of one rewriter), GLM-5.4 and Kimi-K3.1-Pro judged both models' replies blind on 41 public documents (the fields of 14 written by a Claude sub-agent) and afterwards on the 22 specimen forms, where their majority agrees with the labels on 439 of 448 field verdicts. Nemotron-3-Ultra labelled the 41 documents, with Gemini 3.1 Pro.",
+   "How much": "About $2.1 for rewrites and definitions (estimate); $6.37 for the 41-document check (results/apps_panel.json), $2.37 for the check against labels (results/judge_calibration.json) and $0.83 for labelling (results/extra_labels.json), from recorded tokens at catalog prices.",
+   "Why": "Several large open models through one API: rewriters for varied training text (the rewrites moved no registered metric), and judges and a labeller from other model families than the field writers, checked against labels."
   },
   {
    "Platform": "White Circle",
-   "What ran there": "Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3. The seed-42 arms A and B3 are published as study models.",
-   "How much": "3,153 checks by 2026-12-09; $0 billed (about $7.9 at list price).",
+   "What ran there": "Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3. The seed-42 arms A and B3 are published as study models. The policies: groundex/configs/whitecircle_policies.json. For B3's reward White Circle scored the 1,519 distinct replies in groups whose citation reward differs.",
+   "How much": "3,153 checks by 2026-12-09; $0 billed (about $7.9 at White Circle's list price of $0.0025 a check).",
    "Why": "Judges whether an answer is grounded beyond what code can check. In the study it penalised fewer honest answers than the code-only control (175 replies against 873)."
   },
   {
    "Platform": "OpenRouter",
-   "What ran there": "Ten API models, closed and open, compared on the 22 real documents (eight also on seed 4) using groundex's prompt and scorer, recording each reply's cost. Claude Sonnet 5.5 reference scores. Blind second labelling by Gemini 3.1 Pro on the 22 real documents (220 of 224 fields agree).",
-   "How much": "$4.85 in all (key usage).",
-   "Why": "Compare API alternatives on accuracy and cost, and verify labels using another model family."
+   "What ran there": "Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents.",
+   "How much": "$6.99 in all (key usage): $1.58 for the comparison (results/api_references.json), $2.14 for labelling the 41 documents (results/extra_labels.json), about $0.7 for the blind labelling of the 22, the rest for the references and pilots.",
+   "Why": "One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels."
   },
   {
    "Platform": "Firecrawl",
-   "What ran there": "Public document search and scraping: 24 specimens (22 kept) for the labelled set; 18 more (14 kept), then 58 searches and 45 scrapes (27 kept) for judged checks. python -m groundex.real rebuild rescrapes pointer-only documents and verifies hashes. On the showcase's Try it page, visitors' URLs are fetched the same way (PDFs up to 10 pages).",
-   "How much": "728 credits for the evaluations, plus the showcase's fetches (at most 100 credits a day).",
+   "What ran there": "Public document search and scraping: 24 specimens (22 kept) for the labelled set; 18 more (14 kept), then 58 searches and 45 scrapes (27 kept) for judged checks. python -m groundex.real rebuild rescrapes the two pointer-only documents and checks their hashes (one rebuilds exactly; the other's text has changed since). On the showcase's Try it page, visitors' URLs are fetched the same way (PDFs up to 10 pages).",
+   "How much": "728 credits for the evaluations (438 for the specimen set and the first check, 290 for the larger check), plus the showcase's fetches (at most 100 credits a day).",
    "Why": "Clean Markdown from public PDFs and pages, preserving table rows for text-based evaluation."
   },
   {
    "Platform": "Lovable",
-   "What ran there": "Interactive showcase built by prompting Lovable: groundex-results-atlas.lovable.app. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply, and a Try it page that fetches any public page or PDF with Firecrawl through a Lovable Cloud server route.",
-   "How much": "38.6 credits.",
+   "What ran there": "Interactive showcase built by prompting Lovable: groundex-results-atlas.lovable.app. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply or a whole file of replies, and a Try it page that fetches any public page or PDF with Firecrawl through a Lovable Cloud server route.",
+   "How much": "43.1 credits.",
    "Why": "Make results checkable against source documents, let anyone try groundex or verify their own extractor's quotes."
   },
   {
@@ -62,25 +62,47 @@
   "report": "results/runs/20261210-modal-usage/report.json",
   "period": {
    "from": "2026-12-04",
-   "to": "2026-12-09"
+   "to": "2026-12-10"
   },
-  "total_usd": 125.64,
-  "app_runs": 143,
+  "total_usd": 127.14,
+  "app_runs": 152,
   "matched": {
-   "app_runs": 118,
-   "cost_usd": 125.04,
-   "run_folders": 60
+   "app_runs": 122,
+   "cost_usd": 126.51,
+   "run_folders": 62
   },
   "unmatched": {
-   "app_runs": 25,
-   "cost_usd": 0.59
+   "app_runs": 30,
+   "cost_usd": 0.63,
+   "by_app": {
+    "groundex-eval": {
+     "app_runs": 3,
+     "cost_usd": 0.5
+    },
+    "groundex-demo-guard": {
+     "app_runs": 12,
+     "cost_usd": 0.12
+    },
+    "groundex-ifeval-items": {
+     "app_runs": 7,
+     "cost_usd": 0.01
+    },
+    "groundex-whitecircle": {
+     "app_runs": 5,
+     "cost_usd": 0.0
+    },
+    "groundex-probe": {
+     "app_runs": 3,
+     "cost_usd": 0.0
+    }
+   }
   },
   "by_resource_usd": {
-   "H100": 121.22,
-   "CPU": 1.71,
+   "H100": 121.7,
+   "Network Egress": 1.77,
+   "CPU": 1.75,
    "L4": 1.11,
-   "Network Egress": 0.8,
-   "Memory": 0.79
+   "Memory": 0.8
   },
   "by_app": {
    "groundex-grpo": {
@@ -95,11 +117,11 @@
    },
    "groundex-eval": {
     "what": "Evaluations on vLLM: base, SFT versions, study arms, general check",
-    "app_runs": 54,
-    "cost_usd": 35.63,
+    "app_runs": 56,
+    "cost_usd": 36.12,
     "resources_usd": {
-     "H100": 34.9,
-     "CPU": 0.45,
+     "H100": 35.38,
+     "CPU": 0.46,
      "Memory": 0.23,
      "Network Egress": 0.06
     }
@@ -147,6 +169,15 @@
      "Memory": 0.03
     }
    },
+   "groundex-publish": {
+    "what": "Uploads of the merged model to Hugging Face",
+    "app_runs": 3,
+    "cost_usd": 1.47,
+    "resources_usd": {
+     "Network Egress": 1.46,
+     "CPU": 0.01
+    }
+   },
    "groundex-local-feasibility": {
     "what": "The one-GPU (24 GB L4) feasibility run behind the local-use claim",
     "app_runs": 2,
@@ -155,14 +186,6 @@
      "L4": 1.11,
      "Memory": 0.04,
      "CPU": 0.02
-    }
-   },
-   "groundex-publish": {
-    "what": "Uploads of the merged model to Hugging Face",
-    "app_runs": 1,
-    "cost_usd": 0.49,
-    "resources_usd": {
-     "Network Egress": 0.48
     }
    },
    "groundex-nuextract": {
@@ -175,22 +198,22 @@
      "CPU": 0.01
     }
    },
+   "groundex-demo-guard": {
+    "what": "Cost guard of the demo Space (CPU cron every 10 minutes)",
+    "app_runs": 12,
+    "cost_usd": 0.12,
+    "resources_usd": {
+     "CPU": 0.1,
+     "Memory": 0.02
+    }
+   },
    "groundex-whitecircle": {
     "what": "White Circle policy scoring (Halo score-offline-grpo on CPU)",
-    "app_runs": 15,
+    "app_runs": 16,
     "cost_usd": 0.09,
     "resources_usd": {
      "CPU": 0.06,
      "Memory": 0.02
-    }
-   },
-   "groundex-demo-guard": {
-    "what": "Cost guard of the demo Space (CPU cron every 10 minutes)",
-    "app_runs": 8,
-    "cost_usd": 0.08,
-    "resources_usd": {
-     "CPU": 0.07,
-     "Memory": 0.01
     }
    },
    "groundex-ifeval-items": {
@@ -1083,6 +1106,34 @@
      "H100": 8.01,
      "CPU": 0.11,
      "Memory": 0.05
+    }
+   },
+   "20261210-apps-panel": {
+    "apps": [
+     "groundex-eval"
+    ],
+    "app_runs": 2,
+    "cost_usd": 0.49,
+    "days": [
+     "2026-12-10"
+    ],
+    "resources_usd": {
+     "H100": 0.48,
+     "CPU": 0.01
+    }
+   },
+   "20261210-study-models": {
+    "apps": [
+     "groundex-publish"
+    ],
+    "app_runs": 2,
+    "cost_usd": 0.98,
+    "days": [
+     "2026-12-10"
+    ],
+    "resources_usd": {
+     "Network Egress": 0.97,
+     "CPU": 0.01
     }
    }
   },

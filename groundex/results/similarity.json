@@ -1,0 +1,160 @@
+{
+ "what": "the highest Jaccard similarity (word 5-gram shingles) of each evaluation document to any training document, computed exactly, and containment in the training documents (20261211-similarity)",
+ "train_documents": 5841,
+ "sets": {
+  "eval-s1": {
+   "documents": 500,
+   "max_jaccard": 0.0604,
+   "p99_jaccard": 0.045,
+   "mean_best_jaccard": 0.0091,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "eval-1-000126",
+    "train_index": 4087,
+    "jaccard": 0.0604
+   },
+   "mean_containment": 0.0368,
+   "max_containment": 0.4259
+  },
+  "eval-s2": {
+   "documents": 500,
+   "max_jaccard": 0.0576,
+   "p99_jaccard": 0.0397,
+   "mean_best_jaccard": 0.009,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "eval-2-000250",
+    "train_index": 3249,
+    "jaccard": 0.0576
+   },
+   "mean_containment": 0.0354,
+   "max_containment": 0.4016
+  },
+  "eval-s3": {
+   "documents": 500,
+   "max_jaccard": 0.0604,
+   "p99_jaccard": 0.0445,
+   "mean_best_jaccard": 0.0088,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "eval-3-000176",
+    "train_index": 2455,
+    "jaccard": 0.0604
+   },
+   "mean_containment": 0.0325,
+   "max_containment": 0.3878
+  },
+  "eval-s4": {
+   "documents": 500,
+   "max_jaccard": 0.0602,
+   "p99_jaccard": 0.0466,
+   "mean_best_jaccard": 0.0098,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "eval-4-000128",
+    "train_index": 1154,
+    "jaccard": 0.0602
+   },
+   "mean_containment": 0.0409,
+   "max_containment": 0.4101
+  },
+  "fresh-4000": {
+   "documents": 4000,
+   "max_jaccard": 0.487,
+   "p99_jaccard": 0.4225,
+   "mean_best_jaccard": 0.1041,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "train-900-000481",
+    "train_index": 4754,
+    "jaccard": 0.487
+   },
+   "mean_containment": 0.3635,
+   "max_containment": 0.8989
+  },
+  "real-22": {
+   "documents": 22,
+   "max_jaccard": 0.0081,
+   "p99_jaccard": 0.008,
+   "mean_best_jaccard": 0.0016,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "real-0004",
+    "train_index": 2281,
+    "jaccard": 0.0081
+   },
+   "mean_containment": 0.0038,
+   "max_containment": 0.0286
+  },
+  "public-14": {
+   "documents": 14,
+   "max_jaccard": 0.0013,
+   "p99_jaccard": 0.0013,
+   "mean_best_jaccard": 0.0002,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "pub-12",
+    "train_index": 3308,
+    "jaccard": 0.0013
+   },
+   "mean_containment": 0.0003,
+   "max_containment": 0.0028
+  },
+  "public-27": {
+   "documents": 27,
+   "max_jaccard": 0.0056,
+   "p99_jaccard": 0.0045,
+   "mean_best_jaccard": 0.0003,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "app-29",
+    "train_index": 5034,
+    "jaccard": 0.0056
+   },
+   "mean_containment": 0.0004,
+   "max_containment": 0.0102
+  },
+  "sroie-712": {
+   "documents": 712,
+   "max_jaccard": 0.0155,
+   "p99_jaccard": 0.0108,
+   "mean_best_jaccard": 0.0027,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "sroie-X51006502529",
+    "train_index": 1329,
+    "jaccard": 0.0155
+   },
+   "mean_containment": 0.0045,
+   "max_containment": 0.0294
+  },
+  "eval-s5": {
+   "documents": 500,
+   "max_jaccard": 0.0556,
+   "p99_jaccard": 0.0473,
+   "mean_best_jaccard": 0.0092,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "eval-5-000277",
+    "train_index": 4911,
+    "jaccard": 0.0556
+   },
+   "mean_containment": 0.0354,
+   "max_containment": 0.3662
+  },
+  "eval-s6": {
+   "documents": 500,
+   "max_jaccard": 0.0538,
+   "p99_jaccard": 0.0468,
+   "mean_best_jaccard": 0.0098,
+   "documents_at_or_above_0_5": 0,
+   "most_similar_pair": {
+    "eval_id": "eval-6-000189",
+    "train_index": 589,
+    "jaccard": 0.0538
+   },
+   "mean_containment": 0.0417,
+   "max_containment": 0.4423
+  }
+ }
+}

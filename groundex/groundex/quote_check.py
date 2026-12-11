@@ -34,20 +34,38 @@ from .rewards import MIN_EVIDENCE_CHARS, _quoted_verbatim, _value_in_evidence
 from .score import compact_map, parse_reply, read_prediction, squash_map
 
 TYPES = ("string", "number", "integer", "date")
-_LINE = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*:\s*(.+)$")
+_NAME = re.compile(r"^([A-Za-z][A-Za-z0-9_]*)\s*\(")
+
+
+def _split_line(line: str) -> tuple[str, str, str] | None:
+    """(name, type, description) of a `name (type): description` line; the type may hold brackets (enum options
+    such as `C(1)`), so the closing bracket is found by depth."""
+    m = _NAME.match(line)
+    if not m:
+        return None
+    depth, j = 1, m.end()
+    while j < len(line) and depth:
+        depth += {"(": 1, ")": -1}.get(line[j], 0)
+        j += 1
+    rest = line[j:].lstrip()
+    if depth or not rest.startswith(":"):
+        return None
+    return m.group(1), line[m.end() : j - 1].strip(), rest[1:].strip()
 
 
 def parse_fields(text: str) -> list[dict[str, Any]]:
-    """`name (type): description` lines -> field dicts (name, type, description, options for enums)."""
+    """`name (type): description` lines -> field dicts (name, type, description, options for enums). Enum options
+    are separated by commas (as groundex's prompt writes them) or bars, so an option that holds a comma needs the
+    JSON form of the fields."""
     fields: list[dict[str, Any]] = []
     for raw in text.splitlines():
         line = raw.strip().lstrip("-").strip()
         if not line:
             continue
-        m = _LINE.match(line)
-        if not m:
+        parts = _split_line(line)
+        if not parts or not parts[2]:
             raise ValueError(f"could not read this field line: {line!r} (use: name (type): description)")
-        name, kind, desc = m.group(1), m.group(2).strip(), m.group(3).strip()
+        name, kind, desc = parts
         if kind.startswith("enum"):
             opts = [o.strip() for o in re.split(r"[|,]", kind[4:].strip("[]: ")) if o.strip()]
             fields.append({"name": name, "type": "enum", "options": opts, "description": desc})
@@ -123,6 +141,7 @@ def check(document: str, fields: list[dict[str, Any]], reply: str) -> dict[str, 
     return {
         "parsed": True,
         "fields": rows,
+        "requested_keys_present": sum(1 for n in names if n in obj),
         "extra_keys": sorted(k for k in obj if k not in names),
         "summary": {
             "answered": len(answered),
@@ -159,11 +178,33 @@ def prompt_parts(prompt: Any) -> tuple[str, list[dict[str, Any]]] | None:
 
 
 def _fields_of(value: Any) -> list[dict[str, Any]]:
-    return parse_fields(value) if isinstance(value, str) else list(value)
+    if isinstance(value, str):
+        return parse_fields(value)
+    value = list(value)
+    if value and all(isinstance(v, str) for v in value):  # `name (type): description` lines as a list
+        return parse_fields("\n".join(value))
+    return value
+
+
+def _is_message(value: Any) -> bool:
+    """A chat message: a dict with a role and content (a reply object never has a "role" field next to "content")."""
+    return isinstance(value, dict) and "role" in value and "content" in value
 
 
 def _reply_text(value: Any) -> str:
-    return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    """The reply text of a completion: plain text, a chat message, a list of messages (Halo's conversational rows:
+    the last assistant turn) or a list of text content parts; any other value is taken as the reply object itself,
+    so a reply with a field named "content" stays a reply."""
+    if isinstance(value, str):
+        return value
+    if _is_message(value):
+        return _reply_text(value["content"])
+    if isinstance(value, list) and value and all(_is_message(m) for m in value):
+        assistant = [m for m in value if m["role"] == "assistant"] or value
+        return _reply_text(assistant[-1]["content"])
+    if isinstance(value, list) and value and all(isinstance(m, dict) and m.get("type") == "text" for m in value):
+        return "".join(str(m.get("text", "")) for m in value)
+    return json.dumps(value, ensure_ascii=False)
 
 
 def check_batch(rows_text: str, items_text: str = "") -> dict[str, Any]:
@@ -172,14 +213,19 @@ def check_batch(rows_text: str, items_text: str = "") -> dict[str, Any]:
     - a Halo row with groundex's prompt: {"prompt" (chat messages or text), "completion" or "completions" (a list)};
     - an eval reply {"id", "text"}, its document and fields taken from `items_text` lines {"id", "document",
       "fields"} (groundex's eval items)."""
-    items = {}
-    for line in items_text.splitlines():
-        if line.strip():
+    items, skipped = {}, []
+    for n, line in enumerate(items_text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
             it = json.loads(line)
-            if "id" in it and it.get("document"):
-                items[it["id"]] = it
-    rows, skipped = [], []
-    totals = {"replies": 0, "parsed": 0, "answered": 0, "accepted": 0, "review": 0, "null": 0}
+        except ValueError as e:
+            skipped.append({"items_line": n, "reason": f"not JSON: {str(e)[:120]}"})
+            continue
+        if isinstance(it, dict) and "id" in it and it.get("document"):
+            items[it["id"]] = it
+    rows = []
+    totals = {"replies": 0, "parsed": 0, "no_requested_keys": 0, "answered": 0, "accepted": 0, "review": 0, "null": 0}
     reasons: dict[str, int] = {}
     for n, line in enumerate(rows_text.splitlines(), start=1):
         if not line.strip():
@@ -208,12 +254,23 @@ def check_batch(rows_text: str, items_text: str = "") -> dict[str, Any]:
             s = res["summary"]
             totals["replies"] += 1
             totals["parsed"] += int(res["parsed"])
+            no_keys = res["parsed"] and res["requested_keys_present"] == 0
+            totals["no_requested_keys"] += int(no_keys)
             for key in ("answered", "accepted", "review", "null"):
                 totals[key] += s[key]
             for f in res["fields"]:
                 if f["status"] == "review":
                     reasons[f["reason"]] = reasons.get(f["reason"], 0) + 1
-            rows.append({"line": n, "id": row.get("id", ""), "completion": k, "parsed": res["parsed"], **s})
+            rows.append(
+                {
+                    "line": n,
+                    "id": row.get("id", ""),
+                    "completion": k,
+                    "parsed": res["parsed"],
+                    "no_requested_keys": no_keys,
+                    **s,
+                }
+            )
     answered = totals["answered"]
     summary = {**totals, "acceptance_rate": round(totals["accepted"] / answered, 4) if answered else None}
     return {"summary": summary, "review_reasons": reasons, "rows": rows, "skipped": skipped}

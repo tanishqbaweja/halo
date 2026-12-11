@@ -1,0 +1,211 @@
+- Initializing...✓ Initialized. View run at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe
+- Initializing...- Initializing...
+- Creating objects...| Creating objects...- Creating objects...
+└── -| Creating objects...
+└── |- Creating objects...
+└── / Creating mount 
+    groundex\modal_jobs\publish_hf.py: 
+    Finalizing index of 1 files| Creating objects...
+└── | Creating mount 
+    groundex\modal_jobs\publish_hf.py: 
+    Finalizing index of 1 files- Creating objects...
+└── ✓ Uploaded 
+    groundex\modal_jobs\publish_hf.py| Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── - Creating Function upload_model...- Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── \ Creating Function upload_model...\ Creating objects...
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── ✓ Created Function upload_model.
+✓ Created objects.
+├── ✓ Uploaded 
+│   groundex\modal_jobs\publish_hf.py
+└── ✓ Created Function upload_model.
+- Running app...| Running app.../ Running app...| Running app...- Running app...\ Running app.../ Running app...\ Running app.../ Running app...\ Worker assigned... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Loading images (1 containers initializing)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe/ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe- Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe{'repo_id': 'trebell/groundex-wc-study-a', 'private': False, 'files': 14}
+\ Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe| Running (1/1 containers active)... View app at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<workspace>/main/ap-9D3vr7RlF3bjokv9BBikQe

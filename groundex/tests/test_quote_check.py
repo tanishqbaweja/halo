@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from verify_then_trust import named_checks  # noqa: E402
 
 from groundex.generate import generate  # noqa: E402
+from groundex.grpo_rows import _row  # noqa: E402
 from groundex.prompt import messages  # noqa: E402
 from groundex.quote_check import check, check_batch, check_text, parse_fields  # noqa: E402
 
@@ -112,3 +113,77 @@ def test_batch_formats_agree_with_single_checks():
     assert a["summary"]["replies"] == 10 and a["summary"]["parsed"] == 5 and len(a["skipped"]) == 1
     assert a["summary"]["accepted"] == b["summary"]["accepted"] == c["summary"]["accepted"] == expected
     assert b["summary"]["acceptance_rate"] == c["summary"]["acceptance_rate"]
+
+
+def _per_reply(res):
+    return [(r["parsed"], r["answered"], r["accepted"], r["review"], r["null"]) for r in res["rows"]]
+
+
+def test_batch_on_halo_rows_matches_check_reply_by_reply():
+    """Rows in Halo's own format (groundex.grpo_rows: completions as lists of chat messages) and a singular
+    conversational completion give, reply by reply, the same counts as check()."""
+    items = generate("eval", 4, 6)
+    path = ROOT / "results/runs/20261205-eval-fresh-s4/base/replies-55533f0b2453.jsonl"
+    replies = {r["id"]: r["text"] for r in map(json.loads, path.read_text(encoding="utf-8").splitlines()) if r}
+    rows = [_row(it, [replies[it["id"]], "not json"], [0.0, 0.0]) for it in items]
+    rows.append(
+        {"prompt": messages(items[0]), "completion": [{"role": "assistant", "content": replies[items[0]["id"]]}]}
+    )
+    res = check_batch("\n".join(json.dumps(r) for r in rows))
+    expected = []
+    for it in items:
+        for text in (replies[it["id"]], "not json"):
+            s = check(it["document"], it["fields"], text)
+            expected.append(
+                (
+                    s["parsed"],
+                    s["summary"]["answered"],
+                    s["summary"]["accepted"],
+                    s["summary"]["review"],
+                    s["summary"]["null"],
+                )
+            )
+    first = check(items[0]["document"], items[0]["fields"], replies[items[0]["id"]])["summary"]
+    expected.append((True, first["answered"], first["accepted"], first["review"], first["null"]))
+    assert _per_reply(res) == expected
+    assert res["summary"]["answered"] > 0 and res["summary"]["no_requested_keys"] == 0
+
+
+def test_batch_robustness():
+    doc = "Status: C(1)\nTotal: 4.00\n"
+    fields_lines = ["kind (enum: C(1), S(2), D): The status code.", "total (number): The total."]
+    assert [f["options"] for f in parse_fields("\n".join(fields_lines)) if f["type"] == "enum"] == [
+        ["C(1)", "S(2)", "D"]
+    ]
+    row = {
+        "document": doc,
+        "fields": fields_lines,
+        "reply": {"kind": {"value": "C(1)", "evidence": "Status: C(1)"}, "total": None},
+    }
+    other = {"document": doc, "fields": fields_lines, "reply": {"something": "else"}}
+    res = check_batch(json.dumps(row) + "\n" + json.dumps(other), "not json\n")
+    assert res["summary"]["accepted"] == 1 and res["summary"]["no_requested_keys"] == 1
+    assert res["skipped"] == [{"items_line": 1, "reason": res["skipped"][0]["reason"]}]
+
+
+def test_batch_reply_with_a_field_named_content():
+    """A reply object whose fields include one named "content" is checked as a reply, not unwrapped as a message."""
+    doc = "Content: grain\nWeight: 40 kg\nOrigin: Kansas\n"
+    fields = [
+        {"name": "content", "type": "string", "description": "What the sack holds."},
+        {"name": "weight", "type": "number", "description": "Weight in kg."},
+        {"name": "origin", "type": "string", "description": "Where it comes from."},
+    ]
+    reply = {
+        "content": {"value": "grain", "evidence": "Content: grain"},
+        "weight": {"value": 40, "evidence": "Weight: 40 kg"},
+        "origin": {"value": "Kansas", "evidence": "Origin: Kansas"},
+    }
+    single = check(doc, fields, json.dumps(reply))["summary"]
+    for r in (reply, {**reply, "content": None}, {**reply, "content": "grain"}):
+        want = check(doc, fields, json.dumps(r))
+        got = check_batch(json.dumps({"document": doc, "fields": fields, "reply": r}))
+        assert got["summary"]["parsed"] == int(want["parsed"]) == 1
+        assert got["summary"]["answered"] == want["summary"]["answered"]
+        assert got["summary"]["accepted"] == want["summary"]["accepted"]
+    assert single["accepted"] == 3
