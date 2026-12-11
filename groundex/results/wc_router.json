@@ -1,0 +1,1469 @@
+{
+ "what": "White Circle's four grounding policies as a second router for the cascade (registered as 20261211-wc-router): routed documents go whole to the API model's saved reply",
+ "primary_model": "deepseek_deepseek-v4.1-flash",
+ "sets": {
+  "real22": {
+   "documents": 22,
+   "white_circle_errors": 0,
+   "policy_flags": {
+    "value_support": 4,
+    "field_match": 5,
+    "unstated_field": 9,
+    "missed_field": 2
+   },
+   "groundex_alone": {
+    "doc_exact_rate": 0.4545,
+    "strict_f1": 0.8822,
+    "value_f1": 0.9293,
+    "documents_exact": 10,
+    "eval_only_families_exact": [
+     2,
+     4
+    ]
+   },
+   "groundex_not_fully_right": 12,
+   "routers": {
+    "quote_check": {
+     "documents_sent": [
+      9,
+      22
+     ],
+     "not_fully_right_flagged": [
+      8,
+      12
+     ],
+     "flagged_not_fully_right": [
+      8,
+      9
+     ]
+    },
+    "white_circle": {
+     "documents_sent": [
+      9,
+      22
+     ],
+     "not_fully_right_flagged": [
+      8,
+      12
+     ],
+     "flagged_not_fully_right": [
+      8,
+      9
+     ]
+    },
+    "either": {
+     "documents_sent": [
+      12,
+      22
+     ],
+     "not_fully_right_flagged": [
+      10,
+      12
+     ],
+     "flagged_not_fully_right": [
+      10,
+      12
+     ]
+    }
+   },
+   "models": {
+    "anthropic_claude-haiku-5.5": {
+     "api_alone": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.963,
+      "value_f1": 0.9764,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       3,
+       4
+      ],
+      "cost_per_document_usd": 0.0004356
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9492,
+      "value_f1": 0.9559,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002033
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.936,
+      "value_f1": 0.9562,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       3,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002148
+     },
+     "either": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9562,
+      "value_f1": 0.963,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       3,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002781
+     },
+     "either_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.1364,
+       0.1364
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": 0.0455,
+      "ci95": [
+       0.0,
+       0.1364
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.1364,
+       0.1364
+      ]
+     }
+    },
+    "deepseek_deepseek-v4.1-flash": {
+     "api_alone": {
+      "doc_exact_rate": 0.7273,
+      "strict_f1": 0.9632,
+      "value_f1": 0.9699,
+      "documents_exact": 16,
+      "eval_only_families_exact": [
+       3,
+       4
+      ],
+      "cost_per_document_usd": 0.0003516
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.7273,
+      "strict_f1": 0.9527,
+      "value_f1": 0.9595,
+      "documents_exact": 16,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001691
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.8182,
+      "strict_f1": 0.9502,
+      "value_f1": 0.9701,
+      "documents_exact": 18,
+      "eval_only_families_exact": [
+       4,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001646
+     },
+     "either": {
+      "doc_exact_rate": 0.8182,
+      "strict_f1": 0.9667,
+      "value_f1": 0.9733,
+      "documents_exact": 18,
+      "eval_only_families_exact": [
+       3,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002184
+     },
+     "either_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       0.0,
+       0.2273
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": 0.0909,
+      "ci95": [
+       0.0,
+       0.2273
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       -0.0909,
+       0.2727
+      ]
+     }
+    },
+    "google_gemini-3.8-flash": {
+     "api_alone": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9495,
+      "value_f1": 0.9764,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "cost_per_document_usd": 0.0027874
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9324,
+      "value_f1": 0.9595,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0013457
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9231,
+      "value_f1": 0.9632,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       2,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0013692
+     },
+     "either": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9396,
+      "value_f1": 0.9664,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0017921
+     },
+     "either_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.1364,
+       0.1364
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": 0.0,
+      "ci95": [
+       -0.1364,
+       0.1364
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.1818,
+       0.1818
+      ]
+     }
+    },
+    "google_gemma-4-31b-it": {
+     "api_alone": {
+      "doc_exact_rate": 0.3636,
+      "strict_f1": 0.82,
+      "value_f1": 0.9667,
+      "documents_exact": 8,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0003404
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.8986,
+      "value_f1": 0.9392,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001569
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.8867,
+      "value_f1": 0.9533,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001689
+     },
+     "either": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.88,
+      "value_f1": 0.9533,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002196
+     },
+     "either_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       -0.1364,
+       0.3182
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1364,
+       0.0
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.1364,
+      "ci95": [
+       -0.0909,
+       0.3636
+      ]
+     }
+    },
+    "meta-llama_llama-4-scout": {
+     "api_alone": {
+      "doc_exact_rate": 0.1818,
+      "strict_f1": 0.6689,
+      "value_f1": 0.901,
+      "documents_exact": 4,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0002371
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.4091,
+      "strict_f1": 0.7517,
+      "value_f1": 0.9396,
+      "documents_exact": 9,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001121
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.4091,
+      "strict_f1": 0.7285,
+      "value_f1": 0.9141,
+      "documents_exact": 9,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001208
+     },
+     "either": {
+      "doc_exact_rate": 0.3636,
+      "strict_f1": 0.7172,
+      "value_f1": 0.9103,
+      "documents_exact": 8,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001539
+     },
+     "either_minus_api_alone": {
+      "difference": 0.1818,
+      "ci95": [
+       0.0,
+       0.4091
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1364,
+       0.0
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.2273,
+      "ci95": [
+       0.0,
+       0.4545
+      ]
+     }
+    },
+    "mistralai_mistral-small-2603": {
+     "api_alone": {
+      "doc_exact_rate": 0.2273,
+      "strict_f1": 0.671,
+      "value_f1": 0.9121,
+      "documents_exact": 5,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0004323
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.7533,
+      "value_f1": 0.94,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001989
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.7129,
+      "value_f1": 0.9307,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002126
+     },
+     "either": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.7261,
+      "value_f1": 0.9307,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0002774
+     },
+     "either_minus_api_alone": {
+      "difference": 0.2273,
+      "ci95": [
+       0.0455,
+       0.4091
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1364,
+       0.0
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.2273,
+      "ci95": [
+       0.0,
+       0.4545
+      ]
+     }
+    },
+    "openai_gpt-5.6-luna": {
+     "api_alone": {
+      "doc_exact_rate": 0.5455,
+      "strict_f1": 0.911,
+      "value_f1": 0.9181,
+      "documents_exact": 12,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0006507
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9488,
+      "value_f1": 0.9488,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0003061
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9028,
+      "value_f1": 0.9236,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0003221
+     },
+     "either": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9193,
+      "value_f1": 0.9193,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0004131
+     },
+     "either_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       0.0,
+       0.2273
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1364,
+       0.0
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.0909,
+      "ci95": [
+       -0.0909,
+       0.2727
+      ]
+     }
+    },
+    "openai_gpt-5.6-terra": {
+     "api_alone": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9524,
+      "value_f1": 0.9728,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0066062
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.7273,
+      "strict_f1": 0.9459,
+      "value_f1": 0.9595,
+      "documents_exact": 16,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0031208
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.6364,
+      "strict_f1": 0.9195,
+      "value_f1": 0.9597,
+      "documents_exact": 14,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0033935
+     },
+     "either": {
+      "doc_exact_rate": 0.6818,
+      "strict_f1": 0.9428,
+      "value_f1": 0.963,
+      "documents_exact": 15,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0043159
+     },
+     "either_minus_api_alone": {
+      "difference": 0.0455,
+      "ci95": [
+       -0.0909,
+       0.1818
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1364,
+       0.0
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.0,
+      "ci95": [
+       -0.2273,
+       0.2273
+      ]
+     }
+    },
+    "openai_gpt-oss-120b": {
+     "api_alone": {
+      "doc_exact_rate": 0.4091,
+      "strict_f1": 0.8108,
+      "value_f1": 0.9392,
+      "documents_exact": 9,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.000318
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.5,
+      "strict_f1": 0.8407,
+      "value_f1": 0.9424,
+      "documents_exact": 11,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001471
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.8378,
+      "value_f1": 0.9324,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001474
+     },
+     "either": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.8203,
+      "value_f1": 0.9356,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001994
+     },
+     "either_minus_api_alone": {
+      "difference": 0.0455,
+      "ci95": [
+       -0.0909,
+       0.1818
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1364,
+       0.0
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.0455,
+      "ci95": [
+       -0.1364,
+       0.2273
+      ]
+     }
+    },
+    "qwen_qwen3.5-9b": {
+     "api_alone": {
+      "doc_exact_rate": 0.2727,
+      "strict_f1": 0.6458,
+      "value_f1": 0.8403,
+      "documents_exact": 6,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "cost_per_document_usd": 0.0002741
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.7584,
+      "value_f1": 0.9128,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.000127
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.4545,
+      "strict_f1": 0.7619,
+      "value_f1": 0.8776,
+      "documents_exact": 10,
+      "eval_only_families_exact": [
+       1,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001182
+     },
+     "either": {
+      "doc_exact_rate": 0.4091,
+      "strict_f1": 0.7143,
+      "value_f1": 0.8776,
+      "documents_exact": 9,
+      "eval_only_families_exact": [
+       0,
+       4
+      ],
+      "api_cost_per_document_usd": 0.0001635
+     },
+     "either_minus_api_alone": {
+      "difference": 0.1364,
+      "ci95": [
+       0.0,
+       0.2727
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.0455,
+      "ci95": [
+       -0.1364,
+       0.0
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.1818,
+      "ci95": [
+       0.0455,
+       0.3636
+      ]
+     }
+    }
+   },
+   "not_fully_right_documents": {
+    "real-0001": {
+     "quote_check": false,
+     "white_circle": true,
+     "flags": {
+      "value_support": 0,
+      "field_match": 0,
+      "unstated_field": 1,
+      "missed_field": 1
+     }
+    },
+    "real-0003": {
+     "quote_check": false,
+     "white_circle": false,
+     "flags": {
+      "value_support": 0,
+      "field_match": 0,
+      "unstated_field": 0,
+      "missed_field": 0
+     }
+    },
+    "real-0005": {
+     "quote_check": true,
+     "white_circle": false,
+     "flags": {
+      "value_support": 0,
+      "field_match": 0,
+      "unstated_field": 0,
+      "missed_field": 0
+     }
+    },
+    "real-0007": {
+     "quote_check": true,
+     "white_circle": true,
+     "flags": {
+      "value_support": 1,
+      "field_match": 1,
+      "unstated_field": 1,
+      "missed_field": 0
+     }
+    },
+    "real-0008": {
+     "quote_check": true,
+     "white_circle": true,
+     "flags": {
+      "value_support": 1,
+      "field_match": 1,
+      "unstated_field": 1,
+      "missed_field": 0
+     }
+    },
+    "real-0009": {
+     "quote_check": true,
+     "white_circle": false,
+     "flags": {
+      "value_support": 0,
+      "field_match": 0,
+      "unstated_field": 0,
+      "missed_field": 0
+     }
+    },
+    "real-0011": {
+     "quote_check": true,
+     "white_circle": true,
+     "flags": {
+      "value_support": 1,
+      "field_match": 1,
+      "unstated_field": 1,
+      "missed_field": 0
+     }
+    },
+    "real-0013": {
+     "quote_check": false,
+     "white_circle": true,
+     "flags": {
+      "value_support": 0,
+      "field_match": 0,
+      "unstated_field": 1,
+      "missed_field": 1
+     }
+    },
+    "real-0016": {
+     "quote_check": true,
+     "white_circle": true,
+     "flags": {
+      "value_support": 0,
+      "field_match": 1,
+      "unstated_field": 1,
+      "missed_field": 0
+     }
+    },
+    "real-0019": {
+     "quote_check": true,
+     "white_circle": true,
+     "flags": {
+      "value_support": 0,
+      "field_match": 0,
+      "unstated_field": 1,
+      "missed_field": 0
+     }
+    },
+    "real-0020": {
+     "quote_check": true,
+     "white_circle": true,
+     "flags": {
+      "value_support": 1,
+      "field_match": 1,
+      "unstated_field": 1,
+      "missed_field": 0
+     }
+    },
+    "real-0021": {
+     "quote_check": false,
+     "white_circle": false,
+     "flags": {
+      "value_support": 0,
+      "field_match": 0,
+      "unstated_field": 0,
+      "missed_field": 0
+     }
+    }
+   }
+  },
+  "seed4": {
+   "documents": 500,
+   "white_circle_errors": 0,
+   "policy_flags": {
+    "value_support": 10,
+    "field_match": 20,
+    "unstated_field": 50,
+    "missed_field": 16
+   },
+   "groundex_alone": {
+    "doc_exact_rate": 0.932,
+    "strict_f1": 0.9932,
+    "value_f1": 0.9962,
+    "documents_exact": 466,
+    "eval_only_families_exact": [
+     88,
+     103
+    ]
+   },
+   "groundex_not_fully_right": 34,
+   "routers": {
+    "quote_check": {
+     "documents_sent": [
+      14,
+      500
+     ],
+     "not_fully_right_flagged": [
+      14,
+      34
+     ],
+     "flagged_not_fully_right": [
+      14,
+      14
+     ]
+    },
+    "white_circle": {
+     "documents_sent": [
+      66,
+      500
+     ],
+     "not_fully_right_flagged": [
+      22,
+      34
+     ],
+     "flagged_not_fully_right": [
+      22,
+      66
+     ]
+    },
+    "either": {
+     "documents_sent": [
+      71,
+      500
+     ],
+     "not_fully_right_flagged": [
+      27,
+      34
+     ],
+     "flagged_not_fully_right": [
+      27,
+      71
+     ]
+    }
+   },
+   "models": {
+    "anthropic_claude-haiku-5.5": {
+     "api_alone": {
+      "doc_exact_rate": 0.828,
+      "strict_f1": 0.9823,
+      "value_f1": 0.9916,
+      "documents_exact": 414,
+      "eval_only_families_exact": [
+       81,
+       103
+      ],
+      "cost_per_document_usd": 0.0003886
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.9959,
+      "value_f1": 0.9967,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 1.13e-05
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.936,
+      "strict_f1": 0.9933,
+      "value_f1": 0.9965,
+      "documents_exact": 468,
+      "eval_only_families_exact": [
+       92,
+       103
+      ],
+      "api_cost_per_document_usd": 5.25e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.944,
+      "strict_f1": 0.9947,
+      "value_f1": 0.9962,
+      "documents_exact": 472,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 5.62e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.116,
+      "ci95": [
+       0.086,
+       0.146
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.008,
+      "ci95": [
+       -0.026,
+       0.01
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.108,
+      "ci95": [
+       0.076,
+       0.14
+      ]
+     }
+    },
+    "deepseek_deepseek-v4.1-flash": {
+     "api_alone": {
+      "doc_exact_rate": 0.902,
+      "strict_f1": 0.9887,
+      "value_f1": 0.9896,
+      "documents_exact": 451,
+      "eval_only_families_exact": [
+       92,
+       103
+      ],
+      "cost_per_document_usd": 0.0003192
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.95,
+      "strict_f1": 0.9957,
+      "value_f1": 0.9965,
+      "documents_exact": 475,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 8.8e-06
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.938,
+      "strict_f1": 0.9947,
+      "value_f1": 0.9968,
+      "documents_exact": 469,
+      "eval_only_families_exact": [
+       95,
+       103
+      ],
+      "api_cost_per_document_usd": 4.33e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.948,
+      "strict_f1": 0.9964,
+      "value_f1": 0.9968,
+      "documents_exact": 474,
+      "eval_only_families_exact": [
+       97,
+       103
+      ],
+      "api_cost_per_document_usd": 4.62e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.046,
+      "ci95": [
+       0.024,
+       0.068
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.002,
+      "ci95": [
+       -0.02,
+       0.016
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.036,
+      "ci95": [
+       0.012,
+       0.06
+      ]
+     }
+    },
+    "google_gemma-4-31b-it": {
+     "api_alone": {
+      "doc_exact_rate": 0.896,
+      "strict_f1": 0.9873,
+      "value_f1": 0.9953,
+      "documents_exact": 448,
+      "eval_only_families_exact": [
+       91,
+       103
+      ],
+      "cost_per_document_usd": 0.0002893
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.9956,
+      "value_f1": 0.9964,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 8.2e-06
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.94,
+      "strict_f1": 0.9935,
+      "value_f1": 0.9971,
+      "documents_exact": 470,
+      "eval_only_families_exact": [
+       96,
+       103
+      ],
+      "api_cost_per_document_usd": 3.89e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.95,
+      "strict_f1": 0.9952,
+      "value_f1": 0.9971,
+      "documents_exact": 475,
+      "eval_only_families_exact": [
+       98,
+       103
+      ],
+      "api_cost_per_document_usd": 4.19e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.054,
+      "ci95": [
+       0.03,
+       0.078
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.002,
+      "ci95": [
+       -0.022,
+       0.016
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.044,
+      "ci95": [
+       0.018,
+       0.07
+      ]
+     }
+    },
+    "meta-llama_llama-4-scout": {
+     "api_alone": {
+      "doc_exact_rate": 0.596,
+      "strict_f1": 0.9461,
+      "value_f1": 0.9648,
+      "documents_exact": 298,
+      "eval_only_families_exact": [
+       57,
+       103
+      ],
+      "cost_per_document_usd": 0.0001947
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.938,
+      "strict_f1": 0.994,
+      "value_f1": 0.9959,
+      "documents_exact": 469,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "api_cost_per_document_usd": 5.5e-06
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.902,
+      "strict_f1": 0.9893,
+      "value_f1": 0.9946,
+      "documents_exact": 451,
+      "eval_only_families_exact": [
+       87,
+       103
+      ],
+      "api_cost_per_document_usd": 2.65e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.906,
+      "strict_f1": 0.9903,
+      "value_f1": 0.9939,
+      "documents_exact": 453,
+      "eval_only_families_exact": [
+       88,
+       103
+      ],
+      "api_cost_per_document_usd": 2.84e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.31,
+      "ci95": [
+       0.268,
+       0.352
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.032,
+      "ci95": [
+       -0.052,
+       -0.012
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.306,
+      "ci95": [
+       0.262,
+       0.348
+      ]
+     }
+    },
+    "mistralai_mistral-small-2603": {
+     "api_alone": {
+      "doc_exact_rate": 0.59,
+      "strict_f1": 0.9421,
+      "value_f1": 0.9777,
+      "documents_exact": 295,
+      "eval_only_families_exact": [
+       44,
+       103
+      ],
+      "cost_per_document_usd": 0.0003589
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.942,
+      "strict_f1": 0.9943,
+      "value_f1": 0.9964,
+      "documents_exact": 471,
+      "eval_only_families_exact": [
+       89,
+       103
+      ],
+      "api_cost_per_document_usd": 1.03e-05
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.89,
+      "strict_f1": 0.9854,
+      "value_f1": 0.9939,
+      "documents_exact": 445,
+      "eval_only_families_exact": [
+       82,
+       103
+      ],
+      "api_cost_per_document_usd": 4.95e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.896,
+      "strict_f1": 0.9868,
+      "value_f1": 0.9938,
+      "documents_exact": 448,
+      "eval_only_families_exact": [
+       82,
+       103
+      ],
+      "api_cost_per_document_usd": 5.31e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.306,
+      "ci95": [
+       0.266,
+       0.346
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.046,
+      "ci95": [
+       -0.068,
+       -0.026
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.3,
+      "ci95": [
+       0.258,
+       0.342
+      ]
+     }
+    },
+    "openai_gpt-5.6-luna": {
+     "api_alone": {
+      "doc_exact_rate": 0.774,
+      "strict_f1": 0.9694,
+      "value_f1": 0.9786,
+      "documents_exact": 387,
+      "eval_only_families_exact": [
+       82,
+       103
+      ],
+      "cost_per_document_usd": 0.0005638
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.952,
+      "strict_f1": 0.9948,
+      "value_f1": 0.9963,
+      "documents_exact": 476,
+      "eval_only_families_exact": [
+       93,
+       103
+      ],
+      "api_cost_per_document_usd": 1.62e-05
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.916,
+      "strict_f1": 0.9914,
+      "value_f1": 0.9952,
+      "documents_exact": 458,
+      "eval_only_families_exact": [
+       94,
+       103
+      ],
+      "api_cost_per_document_usd": 7.61e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.926,
+      "strict_f1": 0.9931,
+      "value_f1": 0.9952,
+      "documents_exact": 463,
+      "eval_only_families_exact": [
+       96,
+       103
+      ],
+      "api_cost_per_document_usd": 8.22e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.152,
+      "ci95": [
+       0.12,
+       0.184
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.026,
+      "ci95": [
+       -0.05,
+       -0.002
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.142,
+      "ci95": [
+       0.108,
+       0.176
+      ]
+     }
+    },
+    "openai_gpt-oss-120b": {
+     "api_alone": {
+      "doc_exact_rate": 0.68,
+      "strict_f1": 0.9652,
+      "value_f1": 0.9738,
+      "documents_exact": 340,
+      "eval_only_families_exact": [
+       66,
+       103
+      ],
+      "cost_per_document_usd": 0.0003063
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.946,
+      "strict_f1": 0.9951,
+      "value_f1": 0.996,
+      "documents_exact": 473,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "api_cost_per_document_usd": 8.1e-06
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.904,
+      "strict_f1": 0.9897,
+      "value_f1": 0.9923,
+      "documents_exact": 452,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "api_cost_per_document_usd": 4.14e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.912,
+      "strict_f1": 0.9912,
+      "value_f1": 0.9921,
+      "documents_exact": 456,
+      "eval_only_families_exact": [
+       91,
+       103
+      ],
+      "api_cost_per_document_usd": 4.46e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.232,
+      "ci95": [
+       0.194,
+       0.272
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.034,
+      "ci95": [
+       -0.056,
+       -0.012
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.224,
+      "ci95": [
+       0.184,
+       0.264
+      ]
+     }
+    },
+    "qwen_qwen3.5-9b": {
+     "api_alone": {
+      "doc_exact_rate": 0.492,
+      "strict_f1": 0.7805,
+      "value_f1": 0.9699,
+      "documents_exact": 246,
+      "eval_only_families_exact": [
+       40,
+       103
+      ],
+      "cost_per_document_usd": 0.0001786
+     },
+     "quote_check": {
+      "doc_exact_rate": 0.942,
+      "strict_f1": 0.9865,
+      "value_f1": 0.9957,
+      "documents_exact": 471,
+      "eval_only_families_exact": [
+       90,
+       103
+      ],
+      "api_cost_per_document_usd": 4.2e-06
+     },
+     "white_circle": {
+      "doc_exact_rate": 0.876,
+      "strict_f1": 0.9489,
+      "value_f1": 0.9906,
+      "documents_exact": 438,
+      "eval_only_families_exact": [
+       81,
+       103
+      ],
+      "api_cost_per_document_usd": 2.26e-05
+     },
+     "either": {
+      "doc_exact_rate": 0.882,
+      "strict_f1": 0.9477,
+      "value_f1": 0.9903,
+      "documents_exact": 441,
+      "eval_only_families_exact": [
+       82,
+       103
+      ],
+      "api_cost_per_document_usd": 2.41e-05
+     },
+     "either_minus_api_alone": {
+      "difference": 0.39,
+      "ci95": [
+       0.348,
+       0.434
+      ]
+     },
+     "either_minus_quote_check": {
+      "difference": -0.06,
+      "ci95": [
+       -0.082,
+       -0.038
+      ]
+     },
+     "white_circle_minus_api_alone": {
+      "difference": 0.384,
+      "ci95": [
+       0.342,
+       0.43
+      ]
+     }
+    }
+   },
+   "not_fully_right_documents": {}
+  }
+ }
+}

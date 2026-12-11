@@ -581,6 +581,116 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 <p>On seed 4, replacing flagged fields with DeepSeek's answers gives 0.952 (476 of 500), against groundex alone at 0.932 (466) and DeepSeek alone at 0.902 (451). Paired by document, the gains are 0.02 (95% interval 0.008 to 0.032) and 0.05 (0.02 to 0.08). On the two unseen families, field replacement gets 92 of 103 right, matching DeepSeek alone (groundex alone 88; whole-document replacement 93). Strict F1 rises from 0.9932 to 0.996. Field replacement with every API model raises document exact to 0.946 to 0.954.</p>
 <p>On the specimen forms, field replacement gets 14 of 22 right (0.6364), 0.1818 above groundex alone (0.0455 to 0.3636) and 0.0909 below DeepSeek alone (-0.3182 to 0.1818). Whole-document replacement gets 16 of 22 (0.7273), matching DeepSeek alone (0.0; -0.1818 to 0.1818). Our check accepted 7 of groundex's 9 wrong values: 4 survive field replacement within flagged forms, and 3 belong to unflagged forms. Results on the forms follow the API model's own accuracy.</p>
 <p>The table gives API costs only. Adding groundex's L4 GPU time, excluding model loading, brings the cost to $0.00048 per seed-4 document against $0.00032 for DeepSeek alone, and $0.00109 per form against $0.00035. We spend more but keep 13 of the 22 forms and 486 of the 500 generated documents local. Seed 4 comes from our generator. We chose DeepSeek using the same 22 forms that helped us select groundex's checkpoint, and this small set gives wide intervals.</p>
+<h3>White Circle as a second router</h3>
+<p>We registered this check before any White Circle call (<code>20261211-wc-router</code>; <code>scripts/wc_router.py</code>, <code>results/wc_router.json</code>, verdicts in <code>runs/20261211-wc-router/</code>). Using the cascade's saved model replies, we checked each of groundex's 522 evaluation replies once with our four unchanged policies (<code>configs/whitecircle_policies.json</code>) through Halo's scorer on Modal CPU. No check failed. White Circle's API receives every document and reply, defeating the purpose of keeping documents local. The tables count documents sent to DeepSeek. We route whole documents because White Circle judges replies rather than fields.</p>
+<p>On the 22 forms, <code>value_support</code>, <code>field_match</code>, <code>unstated_field</code> and <code>missed_field</code> flagged 4, 5, 9 and 2 replies respectively; on seed 4, the counts were 10, 20, 50 and 16.</p>
+<table>
+<thead>
+<tr>
+<th>Router (flagged documents sent whole to DeepSeek-V4.1-Flash)</th>
+<th style="text-align: right;">22 forms: sent to DeepSeek</th>
+<th style="text-align: right;">22 forms: not fully right documents flagged</th>
+<th style="text-align: right;">22 forms: every field right</th>
+<th style="text-align: right;">Seed 4: sent to DeepSeek</th>
+<th style="text-align: right;">Seed 4: not fully right documents flagged</th>
+<th style="text-align: right;">Seed 4: every field right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quote check</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8 of 12</td>
+<td style="text-align: right;">0.7273</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">14 of 34</td>
+<td style="text-align: right;">0.95</td>
+</tr>
+<tr>
+<td>White Circle</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8 of 12</td>
+<td style="text-align: right;">0.8182</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">22 of 34</td>
+<td style="text-align: right;">0.938</td>
+</tr>
+<tr>
+<td>Either</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10 of 12</td>
+<td style="text-align: right;">0.8182</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">27 of 34</td>
+<td style="text-align: right;">0.948</td>
+</tr>
+</tbody>
+</table>
+<p>White Circle alone flagged <code>real-0001</code> and <code>real-0013</code>, two of the three forms with missed stated fields. Our quote check ignores nulls. White Circle's <code>unstated_field</code> policy also flagged both, unsupported by the labels, and its verdicts do not name fields. The quote check alone flagged <code>real-0005</code> and <code>real-0009</code>. Neither caught <code>real-0003</code> (billing office as seller, payee's address as buyer's) or <code>real-0021</code> (pick-up location as merchant's address).</p>
+<p>Combining checks with DeepSeek gets 18 of 22 right against 16 for either DeepSeek alone or quote-check routing. Both gains are 0.0909 (95% interval 0.0 to 0.2273), within noise and resting on two forms. Strict F1 reaches 0.9667 against 0.9632 and 0.9527 respectively.</p>
+<table>
+<thead>
+<tr>
+<th>API model</th>
+<th style="text-align: right;">22 forms fully right: quote check / either</th>
+<th style="text-align: right;">Seed 4 fully right: quote check / either</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-V4.1-Flash</td>
+<td style="text-align: right;">16 / 18</td>
+<td style="text-align: right;">475 / 474</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td style="text-align: right;">14 / 15</td>
+<td style="text-align: right;">476 / 472</td>
+</tr>
+<tr>
+<td>Gemini 3.8 Flash</td>
+<td style="text-align: right;">15 / 15</td>
+<td style="text-align: right;">not run</td>
+</tr>
+<tr>
+<td>GPT-5.6 Terra</td>
+<td style="text-align: right;">16 / 15</td>
+<td style="text-align: right;">not run</td>
+</tr>
+<tr>
+<td>GPT-5.6 Luna</td>
+<td style="text-align: right;">15 / 14</td>
+<td style="text-align: right;">476 / 463</td>
+</tr>
+<tr>
+<td>Gemma 4 31B</td>
+<td style="text-align: right;">11 / 10</td>
+<td style="text-align: right;">476 / 475</td>
+</tr>
+<tr>
+<td>gpt-oss-120b</td>
+<td style="text-align: right;">11 / 10</td>
+<td style="text-align: right;">473 / 456</td>
+</tr>
+<tr>
+<td>Mistral Small (2603)</td>
+<td style="text-align: right;">11 / 10</td>
+<td style="text-align: right;">471 / 448</td>
+</tr>
+<tr>
+<td>Llama 4 Scout</td>
+<td style="text-align: right;">9 / 8</td>
+<td style="text-align: right;">469 / 453</td>
+</tr>
+<tr>
+<td>Qwen3.5-9B</td>
+<td style="text-align: right;">10 / 9</td>
+<td style="text-align: right;">471 / 441</td>
+</tr>
+</tbody>
+</table>
+<p>Adding White Circle loses one form with seven of the other nine API models. Claude Haiku 5.5 gains one, and Gemini 3.8 Flash ties. On seed 4, all eight models score lower, significantly so for five (for example Qwen3.5-9B: -0.06, interval -0.082 to -0.038); with DeepSeek the difference is -0.002 (-0.02 to 0.016). The <code>missed_field</code> policy flagged 16 replies, including 2 of the 6 with missed stated fields. On the two unseen families, combining checks with DeepSeek gets 97 of 103 against 93; on the other eight, 377 of 397 against 382.</p>
+<p>White Circle's list price ($0.0025 a check) is about seven times DeepSeek's entire cost per form ($0.000352), although $0 was billed under the hackathon's credits. Seed 4 comes from our generator, the 22 forms helped select both groundex and DeepSeek, and both models' replies had already been scored. We keep the quote check as the cascade's router.</p>
 <h2>Real applications tried</h2>
 <p>A further check examined new documents, most of them of new kinds, without gold labels. Firecrawl was used to find and scrape 18 additional public US federal specimen documents. Of these, 14 were usable: two scrapes contained only images, one was a download page and one was a reading guide with no filled values.</p>
 <p>The documents include a Social Security Statement; electricity, water and natural-gas bills; a federal student-loan billing statement; two mortgage loan estimates and three closing disclosures; two FDIC deposit-insurance assessment invoices; a Department of Defense civilian leave and earnings statement; and a Medicare premium bill.</p>
@@ -1257,8 +1367,8 @@ img { max-width: 100%; height: auto; display: block; margin: 20px auto; border: 
 </tr>
 <tr>
 <td>White Circle</td>
-<td>Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3. The seed-42 arms A and B3 are published as study models. The policies: <a href="https://github.com/tanishqbaweja/halo/blob/work/groundex/configs/whitecircle_policies.json"><code>groundex/configs/whitecircle_policies.json</code></a>. For B3's reward White Circle scored the 1,519 distinct replies in groups whose citation reward differs.</td>
-<td>3,153 checks by 2026-12-09; $0 billed (about $7.9 at White Circle's list price of $0.0025 a check).</td>
+<td>Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies and a monitor of every checkpoint of arms A and B3. The seed-42 arms A and B3 are published as study models. The policies: <a href="https://github.com/tanishqbaweja/halo/blob/work/groundex/configs/whitecircle_policies.json"><code>groundex/configs/whitecircle_policies.json</code></a>. For B3's reward White Circle scored the 1,519 distinct replies in groups whose citation reward differs. After training, the same policies were tested as a second router for the cascade on groundex's 522 evaluation replies (<code>20261211-wc-router</code>): within noise with DeepSeek on the forms, below the quote check alone with most API models, and White Circle's API sees every document, so the cascade keeps the quote check.</td>
+<td>3,677 checks by 2026-12-11; $0 billed (about $9.2 at White Circle's list price of $0.0025 a check).</td>
 <td>Judges whether an answer is grounded beyond what code can check. In the study it penalised fewer honest answers than the code-only control (175 replies against 873).</td>
 </tr>
 <tr>

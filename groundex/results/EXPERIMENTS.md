@@ -1927,3 +1927,47 @@ agent. This check adds new public documents and replaces the judges with three o
 - Cost: about 522 White Circle requests ($1.31 to $5.22 at the list price of $0.0025, by request or by policy; the
   credits cover it, cap $100), Modal CPU under $0.2. Reported whatever it shows: results/wc_router.json, by
   scripts/wc_router.py; verdicts in runs/20261211-wc-router/.
+
+## 20261211-wc-router results (2026-12-11 06:57 IST)
+- Run as registered (scripts/wc_router.py; results/wc_router.json; verdicts in runs/20261211-wc-router/): White Circle
+  checked all 22 + 500 groundex replies, 0 errors (its usage counter: 3,677 message checks in 30 days, up from 3,153
+  on 2026-12-09; $0 billed; about $9.2 at the list price of $0.0025 a check). Policy flags on the 22: value_support 4, field_match 5,
+  unstated_field 9, missed_field 2; on seed 4: value_support 10, field_match 20, unstated_field 50, missed_field 16.
+- Routers on the 22 (groundex is not fully right on 12): quote check sends 9, flags 8 of the 12 not fully right, 8 of its 9 flags on them;
+  White Circle sends 9, flags 8 of the 12 not fully right, 8 of its 9 flags on them; either sends 12, flags 10 of the 12 not fully right, 10 of its 12 flags on them.
+  Flagged by White Circle only: real-0001, real-0013; by the quote check only: real-0005, real-0009; by neither: real-0003, real-0021.
+- Primary, DeepSeek-V4.1-Flash, routed documents sent whole, document exact on the 22: either 0.8182 (18), White
+  Circle 0.8182 (18), quote check 0.7273 (16), DeepSeek alone 0.7273 (16), groundex alone
+  0.4545 (10). Either minus DeepSeek alone 0.0909 (0.0 to 0.2273); either minus the quote check
+  0.0909 (0.0 to 0.2273); White Circle minus DeepSeek alone 0.0909 (-0.0909 to 0.2727). Strict F1: either
+  0.9667, quote check 0.9527, DeepSeek alone 0.9632.
+- Seed 4 (groundex not fully right on 34 of 500): quote check sends 14, flags 14 of the 34 not fully right, 14 of its 14 flags on them;
+  White Circle sends 66, flags 22 of the 34 not fully right, 22 of its 66 flags on them; either sends 71, flags 27 of the 34 not fully right, 27 of its 71 flags on them. Document exact: either
+  0.948 (474), White Circle 0.938 (469), quote check 0.95 (475), DeepSeek alone 0.902 (451).
+  Either minus DeepSeek alone 0.046 (0.024 to 0.068); either minus the quote check -0.002 (-0.02 to 0.016).
+  On the two families never seen in training: either 97, quote check 93, DeepSeek alone
+  92, groundex alone 88 of 103.
+- API cost per document of the routed documents with DeepSeek: the 22 $0.0002184 (either) against
+  $0.0001691 (quote check); seed 4 $0.0000462 against $0.0000088.
+- Secondary models: on the 22, the either router scores at least as high as the model alone with 9 of 9, but against
+  the quote check alone it loses one form with 7 of the 9 other models (Claude Haiku 5.5 gains one, Gemini 3.8 Flash
+  ties). On seed 4 it is below the quote check alone with all eight models, by -0.002 with DeepSeek and significantly
+  with five (Qwen3.5-9B -0.06, -0.082 to -0.038; Mistral Small -0.046, -0.068 to -0.026; gpt-oss-120b -0.034; Llama 4
+  Scout -0.032; GPT-5.6 Luna -0.026).
+- Reading: White Circle's check is not a good router here. Its API receives every document (the prompt with the
+  document, and the reply), so routing on it gives up the local-first point: the counts of documents sent are
+  documents sent to the API model. With DeepSeek it adds two forms the quote check does not flag, real-0001 and
+  real-0013, two of the three forms where groundex left a stated field empty (the quote check never checks a null;
+  White Circle's unstated_field policy also flagged both, which the labels do not support, and its verdicts do not
+  name fields): 18 against 16 of 22, within noise (the interval reaches 0 and the gain rests on two forms). With seven
+  of the other nine API models it loses a form against the quote check alone, and on seed 4 it is below the quote
+  check with every model; there its missed_field policy flagged 16 replies, 2 of the 6 that left a stated field empty.
+  On seed 4's two never-trained families either gives 97 against 93 of 103 (quote check), on the other eight 377
+  against 382 of 397. Neither check flagged real-0003 (the billing office taken as the seller and the payee's address
+  as the buyer's) or real-0021 (the pick-up location taken as the merchant's address). White Circle's list price,
+  $0.0025 a check, is about seven times DeepSeek's whole cost per form ($0.000352); $0 was billed under the
+  hackathon's credits. The cascade keeps the quote check as its router.
+- Corrected before publication, after a separate review: the first version of this reading called the router a gain,
+  did not say that White Circle sees every document, compared the other models only with the API model alone, and
+  misdescribed real-0003 and real-0021; scripts/wc_router.py now also counts a verdict that carries an error as not
+  flagged (none here).

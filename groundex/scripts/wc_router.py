@@ -71,7 +71,7 @@ def run_set(name: str, items: list[dict[str, Any]], wc: dict[str, dict[str, Any]
     ids = [it["id"] for it in items]
     g_m, g_ok = C.metrics(items, g)
     qc = {it["id"]: route(it["document"], it["fields"], g[it["id"]])[0] for it in items}
-    errors = [i for i in ids if wc.get(i, {}).get("score") is None]
+    errors = [i for i in ids if wc.get(i, {}).get("score") is None or wc.get(i, {}).get("error")]
     flags = {i: (wc.get(i) or {}).get("flags") or {} for i in ids}
     wcf = {i: i not in errors and any(flags[i].get(p, 0) for p in POLICIES) for i in ids}
     routed = {"quote_check": qc, "white_circle": wcf, "either": {i: qc[i] or wcf[i] for i in ids}}
