@@ -2086,3 +2086,18 @@ agent. This check adds new public documents and replaces the judges with three o
 - Reported per set and unit: maximum, 99th percentile and mean of each prompt's highest Jaccard, prompts at or above
   0.5 and 0.8, the most similar pair, mean and maximum containment; results/prompt_similarity.json. Reported whatever
   it shows. CPU only, no cost.
+
+## 20261211-prompt-similarity results (2026-12-11 19:08 IST)
+- Run as registered (scripts/similarity_max.py --unit user --unit prompt; results/prompt_similarity.json; log in
+  results/runs/20261211-prompt-similarity/run.log), against the 5841 training rows with a document. The document unit
+  of the same script reproduces the published eval-seed-1 entry of results/similarity.json exactly.
+- User message (instructions, field list, document): eval seeds 1-6 max 0.5317 to 0.5621, 99th percentile 0.5194 to
+  0.5277, mean 0.3632 to 0.3779; 20 to 30 of each seed's 500 prompts at or above 0.5, none at or above 0.8. The 4,000
+  fresh documents: max 0.5883, 251 at or above 0.5. Real 22: max 0.5359 (2 at or above 0.5); public 14 and 27: max
+  0.2852 and 0.3776; SROIE 712: max 0.495.
+- System and user messages together: eval seeds 1-6 max 0.5516 to 0.5855, 50 to 68 of 500 at or above 0.5, none at
+  or above 0.8; the 4,000 fresh documents max 0.6068 (584 at or above 0.5); real 22 max 0.5529; SROIE max 0.534.
+- Reading: every prompt carries the same instructions (and the same system prompt), which sets a floor under any
+  pair; the field lists add more within a family. No evaluation prompt in any set reaches 0.8, the Jaccard threshold of
+  our MinHash check (groundex.dedup), so a near-duplicate check on whole prompts at that threshold flags none. The
+  documents alone stay at most 0.0604 (20261211-similarity).
