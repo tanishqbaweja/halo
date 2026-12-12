@@ -2280,3 +2280,17 @@ agent. This check adds new public documents and replaces the judges with three o
   run. Nothing was sampled or scored. Its partial checkpoints were deleted and the same run (grpo-b3-mon-s2026, the
   same rows, recipe and training seed 2026) was started again from scratch at 05:59 IST; the rule and test are
   unchanged. The stopped run's log is kept (results/runs/20261212-wc-<redacted>/modal-train-b3-stopped.log).
+
+## 2026-12-12 06:15 IST: the showcase's quote check reads Halo's GRPO completions files (p27)
+- A judge suggested a tool for Halo users. Halo's GRPO trainers write <output_dir>/completions/completions_<step>.parquet
+  (step, the chat-templated prompt, completion, one column per reward, advantage). The Quote check page now reads such
+  files in the browser (several at once), finds groundex's prompt in each row, checks the completion with groundex's
+  own quote check, and shows the acceptance rate by step (table and chart); a row without groundex's prompt is listed
+  as not checkable. Published before 06:14 IST (the source copy of 06:14 holds it); its credits appear in the next usage reading.
+- Example file (groundex/explorer/halo-completions-example.parquet, scripts/halo_completions_example.py): saved
+  replies, not a training run: step 0 the base model's replies to the 20 specimen forms published as text, step 1
+  groundex's, the prompts rendered with the released model's chat template, the reward column groundex's citation
+  reward. On the live page it gives 122 answered fields, 81 accepted (66.4%) at step 0 and 128, 117 (91.4%) at step
+  1, the same counts as groundex.quote_check.check run in Python on the same rows.
+- The source copy (groundex/explorer/lovable-src/) refreshed from /source/all: 167 files (the reader, its chart and a
+  test added); no key-shaped string and none of our .env values in any file.

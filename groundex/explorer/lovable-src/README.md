@@ -2,7 +2,7 @@
 
 Every file of the showcase app ([groundex-results-atlas.lovable.app](https://groundex-results-atlas.lovable.app)), as
 its own Source page collects them (`/source`, with every file on one server-rendered page at `/source/all`), copied
-on 2026-12-12: 163 files, everything under `src/` (routes, server routes, components, helpers, tests) and the root
+on 2026-12-12 (last at 06:14 IST): 167 files, everything under `src/` (routes, server routes, components, helpers, tests) and the root
 config files (`package.json`, `vite.config.ts`, `tsconfig.json`, `components.json`, `eslint.config.js`). The app was
 built by prompting Lovable and lives in Lovable; its project is not synced to a repository, so this copy is here for
 reading and checking. Building it needs Lovable Cloud's environment (database, server secrets), which is not copied.
