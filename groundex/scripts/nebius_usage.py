@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RUN = ROOT / "results" / "runs" / "20261211-nebius-usage"
+DEFINER = "openai/gpt-oss-120b"  # the field writer of 20261210-apps-panel and 20261211-business-docs
 # (results file, path of its Token Factory cost in USD, what ran)
 CHECKS = [
     (
@@ -68,6 +69,20 @@ def main() -> int:
         for k in keys:
             v = v[k]
         checks.append({"what": what, "file": path, "cost_usd": round(float(v), 4)})
+    # the paused 20261211-business-docs check: its field writer's replies, with their recorded tokens
+    path = "results/runs/20261211-business-docs/definer-replies.jsonl"
+    usage = [json.loads(x).get("usage") or {} for x in (ROOT / path).read_text(encoding="utf-8").splitlines() if x]
+    p_in, p_out = prices[DEFINER]
+    tok_in, tok_out = sum(u.get("prompt_tokens", 0) for u in usage), sum(u.get("completion_tokens", 0) for u in usage)
+    checks.append(
+        {
+            "what": f"20261211-business-docs (paused): the field writer ({DEFINER}) on {len(usage)} scraped pages",
+            "file": path,
+            "prompt_tokens": tok_in,
+            "completion_tokens": tok_out,
+            "cost_usd": round((tok_in * p_in + tok_out * p_out) / 1e6, 4),
+        }
+    )
     total = round(rw_total + sum(c["cost_usd"] for c in checks), 4)
     out = {
         "what": "The entry's Nebius Token Factory use, from recorded token counts at catalog prices (upper bounds)",

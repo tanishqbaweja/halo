@@ -2250,3 +2250,33 @@ agent. This check adds new public documents and replaces the judges with three o
   (valid replies below 95%, or more unstated fields answered, or fewer documents with every field right)?
 - Cost: about $3 of H100 training, $1.5 sampling and $1 testing on Modal; about 500-1,000 White Circle checks ($0
   billed). Reported whatever it shows; base-against-checkpoint points go in the manifest, labelled.
+
+## Platform usage readings (2026-12-12 05:06-05:33 IST; accounting, no new calls)
+- Modal: the billing report through 2026-12-11 (Modal's days are UTC): $130.67 metered on the entry's apps (credits,
+  and Modal's free allowance for network egress, $1.77 of it), $0 billed; 163 app runs, 128 matched to a run folder ($130.00) and 35 small ones not ($0.66: three
+  evaluations of 2026-12-07 whose logs were not kept, the demo's cost-guard cron, CPU jobs). The ids of two 12-11 apps
+  whose logs were not kept (the early-stop test, the snapshot check) are taken from the report into their run
+  folders. results/runs/20261212-modal-usage/report.json, results/modal_usage.json (scripts/modal_usage.py).
+- OpenRouter: the key's usage $6.9911 at 05:06 IST, split by the logged readings: $2.48 by 2026-12-05 (Claude Sonnet
+  5.5 references and the dropped Mistral Large 4.0 attempt, about $0.70 of it), $0.79 to 2026-12-10 18:46 (the blind
+  labelling of the 22), $1.58 the ten-model comparison, $2.14 the labels for the 41, $0.0011 since (the showcase's
+  requests). results/openrouter_usage.json (scripts/openrouter_usage.py).
+- Firecrawl: the team's balance 10,124 of 11,000 at 05:06 IST, 876 credits used: 728 for the evaluations to
+  2026-12-10 13:05, 16 for the first tests of the showcase's fetch, 131 for the paused 20261211-business-docs check and
+  showcase fetches, 1 for the rebuild re-check; none since. results/firecrawl_usage.json (scripts/firecrawl_usage.py).
+- Nebius Token Factory: $13.1182 for the calls whose tokens were recorded, at catalog prices, now including the paused
+  business-documents check's field writer (41 calls, 227,348 prompt and 29,143 completion tokens, $0.0516; its replies
+  published in results/runs/20261211-business-docs/definer-replies.jsonl). results/nebius_usage.json.
+- Lovable: the usage report at 05:19 IST: 98 credits in the last 30 days, all on the showcase, 32.6 left.
+  results/runs/20261212-lovable-usage/ (reading.json and a screenshot of the two panels).
+- The showcase (prompt p26, published 05:30 IST): its headline now reads "Every value comes with a quote you can
+  check."; its Source page shows all 163 files of the app as deployed, every one on the server-rendered /source/all,
+  copied to groundex/explorer/lovable-src/ by scripts/lovable_source_all.py (no file holds a key-shaped string or any
+  of our .env values).
+
+## 20261212-wc-<redacted>: the first launch stopped (2026-12-12 05:59 IST; nothing measured)
+- The training launched at 05:10 IST stopped at 05:18 IST, at about step 43 of 340, when the local Modal client that
+  started it was ended (a time limit on the client, our mistake); with that client gone, Modal stopped the detached
+  run. Nothing was sampled or scored. Its partial checkpoints were deleted and the same run (grpo-b3-mon-s2026, the
+  same rows, recipe and training seed 2026) was started again from scratch at 05:59 IST; the rule and test are
+  unchanged. The stopped run's log is kept (results/runs/20261212-wc-<redacted>/modal-train-b3-stopped.log).

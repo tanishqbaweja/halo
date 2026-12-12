@@ -1,0 +1,100 @@
+{
+ "what": "The entry's Firecrawl use: the team's credit balance at each logged reading, split by interval",
+ "readings": [
+  {
+   "ist": "2026-12-04",
+   "credits_left": 11000,
+   "source": "the team's starting balance (plan 1,000 + 10,000 granted)"
+  },
+  {
+   "ist": "2026-12-05 22:06",
+   "credits_left": 10817,
+   "source": "EXPERIMENTS.md, Platform usage (22:06)"
+  },
+  {
+   "ist": "2026-12-07 13:39",
+   "credits_left": 10562,
+   "source": "BUDGET.md ledger, actuals of 2026-12-07 13:39 (after 20261207-public-docs)"
+  },
+  {
+   "ist": "2026-12-10 13:05",
+   "credits_left": 10272,
+   "source": "BUDGET.md ledger, after 20261210-apps-panel"
+  },
+  {
+   "ist": "2026-12-10 19:08",
+   "credits_left": 10256,
+   "source": "BUDGET.md ledger, D36"
+  },
+  {
+   "ist": "2026-12-11 15:21",
+   "credits_left": 10125,
+   "source": "EXPERIMENTS.md, 20261211-business-docs status"
+  },
+  {
+   "ist": "2026-12-11 20:05",
+   "credits_left": 10124,
+   "source": "EXPERIMENTS.md, 20261211-real-rebuild-v2"
+  },
+  {
+   "ist": "2026-12-12 05:06",
+   "credits_left": 10124,
+   "source": "this script, Firecrawl's team credit-usage endpoint"
+  }
+ ],
+ "intervals": [
+  {
+   "from_ist": "2026-12-04",
+   "to_ist": "2026-12-05 22:06",
+   "credits": 183,
+   "what": "scrapes of the 24 specimen forms (22 kept) and the pointer-rebuild tests",
+   "reading_source": "EXPERIMENTS.md, Platform usage (22:06)"
+  },
+  {
+   "from_ist": "2026-12-05 22:06",
+   "to_ist": "2026-12-07 13:39",
+   "credits": 255,
+   "what": "searches and 18 scrapes for the first judged check (14 public documents kept)",
+   "reading_source": "BUDGET.md ledger, actuals of 2026-12-07 13:39 (after 20261207-public-docs)"
+  },
+  {
+   "from_ist": "2026-12-07 13:39",
+   "to_ist": "2026-12-10 13:05",
+   "credits": 290,
+   "what": "58 searches and 45 scrapes for the larger judged check (27 documents kept)",
+   "reading_source": "BUDGET.md ledger, after 20261210-apps-panel"
+  },
+  {
+   "from_ist": "2026-12-10 13:05",
+   "to_ist": "2026-12-10 19:08",
+   "credits": 16,
+   "what": "the first tests of the showcase's URL fetch (Firecrawl through Lovable Cloud)",
+   "reading_source": "BUDGET.md ledger, D36"
+  },
+  {
+   "from_ist": "2026-12-10 19:08",
+   "to_ist": "2026-12-11 15:21",
+   "credits": 131,
+   "what": "the paused 20261211-business-docs check (30 searches, 38 scrapes) and showcase fetches",
+   "reading_source": "EXPERIMENTS.md, 20261211-business-docs status"
+  },
+  {
+   "from_ist": "2026-12-11 15:21",
+   "to_ist": "2026-12-11 20:05",
+   "credits": 1,
+   "what": "the pointer rebuild re-checked on Firecrawl's v2 API (one scrape)",
+   "reading_source": "EXPERIMENTS.md, 20261211-real-rebuild-v2"
+  },
+  {
+   "from_ist": "2026-12-11 20:05",
+   "to_ist": "2026-12-12 05:06",
+   "credits": 0,
+   "what": "visitors' fetches on the showcase's Try it page (at most 100 credits a day)",
+   "reading_source": "this script, Firecrawl's team credit-usage endpoint"
+  }
+ ],
+ "credits_used": 876,
+ "evaluations_to_2026_12_10": 728,
+ "read_at_ist": "2026-12-12 05:06",
+ "cap_credits": 3000
+}

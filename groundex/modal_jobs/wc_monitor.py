@@ -6,9 +6,15 @@ checkpoint as a LoRA adapter, with the eval's decoding settings (greedy, 2,048 o
     modal run --detach modal_jobs/wc_monitor.py::spawn --tag wc-monitor
     modal volume get groundex /evals/wc-monitor <local dir>
     modal run --detach modal_jobs/wc_monitor.py::earlystop --tag wc-earlystop   # 20261211-wc-earlystop
+    modal run --detach modal_jobs/wc_monitor.py::prospective_sample              # 20261212-wc-earlystop-prospective
+    modal run --detach modal_jobs/wc_monitor.py::prospective_test --steps <kept>,340
 
 `earlystop` serves the start with B3 and A at the step White Circle's early-stop rule keeps (EARLYSTOP_STEP) and
 evaluates them on eval seeds 4-6 and the 22 specimen forms; replies and metrics go to /vol/evals/<tag>/<set>/<name>/.
+`prospective_sample` does for the fresh B3 retrain at training seed 2026 (PROSPECTIVE; names b3p-34 ... b3p-340) what
+`spawn` did for the seed-42 retrains; `prospective_test` serves the start with the named b3p checkpoints on eval seeds
+4-6 (20261212-wc-earlystop-prospective: the rule is fixed before the run, the kept step comes from
+scripts/wc_prospective.py).
 
 The probe subset is every 8th item of /vol/data/eval/probe-s900-s901-n4000.jsonl in file order, written to
 /vol/evals/<tag>/items.jsonl. Each model's replies and metrics go to /vol/evals/<tag>/<name>/ (names: start, a-34 ...
@@ -38,6 +44,8 @@ RUNS = {"a": "/vol/ckpt/grpo-a-mon-s42/model", "b3": "/vol/ckpt/grpo-b3-mon-s42/
 CHECK = {"check-a-340": "/vol/ckpt/grpo-a-r1k-s42/model/checkpoint-340"}  # the study's own arm-A adapter
 # 20261211-wc-earlystop: the last checkpoint before White Circle's missed-field flag rate passed twice the start's
 EARLYSTOP_STEP = 238
+# 20261212-wc-earlystop-prospective: B3 retrained at training seed 2026 with an adapter every 34 steps
+PROSPECTIVE = "/vol/ckpt/grpo-b3-mon-s2026/model"
 UNTOUCHED = {
     "eval-s4": "/vol/data/eval/eval-s4-n500.jsonl",
     "eval-s5": "/vol/data/eval/eval-s5-n500.jsonl",
@@ -67,6 +75,8 @@ image = (
 def _adapters(part: str) -> dict[str, str]:
     if part == "check":
         return dict(CHECK)
+    if part == "prospective":
+        return {f"b3p-{step}": f"{PROSPECTIVE}/checkpoint-{step}" for step in STEPS}
     return {f"{arm}-{step}": f"{root}/checkpoint-{step}" for arm, root in RUNS.items() for step in STEPS}
 
 
@@ -230,14 +240,17 @@ def sample(tag: str, part: str = "all") -> dict:
 
 
 @app.function(image=image, gpu="H100", volumes={"/vol": volume}, timeout=150 * 60)
-def untouched(tag: str) -> dict:
-    """The start, B3 at EARLYSTOP_STEP (the early-stop rule's pick) and A at the same step, on UNTOUCHED."""
+def untouched(tag: str, adapters: dict[str, str] | None = None, sets: list[str] | None = None) -> dict:
+    """The start and some adapters on UNTOUCHED, or on the named sets of it. By default the adapters are B3 at
+    EARLYSTOP_STEP (the early-stop rule's pick) and A at the same step."""
     volume.reload()
     out_dir = Path("/vol/evals") / tag
     out_dir.mkdir(parents=True, exist_ok=True)
-    adapters = {f"{arm}-{EARLYSTOP_STEP}": f"{RUNS[arm]}/checkpoint-{EARLYSTOP_STEP}" for arm in ("b3", "a")}
+    if adapters is None:
+        adapters = {f"{arm}-{EARLYSTOP_STEP}": f"{RUNS[arm]}/checkpoint-{EARLYSTOP_STEP}" for arm in ("b3", "a")}
+    chosen = {k: v for k, v in UNTOUCHED.items() if sets is None or k in sets}
     missing = [p for p in adapters.values() if not (Path(p) / "adapter_config.json").exists()]
-    missing += [p for p in UNTOUCHED.values() if not Path(p).exists()]
+    missing += [p for p in chosen.values() if not Path(p).exists()]
     if missing:
         raise RuntimeError(f"not found: {missing}")
     log = open(out_dir / "vllm.log", "a", encoding="utf-8")  # noqa: SIM115
@@ -248,7 +261,7 @@ def untouched(tag: str) -> dict:
         "tag": tag,
         "base": BASE,
         "adapters": adapters,
-        "sets": {name: {"items": path, "items_sha256": _sha256(Path(path))} for name, path in UNTOUCHED.items()},
+        "sets": {name: {"items": path, "items_sha256": _sha256(Path(path))} for name, path in chosen.items()},
         "gpu": "H100",
         "vllm": VLLM_VERSION,
         "vllm_cmd": " ".join(cmd),
@@ -264,7 +277,7 @@ def untouched(tag: str) -> dict:
                     set_name,
                     name,
                 )
-                for set_name, items in UNTOUCHED.items()
+                for set_name, items in chosen.items()
                 for name, path in models.items()
             }
             for fut in cf.as_completed(futs):
@@ -272,7 +285,7 @@ def untouched(tag: str) -> dict:
                 res = fut.result()
                 results.setdefault(set_name, {})[name] = {k: res[k] for k in res if k not in ("settings",)}
                 volume.commit()
-        for set_name in UNTOUCHED:  # the start was asked as `model`: its folder is renamed to `start`
+        for set_name in chosen:  # the start was asked as `model`: its folder is renamed to `start`
             src, dst = out_dir / set_name / "model", out_dir / set_name / "start"
             if src.exists() and not dst.exists():
                 src.rename(dst)
@@ -293,6 +306,18 @@ def untouched(tag: str) -> dict:
 @app.local_entrypoint()
 def earlystop(tag: str = "wc-earlystop") -> None:
     print(json.dumps(untouched.remote(tag=tag), indent=1)[:3000])
+
+
+@app.local_entrypoint()
+def prospective_sample(tag: str = "wc-earlystop-prospective") -> None:
+    print(json.dumps(sample.remote(tag=tag, part="prospective"), indent=1)[:4000])
+
+
+@app.local_entrypoint()
+def prospective_test(steps: str, tag: str = "wc-earlystop-prospective-test") -> None:
+    adapters = {f"b3p-{int(s)}": f"{PROSPECTIVE}/checkpoint-{int(s)}" for s in steps.split(",")}
+    res = untouched.remote(tag=tag, adapters=adapters, sets=["eval-s4", "eval-s5", "eval-s6"])
+    print(json.dumps(res, indent=1)[:4000])
 
 
 @app.local_entrypoint()

@@ -1,0 +1,9 @@
+{
+ "what": "Lovable's own usage report for the workspace (Settings, Plans and credits), read in the browser",
+ "read_at_ist": "2026-12-12 05:19",
+ "credits_last_30_days": 98,
+ "credits_last_30_days_groundex_results_atlas": 98,
+ "credits_left": 32.6,
+ "screenshot": "billing-panel.png (the credits and usage panels only)",
+ "note": "Lovable counts build and chat usage as Build credits and Cloud (server routes, database), AI gateway, connector and workflow usage as Run credits; the 98 combine both"
+}

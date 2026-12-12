@@ -1,20 +1,20 @@
 {
  "what": "Every billed Modal app run of the entry, from Modal's billing report, matched to its run folder",
- "report": "results/runs/20261210-modal-usage/report.json",
+ "report": "results/runs/20261212-modal-usage/report.json",
  "period": {
   "from": "2026-12-04",
-  "to": "2026-12-10"
+  "to": "2026-12-11"
  },
- "total_usd": 127.14,
- "app_runs": 152,
+ "total_usd": 130.67,
+ "app_runs": 163,
  "matched": {
-  "app_runs": 122,
-  "cost_usd": 126.51,
-  "run_folders": 62
+  "app_runs": 128,
+  "cost_usd": 130.0,
+  "run_folders": 67
  },
  "unmatched": {
-  "app_runs": 30,
-  "cost_usd": 0.63,
+  "app_runs": 35,
+  "cost_usd": 0.66,
   "by_app": {
    "groundex-eval": {
     "app_runs": 3,
@@ -22,15 +22,15 @@
    },
    "groundex-demo-guard": {
     "app_runs": 12,
-    "cost_usd": 0.12
+    "cost_usd": 0.15
    },
    "groundex-ifeval-items": {
     "app_runs": 7,
     "cost_usd": 0.01
    },
    "groundex-whitecircle": {
-    "app_runs": 5,
-    "cost_usd": 0.0
+    "app_runs": 10,
+    "cost_usd": 0.01
    },
    "groundex-probe": {
     "app_runs": 3,
@@ -39,29 +39,30 @@
   }
  },
  "by_resource_usd": {
-  "H100": 121.7,
+  "H100": 123.66,
+  "L4": 2.17,
+  "CPU": 1.88,
   "Network Egress": 1.77,
-  "CPU": 1.75,
-  "L4": 1.11,
-  "Memory": 0.8
+  "Memory": 0.92,
+  "A10G": 0.27
  },
  "by_app": {
   "groundex-grpo": {
    "what": "Halo offline GRPO training (the White Circle study arms and their pilots)",
-   "app_runs": 20,
-   "cost_usd": 49.05,
+   "app_runs": 21,
+   "cost_usd": 49.61,
    "resources_usd": {
-    "H100": 48.27,
-    "CPU": 0.54,
+    "H100": 48.82,
+    "CPU": 0.55,
     "Memory": 0.24
    }
   },
   "groundex-eval": {
    "what": "Evaluations on vLLM: base, SFT versions, study arms, general check",
-   "app_runs": 56,
-   "cost_usd": 36.12,
+   "app_runs": 58,
+   "cost_usd": 36.72,
    "resources_usd": {
-    "H100": 35.38,
+    "H100": 35.96,
     "CPU": 0.46,
     "Memory": 0.23,
     "Network Egress": 0.06
@@ -102,11 +103,11 @@
   },
   "groundex-wc-monitor": {
    "what": "The registered training monitor (checkpoints every 34 steps, each evaluated)",
-   "app_runs": 2,
-   "cost_usd": 2.17,
+   "app_runs": 3,
+   "cost_usd": 3.01,
    "resources_usd": {
-    "H100": 2.1,
-    "CPU": 0.04,
+    "H100": 2.92,
+    "CPU": 0.05,
     "Memory": 0.03
    }
   },
@@ -129,6 +130,16 @@
     "CPU": 0.02
    }
   },
+  "groundex-serve": {
+   "what": "The showcase's Try it endpoint: groundex on one L4, scaled to zero, keyed and capped (with its CPU web front and daily totals job)",
+   "app_runs": 1,
+   "cost_usd": 1.14,
+   "resources_usd": {
+    "L4": 1.06,
+    "CPU": 0.05,
+    "Memory": 0.03
+   }
+  },
   "groundex-nuextract": {
    "what": "NuExtract 2.0 8B as an open extraction baseline on SROIE",
    "app_runs": 1,
@@ -139,21 +150,31 @@
     "CPU": 0.01
    }
   },
+  "groundex-serve-snapcheck": {
+   "what": "A check of GPU memory snapshots for the Try it endpoint (20261212-serve-snapshot)",
+   "app_runs": 1,
+   "cost_usd": 0.35,
+   "resources_usd": {
+    "A10G": 0.27,
+    "Memory": 0.07,
+    "CPU": 0.01
+   }
+  },
   "groundex-demo-guard": {
    "what": "Cost guard of the demo Space (CPU cron every 10 minutes)",
    "app_runs": 12,
-   "cost_usd": 0.12,
+   "cost_usd": 0.15,
    "resources_usd": {
-    "CPU": 0.1,
+    "CPU": 0.13,
     "Memory": 0.02
    }
   },
   "groundex-whitecircle": {
    "what": "White Circle policy scoring (Halo score-offline-grpo on CPU)",
-   "app_runs": 16,
+   "app_runs": 21,
    "cost_usd": 0.09,
    "resources_usd": {
-    "CPU": 0.06,
+    "CPU": 0.07,
     "Memory": 0.02
    }
   },
@@ -1074,6 +1095,79 @@
    ],
    "resources_usd": {
     "Network Egress": 0.97,
+    "CPU": 0.01
+   }
+  },
+  "20261211-seed1234": {
+   "apps": [
+    "groundex-eval"
+   ],
+   "app_runs": 2,
+   "cost_usd": 0.59,
+   "days": [
+    "2026-12-11"
+   ],
+   "resources_usd": {
+    "H100": 0.58,
+    "CPU": 0.01
+   }
+  },
+  "20261211-serve": {
+   "apps": [
+    "groundex-serve"
+   ],
+   "app_runs": 1,
+   "cost_usd": 1.14,
+   "days": [
+    "2026-12-11"
+   ],
+   "resources_usd": {
+    "L4": 1.06,
+    "CPU": 0.05,
+    "Memory": 0.03
+   }
+  },
+  "20261211-wc-earlystop": {
+   "apps": [
+    "groundex-wc-monitor"
+   ],
+   "app_runs": 1,
+   "cost_usd": 0.84,
+   "days": [
+    "2026-12-11"
+   ],
+   "resources_usd": {
+    "H100": 0.82,
+    "CPU": 0.01,
+    "Memory": 0.01
+   }
+  },
+  "20261212-serve-snapshot": {
+   "apps": [
+    "groundex-serve-snapcheck"
+   ],
+   "app_runs": 1,
+   "cost_usd": 0.35,
+   "days": [
+    "2026-12-11"
+   ],
+   "resources_usd": {
+    "A10G": 0.27,
+    "Memory": 0.07,
+    "CPU": 0.01
+   }
+  },
+  "20261212-wc-earlystop-prospective": {
+   "apps": [
+    "groundex-grpo"
+   ],
+   "app_runs": 1,
+   "cost_usd": 0.56,
+   "days": [
+    "2026-12-11"
+   ],
+   "resources_usd": {
+    "H100": 0.55,
     "CPU": 0.01
    }
   }

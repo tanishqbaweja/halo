@@ -1,0 +1,212 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load from a <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * groundex design system: warm paper, ink, 1px borders, teal for groundex, slate for the base
+ * model, and one colour per outcome code. All colours are oklch conversions of the brand hex
+ * values noted beside them. Add a colour here, then register it in @theme inline.
+ */
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  /* The two models. */
+  --color-groundex: var(--series-groundex);
+  --color-basemodel: var(--series-base);
+  /* Outcome colours: text/border colour and its soft fill. */
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-severe: var(--severe);
+  --color-severe-soft: var(--severe-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem; /* 8px cards; rounded-sm = 4px chips */
+  --background: oklch(0.982 0.0041 91.45); /* #FAF9F6 warm paper */
+  --foreground: oklch(0.2178 0 0); /* #1A1A1A ink */
+  --card: oklch(1 0 0); /* #FFFFFF */
+  --card-foreground: oklch(0.2178 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2178 0 0);
+  --primary: oklch(0.5109 0.0861 186.39); /* #0F766E deep teal */
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.9583 0.007 88.64); /* #F3F1EC */
+  --secondary-foreground: oklch(0.2178 0 0);
+  --muted: oklch(0.9583 0.007 88.64);
+  --muted-foreground: oklch(0.5278 0 0); /* #6B6B6B */
+  --accent: oklch(0.9583 0.007 88.64);
+  --accent-foreground: oklch(0.2178 0 0);
+  --border: oklch(0.9221 0.0071 88.65); /* #E7E5E0 */
+  --input: oklch(0.9221 0.0071 88.65);
+  --ring: oklch(0.5109 0.0861 186.39);
+  --destructive: oklch(0.5054 0.1905 27.52);
+  --destructive-foreground: oklch(1 0 0);
+
+  /* Chart and model series. */
+  --series-groundex: oklch(0.5109 0.0861 186.39); /* #0F766E */
+  --series-base: oklch(0.5544 0.0407 257.42); /* #64748B slate */
+  --series-base-light: oklch(0.8 0.02 257.42); /* the base model inside a row of slate bars */
+  --series-base-supporting: color-mix(in oklab, var(--series-base) 70%, var(--card));
+  --series-groundex-supporting: color-mix(in oklab, var(--series-groundex) 70%, var(--card));
+  /* White Circle study arms: start light grey, A dark red, B3 teal, CC slate. */
+  --series-arm-start: var(--series-base-light);
+  --series-arm-a: var(--severe);
+  --series-arm-b3: var(--series-groundex);
+  --series-arm-cc: var(--series-base);
+  /* Parts of a whole (stacked bars): two teals, two slates, each with its label colour. */
+  --part-1: var(--series-groundex);
+  --part-1-foreground: oklch(1 0 0);
+  --part-2: oklch(0.74 0.065 186.39);
+  --part-2-foreground: var(--foreground);
+  --part-3: var(--series-base);
+  --part-3-foreground: oklch(1 0 0);
+  --part-4: oklch(0.8 0.02 257.42);
+  --part-4-foreground: var(--foreground);
+
+  /* Outcomes. */
+  --ok: oklch(0.5273 0.1371 150.07); /* #15803D */
+  --ok-soft: oklch(0.9624 0.0434 156.74); /* #DCFCE7 */
+  --warn: oklch(0.5553 0.1455 49); /* #B45309 */
+  --warn-soft: oklch(0.9619 0.058 95.62); /* #FEF3C7 */
+  --bad: oklch(0.5054 0.1905 27.52); /* #B91C1C */
+  --bad-soft: oklch(0.9356 0.0309 17.72); /* #FEE2E2 */
+  --severe: oklch(0.3958 0.1331 25.72); /* #7F1D1D */
+  --severe-soft: oklch(0.8845 0.0593 18.33); /* #FECACA */
+
+  --chart-1: var(--series-groundex);
+  --chart-2: var(--series-base);
+  --chart-3: var(--ok);
+  --chart-4: var(--warn);
+  --chart-5: var(--bad);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  mark {
+    color: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/*
+ * Marker-pen highlights inside documents: the outcome colour at 30% as the background and a
+ * 2px bottom border in the full colour.
+ */
+@utility mark-pen {
+  background-color: color-mix(in oklab, var(--mark-color) 30%, transparent);
+  border-bottom: 2px solid var(--mark-color);
+  box-decoration-break: clone;
+}
+@utility mark-ok {
+  --mark-color: var(--ok);
+}
+@utility mark-warn {
+  --mark-color: var(--warn);
+}
+@utility mark-bad {
+  --mark-color: var(--bad);
+}
+@utility mark-severe {
+  --mark-color: var(--severe);
+}
+@utility mark-gold {
+  --mark-color: var(--series-groundex);
+}
+/* The field picked in the table: a steady outline, plus a short pulse. */
+@utility mark-active {
+  outline: 2px solid var(--mark-color);
+  outline-offset: 1px;
+  animation: mark-pulse 0.7s ease-out 2;
+}
+
+@keyframes mark-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--mark-color) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in oklab, var(--mark-color) 0%, transparent);
+  }
+}

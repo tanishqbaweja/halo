@@ -1,0 +1,76 @@
+{
+ "what": "The entry's OpenRouter use: the key's running total at each logged reading, split by interval",
+ "readings": [
+  {
+   "ist": "2026-12-04 15:30",
+   "key_usage_usd": 0.0,
+   "source": "BUDGET.md ledger: the key, made for this entry, first called then"
+  },
+  {
+   "ist": "2026-12-05 22:06",
+   "key_usage_usd": 2.48,
+   "source": "EXPERIMENTS.md, Platform usage (22:06)"
+  },
+  {
+   "ist": "2026-12-10 18:46",
+   "key_usage_usd": 3.27,
+   "source": "BUDGET.md ledger, before 20261210-api-references"
+  },
+  {
+   "ist": "2026-12-10 18:46",
+   "key_usage_usd": 4.85,
+   "source": "BUDGET.md ledger, after 20261210-api-references"
+  },
+  {
+   "ist": "2026-12-11 03:56",
+   "key_usage_usd": 6.99,
+   "source": "BUDGET.md ledger, after 20261211-extra-labels"
+  },
+  {
+   "ist": "2026-12-12 05:06",
+   "key_usage_usd": 6.9911,
+   "source": "this script, the key endpoint"
+  }
+ ],
+ "intervals": [
+  {
+   "from_ist": "2026-12-04 15:30",
+   "to_ist": "2026-12-05 22:06",
+   "usd": 2.48,
+   "what": "Claude Sonnet 5.5 reference scores (a 20-item pilot, seed 1's first 100 documents, the 22 forms) and the dropped Mistral Large 4.0 attempt (about $0.70 of this, logged with the early reference runs)",
+   "reading_source": "EXPERIMENTS.md, Platform usage (22:06)"
+  },
+  {
+   "from_ist": "2026-12-05 22:06",
+   "to_ist": "2026-12-10 18:46",
+   "usd": 0.79,
+   "what": "Gemini 3.1 Pro's blind labelling of the 22 specimen forms (20261210-label-audit)",
+   "reading_source": "BUDGET.md ledger, before 20261210-api-references"
+  },
+  {
+   "from_ist": "2026-12-10 18:46",
+   "to_ist": "2026-12-10 18:46",
+   "usd": 1.58,
+   "what": "ten API models on the 22 forms and seed 4 (20261210-api-references; $1.58 by the replies' own cost)",
+   "reading_source": "BUDGET.md ledger, after 20261210-api-references"
+  },
+  {
+   "from_ist": "2026-12-10 18:46",
+   "to_ist": "2026-12-11 03:56",
+   "usd": 2.14,
+   "what": "Gemini 3.1 Pro labels the 41 public documents (20261211-extra-labels; $2.14 by the replies' own cost)",
+   "reading_source": "BUDGET.md ledger, after 20261211-extra-labels"
+  },
+  {
+   "from_ist": "2026-12-11 03:56",
+   "to_ist": "2026-12-12 05:06",
+   "usd": 0.0011,
+   "what": "the showcase's DeepSeek-V4.1-Flash requests for documents the quote check flags (a Lovable Cloud route; at most 50 requests a day and 500 in all, about $0.0004 each)",
+   "reading_source": "this script, the key endpoint"
+  }
+ ],
+ "total_usd": 6.9911,
+ "key_limit_usd": 10,
+ "read_at_ist": "2026-12-12 05:06",
+ "cap_usd": 10
+}

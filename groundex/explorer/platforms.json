@@ -10,38 +10,38 @@
  "rows": [
   {
    "Platform": "Modal",
-   "What ran there": "All GPU jobs apart from the demo Space's: supervised fine-tuning, retrains, data ablations, offline-GRPO arms, vLLM evaluation, sampling and reproduction in Halo's public images, each on one H100. Two feasibility runs on a 24 GB L4. White Circle scoring and demo cost guard on CPU. Job code: groundex/modal_jobs/ (13 scripts), e.g. modal run groundex/modal_jobs/eval_vllm.py::main --model <model> --tag <tag>. The showcase's Try it page runs the released model on a Modal endpoint (groundex/modal_jobs/serve.py): one L4, scaled to zero, at most one GPU container, behind a keyed CPU front; the page starts the call through Lovable Cloud server routes and polls for it. Measured through the page on a public EPA leave-and-earnings specimen: 151 s from Run when cold (generation began 95 s after the call, while a GPU was found and the model loaded, the page having woken the GPU 8 s before Run; 42 s to generate), 48 s when warm.",
-   "How much": "About $127 by 2026-12-10, $0 billed (credits, and Modal's free allowance for network egress; results/runs/20261210-modal-usage/billing-summary.json). The Try it endpoint (from 2026-12-11) is not in that total; its caps hold it to about $10 of L4 time in all. All 152 app runs through 2026-12-10 listed with their cost in results/modal_usage.json; 122 match a run folder, 30 small runs ($0.63: three evaluations whose logs were not kept, the demo's cost-guard cron, CPU jobs) do not. Excludes Volume storage (covered by Modal's free storage).",
+   "What ran there": "All GPU jobs apart from the demo Space's: supervised fine-tuning, retrains, data ablations, offline-GRPO arms, vLLM evaluation, sampling and reproduction, each on one H100: training in Halo's hopper image; evaluation, sampling and reproduction on a CUDA 13.0.2 image with vLLM 0.32.0, the version in Halo's vLLM image, which does not start on Modal unmodified (with a python link and Modal's client added it ran the evaluation command, 20261208-eval-halo-image). A check of Modal's GPU memory snapshots for the Try it endpoint ran on an A10G (20261212-serve-snapshot: cold starts were not faster, so the endpoint is unchanged). Two feasibility runs on a 24 GB L4. White Circle scoring and demo cost guard on CPU. Job code: groundex/modal_jobs/ (14 scripts), e.g. modal run groundex/modal_jobs/eval_vllm.py::main --model <model> --tag <tag>. The showcase's Try it page runs the released model on a Modal endpoint (groundex/modal_jobs/serve.py): one L4, scaled to zero, at most one GPU container, behind a keyed CPU front; the page starts the call through Lovable Cloud server routes and polls for it. Measured through the page on a public EPA leave-and-earnings specimen: 151 s from Run when cold (generation began 95 s after the call, while a GPU was found and the model loaded, the page having woken the GPU 8 s before Run; 42 s to generate), 48 s when warm.",
+   "How much": "About $131 by 2026-12-11 (Modal's days are UTC), $0 billed (credits, and Modal's free allowance for network egress; results/runs/20261212-modal-usage/report.json), the Try it endpoint's first day included ($1.14). The endpoint's caps hold it to about $10 of L4 time in all. All 163 app runs through 2026-12-11 listed with their cost in results/modal_usage.json; 128 match a run folder, 35 small runs ($0.66: three evaluations whose logs were not kept, the demo's cost-guard cron, CPU jobs) do not. Excludes Volume storage (covered by Modal's free storage).",
    "Why": "We have no local GPU. Arms, ablations and retrains ran in parallel as separate apps sharing one Volume, without infrastructure to manage. The showcase's Try it page runs on a GPU endpoint that scales to zero when idle. Every job fits on one H100 (an 8B model with LoRA), so none used more."
   },
   {
    "Platform": "Nebius Token Factory",
    "What ran there": "gpt-oss-120b, Qwen3.8-27B and DeepSeek-V4.1-Flash rewrote training documents (1,036 sent, 841 kept); gpt-oss-120b also reworded 657 field definitions for the renamed-field test and wrote the fields of 27 public documents. DeepSeek-V4-Pro (the family of one rewriter), GLM-5.4 and Kimi-K3.1-Pro judged both models' replies blind on 41 public documents (the fields of 14 written by a Claude sub-agent) and afterwards on the 22 specimen forms, where their majority agrees with the labels on 439 of 448 field verdicts. Nemotron-3-Ultra labelled the 41 documents, with Gemini 3.1 Pro.",
-   "How much": "About $13.1 in all (results/nebius_usage.json, recorded tokens at catalog prices): $3.50 for the rewrites (1,067 calls, pilots included), $6.37 for the 41-document check, $2.37 for the check against labels and $0.83 for labelling. The 657 reworded definitions saved no token counts.",
+   "How much": "About $13.1 in all for the calls whose tokens were recorded, at catalog prices (results/nebius_usage.json): $3.50 for the rewrites (1,067 calls, pilots included), $6.37 for the 41-document check, $2.37 for the check against labels, $0.83 for labelling and $0.05 for the field writer of the paused business-documents check. The 657 reworded definitions and some retried requests of the 41-document check saved no token counts.",
    "Why": "Nebius Token Factory gave us several large open models through one API for varied training text, and judges and a labeller from different model families than the field writers, checked against labels. The registered ablation found no metric that the rewrites moved beyond its noise criterion: without them, 7 of the 22 forms had every field right instead of 10, a difference whose 95% interval reaches zero."
   },
   {
    "Platform": "White Circle",
-   "What ran there": "Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies, a monitor of every checkpoint of seed-42 retrains of arms A and B3, and an early-stop test using the monitor's flag rates to select a B3 checkpoint (20261211-wc-earlystop). The study's original seed-42 runs of arms A and B3 (not the monitored retrains) are published as study models. The policies: groundex/configs/whitecircle_policies.json. For B3's reward White Circle scored the 1,519 distinct replies in groups whose citation reward differs. After training, the same policies were tested as a second router for the cascade on groundex's 522 evaluation replies (20261211-wc-router): within noise with DeepSeek on the forms, below the quote check alone with most API models, and White Circle's API sees every document, so the cascade keeps the quote check.",
+   "What ran there": "Four grounding policies used as arm B3's offline GRPO reward term, a detector on 1,519 labelled replies, a monitor of every checkpoint of seed-42 retrains of arms A and B3, and an after-the-fact early-stop test: a rule on the monitor's flag rates, set after seeing them, selects a B3 checkpoint that is then tested on seeds the study never used (20261211-wc-earlystop). The study's original seed-42 runs of arms A and B3 (not the monitored retrains) are published as study models. The policies: groundex/configs/whitecircle_policies.json. For B3's reward White Circle scored the 1,519 distinct replies in groups whose citation reward differs. After training, the same policies were tested as a second router for the cascade on groundex's 522 evaluation replies (20261211-wc-router): within noise with DeepSeek on the forms, below the quote check alone with most API models, and White Circle's API sees every document, so the cascade keeps the quote check.",
    "How much": "3,677 checks by 2026-12-11 (3,153 for the study, 524 for the router test); $0 billed (about $9.2 at White Circle's list price of $0.0025 a check).",
-   "Why": "White Circle checks grounding beyond what code can verify: on 1,519 labelled replies, it flags 80% (192 of 239) of the unsupported fills that code cannot catch, and 19.8% of fully correct replies. With its policies in the training reward, replies filling unstated fields stayed at 2 to 8 per checkpoint while replies stayed valid (to step 238), against 8 to 55 without them. Before training, it penalised fewer honest answers than the code-only check (175 replies against 873). Its trained arm also left fewer stated fields empty than the code-only arm (24 against 69). Applied after training, a rule on the monitor's missed-field flags picked step 238, the last checkpoint before the retrain broke (valid replies fall there too); that B3 checkpoint filled fewer unstated fields on seeds the study never used (0.58%, against 2.7% for A and 0.89% at the start) but got fewer documents fully right (0.896 against 0.9247). Results: results/white_circle_study.json, results/white_circle_table.json (24 against 69), results/runs/20261207-wc-control/penalty-analysis.json (175 against 873), results/wc_monitor.json, results/wc_earlystop.json and results/wc_router.json, with the router's verdicts per reply in results/runs/20261211-wc-router/."
+   "Why": "White Circle checks grounding beyond what code can verify: on 1,519 labelled replies, it flags 80% (192 of 239) of the unsupported fills that our quote check cannot catch, and 19.8% of fully correct replies. With its policies in the training reward, replies filling unstated fields stayed at 2 to 8 per checkpoint from step 34 to step 238, against 8 to 55 for arm A at the same checkpoints (after step 238 B3's retrain broke). Before training, it penalised fewer honest answers than the code-only check (175 replies against 873). Its trained arm also left fewer stated fields empty than the code-only arm (24 against 69), though the code-only arm filled fewer unstated fields (0.05% against 0.72%, pooled over two training seeds). Applied after training, a rule on the monitor's missed-field flags, set after seeing them, picked step 238, the last checkpoint before the retrain broke (valid replies fall there too); that B3 checkpoint filled fewer unstated fields on seeds the study never used (0.58%, against 2.7% for A and 0.89% at the start) but got fewer documents fully right (0.896 against 0.9247). Results: results/runs/20261204-samples-hard-s400/wc-study-r1.json (192 of 239), results/white_circle_study.json, results/white_circle_table.json (24 against 69), results/runs/20261207-wc-control/penalty-analysis.json (175 against 873), results/wc_monitor.json, results/wc_earlystop.json and results/wc_router.json, with the router's verdicts per reply in results/runs/20261211-wc-router/."
   },
   {
    "Platform": "OpenRouter",
    "What ran there": "We used twelve models and tried a thirteenth, Mistral Large 4.0, which we dropped because 98 of 100 of its replies spent all 3,000 tokens reasoning and returned no answer. Ten API models, closed and open, compared on the 22 specimen forms (eight also on seed 4) with groundex's prompt and scorer, recording each reply's cost. Gemini 3.1 Pro labelled the 22 forms blind (220 of 224 fields agree) and, with Nemotron-3-Ultra on Nebius, the 41 public documents. Claude Sonnet 5.5 reference scores on the forms and on seed 1's first 100 documents. On the showcase, a document the quote check flags can be sent to DeepSeek-V4.1-Flash from a Lovable Cloud route that accepts only groundex's prompt (50 requests a day, 500 in all).",
-   "How much": "$6.99 in all (key usage): $1.58 for the comparison (results/api_references.json), $2.14 for labelling the 41 documents (results/extra_labels.json), about $0.7 for the blind labelling of the 22, $2.48 for the Claude Sonnet 5.5 references and about $0.1 for pilots and the showcase's requests (about $0.0004 each).",
+   "How much": "$6.99 in all by 2026-12-12 (key usage; results/openrouter_usage.json): $2.48 by 2026-12-05 for the Claude Sonnet 5.5 references and the dropped Mistral Large 4.0 attempt (about $0.70 of it), $0.79 for the blind labelling of the 22, $1.58 for the comparison (results/api_references.json), $2.14 for labelling the 41 documents (results/extra_labels.json), and about $0.001 since for the showcase's requests (about $0.0004 each).",
    "Why": "One API for many model families: to measure what calling an API model instead would score and cost, and labellers from other families than the one that drafted our labels. The saved replies also test a local-first setup that sends only the documents groundex's quote check flags (20261211-cascade), which the showcase runs live."
   },
   {
    "Platform": "Firecrawl",
-   "What ran there": "Scraping for the labelled set: 24 specimens found by two Claude sub-agents' web searches (22 kept); search and scraping for the judged checks: 18 more (14 kept), then 58 searches and 45 scrapes (27 kept). python -m groundex.real rebuild rescrapes the pointer-only document that still rebuilds and checks its hash (it matches, re-checked on Firecrawl's v2 API on 2026-12-11); the other's text has changed since scoring, so it is left out. On the showcase's Try it page, visitors' URLs are fetched with Firecrawl's v2 API (PDFs up to 10 pages); the evaluations used v1, which Firecrawl retired on 2026-12-11.",
-   "How much": "728 credits for the evaluations (438 for the specimen set and the first check, 290 for the larger check), plus the showcase's fetches (at most 100 credits a day).",
+   "What ran there": "Scraping for the labelled set: 24 specimens found by two Claude sub-agents' web searches (22 kept); search and scraping for the judged checks: 18 more (14 kept), then 58 searches and 45 scrapes (27 kept). python -m groundex.real rebuild rescrapes the pointer-only document that still rebuilds and checks its hash (it matches, re-checked on Firecrawl's v2 API on 2026-12-11); the other's text has changed since scoring, so it is left out. On the showcase's Try it page, visitors' URLs are fetched with Firecrawl's v2 API (PDFs up to 10 pages); the evaluations used v1, which stopped working on 2026-12-10 at 15:00 UTC.",
+   "How much": "876 credits by 2026-12-12 (team balance 11,000 to 10,124; results/firecrawl_usage.json): 728 for the evaluations (438 for the specimen set and the first check, 290 for the larger check), 16 for the first tests of the showcase's fetch, 131 for a paused check of public business documents (20261211-business-docs: 30 searches, 38 scrapes, no model run) and showcase fetches, and 1 for the rebuild re-check. Visitors' fetches are capped at 100 credits a day.",
    "Why": "To find public documents beyond our generator, mostly of kinds it never trained on, and to convert PDFs and pages to Markdown, preserving table rows so quotes can be checked against the same text. Rescraping with hash checks lets others rebuild one of the two documents published only as pointers (the other has changed since), and the showcase uses Firecrawl to fetch any public page or PDF live."
   },
   {
    "Platform": "Lovable",
-   "What ran there": "Interactive showcase built by prompting Lovable: groundex-results-atlas.lovable.app. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply or a whole file of replies, a Try it page that runs groundex on our Modal endpoint through Lovable Cloud server routes that start, poll and cancel the call (the demo Space as a fallback) and fetches any public page or PDF with Firecrawl through another, and, for a document the quote check flags, a panel that asks DeepSeek-V4.1-Flash through OpenRouter (another server route, capped) and shows each flagged field from both models with both quote checks. The app's Source page shows its server routes and quote check as deployed; a copy is in groundex/explorer/lovable-src/.",
-   "How much": "93.7 credits in Lovable's usage report by the evening of 2026-12-11, combining Build credits for our prompts and Run credits for Cloud server routes and the small database counting requests for daily caps. The free allowance covered 10.6 credits.",
+   "What ran there": "Interactive showcase built by prompting Lovable: groundex-results-atlas.lovable.app. Both models' replies with highlighted quotes, live demo Space access, video tour, results, training data, White Circle checkpoints, every Modal run, the API comparison, groundex's own quote-check code running in the browser on any model's reply or a whole file of replies, a Try it page that runs groundex on our Modal endpoint through Lovable Cloud server routes that start, poll and cancel the call (the demo Space as a fallback) and fetches any public page or PDF with Firecrawl through another, and, for a document the quote check flags, a panel that asks DeepSeek-V4.1-Flash through OpenRouter (another server route, capped) and shows each flagged field from both models with both quote checks. The app's Source page shows every file of its source as deployed (163 files, all on one page at /source/all); a copy is in groundex/explorer/lovable-src/.",
+   "How much": "98 credits in Lovable's usage report by 2026-12-12 (results/runs/20261212-lovable-usage/, with a screenshot), combining Build credits for our prompts and Run credits for Cloud server routes and the small database counting requests for daily caps.",
    "Why": "Make results checkable against source documents, let anyone try groundex, verify their own extractor's quotes, and run the registered cascade on their own document."
   },
   {
@@ -59,21 +59,21 @@
  ],
  "modal": {
   "what": "Every billed Modal app run of the entry, from Modal's billing report, matched to its run folder",
-  "report": "results/runs/20261210-modal-usage/report.json",
+  "report": "results/runs/20261212-modal-usage/report.json",
   "period": {
    "from": "2026-12-04",
-   "to": "2026-12-10"
+   "to": "2026-12-11"
   },
-  "total_usd": 127.14,
-  "app_runs": 152,
+  "total_usd": 130.67,
+  "app_runs": 163,
   "matched": {
-   "app_runs": 122,
-   "cost_usd": 126.51,
-   "run_folders": 62
+   "app_runs": 128,
+   "cost_usd": 130.0,
+   "run_folders": 67
   },
   "unmatched": {
-   "app_runs": 30,
-   "cost_usd": 0.63,
+   "app_runs": 35,
+   "cost_usd": 0.66,
    "by_app": {
     "groundex-eval": {
      "app_runs": 3,
@@ -81,15 +81,15 @@
     },
     "groundex-demo-guard": {
      "app_runs": 12,
-     "cost_usd": 0.12
+     "cost_usd": 0.15
     },
     "groundex-ifeval-items": {
      "app_runs": 7,
      "cost_usd": 0.01
     },
     "groundex-whitecircle": {
-     "app_runs": 5,
-     "cost_usd": 0.0
+     "app_runs": 10,
+     "cost_usd": 0.01
     },
     "groundex-probe": {
      "app_runs": 3,
@@ -98,29 +98,30 @@
    }
   },
   "by_resource_usd": {
-   "H100": 121.7,
+   "H100": 123.66,
+   "L4": 2.17,
+   "CPU": 1.88,
    "Network Egress": 1.77,
-   "CPU": 1.75,
-   "L4": 1.11,
-   "Memory": 0.8
+   "Memory": 0.92,
+   "A10G": 0.27
   },
   "by_app": {
    "groundex-grpo": {
     "what": "Halo offline GRPO training (the White Circle study arms and their pilots)",
-    "app_runs": 20,
-    "cost_usd": 49.05,
+    "app_runs": 21,
+    "cost_usd": 49.61,
     "resources_usd": {
-     "H100": 48.27,
-     "CPU": 0.54,
+     "H100": 48.82,
+     "CPU": 0.55,
      "Memory": 0.24
     }
    },
    "groundex-eval": {
     "what": "Evaluations on vLLM: base, SFT versions, study arms, general check",
-    "app_runs": 56,
-    "cost_usd": 36.12,
+    "app_runs": 58,
+    "cost_usd": 36.72,
     "resources_usd": {
-     "H100": 35.38,
+     "H100": 35.96,
      "CPU": 0.46,
      "Memory": 0.23,
      "Network Egress": 0.06
@@ -161,11 +162,11 @@
    },
    "groundex-wc-monitor": {
     "what": "The registered training monitor (checkpoints every 34 steps, each evaluated)",
-    "app_runs": 2,
-    "cost_usd": 2.17,
+    "app_runs": 3,
+    "cost_usd": 3.01,
     "resources_usd": {
-     "H100": 2.1,
-     "CPU": 0.04,
+     "H100": 2.92,
+     "CPU": 0.05,
      "Memory": 0.03
     }
    },
@@ -188,6 +189,16 @@
      "CPU": 0.02
     }
    },
+   "groundex-serve": {
+    "what": "The showcase's Try it endpoint: groundex on one L4, scaled to zero, keyed and capped (with its CPU web front and daily totals job)",
+    "app_runs": 1,
+    "cost_usd": 1.14,
+    "resources_usd": {
+     "L4": 1.06,
+     "CPU": 0.05,
+     "Memory": 0.03
+    }
+   },
    "groundex-nuextract": {
     "what": "NuExtract 2.0 8B as an open extraction baseline on SROIE",
     "app_runs": 1,
@@ -198,21 +209,31 @@
      "CPU": 0.01
     }
    },
+   "groundex-serve-snapcheck": {
+    "what": "A check of GPU memory snapshots for the Try it endpoint (20261212-serve-snapshot)",
+    "app_runs": 1,
+    "cost_usd": 0.35,
+    "resources_usd": {
+     "A10G": 0.27,
+     "Memory": 0.07,
+     "CPU": 0.01
+    }
+   },
    "groundex-demo-guard": {
     "what": "Cost guard of the demo Space (CPU cron every 10 minutes)",
     "app_runs": 12,
-    "cost_usd": 0.12,
+    "cost_usd": 0.15,
     "resources_usd": {
-     "CPU": 0.1,
+     "CPU": 0.13,
      "Memory": 0.02
     }
    },
    "groundex-whitecircle": {
     "what": "White Circle policy scoring (Halo score-offline-grpo on CPU)",
-    "app_runs": 16,
+    "app_runs": 21,
     "cost_usd": 0.09,
     "resources_usd": {
-     "CPU": 0.06,
+     "CPU": 0.07,
      "Memory": 0.02
     }
    },
@@ -1133,6 +1154,79 @@
     ],
     "resources_usd": {
      "Network Egress": 0.97,
+     "CPU": 0.01
+    }
+   },
+   "20261211-seed1234": {
+    "apps": [
+     "groundex-eval"
+    ],
+    "app_runs": 2,
+    "cost_usd": 0.59,
+    "days": [
+     "2026-12-11"
+    ],
+    "resources_usd": {
+     "H100": 0.58,
+     "CPU": 0.01
+    }
+   },
+   "20261211-serve": {
+    "apps": [
+     "groundex-serve"
+    ],
+    "app_runs": 1,
+    "cost_usd": 1.14,
+    "days": [
+     "2026-12-11"
+    ],
+    "resources_usd": {
+     "L4": 1.06,
+     "CPU": 0.05,
+     "Memory": 0.03
+    }
+   },
+   "20261211-wc-earlystop": {
+    "apps": [
+     "groundex-wc-monitor"
+    ],
+    "app_runs": 1,
+    "cost_usd": 0.84,
+    "days": [
+     "2026-12-11"
+    ],
+    "resources_usd": {
+     "H100": 0.82,
+     "CPU": 0.01,
+     "Memory": 0.01
+    }
+   },
+   "20261212-serve-snapshot": {
+    "apps": [
+     "groundex-serve-snapcheck"
+    ],
+    "app_runs": 1,
+    "cost_usd": 0.35,
+    "days": [
+     "2026-12-11"
+    ],
+    "resources_usd": {
+     "A10G": 0.27,
+     "Memory": 0.07,
+     "CPU": 0.01
+    }
+   },
+   "20261212-wc-earlystop-prospective": {
+    "apps": [
+     "groundex-grpo"
+    ],
+    "app_runs": 1,
+    "cost_usd": 0.56,
+    "days": [
+     "2026-12-11"
+    ],
+    "resources_usd": {
+     "H100": 0.55,
      "CPU": 0.01
     }
    }

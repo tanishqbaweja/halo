@@ -41,8 +41,15 @@
    "what": "20261211-extra-labels: Nemotron-3-Ultra labelling the 41 public documents and the 22 forms",
    "file": "results/extra_labels.json",
    "cost_usd": 0.8337
+  },
+  {
+   "what": "20261211-business-docs (paused): the field writer (openai/gpt-oss-120b) on 41 scraped pages",
+   "file": "results/runs/20261211-business-docs/definer-replies.jsonl",
+   "prompt_tokens": 227348,
+   "completion_tokens": 29143,
+   "cost_usd": 0.0516
   }
  ],
- "total_usd": 13.0666,
+ "total_usd": 13.1182,
  "not_recorded": "the 657 reworded field definitions of 20261207-evidence (gpt-oss-120b) saved no token counts"
 }
